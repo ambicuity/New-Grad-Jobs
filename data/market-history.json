@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_updated": "2026-11-28T21:45:09.032244+00:00",
-    "total_snapshots": 66,
+    "last_updated": "2026-11-29T03:02:28.126598+00:00",
+    "total_snapshots": 67,
     "date_range": {
       "start": "2026-09-24",
-      "end": "2026-11-28"
+      "end": "2026-11-29"
     }
   },
   "snapshots": [
@@ -5659,6 +5659,92 @@
       "unique_companies": 852,
       "avg_jobs_per_company": 6.4,
       "timestamp": "2026-11-28T21:45:09.032244+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "total_jobs": 5085,
+      "categories": {
+        "software_engineering": 1269,
+        "accounting_finance": 132,
+        "human_resources": 67,
+        "sales": 257,
+        "infrastructure_sre": 296,
+        "customer_support": 123,
+        "data_ml": 209,
+        "backend": 62,
+        "design": 37,
+        "business_analyst": 190,
+        "engineering": 716,
+        "supply_chain": 124,
+        "security": 167,
+        "legal": 53,
+        "data_engineering": 144,
+        "mobile": 15,
+        "marketing": 79,
+        "management": 75,
+        "project_management": 51,
+        "other": 346,
+        "healthcare": 341,
+        "data_analyst": 26,
+        "frontend": 18,
+        "hardware": 134,
+        "education": 33,
+        "public_sector": 18,
+        "quant_finance": 27,
+        "consulting": 61,
+        "arts_entertainment": 2,
+        "product_management": 13
+      },
+      "tiers": {
+        "other": 4016,
+        "unicorn": 734,
+        "faang_plus": 335
+      },
+      "top_companies": [
+        {
+          "company": "SpaceX",
+          "jobs": 142
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 113
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 106
+        },
+        {
+          "company": "Sherwin-Williams",
+          "jobs": 91
+        },
+        {
+          "company": "Anduril Industries",
+          "jobs": 87
+        },
+        {
+          "company": "WSP",
+          "jobs": 87
+        },
+        {
+          "company": "Duke University",
+          "jobs": 79
+        },
+        {
+          "company": "Relativity Space",
+          "jobs": 77
+        },
+        {
+          "company": "Boston Scientific",
+          "jobs": 71
+        },
+        {
+          "company": "Rocket Lab",
+          "jobs": 70
+        }
+      ],
+      "unique_companies": 848,
+      "avg_jobs_per_company": 6.0,
+      "timestamp": "2026-11-29T03:02:28.126598+00:00"
     }
   ]
 }
