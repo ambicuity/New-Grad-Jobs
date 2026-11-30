@@ -77,7 +77,7 @@ The website bundles these third-party packages. Each keeps its own licence, and 
 | TanStack Virtual (`@tanstack/react-virtual`, `@tanstack/virtual-core`) | MIT | scrolling long job lists |
 | JetBrains Mono, via `@fontsource/jetbrains-mono` (The JetBrains Mono Project Authors) | SIL Open Font License 1.1 | the board's typeface |
 
-The page counter script is loaded from GoatCounter's own servers, under GoatCounter's ISC licence, and is not redistributed by NGJ. The scraper's Python dependencies run only in NGJ's build pipeline and are not shipped with the website. They are listed with their licences in the repository's [THIRD_PARTY_NOTICES.md](https://github.com/ambicuity/New-Grad-Jobs/blob/main/THIRD_PARTY_NOTICES.md).
+The page counter script is loaded from GoatCounter's own servers, under GoatCounter's ISC licence, and the Web Analytics script from Cloudflare's own servers, under Cloudflare's terms. NGJ redistributes neither. The scraper's Python dependencies run only in NGJ's build pipeline and are not shipped with the website. They are listed with their licences in the repository's [THIRD_PARTY_NOTICES.md](https://github.com/ambicuity/New-Grad-Jobs/blob/main/THIRD_PARTY_NOTICES.md).
 
 ## 8. Corrections, removals and copyright notices
 

@@ -1,6 +1,6 @@
 // Policy pages: site/content/legal/<slug>.md rendered to /<slug>/ (terms,
 // privacy, copyright, data-sources) at build time, plus a plain Markdown copy
-// at /<slug>/index.md for readers and LLMs. Script-free, same CSS and CSP as
+// at /<slug>/index.md for readers and LLMs. No scripts but the analytics beacon; same CSS and CSP as
 // the other static pages. The Markdown files are the single source of truth;
 // edit them and bump `updated` to change a policy.
 
@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { parseFrontMatter, renderMarkdown, slugifyHeading } from './markdown.mjs';
 import { JOB_PAGE_CSP, JOB_PAGE_CSS, LEGAL_LINKS, REPO_URL, legalLinksHtml } from './render.mjs';
 import { escapeHtml, truncate } from './text.mjs';
+import { CF_BEACON_TAG } from './web-analytics.mjs';
 
 const META_DESCRIPTION_CHARS = 155;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -108,6 +109,7 @@ ${related}
 ${legalLinksHtml(root)}
 </footer>
 </main>
+${CF_BEACON_TAG}
 </body>
 </html>
 `;

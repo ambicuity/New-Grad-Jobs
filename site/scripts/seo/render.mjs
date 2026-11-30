@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { safeHttpUrl } from '../../src/lib/safe-url.js';
 import { descriptionHtml, fallbackDescription } from './jobposting.mjs';
 import { escapeHtml, jsonForScript, toParagraphs, truncate } from './text.mjs';
+import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SRC, CF_BEACON_TAG } from './web-analytics.mjs';
 
 export const PRERENDER_MARKER = '<!--ngj:prerender-->';
 const META_DESCRIPTION_CHARS = 155;
@@ -98,15 +99,17 @@ export function legalLinksHtml(root) {
 const cspHash = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
 
 /**
- * Strict CSP for static job pages: no scripts at all (the JSON-LD block is a
- * data block, never executed), only the one hashed inline stylesheet.
+ * Strict CSP for static job pages: the only script is Cloudflare's analytics
+ * beacon (the JSON-LD block is a data block, never executed), and the only
+ * style is the one hashed inline stylesheet.
  */
 export const JOB_PAGE_CSP = [
   "default-src 'none'",
+  `script-src ${CF_BEACON_SRC}`,
   `style-src ${cspHash(JOB_PAGE_CSS)}`,
   "img-src 'self'",
-  // Same-origin fetches only (no scripts run, but Lighthouse reads robots.txt from the page context).
-  "connect-src 'self'",
+  // Same-origin (Lighthouse reads robots.txt from the page context) + the beacon's report endpoint.
+  `connect-src 'self' ${CF_BEACON_REPORT_ORIGIN}`,
   "base-uri 'none'",
   "form-action 'none'",
   "object-src 'none'",
@@ -195,6 +198,7 @@ ${bodyHtml}
 ${legalLinksHtml('../../')}
 </footer>
 </main>
+${CF_BEACON_TAG}
 </body>
 </html>
 `;

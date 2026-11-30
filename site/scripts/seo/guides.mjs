@@ -13,6 +13,7 @@ import { GUIDE_PAGE_CSP, GUIDE_PAGE_CSS } from './guides-style.mjs';
 import { parseFrontMatter, portableMarkdown, renderMarkdown, slugifyHeading } from './markdown.mjs';
 import { REPO_URL, legalLinksHtml } from './render.mjs';
 import { escapeHtml, jsonForScript, truncate } from './text.mjs';
+import { CF_BEACON_TAG } from './web-analytics.mjs';
 
 export { GUIDE_PAGE_CSP, READING_PATHS };
 export const GUIDES_ROOT = 'guides';
@@ -316,6 +317,7 @@ ${more.length ? `<h2>${moreTitle}</h2>\n<div class="list"><ul>\n${more.map((g) =
 ${footer(root)}
 </main>
 <script type="module" src="../${GUIDES_SCRIPT}"></script>
+${CF_BEACON_TAG}
 </body>
 </html>
 `;
@@ -408,6 +410,7 @@ ${sections.join('\n')}
 ${footer(root)}
 </main>
 <script type="module" src="${GUIDES_SCRIPT}"></script>
+${CF_BEACON_TAG}
 </body>
 </html>
 `;

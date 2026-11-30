@@ -9,6 +9,7 @@ import { LEGAL_PAGES, legalMarkdown, loadLegalPages, renderLegalPage } from '../
 import { renderLlmsTxt } from '../scripts/seo/llms.mjs';
 import { BUNDLED_PACKAGES, renderThirdPartyLicenses } from '../scripts/seo/licenses.mjs';
 import { JOB_PAGE_CSP, PRERENDER_MARKER, legalLinksHtml } from '../scripts/seo/render.mjs';
+import { CF_BEACON_TAG } from '../scripts/seo/web-analytics.mjs';
 import { generateSeo } from '../scripts/seo/generate.mjs';
 import { parseFrontMatter, portableMarkdown } from '../scripts/seo/markdown.mjs';
 import { guideMarkdown } from '../scripts/seo/guides.mjs';
@@ -106,10 +107,11 @@ describe('renderLegalPage', () => {
     await rm(dir, { recursive: true, force: true });
   });
 
-  it('is a script-free page with escaped metadata, dates, a contents list and the Markdown alternate', () => {
+  it('is a page whose only script is the analytics beacon, with escaped metadata, dates, a contents list and the Markdown alternate', () => {
     const html = renderLegalPage(pages[0], { siteUrl: SITE, siblings: pages });
     expect(html).toContain(`<meta http-equiv="Content-Security-Policy" content="${JOB_PAGE_CSP.replace(/'/g, '&#39;')}">`);
-    expect(html).not.toMatch(/<script/);
+    // The only script is the analytics beacon.
+    expect(html.match(/<script\b[^>]*>/gi)).toEqual([CF_BEACON_TAG.replace('</script>', '')]);
     expect(html).toContain('<title>terms &lt;policy&gt; · NGJ</title>');
     expect(html).toContain(`<link rel="canonical" href="${SITE}/terms/">`);
     expect(html).toContain('<link rel="alternate" type="text/markdown" href="index.md">');

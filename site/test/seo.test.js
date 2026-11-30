@@ -17,6 +17,7 @@ import {
 } from '../scripts/seo/render.mjs';
 import { generateSeo } from '../scripts/seo/generate.mjs';
 import { APP_CSP, injectCsp } from '../scripts/seo/vite-plugin.mjs';
+import { CF_BEACON_SRC } from '../scripts/seo/web-analytics.mjs';
 import { safeHttpUrl } from '../src/lib/safe-url.js';
 
 const LS = String.fromCharCode(0x2028);
@@ -209,7 +210,8 @@ describe('renderers', () => {
     expect(html).toContain('href="https://boards.example.com/acme/1"');
     expect(html).toContain('Content-Security-Policy');
     expect(JOB_PAGE_CSP).toMatch(/default-src 'none'/);
-    expect(JOB_PAGE_CSP).not.toMatch(/script-src/);
+    // The only script source is Cloudflare's analytics beacon.
+    expect(JOB_PAGE_CSP).toContain(`script-src ${CF_BEACON_SRC};`);
     const blocks = ldBlocks(html);
     expect(blocks).toHaveLength(1);
     expect(blocks[0]).not.toMatch(/<\//);
@@ -251,7 +253,7 @@ describe('renderers', () => {
 
   it('app CSP is injected right after <meta charset>', () => {
     const out = injectCsp('<head>\n  <meta charset="UTF-8">\n</head>', APP_CSP);
-    expect(out).toMatch(/<meta charset="UTF-8">\n {2}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https:\/\/gc.zgo.at;/);
+    expect(out).toMatch(/<meta charset="UTF-8">\n {2}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https:\/\/gc.zgo.at https:\/\/static.cloudflareinsights.com\/beacon.min.js;/);
     expect(injectCsp('<head></head>', 'x')).toContain('<head>\n  <meta http-equiv="Content-Security-Policy" content="x">');
     expect(APP_CSP).not.toMatch(/unsafe-eval|script-src[^;]*unsafe-inline/);
   });

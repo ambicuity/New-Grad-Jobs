@@ -2,7 +2,7 @@
 //
 // Hermetic network: every request that doesn't go to the local preview server
 // is intercepted — GitHub API calls get fixture JSON, avatars get a 1px PNG,
-// analytics (gc.zgo.at / *.goatcounter.com) and anything else is aborted, so a
+// analytics (gc.zgo.at / *.goatcounter.com / *.cloudflareinsights.com) and anything else is aborted, so a
 // test can never reach a real job board or tracker.
 //
 // Every test also fails on console errors, uncaught page errors and CSP
@@ -13,7 +13,7 @@ import { test as base, expect } from '@playwright/test';
 import { GH_FIXTURES, PIXEL_PNG } from './github-fixtures.js';
 
 const LOCAL_HOSTS = new Set(['127.0.0.1', 'localhost']);
-const ANALYTICS_HOST = /(^|\.)gc\.zgo\.at$|(^|\.)goatcounter\.com$/;
+const ANALYTICS_HOST = /(^|\.)gc\.zgo\.at$|(^|\.)goatcounter\.com$|(^|\.)cloudflareinsights\.com$/;
 
 function githubResponse(url) {
   const path = `${url.pathname}${url.search}`;
