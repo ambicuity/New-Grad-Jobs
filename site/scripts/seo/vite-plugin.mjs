@@ -1,6 +1,7 @@
 // Vite plugin (build only) that
-//   1. injects the Content-Security-Policy <meta> into index.html — build only,
-//      because the dev server needs inline scripts for React Fast Refresh;
+//   1. injects the Content-Security-Policy <meta> and the Cloudflare Web
+//      Analytics beacon into index.html — build only, because the dev server
+//      needs inline scripts for React Fast Refresh and must not report visits;
 //   2. after the bundle is written, runs the SEO generator over dist/ and
 //      writes third-party-licenses.txt for the bundled packages.
 // Set NGJ_SITE_URL to build for another origin (canonicals, sitemap, og:image)
@@ -12,18 +13,20 @@ import { join, resolve } from 'node:path';
 import { DEFAULT_SITE_URL, generateSeo } from './generate.mjs';
 import { writeBrotliSiblings } from './compress.mjs';
 import { renderThirdPartyLicenses } from './licenses.mjs';
+import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SCRIPT_ORIGIN, injectBeacon } from './web-analytics.mjs';
 
 /**
- * App CSP. Scripts: only our own bundle + GoatCounter's loader. Inline styles
- * are needed because the React views use style props. Connections: GitHub API
- * (contributors view) and the GoatCounter count endpoint.
+ * App CSP. Scripts: only our own bundle, GoatCounter's loader and Cloudflare's
+ * analytics beacon. Inline styles are needed because the React views use style
+ * props. Connections: GitHub API (contributors view), the GoatCounter count
+ * endpoint and the beacon's report endpoint.
  */
 export const APP_CSP = [
   "default-src 'self'",
-  "script-src 'self' https://gc.zgo.at",
+  `script-src 'self' https://gc.zgo.at ${CF_BEACON_SCRIPT_ORIGIN}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://avatars.githubusercontent.com https://gc.zgo.at https://*.goatcounter.com",
-  "connect-src 'self' https://api.github.com https://*.goatcounter.com",
+  `connect-src 'self' https://api.github.com https://*.goatcounter.com ${CF_BEACON_REPORT_ORIGIN}`,
   "font-src 'self'",
   "base-uri 'self'",
   "form-action 'none'",
@@ -55,7 +58,7 @@ export function ngjSeo({
       order: 'post',
       // Right after <meta charset>, ahead of every script/style it governs.
       handler(html) {
-        return injectCsp(html, csp);
+        return injectBeacon(injectCsp(html, csp));
       },
     },
     async closeBundle() {

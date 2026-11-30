@@ -1,4 +1,4 @@
-// Build-time landing pages: one static, script-free page per category, top
+// Build-time landing pages: one static page (no scripts but the analytics beacon) per category, top
 // company, top metro, country, plus remote / no-visa-restriction / new-this-week
 // and a /jobs/ hub. They target the queries people actually type ("entry level
 // software engineer jobs new york") with real, live counts — every number on a
@@ -19,6 +19,7 @@ import { COUNTRY_NAME, metroOf, parseLocation } from './location.mjs';
 import { JOB_PAGE_CSP, JOB_PAGE_CSS, REPO_URL, jobPageUrl, jobPath, legalLinksHtml } from './render.mjs';
 import { MAIN_FEED, categoryFeedPath, feedlyUrl } from '../../src/lib/feeds.js';
 import { escapeHtml, jsonForScript, truncate } from './text.mjs';
+import { CF_BEACON_TAG } from './web-analytics.mjs';
 
 export const LANDING_ROOT = 'jobs';
 export const DEFAULT_MAX_COMPANIES = 30;
@@ -357,6 +358,7 @@ ${jobListItems(shown, root)}
 ${legalLinksHtml(root)}
 </footer>
 </main>
+${CF_BEACON_TAG}
 </body>
 </html>
 `;
@@ -408,6 +410,7 @@ ${guideLinks}
 ${legalLinksHtml(root)}
 </footer>
 </main>
+${CF_BEACON_TAG}
 </body>
 </html>
 `;

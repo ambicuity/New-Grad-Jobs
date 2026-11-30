@@ -4,6 +4,7 @@
 
 import { JOB_PAGE_CSP, JOB_PAGE_CSS, REPO_URL, legalLinksHtml } from './render.mjs';
 import { escapeHtml } from './text.mjs';
+import { CF_BEACON_TAG } from './web-analytics.mjs';
 
 export const ABOUT_PATH = 'about/';
 const SOURCE_LABEL = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', oracle_hcm: 'Oracle HCM', rippling: 'Rippling', ukg: 'UKG Pro Recruiting', adp: 'ADP Workforce Now', workable: 'Workable', paylocity: 'Paylocity', successfactors: 'SAP SuccessFactors', icims: 'iCIMS', workday: 'Workday', jobspy: 'Indeed (via JobSpy)', graphql: 'GraphQL', google: 'Google Jobs' };
@@ -133,6 +134,7 @@ ${rows.join('\n')}
 ${legalLinksHtml(root)}
 </footer>
 </main>
+${CF_BEACON_TAG}
 </body>
 </html>
 `;

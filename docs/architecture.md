@@ -99,9 +99,10 @@ A Vite + React 18 single-page app ([ADR-0005](adr/0005-vite-site-and-actions-dep
   round-trip verified). GitHub Pages only gzips, so the loaders fetch the sibling when the
   browser has a native `DecompressionStream('brotli')` (Safari 18.4+; Chromium 153 does not)
   and otherwise the plain `.json`, which the host serves gzipped.
-- `scripts/seo/vite-plugin.mjs` (build only) injects the CSP meta tag and generates
+- `scripts/seo/vite-plugin.mjs` (build only) injects the CSP meta tag and the Cloudflare Web
+  Analytics beacon (`scripts/seo/web-analytics.mjs`, also appended to every generated page) and generates
   `job/<job_id>/index.html` for every open job, with `JobPosting` JSON-LD (`validThrough`
-  = posted + 60 days). `scripts/seo/landing.mjs` adds script-free landing pages under
+  = posted + 60 days). `scripts/seo/landing.mjs` adds landing pages (no scripts but the analytics beacon) under
   `jobs/`: one per category, the top 30 companies (`jobs/at/<slug>/`), the top 20 metros
   and Canada / India (`jobs/in/<slug>/`), plus `remote/`, `no-visa-restriction/`,
   `new-this-week/` and a `jobs/` hub, each with live counts and `ItemList` JSON-LD.

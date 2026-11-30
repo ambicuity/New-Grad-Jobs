@@ -35,7 +35,7 @@ V marks a fact verified from code, configuration or the live site. I marks a rea
 
 - V: no data is collected directly through the site.
 - V: GitHub Pages logs visitor IP addresses for security, per GitHub's documentation ("What is GitHub Pages?").
-- V: GoatCounter is loaded only by the interactive board (`site/src/analytics.js`, imported from `index.html`), three seconds after load. The static pages' CSP is `default-src 'none'` with no script source. GoatCounter's `count.js` sends the path (resolved from the canonical link, so always `/`), the title, the referrer, the screen width, a bot flag and **`location.search`**. The board writes its filters and search text into the query string (`site/src/lib/url-state.js`).
+- V: GoatCounter is loaded only by the interactive board (`site/src/analytics.js`, imported from `index.html`), three seconds after load. The static pages' CSP is `default-src 'none'`; its only script source is Cloudflare's beacon (below). GoatCounter's `count.js` sends the path (resolved from the canonical link, so always `/`), the title, the referrer, the screen width, a bot flag and **`location.search`**. The board writes its filters and search text into the query string (`site/src/lib/url-state.js`).
 - V: browser storage keys are `ngj:saved-jobs:v1`, `ngj:applied-jobs:v1` (`src/lib/saved.js`), `ng-terminal:gh-v2` (`src/data/contributors-source.js`) and `ng-terminal:gh-commits-v1:<username>` (`src/data/recent-commits.js`). `site/test/legal-llms.test.js` fails if a key in the code is missing from the privacy policy. No cookies are set (no `document.cookie` anywhere in `site/src`).
 - V: the browser calls `api.github.com` from the CONTRIBUTORS tab, and avatars load from `avatars.githubusercontent.com` (`APP_CSP` `connect-src` and `img-src`).
 - V: postings can contain recruiters' names and work emails. Descriptions are republished in full, up to 50,000 characters, in `descriptions/` and on job pages (`FULL_DESCRIPTION_CHARS` in `scripts/ngj/outputs/jobs_json.py`), with a 3,000-character excerpt in `jobs.json` (`DEFAULT_DESCRIPTION_CHARS` in `scripts/ngj/text.py`).
@@ -45,13 +45,13 @@ V marks a fact verified from code, configuration or the live site. I marks a rea
 
 ### 4. Cookies, analytics and tracking
 
-- V: there is no advertising, pixel, fingerprinting or outbound-click instrumentation. `goatcounter` appears only in `analytics.js`.
+- V: there is no advertising, pixel, fingerprinting or outbound-click instrumentation. `goatcounter` appears only in `analytics.js`. The Cloudflare beacon tag, token and CSP origins are defined only in `site/scripts/seo/web-analytics.mjs`.
 - V: apply links use `rel="noopener noreferrer"` (`JobDetail.jsx`, static job pages) or `window.open(..., 'noopener,noreferrer')` (`DashboardView.jsx`).
-- Review: the site has no consent banner. GoatCounter stores nothing on the device, but EDPB Guidelines 2/2023 read ePrivacy Art. 5(3) broadly, so whether script-triggered transmission needs consent for EU visitors should be checked.
+- Review: the site has no consent banner. GoatCounter and the Cloudflare beacon store nothing on the device, but EDPB Guidelines 2/2023 read ePrivacy Art. 5(3) broadly, so whether script-triggered transmission needs consent for EU visitors should be checked.
 
 ### 5. Hosting and processors
 
-- V: Cloudflare proxies the domain in front of GitHub Pages (`server: cloudflare`, `cf-ray` and `cf-cache-status` headers; DNS resolves to Cloudflare addresses; checked with curl on 2026-10-15). No `Set-Cookie` header is sent. Responses carry Cloudflare's `Report-To` / `NEL` headers (Network Error Logging to `a.nel.cloudflare.com`). Cloudflare Web Analytics auto-injects `static.cloudflareinsights.com/beacon.min.js`, which every page's CSP blocks (seen as a CSP violation in the browser console). Recommended: turn off Web Analytics automatic setup in the Cloudflare dashboard.
+- V: Cloudflare proxies the domain in front of GitHub Pages (`server: cloudflare`, `cf-ray` and `cf-cache-status` headers; DNS resolves to Cloudflare addresses; checked with curl on 2026-10-15). No `Set-Cookie` header is sent. Responses carry Cloudflare's `Report-To` / `NEL` headers (Network Error Logging to `a.nel.cloudflare.com`). Cloudflare Web Analytics is installed manually (#481): every page carries `static.cloudflareinsights.com/beacon.min.js` with the site token, and every CSP allows `script-src https://static.cloudflareinsights.com` and `connect-src https://cloudflareinsights.com` (reports go to `/cdn-cgi/rum`). Per Cloudflare's RUM beacon documentation it stores nothing in the browser and the IP address is discarded at the edge. The dashboard must be set to "Enable with JS Snippet installation", so Cloudflare does not also auto-inject a second copy.
 - V: GitHub (Pages, Actions, API) and GoatCounter. Fonts are self-hosted (`@fontsource/jetbrains-mono`, CSP `font-src 'self'`). HTTP redirects to HTTPS (checked with curl, 301).
 
 ### 6. Job sources
@@ -99,4 +99,5 @@ V marks a fact verified from code, configuration or the live site. I marks a rea
 - [ ] A lawyer has reviewed the items marked "Review"
 - [ ] The `contact@riteshrana.engineer` mailbox is monitored for the subject lines the policies list
 - [ ] The GoatCounter dashboard settings match privacy section 3.3
+- [ ] Cloudflare Web Analytics is set to "Enable with JS Snippet installation" (no automatic injection)
 - [ ] After deploy, `/terms/`, `/privacy/`, `/copyright/`, `/data-sources/`, `/llms.txt` and `/third-party-licenses.txt` return 200, and the board footer links to them

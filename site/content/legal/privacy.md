@@ -2,7 +2,7 @@
 title: Privacy Policy
 description: What information NGJ (New Grad Jobs) and the services it relies on handle when you visit, why, for how long, and how to exercise your privacy rights. No accounts, no forms, no cookies set by NGJ.
 effective: 2026-10-15
-updated: 2026-10-15
+updated: 2026-11-30
 ---
 
 This policy explains what information is handled when you use NGJ (New Grad Jobs) at [jobs.riteshrana.engineer](https://jobs.riteshrana.engineer/), who handles it, and the choices you have. It describes what the site's code actually does. You can check every statement against the [source code](https://github.com/ambicuity/New-Grad-Jobs).
@@ -11,15 +11,15 @@ This policy explains what information is handled when you use NGJ (New Grad Jobs
 
 - NGJ has **no accounts, no sign-up, no forms, no advertising and no newsletter**. It does not ask for your name, email or résumé.
 - NGJ sets **no cookies**. Your saved and applied jobs, and the guides you save or mark as read, stay in your own browser's storage and are never sent anywhere.
-- The main job board loads **GoatCounter**, a privacy-focused page counter. GoatCounter says it does not store IP addresses or set cookies. The guides run one small script from NGJ's own domain, which searches the guide list and remembers the guides you save or mark as read, and sends nothing anywhere. The other pages (job pages, landing pages, policies and the about page) run no scripts at all.
-- The site is hosted on **GitHub Pages** and reaches you through **Cloudflare**, which passes requests on and caches pages. Both receive visitors' IP addresses, and GitHub logs them for security. Cloudflare sets no cookies, and its Web Analytics script is blocked on every page.
+- Every page loads **Cloudflare Web Analytics**, which measures how fast pages load and counts visits. Cloudflare says it stores nothing in your browser and does not keep your IP address. The main job board also loads **GoatCounter**, a privacy-focused page counter. GoatCounter says it does not store IP addresses or set cookies. The guides also run one small script from NGJ's own domain, which searches the guide list and remembers the guides you save or mark as read, and sends nothing anywhere. No other scripts run on the job pages, landing pages, policies or the about page.
+- The site is hosted on **GitHub Pages** and reaches you through **Cloudflare**, which passes requests on and caches pages. Both receive visitors' IP addresses, and GitHub logs them for security. Cloudflare sets no cookies.
 - NGJ does **not sell** personal information, and does not share it for targeted advertising.
 
 ## 2. Who is responsible
 
 NGJ is maintained by Ritesh Rana (the "maintainer", "we" or "us"), who decides how the site works and is responsible for this policy. For any privacy question or request, email **contact@riteshrana.engineer**.
 
-GitHub and GoatCounter run their own services and are responsible for how they handle data under their own policies, which are linked below.
+Cloudflare, GitHub and GoatCounter run their own services and are responsible for how they handle data under their own policies, which are linked below.
 
 ## 3. Information NGJ handles
 
@@ -36,7 +36,7 @@ Every request to the site first reaches **Cloudflare**, which answers the domain
 
 Cloudflare also asks your browser, through a `Report-To` / `NEL` response header, to report failed connections to `a.nel.cloudflare.com` ([Network Error Logging](https://developers.cloudflare.com/network-error-logging/)). According to Cloudflare, a report describes the failure (the page address, the referring page, the server address and the type of error), and Cloudflare uses your IP address only to work out your network and approximate location before discarding it.
 
-Cloudflare can add its own Web Analytics script to pages it serves ([automatic setup](https://developers.cloudflare.com/web-analytics/get-started/)). Every NGJ page's Content Security Policy blocks that script, so it does not load or run. The maintainer can see Cloudflare's aggregate traffic statistics for the domain.
+**Cloudflare Web Analytics.** Every NGJ page loads Cloudflare's [Web Analytics](https://developers.cloudflare.com/web-analytics/) script from `static.cloudflareinsights.com`. It reads the page's performance timings from your browser (such as how long the page took to load and the Core Web Vitals) and sends them to `cloudflareinsights.com`, together with the page address, which on the job board can include your filters and search words, and what any web request carries: your IP address and your browser's user-agent. On the job board it reports again when the address changes. According to [Cloudflare's description of the script](https://developers.cloudflare.com/speed/observatory/rum-beacon/), it does not store or read anything in your browser (no cookies, `localStorage` or similar), and Cloudflare discards the IP address at the data centre that receives the report rather than storing it. The maintainer sees only aggregate statistics: visits, page views, pages, referring sites, countries, browsers, devices and load times. Every page's Content Security Policy allows this one script and its report address and nothing else from Cloudflare. The maintainer can also see Cloudflare's aggregate traffic statistics for the domain.
 
 Each request that is not served from Cloudflare's cache then goes to GitHub Pages. As with any website, your browser sends your IP address, your browser's user-agent string, the page requested and, in many cases, the page you came from. GitHub's documentation says that when a Pages site is visited, "the visitor's IP address is logged and stored for security purposes". GitHub decides how long it keeps those logs. GitHub Pages does not give site owners access to visitor logs, and the maintainer does not receive them.
 
@@ -51,7 +51,7 @@ The interactive job board (the home page) loads GoatCounter's script from `gc.zg
 
 According to [GoatCounter's privacy policy](https://www.goatcounter.com/help/privacy), GoatCounter does not store IP addresses. It works out your country from the IP address and your browser and operating system from the user-agent, and it stores those as aggregate counts. It keeps a mapping of site, IP address and user-agent in memory for up to eight hours, so that repeat views can be counted as one visit, and stores only a random ID for it. GoatCounter states that it does not store anything in your browser, so it uses no cookies or local storage. The maintainer sees only GoatCounter's aggregate dashboard and has no way to identify you from it.
 
-The job pages, guides, landing pages, policies and the about page do not load GoatCounter. The guides' security policy allows only scripts from NGJ's own domain; the other pages' policy forbids all scripts.
+The job pages, guides, landing pages, policies and the about page do not load GoatCounter. Apart from Cloudflare's Web Analytics script (section 3.2), the guides' security policy allows only scripts from NGJ's own domain, and the other pages' policy forbids all other scripts.
 
 ### 3.4 Storage in your browser
 
@@ -71,6 +71,7 @@ Clearing your browser's site data for jobs.riteshrana.engineer deletes all of th
 ### 3.5 Requests your browser makes to other services
 
 - **GitHub API.** When you open the CONTRIBUTORS tab, your browser asks `api.github.com` for public repository statistics and recent commits. Contributor avatars load from `avatars.githubusercontent.com`. GitHub receives your IP address and browser details with these requests.
+- **Cloudflare Web Analytics**, as described in section 3.2.
 - **GoatCounter**, as described in section 3.3.
 - **Employers.** When you follow an APPLY link, you go to the employer's or job system's site, and its own privacy policy applies. NGJ adds no tracking or affiliate parameters to these links, and they are opened with `noreferrer`, which tells your browser not to send NGJ's address.
 - **Sponsor and donation links** (Tailr, Buy Me a Coffee) take you to those sites only if you click them.
@@ -90,6 +91,7 @@ Where the EU or UK General Data Protection Regulation (GDPR) applies, these are 
 | Purpose | Information | Legal basis (GDPR / UK GDPR) |
 | --- | --- | --- |
 | Delivering the site and keeping it secure | request data handled by Cloudflare and GitHub Pages | legitimate interests in running a secure website (Art. 6(1)(f)) |
+| Measuring page speed and counting visits in aggregate | the Cloudflare Web Analytics data in section 3.2 | legitimate interests in keeping a free service fast and understanding its use with minimal data (Art. 6(1)(f)) |
 | Counting visits in aggregate to see how the board is used | the GoatCounter data in section 3.3 | legitimate interests in understanding use of a free service with minimal data (Art. 6(1)(f)) |
 | Saved and applied lists, contributor statistics | browser storage in section 3.4 | stored only on your device, at your request, to provide the feature you use |
 | Publishing job listings that may contain names | names or work contact details in public postings | legitimate interests in helping job seekers find openings that employers chose to advertise publicly (Art. 6(1)(f)) |
@@ -101,7 +103,7 @@ You may object to processing based on legitimate interests (section 8).
 
 NGJ does not sell personal information, rent it, or share it for cross-context behavioural or targeted advertising. There are no advertising scripts or tracking pixels on the site. Information reaches others only in these ways:
 
-- **Service providers**: Cloudflare (DNS, delivery and caching), GitHub (hosting, the GitHub API) and GoatCounter (page counts), as described above. Each runs its own service under its own policy, and NGJ does not claim that they act only on its instructions.
+- **Service providers**: Cloudflare (DNS, delivery, caching and Web Analytics), GitHub (hosting, the GitHub API) and GoatCounter (page counts), as described above. Each runs its own service under its own policy, and NGJ does not claim that they act only on its instructions.
 - **Employers and other sites** you choose to visit.
 - **Legal requirements**: if the law requires it, or to protect the rights, safety or security of users, the public or NGJ.
 - **A successor**: if the project is transferred to a new maintainer, this policy (or a notice of any change to it) would go with it.
@@ -114,6 +116,7 @@ Cloudflare handles requests in the data centre nearest you, which may be in anot
 
 - **Browser storage**: until you clear it. The contributor statistics are replaced after an hour.
 - **GoatCounter**: aggregate counts stay in the maintainer's GoatCounter account until the maintainer deletes them. They contain no IP addresses.
+- **Cloudflare Web Analytics**: aggregate statistics, kept by Cloudflare according to its policies. They contain no IP addresses.
 - **Cloudflare and GitHub Pages request data**: kept by Cloudflare and GitHub according to their policies.
 - **Email**: kept only as long as needed to handle your message, and to keep a record of any legal request and how it was handled.
 - **Job data**: each published file is replaced on every run (about every 30 minutes). The repository's `README.md` job tables are committed after each run, so earlier listings remain visible in the public git history. Daily aggregate market snapshots (counts only, no listing text) are kept for 90 days.
@@ -123,8 +126,8 @@ Cloudflare handles requests in the data centre nearest you, which may be in anot
 ### 8.1 Choices you can make now
 
 - Clear the site data in your browser to delete saved and applied jobs.
-- Block `gc.zgo.at` with a content blocker, or browse with JavaScript off, to stop the page counter. The static pages and the data files work without it.
-- Avoid putting anything private in the board's search box if you do not want it in the address bar, and so in your browser history and the page count.
+- Block `gc.zgo.at` and `static.cloudflareinsights.com` with a content blocker, or browse with JavaScript off, to stop the page counter and Web Analytics. The static pages and the data files work without them.
+- Avoid putting anything private in the board's search box if you do not want it in the address bar, and so in your browser history and the page counts.
 
 ### 8.2 Rights under privacy laws
 
@@ -144,7 +147,7 @@ These rights come from laws such as the GDPR and UK GDPR, the California Consume
 
 The maintainer aims to respond within one month, and within any shorter period your law requires. If your request is refused, you will be told why, and you can appeal by replying with the subject "Privacy appeal". The appeal will be reviewed again and answered in writing. You will not be treated differently for using your rights.
 
-**Requests to GitHub or GoatCounter.** NGJ cannot access or delete data that GitHub or GoatCounter holds. Contact them using the links in section 3.
+**Requests to Cloudflare, GitHub or GoatCounter.** NGJ cannot access or delete data that Cloudflare, GitHub or GoatCounter holds. Contact them using the links in section 3.
 
 **Complaints.** You can complain to your data protection authority, for example the UK [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/), the authority in your EU member state ([list from the EDPB](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en)), or, in the United States, your state attorney general.
 

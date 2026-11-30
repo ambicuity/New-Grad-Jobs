@@ -2,8 +2,11 @@
 import { test, expect } from './support/test.js';
 import { FIXTURE, expectResults, expectSelected, jobList, openBoard } from './support/app.js';
 
+const BEACON_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
+const BEACON = `script[src="${BEACON_SRC}"]`;
+
 test.describe('per-job static page', () => {
-  test('renders the job with parseable JobPosting JSON-LD and no scripts', async ({ page }) => {
+  test('renders the job with parseable JobPosting JSON-LD and only the analytics beacon', async ({ page }) => {
     const res = await page.goto(`/job/${FIXTURE.first}/`);
     expect(res.status()).toBe(200);
 
@@ -19,8 +22,9 @@ test.describe('per-job static page', () => {
     expect(data.title).toBe(FIXTURE.firstTitle);
     expect(data.hiringOrganization.name).toBe('Palantir');
     expect(data.datePosted).toMatch(/^2026-09-24/);
-    // The page's own CSP forbids script execution entirely.
-    await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(0);
+    // The only script is Cloudflare's analytics beacon; the CSP allows nothing else.
+    await expect(page.locator(BEACON)).toHaveCount(1);
+    await expect(page.locator('script:not([type="application/ld+json"]):not([src="https://static.cloudflareinsights.com/beacon.min.js"])')).toHaveCount(0);
     await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /default-src 'none'/);
   });
 
@@ -35,7 +39,7 @@ test.describe('per-job static page', () => {
 });
 
 test.describe('landing pages', () => {
-  test('category page lists real jobs with ItemList JSON-LD and no scripts', async ({ page }) => {
+  test('category page lists real jobs with ItemList JSON-LD and only the analytics beacon', async ({ page }) => {
     const res = await page.goto('/jobs/software-engineering/');
     expect(res.status()).toBe(200);
 
@@ -46,7 +50,8 @@ test.describe('landing pages', () => {
     expect(data['@type']).toBe('ItemList');
     expect(data.numberOfItems).toBeGreaterThan(0);
     expect(data.itemListElement[0].url).toMatch(/\/job\/job_[0-9a-f]+\/$/);
-    await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(0);
+    await expect(page.locator('script:not([type="application/ld+json"]):not([src="https://static.cloudflareinsights.com/beacon.min.js"])')).toHaveCount(0);
+    await expect(page.locator(BEACON)).toHaveCount(1);
     await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /default-src 'none'/);
     // The first listed job links to its own static page.
     await page.getByRole('list').getByRole('link').first().click();
@@ -75,15 +80,16 @@ test.describe('landing pages', () => {
 });
 
 test.describe('guides and about', () => {
-  test('a guide renders as an article with Article JSON-LD and only the same-origin guides script', async ({ page }) => {
+  test('a guide renders as an article with Article JSON-LD and only the same-origin guides script and the analytics beacon', async ({ page }) => {
     const res = await page.goto('/guides/reading-a-new-grad-posting/');
     expect(res.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Reading a new grad job posting');
     const blocks = page.locator('script[type="application/ld+json"]');
     await expect(blocks).toHaveCount(1);
     expect(JSON.parse(await blocks.textContent())['@type']).toBe('Article');
-    await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(1);
-    await expect(page.locator('script[type="module"]')).toHaveAttribute('src', '../guides.js');
+    await expect(page.locator('script:not([type="application/ld+json"]):not([src="https://static.cloudflareinsights.com/beacon.min.js"])')).toHaveCount(1);
+    await expect(page.locator('script:not([type="application/ld+json"]):not([src="https://static.cloudflareinsights.com/beacon.min.js"])')).toHaveAttribute('src', '../guides.js');
+    await expect(page.locator(BEACON)).toHaveCount(1);
   });
 
   test('the about page reports this run from health.json', async ({ page }) => {
@@ -111,7 +117,7 @@ test.describe('security policy and analytics', () => {
     await openBoard(page);
 
     const csp = page.locator('meta[http-equiv="Content-Security-Policy"]');
-    await expect(csp).toHaveAttribute('content', /script-src 'self' https:\/\/gc\.zgo\.at/);
+    await expect(csp).toHaveAttribute('content', /script-src 'self' https:\/\/gc\.zgo\.at https:\/\/static\.cloudflareinsights\.com/);
     await expect(csp).toHaveAttribute('content', /object-src 'none'/);
     // Violations are collected by the shared fixture and fail the test on teardown.
   });
@@ -123,6 +129,17 @@ test.describe('security policy and analytics', () => {
     await expect(page.locator('script[data-goatcounter]')).toHaveCount(1);
     await expect(jobList(page)).toBeVisible();
   });
+
+  test('the Cloudflare beacon is requested on the board and a static page, and intercepted', async ({ page, externalCalls }) => {
+    await openBoard(page);
+    await expect.poll(() => externalCalls.includes(BEACON_SRC)).toBe(true);
+    await expect(page.locator(BEACON)).toHaveAttribute('data-cf-beacon', /^\{"token":"[0-9a-f]{32}"\}$/);
+
+    externalCalls.length = 0;
+    await page.goto('/privacy/');
+    await expect.poll(() => externalCalls.includes(BEACON_SRC)).toBe(true);
+    // CSP violations would fail the test in the shared fixture.
+  });
 });
 
 test.describe('policy pages, llms.txt and licences', () => {
@@ -132,13 +149,14 @@ test.describe('policy pages, llms.txt and licences', () => {
     ['copyright', 'Copyright, Attribution and Third-Party Content Policy'],
     ['data-sources', 'Data Sources'],
   ]) {
-    test(`/${slug}/ is a script-free page with dates, contents and a Markdown copy`, async ({ page, request }) => {
+    test(`/${slug}/ has only the analytics beacon script, dates, contents and a Markdown copy`, async ({ page, request }) => {
       const res = await page.goto(`/${slug}/`);
       expect(res.status()).toBe(200);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
       await expect(page.locator('time').first()).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
       await expect(page.getByRole('navigation', { name: 'On this page' }).getByRole('link').first()).toBeVisible();
-      await expect(page.locator('script')).toHaveCount(0);
+      await expect(page.locator('script')).toHaveCount(1);
+      await expect(page.locator(BEACON)).toHaveCount(1);
       await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /default-src 'none'/);
       const md = await request.get(`/${slug}/index.md`);
       expect(md.status()).toBe(200);

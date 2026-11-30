@@ -2,11 +2,12 @@
 // page CSS plus the guides layout: cards, reading paths, the 30-second brief,
 // a sticky "On this page" column on wide screens. System fonts only (monospace
 // for chrome, the system sans for long-form text), no web fonts, no CDN.
-// The CSP is the static-page one plus our own same-origin script (guides.js),
+// The CSP is the static-page one (analytics beacon only) plus our own same-origin script (guides.js),
 // which only filters the list and remembers read/saved guides in localStorage.
 
 import { createHash } from 'node:crypto';
 import { JOB_PAGE_CSS } from './render.mjs';
+import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SCRIPT_ORIGIN } from './web-analytics.mjs';
 
 const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
 
@@ -119,10 +120,10 @@ const cspHash = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').d
 
 export const GUIDE_PAGE_CSP = [
   "default-src 'none'",
-  "script-src 'self'",
+  `script-src 'self' ${CF_BEACON_SCRIPT_ORIGIN}`,
   `style-src ${cspHash(GUIDE_PAGE_CSS)}`,
   "img-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${CF_BEACON_REPORT_ORIGIN}`,
   "base-uri 'none'",
   "form-action 'none'",
   "object-src 'none'",

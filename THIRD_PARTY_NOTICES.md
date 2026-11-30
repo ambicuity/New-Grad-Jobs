@@ -19,6 +19,7 @@ Versions are pinned in `site/package-lock.json`.
 | Component | Licence | Notes |
 | --- | --- | --- |
 | GoatCounter `count.js` | ISC | loaded from `gc.zgo.at` on the interactive board only; see the [privacy policy](https://jobs.riteshrana.engineer/privacy/) |
+| Cloudflare Web Analytics `beacon.min.js` | Cloudflare's terms | loaded from `static.cloudflareinsights.com` on every page; see the [privacy policy](https://jobs.riteshrana.engineer/privacy/) |
 
 ## Used only to build and run the scraper
 
