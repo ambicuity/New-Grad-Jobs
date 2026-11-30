@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { safeHttpUrl } from '../../src/lib/safe-url.js';
 import { descriptionHtml, fallbackDescription } from './jobposting.mjs';
 import { escapeHtml, jsonForScript, toParagraphs, truncate } from './text.mjs';
-import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SCRIPT_ORIGIN, CF_BEACON_TAG } from './web-analytics.mjs';
+import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SRC, CF_BEACON_TAG } from './web-analytics.mjs';
 
 export const PRERENDER_MARKER = '<!--ngj:prerender-->';
 const META_DESCRIPTION_CHARS = 155;
@@ -105,7 +105,7 @@ const cspHash = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').d
  */
 export const JOB_PAGE_CSP = [
   "default-src 'none'",
-  `script-src ${CF_BEACON_SCRIPT_ORIGIN}`,
+  `script-src ${CF_BEACON_SRC}`,
   `style-src ${cspHash(JOB_PAGE_CSS)}`,
   "img-src 'self'",
   // Same-origin (Lighthouse reads robots.txt from the page context) + the beacon's report endpoint.

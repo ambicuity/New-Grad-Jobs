@@ -7,7 +7,7 @@
 
 import { createHash } from 'node:crypto';
 import { JOB_PAGE_CSS } from './render.mjs';
-import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SCRIPT_ORIGIN } from './web-analytics.mjs';
+import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SRC } from './web-analytics.mjs';
 
 const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
 
@@ -120,7 +120,7 @@ const cspHash = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').d
 
 export const GUIDE_PAGE_CSP = [
   "default-src 'none'",
-  `script-src 'self' ${CF_BEACON_SCRIPT_ORIGIN}`,
+  `script-src 'self' ${CF_BEACON_SRC}`,
   `style-src ${cspHash(GUIDE_PAGE_CSS)}`,
   "img-src 'self'",
   `connect-src 'self' ${CF_BEACON_REPORT_ORIGIN}`,

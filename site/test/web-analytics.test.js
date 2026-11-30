@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
-  CF_BEACON_REPORT_ORIGIN, CF_BEACON_SCRIPT_ORIGIN, CF_BEACON_SRC, CF_BEACON_TAG, CF_BEACON_TOKEN, injectBeacon,
+  CF_BEACON_REPORT_ORIGIN, CF_BEACON_SRC, CF_BEACON_TAG, CF_BEACON_TOKEN, injectBeacon,
 } from '../scripts/seo/web-analytics.mjs';
 import { JOB_PAGE_CSP, PRERENDER_MARKER } from '../scripts/seo/render.mjs';
 import { GUIDE_PAGE_CSP } from '../scripts/seo/guides-style.mjs';
@@ -13,7 +13,7 @@ import { APP_CSP, ngjSeo } from '../scripts/seo/vite-plugin.mjs';
 import { generateSeo } from '../scripts/seo/generate.mjs';
 
 const directive = (csp, name) => (csp.split('; ').find((d) => d.startsWith(`${name} `)) || '').split(' ').slice(1);
-const beaconCount = (html) => html.split(CF_BEACON_SRC).length - 1;
+const beaconCount = (html) => html.split(`src="${CF_BEACON_SRC}"`).length - 1;
 
 describe('beacon tag', () => {
   it('is the dashboard snippet: a module script with the site token as JSON', () => {
@@ -32,6 +32,11 @@ describe('beacon tag', () => {
     expect(injectBeacon(out)).toBe(out);
   });
 
+  it('injectBeacon still inserts when the URL appears only in the CSP meta', () => {
+    const html = `<head><meta http-equiv="Content-Security-Policy" content="script-src ${CF_BEACON_SRC}"></head><body></body>`;
+    expect(beaconCount(injectBeacon(html))).toBe(1);
+  });
+
   it('injectBeacon refuses HTML with no </body>', () => {
     expect(() => injectBeacon('<p>fragment</p>')).toThrow(/no <\/body>/);
   });
@@ -43,9 +48,17 @@ describe('content security policies', () => {
     ['static pages', JOB_PAGE_CSP, [], ["'self'"]],
     ['guides', GUIDE_PAGE_CSP, ["'self'"], ["'self'"]],
   ];
+  it('allows the exact beacon file, not the host, so an auto-injected /beacon.min.js/v<hash> is blocked', () => {
+    for (const [, csp] of cases) {
+      const sources = directive(csp, 'script-src');
+      expect(sources).toContain('https://static.cloudflareinsights.com/beacon.min.js');
+      expect(sources.filter((s) => s.includes('cloudflareinsights'))).toEqual([CF_BEACON_SRC]);
+      expect(CF_BEACON_SRC.endsWith('/')).toBe(false);
+    }
+  });
   for (const [name, csp, scripts, connects] of cases) {
     it(`${name}: adds only the beacon origins to script-src and connect-src`, () => {
-      expect(directive(csp, 'script-src')).toEqual([...scripts, CF_BEACON_SCRIPT_ORIGIN]);
+      expect(directive(csp, 'script-src')).toEqual([...scripts, CF_BEACON_SRC]);
       expect(directive(csp, 'connect-src')).toEqual([...connects, CF_BEACON_REPORT_ORIGIN]);
       expect(csp).not.toMatch(/script-src[^;]*unsafe-(inline|eval)/);
     });
@@ -58,7 +71,7 @@ describe('vite plugin', () => {
     const out = handler('<html><head>\n  <meta charset="UTF-8">\n</head><body><div id="root"></div></body></html>');
     expect(out).toContain('http-equiv="Content-Security-Policy"');
     expect(beaconCount(out)).toBe(1);
-    expect(out.indexOf(CF_BEACON_SRC)).toBeLessThan(out.indexOf('</body>'));
+    expect(out.indexOf(CF_BEACON_TAG)).toBeLessThan(out.indexOf('</body>'));
   });
 });
 
@@ -110,7 +123,7 @@ describe('generateSeo output', () => {
       expect(beaconCount(html), f).toBe(1);
       expect(html.indexOf(CF_BEACON_TAG), f).toBeLessThan(html.lastIndexOf('</body>'));
       const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"');
-      expect(directive(csp, 'script-src'), f).toContain(CF_BEACON_SCRIPT_ORIGIN);
+      expect(directive(csp, 'script-src'), f).toContain(CF_BEACON_SRC);
       expect(directive(csp, 'connect-src'), f).toContain(CF_BEACON_REPORT_ORIGIN);
     }
   });

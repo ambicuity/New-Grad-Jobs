@@ -51,7 +51,7 @@ V marks a fact verified from code, configuration or the live site. I marks a rea
 
 ### 5. Hosting and processors
 
-- V: Cloudflare proxies the domain in front of GitHub Pages (`server: cloudflare`, `cf-ray` and `cf-cache-status` headers; DNS resolves to Cloudflare addresses; checked with curl on 2026-10-15). No `Set-Cookie` header is sent. Responses carry Cloudflare's `Report-To` / `NEL` headers (Network Error Logging to `a.nel.cloudflare.com`). Cloudflare Web Analytics is installed manually (#481): every page carries `static.cloudflareinsights.com/beacon.min.js` with the site token, and every CSP allows `script-src https://static.cloudflareinsights.com` and `connect-src https://cloudflareinsights.com` (reports go to `/cdn-cgi/rum`). Per Cloudflare's RUM beacon documentation it stores nothing in the browser and the IP address is discarded at the edge. The dashboard must be set to "Enable with JS Snippet installation", so Cloudflare does not also auto-inject a second copy.
+- V: Cloudflare proxies the domain in front of GitHub Pages (`server: cloudflare`, `cf-ray` and `cf-cache-status` headers; DNS resolves to Cloudflare addresses; checked with curl on 2026-10-15). No `Set-Cookie` header is sent. Responses carry Cloudflare's `Report-To` / `NEL` headers (Network Error Logging to `a.nel.cloudflare.com`). Cloudflare Web Analytics is installed manually (#481): every page carries `static.cloudflareinsights.com/beacon.min.js` with the site token, and every CSP allows `script-src https://static.cloudflareinsights.com/beacon.min.js` (the exact file, so the zone's auto-injected `/beacon.min.js/v<hash>` is blocked) and `connect-src https://cloudflareinsights.com` (reports go to `/cdn-cgi/rum`). Per Cloudflare's RUM beacon documentation it stores nothing in the browser and the IP address is discarded at the edge. The `jobs.riteshrana.engineer` Web Analytics site is set to "Enable with JS Snippet installation". The `riteshrana.engineer` site uses automatic setup, which also injects into this subdomain (seen with curl on 2026-11-30, token `837e…`); exclude the subdomain with a Web Analytics rule there.
 - V: GitHub (Pages, Actions, API) and GoatCounter. Fonts are self-hosted (`@fontsource/jetbrains-mono`, CSP `font-src 'self'`). HTTP redirects to HTTPS (checked with curl, 301).
 
 ### 6. Job sources
@@ -99,5 +99,5 @@ V marks a fact verified from code, configuration or the live site. I marks a rea
 - [ ] A lawyer has reviewed the items marked "Review"
 - [ ] The `contact@riteshrana.engineer` mailbox is monitored for the subject lines the policies list
 - [ ] The GoatCounter dashboard settings match privacy section 3.3
-- [ ] Cloudflare Web Analytics is set to "Enable with JS Snippet installation" (no automatic injection)
+- [ ] `riteshrana.engineer` Web Analytics has a rule excluding `jobs.riteshrana.engineer`, and `curl` of the live board shows no `beacon.min.js/v…` tag
 - [ ] After deploy, `/terms/`, `/privacy/`, `/copyright/`, `/data-sources/`, `/llms.txt` and `/third-party-licenses.txt` return 200, and the board footer links to them

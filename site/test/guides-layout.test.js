@@ -8,7 +8,7 @@ import {
   GUIDE_FORMATS, GUIDE_PAGE_CSP, READING_PATHS, loadGuides, readingMinutes, readingPaths, renderGuidePage, renderGuidesIndex,
 } from '../scripts/seo/guides.mjs';
 import { parseFrontMatter, renderMarkdown } from '../scripts/seo/markdown.mjs';
-import { CF_BEACON_SCRIPT_ORIGIN, CF_BEACON_TAG } from '../scripts/seo/web-analytics.mjs';
+import { CF_BEACON_SRC, CF_BEACON_TAG } from '../scripts/seo/web-analytics.mjs';
 
 const SITE = 'https://jobs.example.test';
 const quiet = { log: () => {}, warn: () => {} };
@@ -153,7 +153,7 @@ describe('guides index layout', () => {
     expect(html).toContain('<html lang="en" data-ngj-guides="index">');
     expect(html.match(/<script(?![^>]*ld\+json)[^>]*>/g)).toEqual(['<script type="module" src="guides.js">', CF_BEACON_TAG.replace('</script>', '')]);
     expect(html).not.toMatch(/https:\/\/(?:cdn|fonts)\./);
-    expect(GUIDE_PAGE_CSP).toContain(`script-src 'self' ${CF_BEACON_SCRIPT_ORIGIN};`);
+    expect(GUIDE_PAGE_CSP).toContain(`script-src 'self' ${CF_BEACON_SRC};`);
     expect(GUIDE_PAGE_CSP).not.toContain('unsafe-inline');
     expect(html).toContain(GUIDE_PAGE_CSP.replace(/'/g, '&#39;'));
   });

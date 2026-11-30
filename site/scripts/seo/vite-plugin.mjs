@@ -13,7 +13,7 @@ import { join, resolve } from 'node:path';
 import { DEFAULT_SITE_URL, generateSeo } from './generate.mjs';
 import { writeBrotliSiblings } from './compress.mjs';
 import { renderThirdPartyLicenses } from './licenses.mjs';
-import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SCRIPT_ORIGIN, injectBeacon } from './web-analytics.mjs';
+import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SRC, injectBeacon } from './web-analytics.mjs';
 
 /**
  * App CSP. Scripts: only our own bundle, GoatCounter's loader and Cloudflare's
@@ -23,7 +23,7 @@ import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SCRIPT_ORIGIN, injectBeacon } from '
  */
 export const APP_CSP = [
   "default-src 'self'",
-  `script-src 'self' https://gc.zgo.at ${CF_BEACON_SCRIPT_ORIGIN}`,
+  `script-src 'self' https://gc.zgo.at ${CF_BEACON_SRC}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://avatars.githubusercontent.com https://gc.zgo.at https://*.goatcounter.com",
   `connect-src 'self' https://api.github.com https://*.goatcounter.com ${CF_BEACON_REPORT_ORIGIN}`,
