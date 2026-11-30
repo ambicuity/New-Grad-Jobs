@@ -1,7 +1,7 @@
 ---
 title: Cap-exempt H-1B employers and other US work routes
 description: Which employers USCIS treats as H-1B cap-exempt, and the TN, E-3, H-1B1 and O-1 routes as USCIS describes them, with who to confirm each with.
-updated: 2026-10-15
+updated: 2026-11-30
 published: 2026-10-15
 section: International students
 order: 6
@@ -34,7 +34,7 @@ Three further rules in that paragraph matter for job seekers:
 
 Whether a specific employer qualifies is a legal question about that employer. A university hospital, a research institute or a city agency may or may not meet the definitions. Ask the employer's immigration team, not a forum.
 
-USCIS's [H-1B page](https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations) also describes a $100,000 payment for certain new petitions under a September 2025 Proclamation. USCIS says a federal court vacated its guidance implementing that payment and that DHS is complying while it appeals, but plans to collect the payment if the order is lifted. Check the page for the current status and ask the employer's attorney whether it applies to you.
+USCIS's [H-1B page](https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations) also describes a $100,000 payment for certain new petitions under a September 2025 Proclamation. USCIS says a federal court vacated its guidance implementing that payment and that DHS is complying with the order while it considers next steps, but plans to collect the payment if the order is lifted. Check the page for the current status and ask the employer's attorney whether it applies to you.
 
 ## Other routes, as USCIS describes them
 

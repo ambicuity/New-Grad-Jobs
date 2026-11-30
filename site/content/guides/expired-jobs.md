@@ -1,7 +1,7 @@
 ---
 title: Expired and closed jobs
 description: How the board notices a job has closed, why some closed jobs linger for a run, and what the closed marker means.
-updated: 2026-09-30
+updated: 2026-11-30
 published: 2026-09-25
 section: NGJ data
 order: 4
@@ -24,7 +24,7 @@ The phrase list is deliberately strict. Early versions matched the bare words "c
 
 ## The 60-day window
 
-Independently of either mechanism, a posting with a known date older than 60 days leaves the curated set, and one older than 120 days leaves the near-miss tier. This is a freshness rule, not evidence that the employer has stopped hiring. Missing or unparseable dates pass the recency check. The WIDEN SCOPE toggle for "posted 60–120 days ago" brings back eligible older postings; enable any other recorded reasons too.
+Independently of either mechanism, a posting with a known date older than 60 days leaves the curated set, and one older than 120 days leaves the near-miss tier. This is a freshness rule, not evidence that the employer has stopped hiring. A posting with a missing or unparseable date fails the recency check and is left out. The WIDEN SCOPE toggle for "posted 60–120 days ago" brings back eligible older postings; enable any other recorded reasons too.
 
 ## When a source is down
 

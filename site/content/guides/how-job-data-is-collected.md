@@ -1,7 +1,7 @@
 ---
 title: How job data is collected
 description: Where every posting on this board comes from, how often the scraper runs, and what happens when a source fails.
-updated: 2026-09-30
+updated: 2026-11-30
 published: 2026-09-25
 section: NGJ data
 order: 1
@@ -14,12 +14,15 @@ Jobs on this board are fetched by a program from configured company career sites
 
 ## Sources
 
-The scraper has adapters for four applicant tracking systems:
+The scraper has an adapter for each of these job systems:
 
-- **Greenhouse**, **Lever** and **Ashby** expose a JSON list of open jobs per company board.
-- **Workday** exposes a search endpoint per tenant, queried page by page.
+- **Greenhouse**, **Lever**, **Ashby**, **SmartRecruiters**, **Rippling** and **Workable** expose a JSON list of open jobs per company board.
+- **Workday** exposes a search endpoint per employer site, queried with a fixed list of early-career keywords.
+- **Oracle HCM**, **UKG Pro Recruiting**, **ADP Workforce Now**, **Paylocity**, **SAP SuccessFactors** and **iCIMS** are read from each employer's public careers site.
 
-A list of company boards, several hundred of them across every field, is kept in the repository's configuration file, and anyone can propose an addition by opening an issue. Indeed is queried too, through the JobSpy library, with a set of entry-level search terms, to catch employers that do not use one of the four systems. Each source is an adapter that returns jobs plus any errors it met.
+The [data sources page](../../data-sources/) says what is read from each, and [Coverage and limits](../coverage-and-limits/) lists what none of them reach.
+
+A list of company boards, several hundred of them across every field, is kept in the repository's configuration file, and anyone can propose an addition by opening an issue. Indeed is queried too, through the JobSpy library, with a set of entry-level search terms, to catch employers that are not on that list. Each source is an adapter that returns jobs plus any errors it met.
 
 ## Schedule
 
