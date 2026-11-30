@@ -111,7 +111,7 @@ describe('renderLegalPage', () => {
     const html = renderLegalPage(pages[0], { siteUrl: SITE, siblings: pages });
     expect(html).toContain(`<meta http-equiv="Content-Security-Policy" content="${JOB_PAGE_CSP.replace(/'/g, '&#39;')}">`);
     // The only script is the analytics beacon.
-    expect(html.match(/<script[^>]*>/g)).toEqual([CF_BEACON_TAG.replace('</script>', '')]);
+    expect(html.match(/<script\b[^>]*>/gi)).toEqual([CF_BEACON_TAG.replace('</script>', '')]);
     expect(html).toContain('<title>terms &lt;policy&gt; · NGJ</title>');
     expect(html).toContain(`<link rel="canonical" href="${SITE}/terms/">`);
     expect(html).toContain('<link rel="alternate" type="text/markdown" href="index.md">');

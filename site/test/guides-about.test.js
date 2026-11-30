@@ -107,7 +107,7 @@ describe('guide rendering', () => {
     expect(ld).toMatchObject({ '@type': 'Article', headline: guide.title, dateModified: '2026-09-25', url: `${SITE}/guides/reading-a-posting/` });
     expect(html).toContain('href="../../guides/visa-flags/"');
     expect(html).not.toContain('href="../../guides/reading-a-posting/"');
-    expect(html.match(/<script/g)).toHaveLength(3); // JSON-LD, guides.js, analytics beacon
+    expect(html.match(/<script\b/gi)).toHaveLength(3); // JSON-LD, guides.js, analytics beacon
     expect(html).toContain(CF_BEACON_TAG);
     expect(html).toContain('<script type="module" src="../guides.js"></script>');
     expect(html).toContain('Updated <time datetime="2026-09-25">2026-09-25</time>');
@@ -211,7 +211,7 @@ describe('aboutFacts / renderAboutPage', () => {
     expect(html).toContain('<td>Workday</td><td>23,358</td><td>59</td><td>ok</td><td>Autodesk &lt;x&gt;</td>');
     expect(html).toContain('href="../jobs.json"');
     expect(html).toContain('href="../health.json"');
-    expect(html.match(/<script[^>]*>/g)).toEqual([CF_BEACON_TAG.replace('</script>', '')]);
+    expect(html.match(/<script\b[^>]*>/gi)).toEqual([CF_BEACON_TAG.replace('</script>', '')]);
   });
 });
 
