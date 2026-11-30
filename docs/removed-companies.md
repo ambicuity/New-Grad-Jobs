@@ -5,6 +5,92 @@ contributors don't unknowingly re-add a dead endpoint. Each removal cites the
 source (`HTTP 404`, moved ATS, defunct) and the date. Additions that came out of a
 board audit are logged here too, so the reasoning survives.
 
+## 2026-11-30 — Board audit: 9 boards re-pointed, 1 removed, 125 added
+
+Every candidate below was probed live and then measured through the real adapters and filters
+(`plan_sources` on a config holding only the candidates) on 2026-11-30. Counts are curated jobs at that
+moment, before cross-source de-duplication against the rest of the board. A full local scrape with the
+new config then published 8,549 jobs with every source ok, and all 126 newly named employers had jobs in it.
+
+**Boards that had stopped answering (found through `health.json`):**
+
+- **Moved to Ashby** (the Greenhouse or Lever board answers 404): Allen Control Systems
+  (`allen-control-systems`), Iterable (`iterable`), Old Mission Capital (`old-mission-capital`), Scout AI
+  (`scout-ai`) and Kraken (`kraken.com`, from Lever).
+- **Moved to Greenhouse:** Browserbase (`browserbaseinc`; the Ashby board answers 404 and the careers page
+  links Greenhouse).
+- **Board renamed:** Axiom (Ashby `axiom` to `axiom-co`, the board axiom.co/careers links).
+- **Moved behind iCIMS career sites** (the classic portals now redirect): Kimley-Horn
+  (`careers.kimley-horn.com`, 27 curated) and Bowhead (`talentconnect.uicalaska.com`, 13 curated). The UIC
+  site lists Bowhead and UIC Alaska postings together, so the entry is named "Bowhead (UIC)".
+- **Removed:** Qualified. Its Ashby board answers 404 and its careers page still links that board.
+
+The other failures in that run were Workday tenants answering 429 or timing out; they answered when
+re-checked. Advocate Aurora Health (`aah/External`) answers 422, which means the site name is wrong; its
+current site was not found and the entry is unchanged.
+
+**Added from a slug probe of well-known employers (48):** boards with at least two curated jobs.
+
+- Greenhouse: 2K, Carvana, Cato Networks, Figure AI (`figureai`), Formlabs, Lucid Motors, Omada Health,
+  ŌURA, Path Robotics, PDT Partners, Rubrik, Tenstorrent, Tines, Tower Research Capital, Vast, Zscaler.
+- Lever: Rigetti, Veeva.
+- Ashby: 1Password, Airwallex, Apollo.io, Applied Intuition (`applied`), Braintrust, Form Energy, Headway,
+  Hex, Hinge Health, Patreon, Quora, Render, Skydio, SPAN, Substack, Thumbtack, Voleon, WHOOP, WRITER.
+- SmartRecruiters: AECOM (`AECOM2`), Equinox, Experian, NBCUniversal (`NBCUniversal3`), Nielsen, NielsenIQ,
+  Renesas Electronics, Sopra Steria, Sutherland, Turner & Townsend, Veolia.
+
+**Added from a Foorilla export of 500 entry-level postings (74):** the export gives each posting's
+employer job-system link, so no board had to be guessed. Of its 162 boards on systems we read, 65 were
+already configured. Boards with at least one curated job were added, since the export itself shows the
+employer posting entry-level roles.
+
+- Greenhouse: AcuityMD, Apptronik, Bandwidth, CARIAD, DeepIntent, Groupon, KCF Technologies, Lightmatter,
+  New Era Technology, Panthalassa, Silicon Ranch, The Trade Desk, Torc Robotics, TransMarket Group, Ultima
+  Genomics, Wurl, XPeng Motors, Xometry.
+- Lever: Pickle Robot, Prolific Machines.
+- Ashby: Greptile, insitro, Marble Health, Parallel Web Systems, TENEX.AI, webAI.
+- SmartRecruiters: AIR Communities, Arista Networks, City and County of San Francisco, Sia.
+- Workday: 3M, Adient, AES, Applied Materials, ASML, Baxter, Ciena, Clearview Cancer Institute
+  (`oneoncology/cci`), Draper, GlobalFoundries, Globus Medical, GuideStone, Humana (the main site; CenterWell
+  was already read), Iberdrola, Labcorp, M&T Bank, Micron Technology, Oklahoma State Government, Palo Alto
+  Networks, Relativity (`kcura`), Resurgent Capital Services, Sandvik, Sonos, The Toro Company, University
+  of Maryland, Wells Fargo.
+- Oracle HCM: BDO USA, Ford, Goldman Sachs, Honeywell, Honeywell Aerospace, JPMorgan Chase, Legrand, Mouser
+  Electronics, Nevada National Security Sites, Oracle.
+- iCIMS portals: Abacus Technology, General Dynamics Mission Systems, General Dynamics Ordnance and
+  Tactical Systems, Mercury Insurance, Peraton, Stifel.
+- ADP: Creative Information Technology. SuccessFactors: NetJets (`netjets.jobs.hr.cloud.sap`).
+
+**Added early-career Workday sites of employers already read (3):** a tenant's `robots.txt` lists every
+public site it runs. CoStar Group Campus (`Costar_Campus`), Lennar Early Careers (`Early_Careers`) and PwC
+Entry Level (`US_Entry_Level_Careers`) list postings that are not on the employer's main site.
+
+**Not added:**
+
+- **Would duplicate a board we read:** Salesforce `Futureforce_NewGradRoles` (all 4 curated titles are on
+  the main site), Rockwell Automation early careers, Regal Rexnord `Student_and_EarlyCareer`, Boeing
+  `external_subsidiary` (80 of 87 curated titles already listed), Daimler Truck `DTNA_external` and Hewlett
+  Packard Enterprise `Jobsathpe` (59 of 83). Two Workday sites of one employer are not de-duplicated
+  against each other, so a sibling site is added only when its postings are new.
+- **Early-career sites with no curated job on the day:** Mastercard `Campus`, Workday
+  `Workday_Early_Career`, Autodesk `uni`, Equifax `Campus`, Arrowstreet Capital `Campus_Careers`, Clark
+  Construction `CampusRecruiting` and Clio `university_boards`. Worth measuring again in the autumn hiring
+  season. PwC `Global_Campus_Careers` lists recruiting events and postings abroad with no location.
+- **A talent pool, not openings:** Clera (Ashby). Its board lists "Expert Talent Pool" sign-ups.
+- **Both curated titles were attorney roles:** Ro (Lever).
+- **No curated job:** from the export, August Health, BRINC, Wealth.com, Eventual, Hopper, RxSense,
+  Couchbase, Samsung Semiconductor, Xantium, Method, Known, Shift Technology, EAC Product Development
+  Solutions, Link Solutions, Solidigm, HRL Laboratories, Plus, Halo Technical Solutions Global, Blackstone,
+  Cook Children's, ERPA, Tokyo Electron US, CardWorks, Systems & Methods, Silgan, Snap, Regeneron, Genentech,
+  NiSource, Milwaukee Tool, DTN, ITS, and the iCIMS portals of CVP, Nakupuna, Iridium, VHB, CPI Card Group
+  and ServiceLink. From the slug probe, every board with fewer than two.
+- **Internal or hidden Workday sites in the export:** Baird `hidden`, Pfizer `InternalJobs`, Medtronic
+  `RedeploymentMedtronicCareers`, Roche `rog_conf` and Sandvik's internal site.
+- **Not readable:** Lockheed Martin (`lockheed.jobs.hr.cloud.sap` has no Career Site Builder search page;
+  the adapter reads 0 postings). The export's other employers use systems with no adapter or their own
+  career sites (Amazon, Meta, Apple, Microsoft, Google, IBM, Eightfold, JazzHR, BambooHR, Dayforce, Taleo,
+  Jobvite and others).
+
 ## 2026-10-15 — Allied Universal removed (owner decision)
 
 Allied Universal (iCIMS portal `securitycareers-aus.icims.com`, added in #426) published only

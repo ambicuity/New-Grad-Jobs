@@ -445,8 +445,6 @@ apis:
         url: "https://boards-api.greenhouse.io/v1/boards/scaleai/jobs"
       - name: "Scopely"
         url: "https://boards-api.greenhouse.io/v1/boards/scopely/jobs"
-      - name: "Scout AI"
-        url: "https://boards-api.greenhouse.io/v1/boards/scoutai/jobs"
       - name: "SeatGeek"
         url: "https://boards-api.greenhouse.io/v1/boards/seatgeek/jobs"
       - name: "SingleStore"
@@ -515,8 +513,6 @@ apis:
       # 2026-08-12 sweep: boards sourced from the new-grad CSV export
       # (jobs.csv, 359 postings / 168 employers). Every endpoint below was
       # probed live on 2026-08-12 and returned a non-empty job list.
-      - name: "Allen Control Systems"
-        url: "https://boards-api.greenhouse.io/v1/boards/allencontrolsystems/jobs"
       - name: "ATOMS"
         url: "https://boards-api.greenhouse.io/v1/boards/cssmerge/jobs"
       - name: "Bot Auto"
@@ -563,8 +559,6 @@ apis:
         url: "https://boards-api.greenhouse.io/v1/boards/braze/jobs"
       - name: "Pure Storage"
         url: "https://boards-api.greenhouse.io/v1/boards/purestorage/jobs"
-      - name: "Old Mission Capital"
-        url: "https://boards-api.greenhouse.io/v1/boards/oldmissioncapital/jobs"
       - name: "Motive"
         url: "https://boards-api.greenhouse.io/v1/boards/gomotive/jobs"
       - name: "SentinelOne"
@@ -593,8 +587,6 @@ apis:
         url: "https://boards-api.greenhouse.io/v1/boards/motional/jobs"
       - name: "Jamf"
         url: "https://boards-api.greenhouse.io/v1/boards/jamf/jobs"
-      - name: "Iterable"
-        url: "https://boards-api.greenhouse.io/v1/boards/iterable/jobs"
       - name: "Zocdoc"
         url: "https://boards-api.greenhouse.io/v1/boards/zocdoc/jobs"
       - name: "Smartsheet"
@@ -873,6 +865,83 @@ apis:
       # Foorilla whose own careers page links this board; each publishes 2+ curated jobs.
       - name: "D2 Consulting"
         url: "https://boards-api.greenhouse.io/v1/boards/d2consulting/jobs"
+      # 2026-11-30 board audit: probed live and measured through the adapters and filters; each
+      # published at least two curated jobs (docs/removed-companies.md).
+      - name: "2K"
+        url: "https://boards-api.greenhouse.io/v1/boards/2k/jobs"
+      - name: "Carvana"
+        url: "https://boards-api.greenhouse.io/v1/boards/carvana/jobs"
+      - name: "Cato Networks"
+        url: "https://boards-api.greenhouse.io/v1/boards/catonetworks/jobs"
+      - name: "Figure AI"
+        url: "https://boards-api.greenhouse.io/v1/boards/figureai/jobs"
+      - name: "Formlabs"
+        url: "https://boards-api.greenhouse.io/v1/boards/formlabs/jobs"
+      - name: "Lucid Motors"
+        url: "https://boards-api.greenhouse.io/v1/boards/lucidmotors/jobs"
+      - name: "Omada Health"
+        url: "https://boards-api.greenhouse.io/v1/boards/omadahealth/jobs"
+      - name: "Path Robotics"
+        url: "https://boards-api.greenhouse.io/v1/boards/pathrobotics/jobs"
+      - name: "PDT Partners"
+        url: "https://boards-api.greenhouse.io/v1/boards/pdtpartners/jobs"
+      - name: "Rubrik"
+        url: "https://boards-api.greenhouse.io/v1/boards/rubrik/jobs"
+      - name: "Tenstorrent"
+        url: "https://boards-api.greenhouse.io/v1/boards/tenstorrent/jobs"
+      - name: "Tines"
+        url: "https://boards-api.greenhouse.io/v1/boards/tines/jobs"
+      - name: "Tower Research Capital"
+        url: "https://boards-api.greenhouse.io/v1/boards/towerresearchcapital/jobs"
+      - name: "Vast"
+        url: "https://boards-api.greenhouse.io/v1/boards/vast/jobs"
+      - name: "Zscaler"
+        url: "https://boards-api.greenhouse.io/v1/boards/zscaler/jobs"
+      - name: "ŌURA"
+        url: "https://boards-api.greenhouse.io/v1/boards/oura/jobs"
+      # Moved from Ashby (2026-11-30: `browserbase` answers 404; the careers page links this board).
+      - name: "Browserbase"
+        url: "https://boards-api.greenhouse.io/v1/boards/browserbaseinc/jobs"
+      # 2026-11-30 Foorilla export audit: employers with entry-level postings in the export, each board
+      # measured through the adapters and filters and publishing curated jobs (docs/removed-companies.md).
+      - name: "AcuityMD"
+        url: "https://boards-api.greenhouse.io/v1/boards/acuitymd/jobs"
+      - name: "Apptronik"
+        url: "https://boards-api.greenhouse.io/v1/boards/apptronik/jobs"
+      - name: "Bandwidth"
+        url: "https://boards-api.greenhouse.io/v1/boards/bandwidth/jobs"
+      - name: "CARIAD"
+        url: "https://boards-api.greenhouse.io/v1/boards/cariadinc/jobs"
+      - name: "DeepIntent"
+        url: "https://boards-api.greenhouse.io/v1/boards/deepintent/jobs"
+      - name: "Groupon"
+        url: "https://boards-api.greenhouse.io/v1/boards/groupon/jobs"
+      - name: "KCF Technologies"
+        url: "https://boards-api.greenhouse.io/v1/boards/kcftechnologies/jobs"
+      - name: "Lightmatter"
+        url: "https://boards-api.greenhouse.io/v1/boards/lightmatter/jobs"
+      - name: "New Era Technology"
+        url: "https://boards-api.greenhouse.io/v1/boards/neweratech/jobs"
+      - name: "Panthalassa"
+        url: "https://boards-api.greenhouse.io/v1/boards/panthalassa/jobs"
+      - name: "Silicon Ranch"
+        url: "https://boards-api.greenhouse.io/v1/boards/siliconranch/jobs"
+      - name: "The Trade Desk"
+        url: "https://boards-api.greenhouse.io/v1/boards/thetradedesk/jobs"
+      - name: "Torc Robotics"
+        url: "https://boards-api.greenhouse.io/v1/boards/torcrobotics/jobs"
+      - name: "TransMarket Group"
+        url: "https://boards-api.greenhouse.io/v1/boards/transmarketgroup/jobs"
+      - name: "Ultima Genomics"
+        url: "https://boards-api.greenhouse.io/v1/boards/ultimagenomics/jobs"
+      - name: "Wurl"
+        url: "https://boards-api.greenhouse.io/v1/boards/wurljobs/jobs"
+      - name: "Xometry"
+        url: "https://boards-api.greenhouse.io/v1/boards/xometry/jobs"
+      - name: "XPeng Motors"
+        url: "https://boards-api.greenhouse.io/v1/boards/xpengmotors/jobs"
+
+
   lever:
     # Lever job board API endpoints for major tech companies
     companies:
@@ -897,8 +966,6 @@ apis:
         url: "https://api.lever.co/v0/postings/zaimler"
       - name: "Zoox"
         url: "https://api.lever.co/v0/postings/zoox"
-      - name: "Kraken"
-        url: "https://api.lever.co/v0/postings/kraken"
       # 2026-10-14 sweep: employers from an applied-jobs list whose posting
       # URL names this ATS. Every endpoint below was probed live on
       # 2026-10-14 and returned a non-empty job list.
@@ -1004,6 +1071,20 @@ apis:
       # Foorilla whose own careers page links this board; each publishes 2+ curated jobs.
       - name: "Global Lending Services"
         url: "https://api.lever.co/v0/postings/glsllc"
+      # 2026-11-30 board audit: probed live and measured through the adapters and filters; each
+      # published at least two curated jobs (docs/removed-companies.md).
+      - name: "Rigetti"
+        url: "https://api.lever.co/v0/postings/rigetti"
+      - name: "Veeva"
+        url: "https://api.lever.co/v0/postings/veeva"
+      # 2026-11-30 Foorilla export audit: employers with entry-level postings in the export, each board
+      # measured through the adapters and filters and publishing curated jobs (docs/removed-companies.md).
+      - name: "Pickle Robot"
+        url: "https://api.lever.co/v0/postings/picklerobot"
+      - name: "Prolific Machines"
+        url: "https://api.lever.co/v0/postings/prolific-machines"
+
+
   ashby:
     # Ashby Posting API — modern ATS used by many AI labs and devtools companies.
     # Endpoint: https://api.ashbyhq.com/posting-api/job-board/<slug>?includeCompensation=true
@@ -1045,10 +1126,6 @@ apis:
         url: "https://api.ashbyhq.com/posting-api/job-board/vapi"
       - name: "Linear"
         url: "https://api.ashbyhq.com/posting-api/job-board/linear"
-      - name: "Qualified"
-        url: "https://api.ashbyhq.com/posting-api/job-board/qualified"
-      - name: "Browserbase"
-        url: "https://api.ashbyhq.com/posting-api/job-board/browserbase"
       - name: "Anyscale"
         url: "https://api.ashbyhq.com/posting-api/job-board/anyscale"
       - name: "Pinecone"
@@ -1098,8 +1175,6 @@ apis:
         url: "https://api.ashbyhq.com/posting-api/job-board/vercel"
       - name: "Neon"
         url: "https://api.ashbyhq.com/posting-api/job-board/neon"
-      - name: "Axiom"
-        url: "https://api.ashbyhq.com/posting-api/job-board/axiom"
       - name: "Mintlify"
         url: "https://api.ashbyhq.com/posting-api/job-board/mintlify"
       # Third-pass adds (2026-07-02): additional New Grad friendly Ashby boards
@@ -1276,6 +1351,77 @@ apis:
       # Foorilla whose own careers page links this board; each publishes 2+ curated jobs.
       - name: "PAR Technology"
         url: "https://api.ashbyhq.com/posting-api/job-board/PAR%20Technology"
+      # 2026-11-30 board audit: probed live and measured through the adapters and filters; each
+      # published at least two curated jobs (docs/removed-companies.md).
+      - name: "1Password"
+        url: "https://api.ashbyhq.com/posting-api/job-board/1password"
+      - name: "Airwallex"
+        url: "https://api.ashbyhq.com/posting-api/job-board/airwallex"
+      - name: "Apollo.io"
+        url: "https://api.ashbyhq.com/posting-api/job-board/apollo"
+      - name: "Applied Intuition"
+        url: "https://api.ashbyhq.com/posting-api/job-board/applied"
+      - name: "Braintrust"
+        url: "https://api.ashbyhq.com/posting-api/job-board/braintrust"
+      - name: "Form Energy"
+        url: "https://api.ashbyhq.com/posting-api/job-board/formenergy"
+      - name: "Headway"
+        url: "https://api.ashbyhq.com/posting-api/job-board/headway"
+      - name: "Hex"
+        url: "https://api.ashbyhq.com/posting-api/job-board/hex"
+      - name: "Hinge Health"
+        url: "https://api.ashbyhq.com/posting-api/job-board/hinge-health"
+      - name: "Patreon"
+        url: "https://api.ashbyhq.com/posting-api/job-board/patreon"
+      - name: "Quora"
+        url: "https://api.ashbyhq.com/posting-api/job-board/quora"
+      - name: "Render"
+        url: "https://api.ashbyhq.com/posting-api/job-board/render"
+      - name: "Skydio"
+        url: "https://api.ashbyhq.com/posting-api/job-board/skydio"
+      - name: "SPAN"
+        url: "https://api.ashbyhq.com/posting-api/job-board/span"
+      - name: "Substack"
+        url: "https://api.ashbyhq.com/posting-api/job-board/substack"
+      - name: "Thumbtack"
+        url: "https://api.ashbyhq.com/posting-api/job-board/thumbtack"
+      - name: "Voleon"
+        url: "https://api.ashbyhq.com/posting-api/job-board/voleon"
+      - name: "WHOOP"
+        url: "https://api.ashbyhq.com/posting-api/job-board/whoop"
+      - name: "WRITER"
+        url: "https://api.ashbyhq.com/posting-api/job-board/writer"
+      # Moved from Greenhouse (2026-11-30: the Greenhouse boards answer 404; the same employers list on Ashby).
+      - name: "Allen Control Systems"
+        url: "https://api.ashbyhq.com/posting-api/job-board/allen-control-systems"
+      - name: "Iterable"
+        url: "https://api.ashbyhq.com/posting-api/job-board/iterable"
+      - name: "Old Mission Capital"
+        url: "https://api.ashbyhq.com/posting-api/job-board/old-mission-capital"
+      - name: "Scout AI"
+        url: "https://api.ashbyhq.com/posting-api/job-board/scout-ai"
+      # Moved from Lever (2026-11-30: `kraken` answers 404).
+      - name: "Kraken"
+        url: "https://api.ashbyhq.com/posting-api/job-board/kraken.com"
+      # Board renamed (2026-11-30: `axiom` answers 404; axiom.co/careers links `axiom-co`).
+      - name: "Axiom"
+        url: "https://api.ashbyhq.com/posting-api/job-board/axiom-co"
+      # 2026-11-30 Foorilla export audit: employers with entry-level postings in the export, each board
+      # measured through the adapters and filters and publishing curated jobs (docs/removed-companies.md).
+      - name: "Greptile"
+        url: "https://api.ashbyhq.com/posting-api/job-board/greptile"
+      - name: "insitro"
+        url: "https://api.ashbyhq.com/posting-api/job-board/insitro"
+      - name: "Marble Health"
+        url: "https://api.ashbyhq.com/posting-api/job-board/marblehealth"
+      - name: "Parallel Web Systems"
+        url: "https://api.ashbyhq.com/posting-api/job-board/parallel"
+      - name: "TENEX.AI"
+        url: "https://api.ashbyhq.com/posting-api/job-board/tenex"
+      - name: "webAI"
+        url: "https://api.ashbyhq.com/posting-api/job-board/webAI"
+
+
   smartrecruiters:
     # SmartRecruiters public Posting API (no key). One query per country,
     # newest first, capped per country. An unknown company id answers 200 with
@@ -1370,6 +1516,42 @@ apis:
         url: "https://api.smartrecruiters.com/v1/companies/Winsupply1/postings"
       - name: "Wynn Resorts"
         url: "https://api.smartrecruiters.com/v1/companies/WynnResorts/postings"
+      # 2026-11-30 board audit: probed live and measured through the adapters and filters; each
+      # published at least two curated jobs (docs/removed-companies.md).
+      - name: "AECOM"
+        url: "https://api.smartrecruiters.com/v1/companies/AECOM2/postings"
+      - name: "Equinox"
+        url: "https://api.smartrecruiters.com/v1/companies/Equinox/postings"
+      - name: "Experian"
+        url: "https://api.smartrecruiters.com/v1/companies/Experian/postings"
+      - name: "NBCUniversal"
+        url: "https://api.smartrecruiters.com/v1/companies/NBCUniversal3/postings"
+      - name: "Nielsen"
+        url: "https://api.smartrecruiters.com/v1/companies/TheNielsenCompany/postings"
+      - name: "NielsenIQ"
+        url: "https://api.smartrecruiters.com/v1/companies/NielsenIQ/postings"
+      - name: "Renesas Electronics"
+        url: "https://api.smartrecruiters.com/v1/companies/RenesasElectronics/postings"
+      - name: "Sopra Steria"
+        url: "https://api.smartrecruiters.com/v1/companies/SopraSteria1/postings"
+      - name: "Sutherland"
+        url: "https://api.smartrecruiters.com/v1/companies/Sutherland/postings"
+      - name: "Turner & Townsend"
+        url: "https://api.smartrecruiters.com/v1/companies/TurnerTownsend/postings"
+      - name: "Veolia"
+        url: "https://api.smartrecruiters.com/v1/companies/VeoliaEnvironnementSA/postings"
+      # 2026-11-30 Foorilla export audit: employers with entry-level postings in the export, each board
+      # measured through the adapters and filters and publishing curated jobs (docs/removed-companies.md).
+      - name: "AIR Communities"
+        url: "https://api.smartrecruiters.com/v1/companies/AIRCommunities/postings"
+      - name: "Arista Networks"
+        url: "https://api.smartrecruiters.com/v1/companies/AristaNetworks/postings"
+      - name: "City and County of San Francisco"
+        url: "https://api.smartrecruiters.com/v1/companies/CityAndCountyOfSanFrancisco1/postings"
+      - name: "Sia"
+        url: "https://api.smartrecruiters.com/v1/companies/Sia/postings"
+
+
   oracle_hcm:
     # Oracle HCM (Recruiting Cloud) candidate-experience search (no key). Each
     # entry is the public careers site; the adapter queries the same tenant's
@@ -1454,6 +1636,29 @@ apis:
         url: "https://eklm.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX"
       - name: "WSP"
         url: "https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001"
+      # 2026-11-30 Foorilla export audit: employers with entry-level postings in the export, each board
+      # measured through the adapters and filters and publishing curated jobs (docs/removed-companies.md).
+      - name: "BDO USA"
+        url: "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+      - name: "Ford"
+        url: "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+      - name: "Goldman Sachs"
+        url: "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+      - name: "Honeywell"
+        url: "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+      - name: "Honeywell Aerospace"
+        url: "https://icfcjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+      - name: "JPMorgan Chase"
+        url: "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+      - name: "Legrand"
+        url: "https://iadugs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+      - name: "Mouser Electronics"
+        url: "https://eabw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+      - name: "Nevada National Security Sites"
+        url: "https://ewij.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+      - name: "Oracle"
+        url: "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
+
   rippling:
     # Rippling ATS public board API (no key). The list has no posting date, so
     # postings whose title can pass the filter also get their detail (date,
@@ -1557,6 +1762,11 @@ apis:
         url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7c116ec3-ef0f-42e8-8bf0-491739a45ba3"
       - name: "nou Systems"
         url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9e26f425-d064-4c19-9e7b-cc8236837a7c"
+      # 2026-11-30 Foorilla export audit: employers with entry-level postings in the export, each board
+      # measured through the adapters and filters and publishing curated jobs (docs/removed-companies.md).
+      - name: "Creative Information Technology"
+        url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=4c9a1f1d-ff7a-41e9-9b4a-aecb5ca84ec4"
+
   workable:
     # Workable public account widgets (no key). One request per account; rows
     # repeated per location are merged per posting. Every account below was
@@ -1676,6 +1886,11 @@ apis:
         url: "https://jobs.utoronto.ca"
       - name: "Westinghouse"
         url: "https://careers.westinghousenuclear.com"
+      # 2026-11-30 Foorilla export audit: employers with entry-level postings in the export, each board
+      # measured through the adapters and filters and publishing curated jobs (docs/removed-companies.md).
+      - name: "NetJets"
+        url: "https://netjets.jobs.hr.cloud.sap"
+
   icims:
     # iCIMS career sites on the employer's own host (no key; the adapter reads
     # the site's /api/jobs search once per country, newest first). Each site's
@@ -1708,8 +1923,6 @@ apis:
         url: "https://careers-berkley.icims.com"
       - name: "Beyond New Horizons"
         url: "https://careers-bnh.icims.com"
-      - name: "Bowhead"
-        url: "https://bowheadcareers-uicalaska.icims.com"
       - name: "Cotiviti"
         url: "https://careers-cotiviti.icims.com"
       - name: "Daifuku"
@@ -1720,8 +1933,6 @@ apis:
         url: "https://careers-exponent.icims.com"
       - name: "ISYS Technologies"
         url: "https://careers-i2xisys.icims.com"
-      - name: "Kimley-Horn"
-        url: "https://careers-kimley-horn.icims.com"
       - name: "Markon"
         url: "https://careers-markon.icims.com"
       - name: "New York University"
@@ -1748,6 +1959,28 @@ apis:
         url: "https://hotjobs-teksynap.icims.com"
       - name: "The Tatitlek Corporation"
         url: "https://careers-tatitlek.icims.com"
+      # Moved behind career sites (2026-11-30: the classic portals now redirect). The UIC site lists
+      # Bowhead and UIC Alaska postings together.
+      - name: "Bowhead (UIC)"
+        url: "https://talentconnect.uicalaska.com"
+      - name: "Kimley-Horn"
+        url: "https://careers.kimley-horn.com"
+      # 2026-11-30 Foorilla export audit: employers with entry-level postings in the export, each board
+      # measured through the adapters and filters and publishing curated jobs (docs/removed-companies.md).
+      - name: "Abacus Technology"
+        url: "https://careers-abacustech.icims.com"
+      - name: "General Dynamics Mission Systems"
+        url: "https://careers-gdms.icims.com"
+      - name: "General Dynamics Ordnance and Tactical Systems"
+        url: "https://careers-gd-ots.icims.com"
+      - name: "Mercury Insurance"
+        url: "https://careers-mercuryinsurance.icims.com"
+      - name: "Peraton"
+        url: "https://careers-peraton.icims.com"
+      - name: "Stifel"
+        url: "https://careers-stifel.icims.com"
+
+
   google:
     # Scrapes the public Google Careers results page (AF_initDataCallback
     # payload; the old /api/v3/search JSON endpoint 404s). Verified working
@@ -2488,6 +2721,67 @@ apis:
         workday_url: "https://tjx.wd1.myworkdayjobs.com/TJX_EXTERNAL"
       - name: "Trinzic"
         workday_url: "https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers"
+      # 2026-11-30 Foorilla export audit: employers with entry-level postings in the export, each board
+      # measured through the adapters and filters and publishing curated jobs (docs/removed-companies.md).
+      - name: "3M"
+        workday_url: "https://3m.wd1.myworkdayjobs.com/Search"
+      - name: "Adient"
+        workday_url: "https://adient.wd3.myworkdayjobs.com/External"
+      - name: "AES"
+        workday_url: "https://aes.wd1.myworkdayjobs.com/AES_US"
+      - name: "Applied Materials"
+        workday_url: "https://amat.wd1.myworkdayjobs.com/External"
+      - name: "ASML"
+        workday_url: "https://asml.wd3.myworkdayjobs.com/ASMLEXT1"
+      - name: "Baxter"
+        workday_url: "https://baxter.wd1.myworkdayjobs.com/baxter"
+      - name: "Ciena"
+        workday_url: "https://ciena.wd5.myworkdayjobs.com/Careers"
+      - name: "Clearview Cancer Institute"
+        workday_url: "https://oneoncology.wd1.myworkdayjobs.com/cci"
+      - name: "Draper"
+        workday_url: "https://draper.wd5.myworkdayjobs.com/Draper_Careers"
+      - name: "GlobalFoundries"
+        workday_url: "https://globalfoundries.wd1.myworkdayjobs.com/External"
+      - name: "Globus Medical"
+        workday_url: "https://globusmedical.wd5.myworkdayjobs.com/GMED_Careers"
+      - name: "GuideStone"
+        workday_url: "https://guidestone.wd1.myworkdayjobs.com/guidestone"
+      - name: "Humana"
+        workday_url: "https://humana.wd5.myworkdayjobs.com/Humana_External_Career_Site"
+      - name: "Iberdrola"
+        workday_url: "https://iberdrola.wd3.myworkdayjobs.com/Iberdrola"
+      - name: "Labcorp"
+        workday_url: "https://labcorp.wd1.myworkdayjobs.com/External"
+      - name: "M&T Bank"
+        workday_url: "https://mtb.wd5.myworkdayjobs.com/MTB"
+      - name: "Micron Technology"
+        workday_url: "https://micron.wd1.myworkdayjobs.com/External"
+      - name: "Oklahoma State Government"
+        workday_url: "https://okgov.wd1.myworkdayjobs.com/okgovjobs"
+      - name: "Palo Alto Networks"
+        workday_url: "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers"
+      - name: "Relativity"
+        workday_url: "https://kcura.wd1.myworkdayjobs.com/External_Career_Site"
+      - name: "Resurgent Capital Services"
+        workday_url: "https://resurgent.wd1.myworkdayjobs.com/resurgent"
+      - name: "Sandvik"
+        workday_url: "https://sandvik.wd3.myworkdayjobs.com/sandvik-jobs"
+      - name: "Sonos"
+        workday_url: "https://sonos.wd1.myworkdayjobs.com/Sonos"
+      - name: "The Toro Company"
+        workday_url: "https://ttc.wd1.myworkdayjobs.com/Toro_External_Careers"
+      - name: "University of Maryland"
+        workday_url: "https://umd.wd1.myworkdayjobs.com/UMCP"
+      - name: "Wells Fargo"
+        workday_url: "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs"
+      # Early-career sites of employers already read above; their postings are not on the main site.
+      - name: "CoStar Group Campus"
+        workday_url: "https://costar.wd1.myworkdayjobs.com/Costar_Campus"
+      - name: "Lennar Early Careers"
+        workday_url: "https://lennar.wd1.myworkdayjobs.com/Early_Careers"
+      - name: "PwC Entry Level"
+        workday_url: "https://pwc.wd3.myworkdayjobs.com/US_Entry_Level_Careers"
 
     # One Workday searchText query per keyword, merged by job path. Replaces
     # the unfiltered listing, which was capped at 200 jobs per company and so
