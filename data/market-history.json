@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_updated": "2026-12-01T20:56:48.181759+00:00",
-    "total_snapshots": 69,
+    "last_updated": "2026-12-02T16:48:39.583693+00:00",
+    "total_snapshots": 70,
     "date_range": {
       "start": "2026-09-24",
-      "end": "2026-12-01"
+      "end": "2026-12-02"
     }
   },
   "snapshots": [
@@ -5917,6 +5917,92 @@
       "unique_companies": 1034,
       "avg_jobs_per_company": 8.58,
       "timestamp": "2026-12-01T20:56:48.181759+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "total_jobs": 7201,
+      "categories": {
+        "software_engineering": 1932,
+        "accounting_finance": 245,
+        "customer_support": 167,
+        "human_resources": 73,
+        "sales": 526,
+        "infrastructure_sre": 475,
+        "data_ml": 264,
+        "backend": 63,
+        "design": 39,
+        "business_analyst": 237,
+        "engineering": 979,
+        "supply_chain": 189,
+        "security": 259,
+        "legal": 73,
+        "data_engineering": 195,
+        "mobile": 13,
+        "marketing": 76,
+        "management": 89,
+        "project_management": 61,
+        "other": 430,
+        "healthcare": 391,
+        "data_analyst": 28,
+        "frontend": 26,
+        "hardware": 183,
+        "education": 27,
+        "public_sector": 20,
+        "quant_finance": 37,
+        "consulting": 82,
+        "arts_entertainment": 5,
+        "product_management": 17
+      },
+      "tiers": {
+        "other": 5494,
+        "unicorn": 793,
+        "faang_plus": 914
+      },
+      "top_companies": [
+        {
+          "company": "Verizon",
+          "jobs": 208
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 190
+        },
+        {
+          "company": "Peraton",
+          "jobs": 160
+        },
+        {
+          "company": "Northrop Grumman",
+          "jobs": 133
+        },
+        {
+          "company": "Leidos",
+          "jobs": 129
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 116
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 112
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 109
+        },
+        {
+          "company": "Boeing",
+          "jobs": 106
+        },
+        {
+          "company": "Booz Allen Hamilton",
+          "jobs": 101
+        }
+      ],
+      "unique_companies": 1000,
+      "avg_jobs_per_company": 7.2,
+      "timestamp": "2026-12-02T16:48:39.583693+00:00"
     }
   ]
 }
