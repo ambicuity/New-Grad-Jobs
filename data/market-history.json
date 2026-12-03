@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_updated": "2026-12-02T21:46:29.637450+00:00",
-    "total_snapshots": 70,
+    "last_updated": "2026-12-03T16:53:58.191039+00:00",
+    "total_snapshots": 71,
     "date_range": {
       "start": "2026-09-24",
-      "end": "2026-12-02"
+      "end": "2026-12-03"
     }
   },
   "snapshots": [
@@ -6003,6 +6003,92 @@
       "unique_companies": 1035,
       "avg_jobs_per_company": 7.13,
       "timestamp": "2026-12-02T21:46:29.637450+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "total_jobs": 6092,
+      "categories": {
+        "software_engineering": 1610,
+        "accounting_finance": 235,
+        "customer_support": 148,
+        "human_resources": 71,
+        "sales": 289,
+        "legal": 62,
+        "infrastructure_sre": 410,
+        "other": 393,
+        "data_ml": 236,
+        "backend": 63,
+        "design": 38,
+        "business_analyst": 213,
+        "engineering": 774,
+        "supply_chain": 156,
+        "security": 227,
+        "data_engineering": 174,
+        "mobile": 10,
+        "marketing": 79,
+        "management": 87,
+        "project_management": 48,
+        "healthcare": 377,
+        "frontend": 22,
+        "hardware": 150,
+        "education": 29,
+        "public_sector": 21,
+        "quant_finance": 42,
+        "consulting": 85,
+        "arts_entertainment": 7,
+        "product_management": 14,
+        "data_analyst": 22
+      },
+      "tiers": {
+        "other": 4730,
+        "unicorn": 797,
+        "faang_plus": 565
+      },
+      "top_companies": [
+        {
+          "company": "SpaceX",
+          "jobs": 200
+        },
+        {
+          "company": "Peraton",
+          "jobs": 160
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 118
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 112
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 107
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 102
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 101
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 101
+        },
+        {
+          "company": "Anduril Industries",
+          "jobs": 92
+        },
+        {
+          "company": "Sherwin-Williams",
+          "jobs": 89
+        }
+      ],
+      "unique_companies": 939,
+      "avg_jobs_per_company": 6.49,
+      "timestamp": "2026-12-03T16:53:58.191039+00:00"
     }
   ]
 }
