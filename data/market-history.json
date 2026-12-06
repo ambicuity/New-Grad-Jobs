@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_updated": "2026-12-05T19:00:12.643382+00:00",
-    "total_snapshots": 73,
+    "last_updated": "2026-12-06T00:58:31.114068+00:00",
+    "total_snapshots": 74,
     "date_range": {
       "start": "2026-09-24",
-      "end": "2026-12-05"
+      "end": "2026-12-06"
     }
   },
   "snapshots": [
@@ -6261,6 +6261,92 @@
       "unique_companies": 1011,
       "avg_jobs_per_company": 6.58,
       "timestamp": "2026-12-05T19:00:12.643382+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "total_jobs": 7735,
+      "categories": {
+        "software_engineering": 1894,
+        "accounting_finance": 339,
+        "customer_support": 179,
+        "human_resources": 126,
+        "sales": 584,
+        "legal": 68,
+        "infrastructure_sre": 461,
+        "other": 473,
+        "data_ml": 271,
+        "backend": 62,
+        "design": 48,
+        "business_analyst": 265,
+        "engineering": 1001,
+        "supply_chain": 248,
+        "security": 253,
+        "data_engineering": 183,
+        "mobile": 13,
+        "marketing": 94,
+        "management": 135,
+        "project_management": 59,
+        "healthcare": 483,
+        "frontend": 34,
+        "hardware": 186,
+        "education": 36,
+        "public_sector": 19,
+        "quant_finance": 42,
+        "consulting": 125,
+        "arts_entertainment": 8,
+        "product_management": 19,
+        "data_analyst": 27
+      },
+      "tiers": {
+        "unicorn": 828,
+        "faang_plus": 819,
+        "other": 6088
+      },
+      "top_companies": [
+        {
+          "company": "Accenture",
+          "jobs": 302
+        },
+        {
+          "company": "Verizon",
+          "jobs": 202
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 197
+        },
+        {
+          "company": "Peraton",
+          "jobs": 155
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 114
+        },
+        {
+          "company": "Northrop Grumman",
+          "jobs": 110
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 105
+        },
+        {
+          "company": "Booz Allen Hamilton",
+          "jobs": 104
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 102
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 102
+        }
+      ],
+      "unique_companies": 1069,
+      "avg_jobs_per_company": 7.24,
+      "timestamp": "2026-12-06T00:58:31.114068+00:00"
     }
   ]
 }
