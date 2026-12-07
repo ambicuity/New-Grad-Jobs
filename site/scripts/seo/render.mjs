@@ -101,19 +101,24 @@ const cspHash = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').d
 /**
  * Strict CSP for static job pages: the only script is Cloudflare's analytics
  * beacon (the JSON-LD block is a data block, never executed), and the only
- * style is the one hashed inline stylesheet.
+ * style is the one hashed inline stylesheet. Pages with their own stylesheet
+ * (sponsor.mjs) build the same policy around its hash.
  */
-export const JOB_PAGE_CSP = [
-  "default-src 'none'",
-  `script-src ${CF_BEACON_SRC}`,
-  `style-src ${cspHash(JOB_PAGE_CSS)}`,
-  "img-src 'self'",
-  // Same-origin (Lighthouse reads robots.txt from the page context) + the beacon's report endpoint.
-  `connect-src 'self' ${CF_BEACON_REPORT_ORIGIN}`,
-  "base-uri 'none'",
-  "form-action 'none'",
-  "object-src 'none'",
-].join('; ');
+export function staticPageCsp(css) {
+  return [
+    "default-src 'none'",
+    `script-src ${CF_BEACON_SRC}`,
+    `style-src ${cspHash(css)}`,
+    "img-src 'self'",
+    // Same-origin (Lighthouse reads robots.txt from the page context) + the beacon's report endpoint.
+    `connect-src 'self' ${CF_BEACON_REPORT_ORIGIN}`,
+    "base-uri 'none'",
+    "form-action 'none'",
+    "object-src 'none'",
+  ].join('; ');
+}
+
+export const JOB_PAGE_CSP = staticPageCsp(JOB_PAGE_CSS);
 
 export const jobPath = (jobId) => `job/${jobId}/`;
 export const jobPageUrl = (siteUrl, jobId) => `${siteUrl}/${jobPath(jobId)}`;

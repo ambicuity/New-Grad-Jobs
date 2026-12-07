@@ -5,6 +5,7 @@
 //                               country, remote, visa, new-this-week + hub (landing.mjs)
 //   - guides/<slug>/index.html  evergreen guides from site/content/guides/*.md (guides.mjs)
 //   - about/index.html          sources, rules and this run's numbers from health.json (about.mjs)
+//   - sponsor/index.html        audience reach (reach.json) and sponsorship tiers (sponsor.mjs)
 //   - terms/ privacy/ copyright/ data-sources/  policy pages from site/content/legal/*.md (legal.mjs)
 //   - guides/<slug>/index.md, <policy>/index.md  plain Markdown companions
 //   - guides/guides.js + guides/saved.js  the guides' enhancement script (src/lib)
@@ -18,6 +19,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { ABOUT_PATH, aboutFacts, renderAboutPage } from './about.mjs';
 import { GUIDES_ROOT, GUIDES_SCRIPT, groupGuides, guideMarkdown, guidePath, loadGuides, renderGuidePage, renderGuidesIndex } from './guides.mjs';
+import { REACH_FILE, reachFacts } from './reach.mjs';
+import { SPONSOR_PATH, renderSponsorPage } from './sponsor.mjs';
 import { legalMarkdown, legalPath, loadLegalPages, renderLegalPage } from './legal.mjs';
 import { renderLlmsTxt } from './llms.mjs';
 import { descriptionShard, lookupDescription } from '../../src/lib/descriptions.js';
@@ -214,12 +217,21 @@ export async function generateSeo({
   await writeFile(join(distDir, ABOUT_PATH, 'index.html'), renderAboutPage(aboutFacts(health, { totalJobs: entries.length, generatedAt }), { siteUrl: site }));
   stats.aboutPage = true;
 
+  const reach = await readJson(join(publicDir, REACH_FILE), log);
+  const board = aboutFacts(health, { totalJobs: entries.length, generatedAt });
+  await mkdir(join(distDir, SPONSOR_PATH), { recursive: true });
+  await writeFile(join(distDir, SPONSOR_PATH, 'index.html'), renderSponsorPage(
+    { reach: reachFacts(reach), totalJobs: board.totalJobs, activeHiringCompanies: board.activeHiringCompanies },
+    { siteUrl: site },
+  ));
+
   const guidePaths = await writeGuides(distDir, guides, site);
   stats.guidePages = guides.length;
 
   const extraUrls = [
     ...landing.map((page) => ({ loc: landingPageUrl(site, page.path), lastmod: generatedAt })),
     { loc: `${site}/${ABOUT_PATH}`, lastmod: generatedAt },
+    { loc: `${site}/${SPONSOR_PATH}`, lastmod: generatedAt },
     ...legalUrls,
     ...guidePaths.map((p) => ({ loc: `${site}/${p}`, lastmod: null })),
   ];

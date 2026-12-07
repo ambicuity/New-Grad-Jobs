@@ -38,7 +38,7 @@ describe('published policy content', () => {
   it('links only to pages and files the build produces, and never to a placeholder', async () => {
     const produced = new Set([
       ...LEGAL_PAGES.map((p) => `/${p.slug}/`),
-      '/', '/about/', '/jobs/', '/guides/', '/jobs.json', '/feed.xml', '/health.json', '/robots.txt',
+      '/', '/about/', '/sponsor/', '/jobs/', '/guides/', '/jobs.json', '/feed.xml', '/health.json', '/robots.txt',
       '/sitemap.xml', '/llms.txt', '/third-party-licenses.txt',
     ]);
     const problems = [];

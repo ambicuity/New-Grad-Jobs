@@ -2,7 +2,6 @@ import { BBG } from '../../lib/theme.js';
 import { useIsMobile } from '../../hooks/useIsMobile.js';
 import { usePromiseSettled } from '../../hooks/usePromiseSettled.js';
 import { LiveStamp } from './LiveStamp.jsx';
-import { SponsoredBy, SponsorLink } from './Sponsor.jsx';
 
 const TAB_ORDER = ['hiring', 'contributors', 'explore'];
 
@@ -96,8 +95,6 @@ export function TopBar({ tab, setTab, jobsState, contributorsPromise }) {
         flexWrap: isMobile ? 'wrap' : 'nowrap',
       }}>
         <LiveStamp generatedAt={jobsState.meta.generated_at} />
-        <SponsoredBy />
-        <SponsorLink />
         {/* Keyboard-only hint (F1 and ? both open the hiring shortcut sheet), so hidden on touch. */}
         {!isMobile && tab === 'hiring' && (
           <span style={{ border: `1px solid ${BBG.rule2}`, padding: '2px 6px', color: BBG.ink }}>F1 / ? HELP</span>

@@ -14,8 +14,9 @@ body:
         **Read this before filling the form:**
 
         - Every paid placement carries a visible **"Sponsored by …"** disclosure. This is not negotiable.
-        - Placements live in **`README.md` only** unless we explicitly agree otherwise. The
-          [live job board](https://jobs.riteshrana.engineer/) stays ad-free by default.
+        - Placements live in **`README.md`**. The [live job board](https://jobs.riteshrana.engineer/)
+          carries a sponsor credit only on the README + Website tier. Tiers, prices and audience
+          numbers are on the [sponsor page](https://jobs.riteshrana.engineer/sponsor/).
         - We do **not** accept placements that mislead job seekers: no guaranteed-job claims,
           no guaranteed-salary claims, no "we place you at FAANG" pitches, no pay-to-apply schemes,
           no résumé mills, and no products that charge students to *submit* applications.

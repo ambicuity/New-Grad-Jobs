@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "fetch-data": "node scripts/fetch-data.mjs",
+    "fetch-reach": "node scripts/fetch-reach.mjs",
     "og-image": "node scripts/og-image.mjs"
   },
   "dependencies": {
