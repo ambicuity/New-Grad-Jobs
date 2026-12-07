@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-01-31T12:00:00Z",
+  "cloudflare": {
+    "source": "Cloudflare Web Analytics",
+    "window": {
+      "start": "2026-01-01",
+      "end": "2026-01-30"
+    },
+    "daily": [
+      {
+        "date": "2026-01-01",
+        "visits": 100,
+        "page_views": 150
+      },
+      {
+        "date": "2026-01-02",
+        "visits": 110,
+        "page_views": 162
+      },
+      {
+        "date": "2026-01-03",
+        "visits": 120,
+        "page_views": 174
+      },
+      {
+        "date": "2026-01-04",
+        "visits": 130,
+        "page_views": 186
+      },
+      {
+        "date": "2026-01-05",
+        "visits": 140,
+        "page_views": 198
+      },
+      {
+        "date": "2026-01-06",
+        "visits": 150,
+        "page_views": 210
+      },
+      {
+        "date": "2026-01-07",
+        "visits": 160,
+        "page_views": 222
+      },
+      {
+        "date": "2026-01-08",
+        "visits": 170,
+        "page_views": 234
+      },
+      {
+        "date": "2026-01-09",
+        "visits": 180,
+        "page_views": 246
+      },
+      {
+        "date": "2026-01-10",
+        "visits": 190,
+        "page_views": 258
+      },
+      {
+        "date": "2026-01-11",
+        "visits": 200,
+        "page_views": 270
+      },
+      {
+        "date": "2026-01-12",
+        "visits": 210,
+        "page_views": 282
+      },
+      {
+        "date": "2026-01-13",
+        "visits": 220,
+        "page_views": 294
+      },
+      {
+        "date": "2026-01-14",
+        "visits": 230,
+        "page_views": 306
+      },
+      {
+        "date": "2026-01-15",
+        "visits": 240,
+        "page_views": 318
+      },
+      {
+        "date": "2026-01-16",
+        "visits": 250,
+        "page_views": 330
+      },
+      {
+        "date": "2026-01-17",
+        "visits": 260,
+        "page_views": 342
+      },
+      {
+        "date": "2026-01-18",
+        "visits": 270,
+        "page_views": 354
+      },
+      {
+        "date": "2026-01-19",
+        "visits": 280,
+        "page_views": 366
+      },
+      {
+        "date": "2026-01-20",
+        "visits": 290,
+        "page_views": 378
+      },
+      {
+        "date": "2026-01-21",
+        "visits": 300,
+        "page_views": 390
+      },
+      {
+        "date": "2026-01-22",
+        "visits": 310,
+        "page_views": 402
+      },
+      {
+        "date": "2026-01-23",
+        "visits": 320,
+        "page_views": 414
+      },
+      {
+        "date": "2026-01-24",
+        "visits": 330,
+        "page_views": 426
+      },
+      {
+        "date": "2026-01-25",
+        "visits": 340,
+        "page_views": 438
+      },
+      {
+        "date": "2026-01-26",
+        "visits": 350,
+        "page_views": 450
+      },
+      {
+        "date": "2026-01-27",
+        "visits": 360,
+        "page_views": 462
+      },
+      {
+        "date": "2026-01-28",
+        "visits": 370,
+        "page_views": 474
+      },
+      {
+        "date": "2026-01-29",
+        "visits": 380,
+        "page_views": 486
+      },
+      {
+        "date": "2026-01-30",
+        "visits": 390,
+        "page_views": 498
+      }
+    ]
+  },
+  "github": {
+    "stars": 42,
+    "forks": 7
+  }
+}

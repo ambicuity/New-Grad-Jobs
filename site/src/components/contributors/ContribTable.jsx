@@ -117,7 +117,7 @@ function ContribCard({ c, index, onOpen }) {
         <span style={{ color: BBG.dim, fontSize: 11 }}>{rowNumber(index)}</span>
         <Avatar handle={c.handle} size={22} />
         <span style={{ color: BBG.acc, fontWeight: 600, fontSize: 12.5 }}>@{c.handle}</span>
-        <span style={{ color: roleColor(c.role), fontSize: 10, letterSpacing: 0.5, marginLeft: 'auto' }}>{c.role.toUpperCase()}</span>
+        <span style={{ color: roleColor(c.role), fontSize: 11, letterSpacing: 0.5, marginLeft: 'auto' }}>{c.role.toUpperCase()}</span>
       </div>
       <div style={{ color: BBG.ink, fontSize: 12.5 }}>{c.name}</div>
       <div style={{ color: BBG.dim, fontSize: 11, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px 6px' }}>
