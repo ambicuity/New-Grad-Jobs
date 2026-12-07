@@ -168,6 +168,8 @@ export function DashboardView({ jobs: curated, meta, view, updateView }) {
       height: '100%', minHeight: isMobile ? 0 : 640, background: BBG.bg, color: BBG.ink,
       fontFamily: FONT_STACK, fontSize: 12, lineHeight: 1.45,
       display: 'grid', gridTemplateRows: 'auto 1fr auto', overflow: 'hidden', position: 'relative',
+      // minmax(0, 1fr): the column must not grow to fit the sponsor strip's long moving track.
+      gridTemplateColumns: 'minmax(0, 1fr)',
     }}>
       <StatsStrip stats={stats} isMobile={isMobile} />
 

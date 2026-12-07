@@ -35,6 +35,10 @@ const btnStyle = (primary) => ({
 
 const activeCount = (x) => x.include.length + x.exclude.length + x.tiers.size + x.roles.size + x.sources.size + x.countries.size + (x.posted ? 1 : 0);
 
+// Phones: filters, then the list and the detail pane sharing the rest of the height 2:1. The detail
+// pane scrolls on its own; with an `auto` row it took every pixel and squeezed the list to nothing.
+const MOBILE_ROWS = 'auto minmax(0, 2fr) minmax(0, 1fr)';
+
 /** Word list editor: chips with a remove button and an input that adds on Enter. */
 function WordList({ id, label, words, onChange, placeholder }) {
   const [draft, setDraft] = useState('');
@@ -321,7 +325,7 @@ export function ExploreView({ view, updateView }) {
           <div role="alert" style={{ padding: 24, color: BBG.warn }}>The corpus could not be loaded{corpus.error ? ` (${corpus.error})` : ''}. It is published by the scraper after each run.</div>
         )}
       </div>
-      <div style={{ borderTop: `1px solid ${BBG.rule2}`, padding: '3px 14px', background: BBG.panel, display: 'flex', gap: 18, fontSize: 11, color: BBG.dim, alignItems: 'center' }}>
+      <div style={{ borderTop: `1px solid ${BBG.rule2}`, padding: '3px 14px', background: BBG.panel, display: 'flex', gap: isMobile ? '2px 12px' : 18, fontSize: 11, color: BBG.dim, alignItems: 'center', flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
         <span>SHOWN: <span style={{ color: BBG.ink }}>{filtered.length}</span></span>
         {ready && <span>TIERS: {TIERS.map((t) => `${t.tag} ${counts.tiers.get(t.key) || 0}`).join(' · ')}</span>}
         {!isMobile && <span style={{ marginLeft: 'auto' }} aria-hidden="true">↑↓ NAV · ⏎ OPEN · ESC CLEAR</span>}
@@ -332,7 +336,7 @@ export function ExploreView({ view, updateView }) {
   return (
     // minmax(0, 1fr): a grid `1fr` track cannot shrink below its content's min width, so the search
     // header + list columns would push the detail pane past the viewport at 1280px.
-    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '260px minmax(0, 1fr) 420px', gridTemplateRows: isMobile ? 'auto 1fr auto' : '1fr', minHeight: 0 }}>
+    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : '260px minmax(0, 1fr) 420px', gridTemplateRows: isMobile ? MOBILE_ROWS : '1fr', minHeight: 0 }}>
       {rail}
       {list}
       <DetailPane row={selected} include={explore.include} isMobile={isMobile} />

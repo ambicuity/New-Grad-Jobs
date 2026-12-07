@@ -55,7 +55,12 @@ export function TopBar({ tab, setTab, jobsState, contributorsPromise }) {
         <Badge />
       </a>
 
-      <div style={{ display: 'flex' }} role="tablist" aria-label="Views" onKeyDown={onTabKey}>
+      {/* Phones: the tabs take their own full-width row and share it equally, label over count,
+          so the bar never grows wider than the screen (it used to need 441px and clip the app). */}
+      <div
+        style={isMobile ? { display: 'flex', flex: '1 0 100%', order: 3, borderTop: `1px solid ${BBG.rule2}` } : { display: 'flex' }}
+        role="tablist" aria-label="Views" onKeyDown={onTabKey}
+      >
         {tabs.map((t) => {
           const active = t.id === tab;
           return (
@@ -71,14 +76,15 @@ export function TopBar({ tab, setTab, jobsState, contributorsPromise }) {
               style={{
                 background: active ? BBG.selBg : 'transparent',
                 border: 'none',
-                borderRight: `1px solid ${BBG.rule2}`,
+                borderRight: isMobile && t.id === TAB_ORDER[TAB_ORDER.length - 1] ? 'none' : `1px solid ${BBG.rule2}`,
                 borderBottom: active ? `2px solid ${BBG.acc}` : '2px solid transparent',
                 color: active ? BBG.acc : BBG.ink,
-                padding: '0 18px',
-                minHeight: isMobile ? 44 : 'auto', // comfortable touch target on phones
-                fontFamily: 'inherit', fontSize: 12, fontWeight: active ? 700 : 500,
-                cursor: 'pointer', letterSpacing: 0.5,
-                display: 'flex', alignItems: 'center', gap: 8,
+                padding: isMobile ? '6px 4px' : '0 18px',
+                minHeight: isMobile ? 48 : 'auto', // comfortable touch target on phones
+                fontFamily: 'inherit', fontSize: isMobile ? 11 : 12, fontWeight: active ? 700 : 500,
+                cursor: 'pointer', letterSpacing: isMobile ? 0.3 : 0.5,
+                display: 'flex', alignItems: 'center', gap: isMobile ? 2 : 8,
+                ...(isMobile ? { flex: '1 1 0', minWidth: 0, flexDirection: 'column', justifyContent: 'center' } : {}),
               }}
             >
               <span>{t.label}</span>

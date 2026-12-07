@@ -8,6 +8,7 @@ import { SPONSOR_TIERS } from '../../data/sponsors.js';
 // stands still for people who ask for reduced motion.
 
 const SECONDS_PER_ITEM = 9;
+const SECONDS_PER_LOGO = 4; // logo-only items are short; keep the same calm pace across the screen
 const COPIES = 4; // two halves of two lists each: translating by -50% loops seamlessly
 const SITE_TIER = SPONSOR_TIERS.find((t) => t.id === 'readme-site');
 
@@ -24,7 +25,9 @@ const itemStyle = {
   borderRight: `1px solid ${BBG.rule2}`,
 };
 
-function SponsorItem({ sponsor, hidden }) {
+/** One sponsor: logo, name and tagline; with `logoOnly` (phones) just the logo, the name kept as its label and tooltip. */
+function SponsorItem({ sponsor, hidden, logoOnly }) {
+  const size = logoOnly ? 24 : 20;
   return (
     <a
       href={sponsor.url}
@@ -32,16 +35,17 @@ function SponsorItem({ sponsor, hidden }) {
       rel="noopener noreferrer sponsored"
       tabIndex={hidden ? -1 : undefined}
       aria-label={`${sponsor.name}, website sponsor (opens in a new tab)`}
-      style={itemStyle}
+      title={logoOnly ? sponsor.name : undefined}
+      style={logoOnly ? { ...itemStyle, padding: '0 14px', minWidth: 44, minHeight: 32, justifyContent: 'center' } : itemStyle}
     >
-      <img src={sponsor.logo} alt="" width={20} height={20} style={{ display: 'block', borderRadius: 4 }} />
-      <span style={{ color: BBG.ink, fontWeight: 600, fontSize: 12 }}>{sponsor.name}</span>
-      <span style={{ color: BBG.dim, fontSize: 11 }}>{sponsor.tagline}</span>
+      <img src={sponsor.logo} alt="" width={size} height={size} style={{ display: 'block', borderRadius: 4 }} />
+      {!logoOnly && <span style={{ color: BBG.ink, fontWeight: 600, fontSize: 12 }}>{sponsor.name}</span>}
+      {!logoOnly && <span style={{ color: BBG.dim, fontSize: 11 }}>{sponsor.tagline}</span>}
     </a>
   );
 }
 
-function CallToAction({ hidden }) {
+function CallToAction({ hidden, logoOnly }) {
   return (
     <a
       href="./sponsor/"
@@ -53,22 +57,22 @@ function CallToAction({ hidden }) {
         width: 20, height: 20, border: `1px dashed ${BBG.acc}`, display: 'inline-flex',
         alignItems: 'center', justifyContent: 'center', fontSize: 12,
       }}>+</span>
-      <span>YOUR LOGO HERE{SITE_TIER ? ` · $${SITE_TIER.monthlyUsd}/MO` : ''} →</span>
+      <span>YOUR LOGO HERE{SITE_TIER && !logoOnly ? ` · $${SITE_TIER.monthlyUsd}/MO` : ''} →</span>
     </a>
   );
 }
 
-function Copy({ sponsors, hidden }) {
+function Copy({ sponsors, hidden, logoOnly }) {
   return (
     <div data-marquee-copy="" aria-hidden={hidden ? 'true' : undefined} style={{ display: 'flex', flexShrink: 0 }}>
-      {sponsors.map((s) => <SponsorItem key={s.name} sponsor={s} hidden={hidden} />)}
-      <CallToAction hidden={hidden} />
+      {sponsors.map((s) => <SponsorItem key={s.name} sponsor={s} hidden={hidden} logoOnly={logoOnly} />)}
+      <CallToAction hidden={hidden} logoOnly={logoOnly} />
     </div>
   );
 }
 
-/** @param {{ sponsors: readonly { name: string, url: string, logo: string, tagline: string }[], width?: number|string }} props */
-export function SponsorMarquee({ sponsors, width = '100%' }) {
+/** @param {{ sponsors: readonly { name: string, url: string, logo: string, tagline: string }[], width?: number|string, logoOnly?: boolean }} props */
+export function SponsorMarquee({ sponsors, width = '100%', logoOnly = false }) {
   if (!sponsors.length) {
     return (
       <div role="region" aria-label="Website sponsors" style={{ display: 'flex', alignItems: 'center', minWidth: 0 }}>
@@ -76,7 +80,7 @@ export function SponsorMarquee({ sponsors, width = '100%' }) {
       </div>
     );
   }
-  const duration = `${(sponsors.length + 1) * SECONDS_PER_ITEM}s`;
+  const duration = `${(sponsors.length + 1) * (logoOnly ? SECONDS_PER_LOGO : SECONDS_PER_ITEM)}s`;
   return (
     <div
       role="region"
@@ -95,7 +99,7 @@ export function SponsorMarquee({ sponsors, width = '100%' }) {
         WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent)',
       }}>
         <div className="ngj-marquee-track" style={{ display: 'flex', width: 'max-content', '--ngj-marquee-duration': duration }}>
-          {Array.from({ length: COPIES }, (_, i) => <Copy key={i} sponsors={sponsors} hidden={i > 0} />)}
+          {Array.from({ length: COPIES }, (_, i) => <Copy key={i} sponsors={sponsors} hidden={i > 0} logoOnly={logoOnly} />)}
         </div>
       </div>
     </div>

@@ -68,7 +68,7 @@ const GUIDE_CSS = [
   '.card h3 a::after{content:"";position:absolute;inset:0}',
   '.card .summary{margin:6px 0 0;font-size:14px;line-height:1.55;color:#c8c8c8}',
   '.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:#8a8a8a;margin:0}',
-  '.tag{display:inline-block;border:1px solid #3a3a3a;padding:0 6px;font-size:10px;letter-spacing:.6px;color:#c8c8c8}',
+  '.tag{display:inline-block;border:1px solid #3a3a3a;padding:0 6px;font-size:11px;letter-spacing:.6px;color:#c8c8c8}',
   '.tag.read{border-color:#5fd28a;color:#5fd28a}',
   '.star{position:absolute;top:8px;right:8px;z-index:1;width:32px;height:32px;font-size:16px;line-height:1;background:none;border:1px solid transparent;color:#8a8a8a;cursor:pointer}',
   '.star:hover{border-color:#3a3a3a}',

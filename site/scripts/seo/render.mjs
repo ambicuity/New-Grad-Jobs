@@ -27,7 +27,7 @@ export const JOB_PAGE_CSS = [
   '.crumb a.brand{display:inline-block;background:#ff9d3d;color:#000;font-weight:700;letter-spacing:1px;padding:1px 6px;text-decoration:none;font-size:11px}',
   'h1{font-size:22px;line-height:1.3;margin:0 0 6px;color:#fff}',
   '.co{color:#ff9d3d;font-weight:700;letter-spacing:.4px}',
-  'dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:16px 0;padding:12px 14px;border:1px solid #2a2a2a;background:#0a0a0a;font-size:13px}',
+  'dl{display:grid;grid-template-columns:fit-content(60%) minmax(0,1fr);gap:4px 14px;margin:16px 0;padding:12px 14px;border:1px solid #2a2a2a;background:#0a0a0a;font-size:13px}',
   'dt{color:#8a8a8a}dd{margin:0;overflow-wrap:anywhere}',
   '.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}',
   '.btn{display:inline-block;padding:9px 14px;font-weight:700;text-decoration:none;letter-spacing:.5px;border:1px solid #ff9d3d}',
@@ -77,6 +77,8 @@ export const JOB_PAGE_CSS = [
   '.related a[aria-current]{color:#e8e8e8;text-decoration:none}',
   // Narrow screens: Markdown tables (policies, guides) wrap to the viewport instead of overflowing it.
   '@media (max-width:600px){.desc table{table-layout:fixed}.desc th,.desc td{overflow-wrap:anywhere;padding:6px 4px}}',
+  // Phones: breadcrumb and footer links get a 24px line box (WCAG 2.2 target size, 2.5.8).
+  '@media (max-width:600px){.crumb a,footer a{display:inline-block;min-height:24px;line-height:24px}.crumb a.brand{line-height:22px}}',
 ].join('');
 
 /** The policy pages, in the order they are listed everywhere (legal.mjs renders them). */

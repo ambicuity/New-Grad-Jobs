@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BBG, REPO_URL } from '../../lib/theme.js';
 import { useIsMobile } from '../../hooks/useIsMobile.js';
 
@@ -27,29 +28,52 @@ const SOCIALS = [
 // 24px line box: WCAG 2.2 minimum target size (2.5.8) for the footer links.
 const linkStyle = { color: BBG.dim, textDecoration: 'none', borderBottom: `1px dotted ${BBG.rule2}`, display: 'inline-block', lineHeight: '22px', minHeight: 24, minWidth: 24, textAlign: 'center' };
 
+// Phones: the most-used links in one row and a MORE button for the rest, so the
+// footer does not take a third of a small screen from the job list (it was 173px
+// of 568px on an iPhone SE). Every link is still one tap away.
+const QUICK_LINKS = Object.freeze(['Guides', 'Sponsor', 'Privacy']);
+const ALL_LINKS = [...LINKS, ...LEGAL];
+const QUICK = Object.freeze(QUICK_LINKS.map((label) => ALL_LINKS.find((it) => it.label === label)));
+
+const moreButtonStyle = {
+  background: 'transparent', border: `1px solid ${BBG.rule2}`, color: BBG.ink, fontFamily: 'inherit',
+  fontSize: 11, letterSpacing: 0.5, padding: '0 10px', minHeight: 32, cursor: 'pointer',
+};
+
 // Bottom-right footer: nav links / socials / version+copyright, right-aligned
 // in a thin row beneath the tab-level status bar.
 export function SiteFooter() {
   const isMobile = useIsMobile();
+  const [expanded, setExpanded] = useState(false);
+  const compact = isMobile && !expanded;
   return (
-    <div style={{
+    <footer style={{
       display: 'flex', justifyContent: isMobile ? 'center' : 'flex-end',
       borderTop: `1px solid ${BBG.rule2}`, background: BBG.panel,
-      padding: isMobile ? '2px 10px' : '0 14px', gap: isMobile ? 10 : 14,
+      padding: isMobile ? '4px 10px' : '0 14px', gap: isMobile ? 10 : 14,
       fontSize: 11, color: BBG.dim, letterSpacing: 0.3, flexWrap: 'wrap', alignItems: 'center',
     }}>
-      <FooterRow items={LINKS} />
-      <FooterRow items={LEGAL} label="Legal" />
-      <FooterRow items={SOCIALS} />
-      <span>
-        <span title="Continuously deployed from main">rolling · main</span>
-        {' · '}Made with <span aria-hidden="true">♥️</span>
-        {' · '}© 2026{' '}
-        <a href="https://github.com/ambicuity" target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          ambicuity
-        </a>
-      </span>
-    </div>
+      {compact ? <FooterRow items={QUICK} /> : (
+        <>
+          <FooterRow items={LINKS} />
+          <FooterRow items={LEGAL} label="Legal" />
+          <FooterRow items={SOCIALS} />
+          <span>
+            <span title="Continuously deployed from main">rolling · main</span>
+            {' · '}Made with <span aria-hidden="true">♥️</span>
+            {' · '}© 2026{' '}
+            <a href="https://github.com/ambicuity" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+              ambicuity
+            </a>
+          </span>
+        </>
+      )}
+      {isMobile && (
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} style={moreButtonStyle}>
+          {expanded ? 'LESS ▴' : 'MORE ▾'}
+        </button>
+      )}
+    </footer>
   );
 }
 

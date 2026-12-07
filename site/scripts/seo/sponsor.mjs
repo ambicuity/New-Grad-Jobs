@@ -22,6 +22,9 @@ export const SPONSOR_PAGE_CSS = JOB_PAGE_CSS + [
   'details{margin:8px 0 12px;font-size:12px}',
   'summary{cursor:pointer;color:#8a8a8a;min-height:24px}',
   '.sponsors a{font-weight:700}',
+  // Phones: each tier stacks, name and price on one line and what you get full width below,
+  // instead of a third of the screen that broke words mid-word.
+  '@media (max-width:600px){.tiers thead{display:none}.tiers tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid #2a2a2a;padding:4px 0}.tiers td{border-bottom:none}.tiers td:last-child{grid-column:1/-1;padding-top:0}.tiers td:first-child{font-weight:700;color:#fff}}',
 ].join('');
 
 const SPONSOR_PAGE_CSP = staticPageCsp(SPONSOR_PAGE_CSS);
@@ -82,7 +85,7 @@ function tiersSection() {
     `<tr><td>${escapeHtml(t.name)}</td><td class="price">$${t.monthlyUsd} / month</td><td><ul>${t.placements.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul></td></tr>`
   ));
   return `<h2>TIERS</h2>
-<div class="list"><table>
+<div class="list"><table class="tiers">
 <thead><tr><th>Tier</th><th>Price</th><th>What you get</th></tr></thead>
 <tbody>
 ${rows.join('\n')}

@@ -64,4 +64,17 @@ describe('website sponsor logos', () => {
     expect(utilio).toBeTruthy();
     expect(utilio.url).toBe('https://utilio.riteshrana.engineer/');
   });
+
+  it('logoOnly (phones): shows just each logo, keeps the name for screen readers and as a tooltip', () => {
+    render(<SponsorMarquee sponsors={SITE_SPONSORS} logoOnly />);
+    const region = screen.getByRole('region', { name: 'Website sponsors' });
+    for (const s of SITE_SPONSORS) {
+      const link = within(region).getByRole('link', { name: new RegExp(`${s.name}.*sponsor`, 'i') });
+      expect(link.querySelector('img').getAttribute('src')).toBe(s.logo);
+      expect(link.getAttribute('title')).toBe(s.name);
+      expect(link.textContent).toBe('');
+    }
+    expect(region.textContent).not.toContain(SITE_SPONSORS[0].tagline);
+    expect(within(region).getByRole('link', { name: /become a sponsor/i }).textContent).toContain('YOUR LOGO HERE');
+  });
 });

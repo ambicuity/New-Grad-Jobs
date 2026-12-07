@@ -57,6 +57,8 @@ export function App({ jobsState, contributorsPromise }) {
       width: '100%', height: '100%', background: BBG.bg, color: BBG.ink,
       fontFamily: FONT_STACK, position: 'relative',
       display: 'grid', gridTemplateRows: 'auto 1fr auto', overflow: 'hidden',
+      // minmax(0, 1fr): no child can stretch the column past the viewport and get clipped.
+      gridTemplateColumns: 'minmax(0, 1fr)',
     }}>
       <SkipLinks tab={tab} />
       <h1 className="ngj-sr-only">New Grad Jobs — live board of new-grad and entry-level roles in every field</h1>
