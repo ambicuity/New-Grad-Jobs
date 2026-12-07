@@ -12,6 +12,7 @@ public/descriptions/
 public/feed.xml
 public/feeds/
 public/health.json
+public/reach.json
 
 # Playwright e2e output (npm run test:e2e).
 playwright-report/

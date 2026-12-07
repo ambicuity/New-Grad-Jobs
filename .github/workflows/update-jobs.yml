@@ -95,6 +95,17 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
 
+      - name: Fetch audience reach
+        # Cloudflare Web Analytics visits and GitHub stars for /sponsor/.
+        # Never fails: without the CF_* secrets the page shows "not reported".
+        working-directory: site
+        env:
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_WEB_ANALYTICS_SITE_TAG: ${{ secrets.CF_WEB_ANALYTICS_SITE_TAG }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/fetch-reach.mjs
+
       - name: Build site
         working-directory: site
         run: |

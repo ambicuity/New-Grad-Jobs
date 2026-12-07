@@ -10,6 +10,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { READING_PATHS } from './guide-paths.mjs';
 import { GUIDE_PAGE_CSP, GUIDE_PAGE_CSS } from './guides-style.mjs';
+import { renderSponsorBox } from './sponsor-box.mjs';
 import { parseFrontMatter, portableMarkdown, renderMarkdown, slugifyHeading } from './markdown.mjs';
 import { REPO_URL, legalLinksHtml } from './render.mjs';
 import { escapeHtml, jsonForScript, truncate } from './text.mjs';
@@ -299,6 +300,7 @@ ${guide.description ? `<p class="lede">${escapeHtml(guide.description)}</p>\n` :
 </div>
 <p class="storage-note" data-guides-storage role="status" hidden>Browser storage is blocked, so this mark lasts only until you leave the page.</p>
 </header>
+${renderSponsorBox({ root, variant: 'top' })}
 ${brief}
 ${toc ? `<details class="toc toc-inline">\n<summary>ON THIS PAGE</summary>\n<nav aria-label="On this page">\n${toc}\n</nav>\n</details>` : ''}
 <div class="prose">
@@ -306,7 +308,10 @@ ${guide.html}
 </div>
 ${legalFooter}
 </article>
+<div class="side">
 ${toc ? `<nav class="toc toc-side" aria-label="On this page">\n<p class="toc-h">ON THIS PAGE</p>\n${toc}\n</nav>` : ''}
+${renderSponsorBox({ root, variant: 'side' })}
+</div>
 </div>
 ${pager(guide, ordered, root)}
 <div class="actions">

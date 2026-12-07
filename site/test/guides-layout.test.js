@@ -9,6 +9,8 @@ import {
 } from '../scripts/seo/guides.mjs';
 import { parseFrontMatter, renderMarkdown } from '../scripts/seo/markdown.mjs';
 import { CF_BEACON_SRC, CF_BEACON_TAG } from '../scripts/seo/web-analytics.mjs';
+import { SITE_SPONSORS, SPONSOR_TIERS } from '../src/data/sponsors.js';
+import { GUIDE_PAGE_CSS } from '../scripts/seo/guides-style.mjs';
 
 const SITE = 'https://jobs.example.test';
 const quiet = { log: () => {}, warn: () => {} };
@@ -156,6 +158,58 @@ describe('guides index layout', () => {
     expect(GUIDE_PAGE_CSP).toContain(`script-src 'self' ${CF_BEACON_SRC};`);
     expect(GUIDE_PAGE_CSP).not.toContain('unsafe-inline');
     expect(html).toContain(GUIDE_PAGE_CSP.replace(/'/g, '&#39;'));
+  });
+});
+
+describe('guide typography', () => {
+  it('uses the site monospace font throughout, like every other static page (#488)', () => {
+    expect(GUIDE_PAGE_CSS).not.toMatch(/sans-serif|system-ui/);
+    const families = [...GUIDE_PAGE_CSS.matchAll(/font(?:-family)?:([^;}]+)/g)].map((m) => m[1]).filter((v) => /[a-z]{4,}/i.test(v.replace(/\d+(px|em)?|\/|bold|normal|italic|inherit|\./g, '')));
+    for (const f of families) expect(f).toMatch(/ui-monospace|inherit/);
+  });
+});
+
+describe('guide page sponsors', () => {
+  const html = renderGuidePage(guide(), { siteUrl: SITE, siblings: [] });
+  const top = html.slice(html.indexOf('<aside class="sponsor-box sponsor-top"'), html.indexOf('<aside class="brief"'));
+  const sideStart = html.indexOf('<div class="side">');
+  const side = html.slice(sideStart, html.indexOf('</div>\n</div>', sideStart));
+
+  it('puts a sponsor box, styled like the brief, right above the 30-second brief', () => {
+    expect(html.indexOf('<aside class="sponsor-box sponsor-top"')).toBeGreaterThan(-1);
+    expect(html.indexOf('<aside class="sponsor-box sponsor-top"')).toBeLessThan(html.indexOf('<aside class="brief"'));
+    expect(top).toContain('aria-label="Sponsors"');
+  });
+
+  it('puts a second sponsor box below "On this page" in the side column', () => {
+    expect(sideStart).toBeGreaterThan(-1);
+    expect(side.indexOf('<nav class="toc toc-side"')).toBeGreaterThan(-1);
+    expect(side.indexOf('<aside class="sponsor-box sponsor-side"')).toBeGreaterThan(side.indexOf('<nav class="toc toc-side"'));
+  });
+
+  it('shows every website sponsor with a same-origin logo, and a "your logo here" link to /sponsor/', () => {
+    for (const box of [top, side]) {
+      for (const s of SITE_SPONSORS) {
+        expect(box).toContain(`href="${s.url}"`);
+        expect(box).toContain(`src="../../${s.logo.replace('./', '')}"`);
+        expect(box).toContain('rel="noopener noreferrer sponsored"');
+      }
+      expect(box).toContain('href="../../sponsor/"');
+      expect(box).toContain('YOUR LOGO HERE');
+    }
+    const siteTier = SPONSOR_TIERS.find((t) => t.id === 'readme-site');
+    expect(side).toContain(`$${siteTier.monthlyUsd}/mo`);
+  });
+
+  it('keeps the side box when a guide is too short for "On this page"', () => {
+    const { html: body, headings } = renderMarkdown('## Only\n\nx\n');
+    const short = renderGuidePage(guide({ html: body, headings }), { siteUrl: SITE, siblings: [] });
+    expect(short).not.toContain('<nav class="toc');
+    expect(short).toContain('<aside class="sponsor-box sponsor-side"');
+  });
+
+  it('uses no inline style, so the hashed stylesheet CSP still holds', () => {
+    expect(top + side).not.toMatch(/style="/);
   });
 });
 

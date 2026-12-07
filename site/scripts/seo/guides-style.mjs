@@ -1,7 +1,7 @@
 // Stylesheet and CSP for the /guides/ index and guide pages. The shared static
 // page CSS plus the guides layout: cards, reading paths, the 30-second brief,
-// a sticky "On this page" column on wide screens. System fonts only (monospace
-// for chrome, the system sans for long-form text), no web fonts, no CDN.
+// a sticky "On this page" column on wide screens. One font everywhere: the
+// system monospace stack every static page uses (#488); no web fonts, no CDN.
 // The CSP is the static-page one (analytics beacon only) plus our own same-origin script (guides.js),
 // which only filters the list and remembers read/saved guides in localStorage.
 
@@ -9,14 +9,11 @@ import { createHash } from 'node:crypto';
 import { JOB_PAGE_CSS } from './render.mjs';
 import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SRC } from './web-analytics.mjs';
 
-const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
-
 const GUIDE_CSS = [
   'main.wide{max-width:1180px}',
   // Author display rules (grid, flex) would otherwise override the hidden attribute.
   '[hidden]{display:none!important}',
   '.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
-  `.prose,.card .summary,.lede,.hero p,.path-body p,.brief p{font-family:${SANS}}`,
   '.hero{border-bottom:1px solid #2a2a2a;padding-bottom:16px;margin-bottom:18px}',
   '.hero h1{font-size:26px;margin-bottom:8px}',
   '.hero p{font-size:15px;line-height:1.6;color:#c8c8c8;max-width:760px;margin:0 0 8px}',
@@ -82,24 +79,42 @@ const GUIDE_CSS = [
   '@media (min-width:1000px){.layout{grid-template-columns:minmax(0,740px) 260px;justify-content:space-between}}',
   '.kicker{font-size:11px;letter-spacing:.8px;color:#ff9d3d;margin:0 0 6px}',
   '.guide h1{font-size:26px;margin:0 0 8px}',
-  '.lede{font-size:16px;line-height:1.6;color:#c8c8c8;margin:0 0 10px}',
+  '.lede{font-size:15px;line-height:1.6;color:#c8c8c8;margin:0 0 10px}',
   '.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}',
   '.tools button{font:inherit;font-size:12px;background:#000;color:#e8e8e8;border:1px solid #3a3a3a;padding:6px 12px;min-height:34px;cursor:pointer}',
   '.tools button[aria-pressed=true]{border-color:#5fd28a;color:#5fd28a}',
   '.tools button[data-save][aria-pressed=true]{border-color:#ff9d3d;color:#ff9d3d}',
   '.brief{border:1px solid #ff9d3d;background:#0a0a0a;padding:12px 14px;margin:18px 0}',
   '.brief p.brief-h{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.8px;color:#ff9d3d;margin:0 0 8px}',
-  '.brief p{margin:0 0 6px;font-size:15px;line-height:1.55}',
+  '.brief p{margin:0 0 6px;font-size:14px;line-height:1.6}',
   '.brief p:last-child{margin:0}',
   '.brief strong{color:#fff}',
-  '.prose{font-size:16px;line-height:1.7}',
+  '.prose{font-size:15px;line-height:1.7}',
   '.prose p,.prose li{overflow-wrap:anywhere}',
   '.prose h2{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px;margin:30px 0 10px;scroll-margin-top:12px}',
   '.prose h3{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;scroll-margin-top:12px}',
   '.prose table{font-size:13px}',
   '.prose .evidence,.prose blockquote{font-size:14px}',
-  '.toc-side{display:none}',
-  '@media (min-width:1000px){.toc-side{display:block;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;margin:0}.toc-inline{display:none}}',
+  // Side column (wide screens): "On this page", then the sponsor box, sticky together.
+  '.side{display:none}',
+  '@media (min-width:1000px){.side{display:block;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}.toc-side{margin:0}.toc-inline{display:none}}',
+  // Sponsor boxes (sponsor-box.mjs): the brief's frame, logos, and a dashed "your logo here" slot.
+  '.sponsor-box{border:1px solid #ff9d3d;background:#0a0a0a;padding:12px 14px;margin:18px 0}',
+  '.sponsor-side{margin:12px 0 0}',
+  '.sponsor-box p.sponsor-h{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.8px;color:#ff9d3d;margin:0 0 8px}',
+  // Scoped under .sponsor-box to beat the article's .desc ul / .desc li spacing.
+  '.sponsor-box .sponsor-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}',
+  '.sponsor-box .sponsor-list li{flex:1 1 200px;margin:0}',
+  '.sponsor-box.sponsor-side .sponsor-list{flex-direction:column}',
+  '.sponsor-box.sponsor-side .sponsor-list li{flex:none}',
+  '.sponsor-list a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1px solid #2a2a2a;text-decoration:none;color:#e8e8e8}',
+  '.sponsor-list a:hover,.sponsor-list a:focus-visible{border-color:#ff9d3d}',
+  '.sponsor-list img{width:28px;height:28px;border-radius:6px;flex-shrink:0;display:block}',
+  '.sponsor-name{display:block;font-weight:700;font-size:13px;color:#fff;letter-spacing:.3px}',
+  '.sponsor-tag{display:block;font-size:12px;line-height:1.4;color:#8a8a8a}',
+  '.sponsor-list a.sponsor-cta{border-style:dashed;border-color:#ff9d3d}',
+  '.sponsor-cta .sponsor-name{color:#ff9d3d}',
+  '.sponsor-plus{width:28px;height:28px;flex-shrink:0;border:1px dashed #ff9d3d;color:#ff9d3d;display:inline-flex;align-items:center;justify-content:center;font-weight:700}',
   '.toc-h{font-size:11px;font-weight:700;letter-spacing:.8px;color:#8a8a8a;margin:0 0 6px}',
   '.toc ol{margin:0;padding-left:18px}',
   '.toc li{margin:0 0 2px;line-height:1.4}',

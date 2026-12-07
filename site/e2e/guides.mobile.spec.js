@@ -24,6 +24,9 @@ test.describe('guides at 375px', () => {
       await page.goto(`/guides/${slug}/`);
       await noOverflow(page);
       await expect(page.locator('.toc-side')).toBeHidden();
+      // Sponsors: the box above the brief stays; the side-column box is for wide screens.
+      await expect(page.locator('.sponsor-top')).toBeVisible();
+      await expect(page.locator('.sponsor-side')).toBeHidden();
       const inline = page.locator('.toc-inline');
       await expect(inline).toBeVisible();
       await inline.locator('summary').tap();

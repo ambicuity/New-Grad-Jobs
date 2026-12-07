@@ -90,3 +90,28 @@ test.describe('guides without JavaScript', () => {
     await expect(page.getByLabel('30-second brief')).toBeVisible();
   });
 });
+
+test.describe('guide sponsors', () => {
+  test('a box above the brief and one under "On this page", with loaded logos and a "your logo here" link', async ({ page }) => {
+    await page.goto('/guides/negotiation/');
+    const top = page.locator('.sponsor-top');
+    const side = page.locator('.sponsor-side');
+    await expect(top).toBeVisible();
+    await expect(side).toBeVisible();
+    // Order: top box right above the brief; side box right under the contents.
+    const [topBox, briefBox, tocBox, sideBox] = await Promise.all([
+      top.boundingBox(), page.getByLabel('30-second brief').boundingBox(),
+      page.locator('.toc-side').boundingBox(), side.boundingBox(),
+    ]);
+    expect(topBox.y + topBox.height).toBeLessThanOrEqual(briefBox.y);
+    expect(tocBox.y + tocBox.height).toBeLessThanOrEqual(sideBox.y);
+    for (const box of [top, side]) {
+      const logos = box.locator('img');
+      expect(await logos.count()).toBeGreaterThan(0);
+      for (const img of await logos.all()) {
+        await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+      }
+      await expect(box.getByRole('link', { name: /YOUR LOGO HERE/ })).toHaveAttribute('href', '../../sponsor/');
+    }
+  });
+});

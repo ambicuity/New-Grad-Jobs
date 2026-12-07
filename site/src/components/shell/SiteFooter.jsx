@@ -11,6 +11,7 @@ const LINKS = [
   { href: './jobs.json', label: 'API', ext: false, title: 'Public JSON feed of all jobs' },
   { href: './feed.xml', label: 'RSS', ext: false },
   { href: `${REPO_URL}/actions/workflows/update-jobs.yml`, label: 'Status', ext: true, title: 'Scraper workflow runs' },
+  { href: './sponsor/', label: 'Sponsor', ext: false, title: 'Sponsor the board: audience reach, tiers and contact' },
 ];
 // Policy pages, built from site/content/legal/*.md (scripts/seo/legal.mjs).
 const LEGAL = [

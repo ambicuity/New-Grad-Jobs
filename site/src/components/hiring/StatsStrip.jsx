@@ -1,9 +1,12 @@
 import { BBG } from '../../lib/theme.js';
 import { Stat } from '../ui.jsx';
+import { SITE_SPONSORS } from '../../data/sponsors.js';
+import { SponsorMarquee } from './SponsorMarquee.jsx';
 
 /**
  * Top strip of headline numbers for the whole feed (not the filtered view).
- * Every value comes from computeStats() — see lib/stats.js.
+ * Every value comes from computeStats() — see lib/stats.js. After the numbers,
+ * the moving strip of website sponsors (SponsorMarquee).
  * @param {{stats: import('../../lib/stats.js').FeedStats, isMobile: boolean}} props
  */
 export function StatsStrip({ stats, isMobile }) {
@@ -34,7 +37,10 @@ export function StatsStrip({ stats, isMobile }) {
         delta={comp.n ? `midpoint of ${comp.n} US-dollar ranges` : 'no US-dollar ranges posted'}
       />
       <Stat label="VISA" value={stats.visaClear.pct} delta="no restriction stated" />
-      {!isMobile && <div style={{ marginLeft: 'auto', color: BBG.dim, fontSize: 11 }}>HIRING · live job feed</div>}
+      {/* Website sponsors (README + Website tier): fills the rest of the row; a fixed width on phones, where the row scrolls. */}
+      <div style={isMobile ? { width: 300, flexShrink: 0 } : { flex: 1, minWidth: 0 }}>
+        <SponsorMarquee sponsors={SITE_SPONSORS} />
+      </div>
     </div>
   );
 }

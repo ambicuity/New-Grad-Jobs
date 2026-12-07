@@ -246,8 +246,8 @@ describe('generateSeo writes guides, about and closed-job pages', () => {
     const stats = await generateSeo({ publicDir, distDir, siteUrl: SITE, guidesDir, log: quiet });
 
     expect(stats).toMatchObject({ jobPages: 1, closedPages: 1, guidePages: 1, aboutPage: true });
-    // home + landing (hub, swe, new-this-week) + about + guides index + 1 guide + 1 open job
-    expect(stats.sitemapUrls).toBe(1 + stats.landingPages + 1 + 2 + 1);
+    // home + landing (hub, swe, new-this-week) + about + sponsor + guides index + 1 guide + 1 open job
+    expect(stats.sitemapUrls).toBe(1 + stats.landingPages + 2 + 2 + 1);
     const sitemap = await readFile(join(distDir, 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain(`<loc>${SITE}/about/</loc>`);
     expect(sitemap).toContain(`<loc>${SITE}/guides/reading-a-posting/</loc>`);
