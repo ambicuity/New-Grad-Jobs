@@ -73,6 +73,7 @@ export const SECTION_ORDER = Object.freeze([
   'LinkedIn and networking',
   'GitHub and portfolio',
   'International students',
+  'Public sector jobs',
   'Interviews',
   'Technical preparation',
   'AI and job search',
