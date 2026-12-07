@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_updated": "2026-11-30T17:36:39.112920+00:00",
-    "total_snapshots": 68,
+    "last_updated": "2026-12-07T15:44:54.709291+00:00",
+    "total_snapshots": 75,
     "date_range": {
       "start": "2026-09-24",
-      "end": "2026-11-30"
+      "end": "2026-12-07"
     }
   },
   "snapshots": [
@@ -5748,52 +5748,48 @@
     },
     {
       "date": "2026-11-30",
-      "total_jobs": 7156,
+      "total_jobs": 7064,
       "categories": {
-        "software_engineering": 1735,
-        "accounting_finance": 287,
-        "human_resources": 119,
-        "sales": 598,
-        "infrastructure_sre": 392,
-        "customer_support": 152,
-        "data_ml": 260,
+        "software_engineering": 1885,
+        "accounting_finance": 275,
+        "human_resources": 88,
+        "sales": 311,
+        "infrastructure_sre": 460,
+        "customer_support": 169,
+        "data_ml": 281,
         "backend": 61,
-        "security": 198,
-        "data_engineering": 163,
-        "mobile": 15,
-        "marketing": 76,
-        "management": 106,
-        "project_management": 64,
-        "other": 449,
-        "supply_chain": 239,
-        "legal": 62,
-        "healthcare": 548,
+        "design": 47,
+        "business_analyst": 245,
+        "engineering": 968,
+        "supply_chain": 186,
+        "security": 222,
+        "legal": 70,
+        "data_engineering": 184,
+        "mobile": 14,
+        "marketing": 89,
+        "management": 118,
+        "project_management": 68,
+        "other": 508,
+        "healthcare": 357,
         "data_analyst": 33,
-        "frontend": 33,
-        "design": 44,
-        "hardware": 178,
-        "engineering": 881,
-        "education": 39,
+        "frontend": 32,
+        "hardware": 193,
+        "education": 33,
         "public_sector": 21,
-        "quant_finance": 28,
-        "business_analyst": 248,
-        "consulting": 109,
-        "arts_entertainment": 2,
-        "product_management": 16
+        "quant_finance": 38,
+        "consulting": 80,
+        "arts_entertainment": 4,
+        "product_management": 24
       },
       "tiers": {
-        "other": 5636,
-        "unicorn": 772,
-        "faang_plus": 748
+        "other": 5593,
+        "unicorn": 731,
+        "faang_plus": 740
       },
       "top_companies": [
         {
-          "company": "Accenture",
-          "jobs": 367
-        },
-        {
-          "company": "Verizon",
-          "jobs": 200
+          "company": "Peraton",
+          "jobs": 157
         },
         {
           "company": "SpaceX",
@@ -5801,36 +5797,642 @@
         },
         {
           "company": "Leidos",
-          "jobs": 132
+          "jobs": 124
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 113
         },
         {
           "company": "Mount Sinai Health System",
           "jobs": 111
         },
         {
-          "company": "Northrop Grumman",
-          "jobs": 106
-        },
-        {
-          "company": "State of Florida",
-          "jobs": 101
+          "company": "General Dynamics Mission Systems",
+          "jobs": 107
         },
         {
           "company": "Raytheon",
-          "jobs": 100
+          "jobs": 103
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 102
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 102
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 102
+        }
+      ],
+      "unique_companies": 988,
+      "avg_jobs_per_company": 7.15,
+      "timestamp": "2026-11-30T18:49:54.432772+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "total_jobs": 8871,
+      "categories": {
+        "software_engineering": 2196,
+        "accounting_finance": 432,
+        "customer_support": 202,
+        "human_resources": 137,
+        "sales": 664,
+        "infrastructure_sre": 507,
+        "data_ml": 305,
+        "backend": 64,
+        "design": 50,
+        "business_analyst": 310,
+        "engineering": 1168,
+        "supply_chain": 291,
+        "security": 272,
+        "legal": 87,
+        "data_engineering": 209,
+        "mobile": 14,
+        "marketing": 96,
+        "management": 143,
+        "project_management": 74,
+        "other": 621,
+        "healthcare": 488,
+        "data_analyst": 40,
+        "frontend": 37,
+        "hardware": 217,
+        "education": 45,
+        "public_sector": 23,
+        "quant_finance": 40,
+        "consulting": 109,
+        "arts_entertainment": 4,
+        "product_management": 26
+      },
+      "tiers": {
+        "other": 6872,
+        "unicorn": 832,
+        "faang_plus": 1167
+      },
+      "top_companies": [
+        {
+          "company": "Accenture",
+          "jobs": 206
+        },
+        {
+          "company": "Verizon",
+          "jobs": 206
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 190
+        },
+        {
+          "company": "Peraton",
+          "jobs": 159
+        },
+        {
+          "company": "Northrop Grumman",
+          "jobs": 128
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 122
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 112
+        },
+        {
+          "company": "Leidos",
+          "jobs": 111
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 109
         },
         {
           "company": "Boeing",
-          "jobs": 95
-        },
-        {
-          "company": "Booz Allen Hamilton",
-          "jobs": 94
+          "jobs": 106
         }
       ],
-      "unique_companies": 914,
-      "avg_jobs_per_company": 7.83,
-      "timestamp": "2026-11-30T17:36:39.112920+00:00"
+      "unique_companies": 1034,
+      "avg_jobs_per_company": 8.58,
+      "timestamp": "2026-12-01T20:56:48.181759+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "total_jobs": 7380,
+      "categories": {
+        "software_engineering": 1762,
+        "accounting_finance": 323,
+        "customer_support": 158,
+        "human_resources": 78,
+        "sales": 595,
+        "legal": 71,
+        "infrastructure_sre": 421,
+        "other": 522,
+        "data_ml": 247,
+        "backend": 64,
+        "design": 44,
+        "business_analyst": 245,
+        "engineering": 1041,
+        "supply_chain": 204,
+        "security": 248,
+        "data_engineering": 188,
+        "mobile": 12,
+        "marketing": 84,
+        "management": 131,
+        "project_management": 60,
+        "healthcare": 431,
+        "data_analyst": 30,
+        "frontend": 23,
+        "public_sector": 21,
+        "quant_finance": 40,
+        "consulting": 88,
+        "education": 38,
+        "hardware": 186,
+        "arts_entertainment": 5,
+        "product_management": 20
+      },
+      "tiers": {
+        "other": 5796,
+        "unicorn": 843,
+        "faang_plus": 741
+      },
+      "top_companies": [
+        {
+          "company": "Verizon",
+          "jobs": 207
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 192
+        },
+        {
+          "company": "Peraton",
+          "jobs": 155
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 118
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 117
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 107
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 102
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 102
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 97
+        },
+        {
+          "company": "Anduril Industries",
+          "jobs": 92
+        }
+      ],
+      "unique_companies": 1035,
+      "avg_jobs_per_company": 7.13,
+      "timestamp": "2026-12-02T21:46:29.637450+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "total_jobs": 7790,
+      "categories": {
+        "software_engineering": 1925,
+        "accounting_finance": 319,
+        "customer_support": 172,
+        "human_resources": 124,
+        "sales": 624,
+        "legal": 71,
+        "infrastructure_sre": 474,
+        "other": 460,
+        "data_ml": 283,
+        "backend": 65,
+        "design": 46,
+        "business_analyst": 259,
+        "engineering": 987,
+        "supply_chain": 245,
+        "security": 257,
+        "data_engineering": 190,
+        "mobile": 11,
+        "marketing": 95,
+        "management": 111,
+        "project_management": 63,
+        "healthcare": 519,
+        "frontend": 36,
+        "hardware": 189,
+        "education": 32,
+        "public_sector": 22,
+        "quant_finance": 45,
+        "consulting": 117,
+        "arts_entertainment": 7,
+        "product_management": 15,
+        "data_analyst": 27
+      },
+      "tiers": {
+        "other": 6074,
+        "unicorn": 800,
+        "faang_plus": 916
+      },
+      "top_companies": [
+        {
+          "company": "Accenture",
+          "jobs": 324
+        },
+        {
+          "company": "Verizon",
+          "jobs": 207
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 200
+        },
+        {
+          "company": "Peraton",
+          "jobs": 163
+        },
+        {
+          "company": "Northrop Grumman",
+          "jobs": 121
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 119
+        },
+        {
+          "company": "Boeing",
+          "jobs": 114
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 111
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 107
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 104
+        }
+      ],
+      "unique_companies": 1044,
+      "avg_jobs_per_company": 7.46,
+      "timestamp": "2026-12-03T18:50:57.303816+00:00"
+    },
+    {
+      "date": "2026-12-04",
+      "total_jobs": 6260,
+      "categories": {
+        "software_engineering": 1624,
+        "accounting_finance": 246,
+        "customer_support": 146,
+        "human_resources": 74,
+        "sales": 277,
+        "legal": 63,
+        "infrastructure_sre": 410,
+        "other": 413,
+        "data_ml": 235,
+        "backend": 62,
+        "design": 39,
+        "business_analyst": 229,
+        "engineering": 856,
+        "supply_chain": 160,
+        "security": 227,
+        "data_engineering": 179,
+        "mobile": 11,
+        "marketing": 83,
+        "management": 100,
+        "project_management": 53,
+        "healthcare": 375,
+        "frontend": 29,
+        "hardware": 152,
+        "education": 31,
+        "public_sector": 21,
+        "quant_finance": 41,
+        "consulting": 77,
+        "arts_entertainment": 8,
+        "product_management": 12,
+        "data_analyst": 27
+      },
+      "tiers": {
+        "unicorn": 825,
+        "faang_plus": 620,
+        "other": 4815
+      },
+      "top_companies": [
+        {
+          "company": "SpaceX",
+          "jobs": 205
+        },
+        {
+          "company": "Peraton",
+          "jobs": 159
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 116
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 110
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 107
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 104
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 100
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 100
+        },
+        {
+          "company": "Anduril Industries",
+          "jobs": 96
+        },
+        {
+          "company": "Sherwin-Williams",
+          "jobs": 80
+        }
+      ],
+      "unique_companies": 977,
+      "avg_jobs_per_company": 6.41,
+      "timestamp": "2026-12-04T19:00:48.187013+00:00"
+    },
+    {
+      "date": "2026-12-05",
+      "total_jobs": 6657,
+      "categories": {
+        "software_engineering": 1768,
+        "accounting_finance": 216,
+        "customer_support": 158,
+        "human_resources": 74,
+        "sales": 486,
+        "legal": 66,
+        "infrastructure_sre": 442,
+        "other": 404,
+        "data_ml": 250,
+        "backend": 62,
+        "design": 45,
+        "business_analyst": 225,
+        "engineering": 862,
+        "supply_chain": 156,
+        "security": 240,
+        "data_engineering": 169,
+        "mobile": 11,
+        "marketing": 87,
+        "management": 103,
+        "project_management": 57,
+        "healthcare": 365,
+        "frontend": 26,
+        "hardware": 169,
+        "education": 30,
+        "public_sector": 21,
+        "quant_finance": 41,
+        "consulting": 77,
+        "arts_entertainment": 7,
+        "product_management": 15,
+        "data_analyst": 25
+      },
+      "tiers": {
+        "unicorn": 808,
+        "faang_plus": 672,
+        "other": 5177
+      },
+      "top_companies": [
+        {
+          "company": "Verizon",
+          "jobs": 202
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 197
+        },
+        {
+          "company": "Peraton",
+          "jobs": 158
+        },
+        {
+          "company": "Leidos",
+          "jobs": 133
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 116
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 109
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 103
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 102
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 99
+        },
+        {
+          "company": "Anduril Industries",
+          "jobs": 96
+        }
+      ],
+      "unique_companies": 1011,
+      "avg_jobs_per_company": 6.58,
+      "timestamp": "2026-12-05T19:00:12.643382+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "total_jobs": 6443,
+      "categories": {
+        "software_engineering": 1660,
+        "accounting_finance": 215,
+        "customer_support": 144,
+        "human_resources": 76,
+        "sales": 477,
+        "legal": 60,
+        "infrastructure_sre": 428,
+        "other": 379,
+        "data_ml": 240,
+        "backend": 56,
+        "design": 44,
+        "business_analyst": 215,
+        "engineering": 855,
+        "supply_chain": 175,
+        "security": 239,
+        "data_engineering": 161,
+        "mobile": 10,
+        "marketing": 82,
+        "management": 103,
+        "project_management": 53,
+        "healthcare": 372,
+        "frontend": 25,
+        "hardware": 161,
+        "education": 33,
+        "public_sector": 18,
+        "quant_finance": 41,
+        "consulting": 77,
+        "arts_entertainment": 7,
+        "product_management": 13,
+        "data_analyst": 24
+      },
+      "tiers": {
+        "unicorn": 852,
+        "faang_plus": 512,
+        "other": 5079
+      },
+      "top_companies": [
+        {
+          "company": "Verizon",
+          "jobs": 202
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 195
+        },
+        {
+          "company": "Peraton",
+          "jobs": 155
+        },
+        {
+          "company": "Leidos",
+          "jobs": 119
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 114
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 104
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 102
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 99
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 98
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 96
+        }
+      ],
+      "unique_companies": 967,
+      "avg_jobs_per_company": 6.66,
+      "timestamp": "2026-12-06T22:01:13.899725+00:00"
+    },
+    {
+      "date": "2026-12-07",
+      "total_jobs": 8953,
+      "categories": {
+        "software_engineering": 2111,
+        "accounting_finance": 396,
+        "customer_support": 190,
+        "human_resources": 139,
+        "sales": 795,
+        "legal": 85,
+        "infrastructure_sre": 518,
+        "other": 590,
+        "data_ml": 309,
+        "backend": 53,
+        "design": 56,
+        "business_analyst": 315,
+        "engineering": 1186,
+        "supply_chain": 280,
+        "security": 282,
+        "data_engineering": 195,
+        "mobile": 13,
+        "marketing": 102,
+        "management": 140,
+        "project_management": 74,
+        "healthcare": 534,
+        "frontend": 43,
+        "hardware": 237,
+        "education": 49,
+        "public_sector": 19,
+        "quant_finance": 44,
+        "consulting": 137,
+        "arts_entertainment": 7,
+        "product_management": 21,
+        "data_analyst": 33
+      },
+      "tiers": {
+        "unicorn": 841,
+        "faang_plus": 1170,
+        "other": 6942
+      },
+      "top_companies": [
+        {
+          "company": "Accenture",
+          "jobs": 299
+        },
+        {
+          "company": "Verizon",
+          "jobs": 202
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 195
+        },
+        {
+          "company": "T-Mobile",
+          "jobs": 162
+        },
+        {
+          "company": "Peraton",
+          "jobs": 151
+        },
+        {
+          "company": "Leidos",
+          "jobs": 124
+        },
+        {
+          "company": "Northrop Grumman",
+          "jobs": 120
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 110
+        },
+        {
+          "company": "Raytheon",
+          "jobs": 107
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 103
+        }
+      ],
+      "unique_companies": 1080,
+      "avg_jobs_per_company": 8.29,
+      "timestamp": "2026-12-07T15:44:54.709291+00:00"
     }
   ]
 }
