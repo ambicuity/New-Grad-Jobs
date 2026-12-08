@@ -44,6 +44,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 ---
 
+## Byteful
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=new_grad_jobs_github_sponsorship">
+  <img src="byteful-banner.png" alt="Byteful: ethically sourced proxies. Use code NEWGRADJOBS10 for 10% off" width="480">
+</a>
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=new_grad_jobs_github_sponsorship) supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code **NEWGRADJOBS10**: 10% off residential proxies.
+
+<p align="right"><sub>Sponsored by Byteful</sub></p>
+
+---
+
 <!-- COUNTS:START - counts below are auto-synced from the scraper output jobs.json by scripts/sync_readme_counts.py -->
 ## Browse <!-- COUNT:total -->8953<!-- /COUNT --> Jobs by Category
 
@@ -789,7 +801,7 @@ This project is **free and solo-maintained**. If it helps your job search, here'
 - **Star this repository** and share it with other new grads
 - **[Contribute](CONTRIBUTING.md)** a missing job or a fix
 
-Our sponsors **[Proxy-Seller](https://proxy-seller.com/)** and **[Tailr](https://www.tailr.uk)** help cover the running costs.
+Our sponsors **[Proxy-Seller](https://proxy-seller.com/)**, **[Tailr](https://www.tailr.uk)** and **[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=new_grad_jobs_github_sponsorship)** help cover the running costs.
 
 Want your product in front of new grads? Open a [sponsorship / CTA placement proposal](https://github.com/ambicuity/New-Grad-Jobs/issues/new?template=sponsor_placement.yml) — we publish what we do and don't accept up front.
 
