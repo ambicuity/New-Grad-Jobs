@@ -21,11 +21,11 @@ body:
           no guaranteed-salary claims, no "we place you at FAANG" pitches, no pay-to-apply schemes,
           no résumé mills, and no products that charge students to *submit* applications.
         - We do **not** add tracking pixels, analytics scripts, or anything that collects
-          reader data. A plain link with a `?ref=` parameter is the maximum.
+          reader data. A plain link with static referral parameters (`?ref=` or `utm_*`) is the maximum.
         - We do **not** sell influence over job data. Rankings, categories, and listings are
           never for sale, and a sponsorship never gets a company preferential placement in the
           job tables.
-        - Current sponsors: **[Proxy-Seller](https://proxy-seller.com/)** and **[Tailr](https://www.tailr.uk)**.
+        - Current sponsors: **[Proxy-Seller](https://proxy-seller.com/)**, **[Tailr](https://www.tailr.uk)** and **[Byteful](https://byteful.com/)**.
 
         Opening this issue starts a conversation — it is **not** an accepted placement.
         Nothing is live until a PR is merged and both sides have signed a written agreement.

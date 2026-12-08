@@ -64,6 +64,12 @@ export const CURRENT_SPONSORS = Object.freeze([
     logo: './assets/utilio-icon.svg',
     tagline: 'Free file, PDF, image and code tools that run in your browser',
   }),
+  // README Sponsor tier, 8 months from 2026-12-08 (through 2027-08-07).
+  Object.freeze({
+    name: 'Byteful',
+    url: 'https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=new_grad_jobs_github_sponsorship',
+    placements: Object.freeze(['readme']),
+  }),
 ]);
 
 /** Sponsors shown on the job board itself (the README + Website tier). */

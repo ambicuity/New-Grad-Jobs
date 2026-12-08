@@ -116,6 +116,7 @@ junit.xml
 # tracked and must stay that way — re-included explicitly.
 /*.png
 !/proxy-seller-banner.png
+!/byteful-banner.png
 
 # ============================================================
 # Site (Vite app under site/)
