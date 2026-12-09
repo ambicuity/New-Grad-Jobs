@@ -5,6 +5,7 @@
 // src/data/sponsors.js with their logos, plus a "your logo here" slot that
 // opens /sponsor/. Markup only: the classes are styled in guides-style.mjs,
 // whose stylesheet is hashed into the page CSP, so no inline style is allowed.
+// The box class is .guide-sponsors: ad-block lists hide the generic .sponsor-box.
 
 import { escapeHtml } from './text.mjs';
 import { SITE_SPONSORS, SPONSOR_TIERS } from '../../src/data/sponsors.js';
@@ -35,7 +36,7 @@ function ctaItem(root) {
  */
 export function renderSponsorBox({ root, variant, sponsors = SITE_SPONSORS }) {
   const items = [...sponsors.map((s) => sponsorItem(s, root)), ctaItem(root)];
-  return `<aside class="sponsor-box sponsor-${variant}" aria-label="Sponsors">
+  return `<aside class="guide-sponsors sponsor-${variant}" aria-label="Sponsors">
 <p class="sponsor-h">SPONSORS</p>
 <ul class="sponsor-list">
 ${items.join('\n')}

@@ -99,14 +99,15 @@ const GUIDE_CSS = [
   '.side{display:none}',
   '@media (min-width:1000px){.side{display:block;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}.toc-side{margin:0}.toc-inline{display:none}}',
   // Sponsor boxes (sponsor-box.mjs): the brief's frame, logos, and a dashed "your logo here" slot.
-  '.sponsor-box{border:1px solid #ff9d3d;background:#0a0a0a;padding:12px 14px;margin:18px 0}',
+  // Class .guide-sponsors, never .sponsor-box: ad-block lists hide that generic class (guides-layout.test.js).
+  '.guide-sponsors{border:1px solid #ff9d3d;background:#0a0a0a;padding:12px 14px;margin:18px 0}',
   '.sponsor-side{margin:12px 0 0}',
-  '.sponsor-box p.sponsor-h{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.8px;color:#ff9d3d;margin:0 0 8px}',
-  // Scoped under .sponsor-box to beat the article's .desc ul / .desc li spacing.
-  '.sponsor-box .sponsor-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}',
-  '.sponsor-box .sponsor-list li{flex:1 1 200px;margin:0}',
-  '.sponsor-box.sponsor-side .sponsor-list{flex-direction:column}',
-  '.sponsor-box.sponsor-side .sponsor-list li{flex:none}',
+  '.guide-sponsors p.sponsor-h{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.8px;color:#ff9d3d;margin:0 0 8px}',
+  // Scoped under .guide-sponsors to beat the article's .desc ul / .desc li spacing.
+  '.guide-sponsors .sponsor-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}',
+  '.guide-sponsors .sponsor-list li{flex:1 1 200px;margin:0}',
+  '.guide-sponsors.sponsor-side .sponsor-list{flex-direction:column}',
+  '.guide-sponsors.sponsor-side .sponsor-list li{flex:none}',
   '.sponsor-list a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:1px solid #2a2a2a;text-decoration:none;color:#e8e8e8}',
   '.sponsor-list a:hover,.sponsor-list a:focus-visible{border-color:#ff9d3d}',
   '.sponsor-list img{width:28px;height:28px;border-radius:6px;flex-shrink:0;display:block}',
