@@ -64,6 +64,7 @@ export const CURRENT_SPONSORS = Object.freeze([
     logo: './assets/utilio-icon.svg',
     tagline: 'Free file, PDF, image and code tools that run in your browser',
   }),
+  // Website strip, 1 year from 2026-12-09 (through 2027-12-08).
   Object.freeze({
     name: 'ExpertEdge',
     url: 'https://www.expertedge.org/roles/devops-engineer?utm_source=riteshrana&utm_medium=newsletter&utm_campaign=team-partner',
