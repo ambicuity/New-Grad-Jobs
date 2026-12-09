@@ -175,6 +175,28 @@ def test_rippling_knobs(tmp_path):
     assert (settings.rippling_max_jobs_per_company, settings.rippling_max_workers) == (50, 2)
 
 
+def test_india_boards_knobs(tmp_path):
+    defaults = build_settings(_config(), env={}, repo_root=tmp_path)
+    assert defaults.india_boards_enabled is False
+    assert defaults.india_boards_base_url == ""
+    assert (defaults.india_boards_max_jobs_per_hub, defaults.india_boards_max_details_per_hub) == (40000, 0)
+    config = {"apis": {"india_boards": {"enabled": True, "base_url": "https://boards.example.in",
+                                         "max_jobs_per_hub": 100, "max_details_per_hub": 25,
+                                         "timeout": 9, "max_workers": 3}}}
+    settings = build_settings(config, env={}, repo_root=tmp_path)
+    assert settings.india_boards_enabled is True
+    assert settings.india_boards_base_url == "https://boards.example.in"
+    assert settings.india_boards_max_jobs_per_hub == 100
+    assert settings.india_boards_max_details_per_hub == 25
+    assert settings.india_boards_timeout == 9
+    assert settings.india_boards_max_workers == 3
+
+
+def test_india_boards_detail_budget_accepts_zero(tmp_path):
+    settings = build_settings(_config(india_boards={"max_details_per_hub": 0}), env={}, repo_root=tmp_path)
+    assert settings.india_boards_max_details_per_hub == 0
+
+
 def test_google_uppercase_max_pages_key_still_supported(tmp_path):
     settings = build_settings(_config(google={"MAX_PAGES": "5"}), env={}, repo_root=tmp_path)
     assert settings.google_max_pages == 5

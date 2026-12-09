@@ -2252,6 +2252,40 @@ apis:
     results_wanted: 30  # Reduced from 50 for faster responses
     hours_old: 168
 
+  # Indian job boards: six cities (Bangalore, Delhi NCR, Mumbai, Chennai,
+  # Hyderabad, Gurgaon) behind one public JSON API. Every city is a "hub";
+  # the list endpoint pages through the postings, the per-posting endpoint
+  # carries the apply link (the employer's own page, never this board's) and
+  # the description.
+  #
+  # The board is only read through its public API and only its postings are
+  # published: nothing on this board's own pages is linked or named.
+  india_boards:
+    enabled: true
+    base_url: "https://jobsinblr.in"
+    # Postings per city, capped so a run cannot be taken over by one city.
+    max_jobs_per_hub: 40000
+    # Detail requests per city (0 = every posting, so every published row
+    # carries the employer's apply link). Lower values read the details of the
+    # postings that can reach the board first.
+    max_details_per_hub: 0
+    timeout: 15
+    # Parallel requests to the board, shared by the six cities.
+    max_workers: 64
+    hubs:
+      - name: "Bangalore"
+        slug: "jobs-in-bangalore"
+      - name: "Delhi NCR"
+        slug: "jobs-in-delhi-ncr"
+      - name: "Mumbai"
+        slug: "jobs-in-mumbai"
+      - name: "Chennai"
+        slug: "jobs-in-chennai"
+      - name: "Hyderabad"
+        slug: "jobs-in-hyderabad"
+      - name: "Gurgaon"
+        slug: "jobs-in-gurgaon"
+
   # Workday integration configuration
   workday:
     enabled: true

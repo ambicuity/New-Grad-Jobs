@@ -2,7 +2,7 @@
 title: Data Sources
 description: Where every NGJ (New Grad Jobs) listing comes from, how and how often it is collected, what is stored and published, and how employers can correct or remove their listings.
 effective: 2026-10-15
-updated: 2026-10-15
+updated: 2026-12-08
 ---
 
 This page lists every place NGJ (New Grad Jobs) collects job postings from, and explains how they are collected, stored and published. The [about page](../about/) shows live figures for the latest run: how many postings each source returned, how many boards are configured and which ones failed. The full list of employers and their board addresses is in [config.yml](https://github.com/ambicuity/New-Grad-Jobs/blob/main/config.yml).
@@ -11,7 +11,7 @@ This page lists every place NGJ (New Grad Jobs) collects job postings from, and 
 
 - **Schedule.** A program in GitHub Actions runs at 7 and 37 minutes past every hour, and also when the code changes. A run that fails publishes nothing, and the previous data stays live.
 - **Method.** For each configured employer, the program requests the public job list from the employer's own careers system, using the same address that the employer's careers page uses. It does not log in, solve CAPTCHAs, or use credentials. It identifies itself with the user agent `NewGradJobs-Aggregator/3.0`, except for two sources that send a browser-style user agent: Workday, whose job sites expect one (NGJ also reads the session token the Workday careers page itself issues), and Indeed, read through JobSpy.
-- **Politeness.** Requests are limited per domain, retried with back-off after temporary errors, and paused for a while when a site answers "forbidden" (HTTP 403). Where a source needs a separate request for a job's details, that request is made only for postings that pass the title rules.
+- **Politeness.** Requests are limited per domain, retried with back-off after temporary errors, and paused for a while when a site answers "forbidden" (HTTP 403). Where a source needs a separate request for a job's details, that request is made only for postings that pass the title rules. The Indian job boards are the exception: every posting they list is read once, so that every published row carries the employer's own link and description rather than a bare title.
 - **Filtering.** Only postings that look like new grad or entry-level roles in the United States, Canada or India, and that were posted in the last 60 days, are published. The [about page](../about/) states the rules.
 
 ## 2. Sources
@@ -32,6 +32,7 @@ This page lists every place NGJ (New Grad Jobs) collects job postings from, and 
 | iCIMS | each employer's careers-site job API, or the public iCIMS job portal and job pages | posting dates read from the job page |
 | Workday | each employer's public Workday job site (`*.myworkdayjobs.com`) | some postings' locations are looked up on the job's own page |
 | Indeed | Indeed's public job search results, read with the open-source [JobSpy](https://github.com/speedyapply/JobSpy) library, for a set of entry-level search terms in the US, Canada and India | dropped when an employer source has the same role; LinkedIn is not used |
+| Indian job boards | the public posting listings of India's job boards (Naukri, Foundit, Instahyre, IIM Jobs, Hirist) and of employers' own careers sites, for six cities (Bangalore, Delhi NCR, Mumbai, Chennai, Hyderabad, Gurgaon) | the link published for a posting is always the employer's original posting, on the board that lists it; the site NGJ read is never linked and never named, and the posting is attributed to the board or employer that hosts it |
 
 Other adapters exist in the code (Google Careers and a generic GraphQL source), but they are switched off and contribute nothing.
 
@@ -63,6 +64,7 @@ Every listing names its employer, links to the original posting, and, on its job
 ## 6. Known limits, kept under review
 
 - A source's terms of use, API terms, rate limits and `robots.txt` can change. NGJ reads public endpoints at low volume and stops when asked, but it does not check each source's `robots.txt` automatically. A `robots.txt` file does not decide copyright questions either way.
+- The Indian job boards are read through their public posting API, which some of them mark in `robots.txt` as off-limits to automated readers. NGJ reads it at a bounded rate, identifies itself with the same user agent as every other source, and never republishes the board's own pages.
 - Indeed's results are read through JobSpy rather than an official API, so that source is the most likely to change or stop working.
 - A role that closes between runs can stay listed for up to one run.
 

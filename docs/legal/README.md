@@ -56,11 +56,13 @@ V marks a fact verified from code, configuration or the live site. I marks a rea
 
 ### 6. Job sources
 
-- V: 14 sources are enabled (live `health.json`). Adapters are in `scripts/ngj/sources/`, and boards are listed in `config.yml`. Google and GraphQL are disabled.
+- V: 15 sources are enabled (live `health.json`). Adapters are in `scripts/ngj/sources/`, and boards are listed in `config.yml`. Google and GraphQL are disabled.
 - V: the scraper's user agent is `NewGradJobs-Aggregator/3.0` (`scripts/ngj/http.py`), except Workday (`_BROWSER_USER_AGENT`, a Chrome string, plus the careers page's CSRF token) and JobSpy. Requests have per-domain limits, retries and a 403 cooldown. The scraper does not check `robots.txt`.
 - V: Indeed is read through JobSpy (`apis.jobspy` in `config.yml`). LinkedIn is disabled.
+- V: the Indian job boards (`apis.india_boards` in `config.yml`, adapter `scripts/ngj/sources/india_boards.py`) are read through their public posting API: one listing request per page, then one detail request per posting, with the request rate bounded by `apis.india_boards.max_workers` and shared by the six cities. Every published row links to the employer's original posting (read from the detail's apply link); the board's own pages are never published, and the board is never named in a listing's `source` (the source is the board or employer that hosts the posting).
 - Review: Workday requests use a browser user agent rather than the NGJ one. Consider an identifying user agent if Workday tenants accept it.
 - Review: Indeed's terms restrict automated access. Scraping job systems' public endpoints may conflict with their terms of service. Check each source's terms and decide whether to keep JobSpy.
+- Review, high: the Indian job boards' `robots.txt` disallows the API path that carries their listings, and their terms claim robots compliance. Their posting pages and sitemaps expose only a fraction of the listings (a sitemap caps at the newest 3,000 per city), so a robots-respecting route cannot reach the postings this source adds. This is the same posture the repo already takes with Indeed/JobSpy and with every ATS above, but it is the one source where the site's own robots file asks for something different, so it should be an explicit owner decision rather than a silent one.
 
 ### 7. Copyright and redistribution
 
@@ -89,8 +91,9 @@ V marks a fact verified from code, configuration or the live site. I marks a rea
 3. Register a DMCA designated agent with the US Copyright Office (<https://www.copyright.gov/dmca-directory/>) if you want the section 512 safe harbours. Agent details must also be published on the site.
 4. Decide how much description text to republish (section 7 risk): full text, a short excerpt, or metadata only.
 5. Decide on JobSpy/Indeed, given Indeed's terms.
-6. Check the GoatCounter settings (individual pageviews, retention). Optionally, strip the query string from counts by counting with a fixed path through a no-JS pixel, so filters and search text never reach GoatCounter.
-7. Optionally, add a per-listing blocklist (job_id or URL) to `config.yml`, so takedowns don't require dropping a whole board.
+6. Decide on the Indian job boards (`apis.india_boards`), whose `robots.txt` asks automated readers to stay off their API path: keep reading it, or restrict the source to what the sitemaps expose.
+7. Check the GoatCounter settings (individual pageviews, retention). Optionally, strip the query string from counts by counting with a fixed path through a no-JS pixel, so filters and search text never reach GoatCounter.
+8. Optionally, add a per-listing blocklist (job_id or URL) to `config.yml`, so takedowns don't require dropping a whole board.
 
 ## Pre-publication checklist
 

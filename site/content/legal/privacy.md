@@ -2,7 +2,7 @@
 title: Privacy Policy
 description: What information NGJ (New Grad Jobs) and the services it relies on handle when you visit, why, for how long, and how to exercise your privacy rights. No accounts, no forms, no cookies set by NGJ.
 effective: 2026-10-15
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 This policy explains what information is handled when you use NGJ (New Grad Jobs) at [jobs.riteshrana.engineer](https://jobs.riteshrana.engineer/), who handles it, and the choices you have. It describes what the site's code actually does. You can check every statement against the [source code](https://github.com/ambicuity/New-Grad-Jobs).
@@ -80,7 +80,7 @@ Fonts, styles and the job data are served from NGJ's own domain.
 
 ### 3.6 Personal information inside job listings and public pages
 
-Listings are collected from employers' public job postings, and their descriptions are republished in full. A posting sometimes includes a recruiter's or hiring manager's name or work email, and NGJ republishes it as part of the description. If you are named in a listing and want it removed, email the maintainer (see section 9). Removing it from the employer's own posting will also stop it from reappearing.
+Listings are collected from employers' public job postings and from public job-board postings that carry the employer's own link, and their descriptions are republished in full. A posting sometimes includes a recruiter's or hiring manager's name or work email, and NGJ republishes it as part of the description. If you are named in a listing and want it removed, email the maintainer (see section 9). Removing it from the employer's own posting, and from any board that lists it, will also stop it from reappearing.
 
 The CONTRIBUTORS tab shows the public GitHub usernames, names and avatars of people who have contributed to the repository.
 

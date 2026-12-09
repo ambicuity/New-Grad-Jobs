@@ -30,7 +30,7 @@ import math
 import re
 import unicodedata
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -38,7 +38,12 @@ from contracts import compute_job_id
 
 logger = logging.getLogger(__name__)
 
-AGGREGATOR_SOURCE_MARKERS = ("jobspy", "indeed", "linkedin", "glassdoor", "ziprecruiter")
+AGGREGATOR_SOURCE_MARKERS = ("jobspy", "indeed", "linkedin", "glassdoor", "ziprecruiter",
+                             # The Indian job boards: postings copied from a job board
+                             # or from an employer's own careers site. A direct ATS
+                             # posting of the same role always wins.
+                             "naukri", "foundit", "instahyre", "iim jobs", "hirist",
+                             "employer careers site")
 
 # Trailing legal-entity words ignored when comparing company names.
 _COMPANY_SUFFIXES = frozenset({
@@ -115,6 +120,11 @@ def locations_compatible(a: Any, b: Any) -> bool:
     return not tokens_a or not tokens_b or bool(tokens_a & tokens_b)
 
 
+def _tokens_compatible(tokens_a: frozenset[str], tokens_b: frozenset[str]) -> bool:
+    """:func:`locations_compatible` on already-computed location tokens."""
+    return not tokens_a or not tokens_b or bool(tokens_a & tokens_b)
+
+
 def get_job_key(job: dict[str, Any]) -> str:
     """Posting-identity key (pass 1): equal to the published ``job_id``."""
     return compute_job_id(job)
@@ -155,16 +165,25 @@ def _dedupe_same_posting(jobs: Sequence[dict[str, Any]]) -> list[dict[str, Any]]
     return unique
 
 
-def _losers_in_group(jobs: Sequence[dict[str, Any]], by_source: dict[str, list[int]]) -> set[int]:
+def _losers_in_group(
+    jobs: Sequence[dict[str, Any]],
+    by_source: dict[str, list[int]],
+    tokens_of: Callable[[int], frozenset[str]],
+) -> set[int]:
     # Highest rank wins; ties go to the source seen first (lowest index).
     winner = max(by_source, key=lambda s: (_source_rank([jobs[i] for i in by_source[s]]), -by_source[s][0]))
-    winner_locations = [jobs[i].get("location") for i in by_source[winner]]
-    return {
-        index
-        for source, indexes in by_source.items() if source != winner
-        for index in indexes
-        if any(locations_compatible(jobs[index].get("location"), loc) for loc in winner_locations)
-    }
+    # Only the *distinct* locations of the winner matter: a repeated location
+    # cannot change whether another posting is compatible with one of them.
+    winner_locations = {tokens_of(index) for index in by_source[winner]}
+    losers: set[int] = set()
+    for source, indexes in by_source.items():
+        if source == winner:
+            continue
+        for index in indexes:
+            tokens = tokens_of(index)
+            if any(_tokens_compatible(tokens, other) for other in winner_locations):
+                losers.add(index)
+    return losers
 
 
 def _cross_source_losers(jobs: Sequence[dict[str, Any]]) -> set[int]:
@@ -175,10 +194,22 @@ def _cross_source_losers(jobs: Sequence[dict[str, Any]]) -> set[int]:
         if key is not None:
             groups[key][str(job.get("source") or "").strip().lower()].append(index)
 
+    # Location tokens are computed once per posting, and only for the postings
+    # that share a role with another source: a group of thousands of postings
+    # for the same company and title would otherwise re-tokenize every
+    # location for every pair it compares.
+    token_cache: dict[int, frozenset[str]] = {}
+
+    def tokens_of(index: int) -> frozenset[str]:
+        tokens = token_cache.get(index)
+        if tokens is None:
+            tokens = token_cache[index] = location_tokens(jobs[index].get("location"))
+        return tokens
+
     losers: set[int] = set()
     for by_source in groups.values():
         if len(by_source) > 1:
-            losers |= _losers_in_group(jobs, by_source)
+            losers |= _losers_in_group(jobs, by_source, tokens_of)
     return losers
 
 

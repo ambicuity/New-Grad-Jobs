@@ -8,11 +8,11 @@ from ngj.settings import load_config
 CO = [{"name": "A", "url": "https://x"}]
 
 
-def test_live_config_enables_all_fourteen_active_sources():
+def test_live_config_enables_all_fifteen_active_sources():
     registry = source_registry(load_config(Path(__file__).resolve().parents[1] / "config.yml"))
     boards = ("greenhouse", "lever", "ashby", "smartrecruiters", "oracle_hcm", "rippling", "ukg", "adp", "workable",
               "paylocity", "successfactors", "icims")
-    assert list(registry) == [*boards, "jobspy", "workday"]
+    assert list(registry) == [*boards, "jobspy", "india_boards", "workday"]
     assert configured_company_apis(registry) == sum(registry[name].unit_count for name in (*boards, "workday"))
 
 

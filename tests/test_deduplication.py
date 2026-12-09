@@ -11,6 +11,7 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 from contracts import compute_job_id  # noqa: E402
+from ngj import dedup  # noqa: E402
 from ngj.dedup import (  # noqa: E402
     cross_source_key,
     deduplicate_jobs,
@@ -92,6 +93,8 @@ class TestNormalization:
     @pytest.mark.parametrize('source, expected', [
         ('JobSpy (Indeed)', True), ('JobSpy (Linkedin)', True), ('', True), (None, True),
         ('Greenhouse', False), ('Ashby', False), ('Workday', False), ('Google Careers', False),
+        ('Naukri', True), ('Foundit', True), ('Instahyre', True), ('IIM Jobs', True),
+        ('Hirist', True), ('Employer Careers Site', True),
     ])
     def test_is_aggregator_source(self, source, expected):
         assert is_aggregator_source(source) is expected
@@ -161,6 +164,26 @@ class TestCrossSourcePass:
         assert result == [ats]
         assert stats.cross_source == 1 and stats.same_posting == 0
 
+    def test_ats_beats_a_posting_read_from_an_indian_job_board(self):
+        """A board copy of a role the employer's own ATS lists never wins."""
+        ats = _make_job(company='Okta', title='Software Engineer',
+                        source='Greenhouse', url='https://www.okta.com/company/careers/opportunity/1?gh_jid=1',
+                        location='Bengaluru, Karnataka, India')
+        board = _make_job(company='Okta', title='Software Engineer',
+                          source='Naukri', url='https://www.naukri.com/job-listings-okta-1',
+                          location='Bengaluru, Karnataka, India')
+        result, stats = deduplicate_jobs_with_stats([board, ats])
+        assert result == [ats]
+        assert stats.cross_source == 1 and stats.same_posting == 0
+
+    def test_two_boards_listing_the_same_role_keep_one_posting(self):
+        naukri = _make_job(company='Acme', title='Software Engineer', source='Naukri',
+                           url='https://www.naukri.com/job-listings-acme-1')
+        foundit = _make_job(company='Acme', title='Software Engineer', source='Foundit',
+                            url='https://www.foundit.in/jobs/acme-1')
+        result, stats = deduplicate_jobs_with_stats([naukri, foundit])
+        assert len(result) == 1 and stats.cross_source == 1
+
     def test_company_on_two_atss_keeps_the_richer_one(self):
         gh = _make_job(company='Databricks', source='Greenhouse', url='https://databricks.com/job?gh_jid=1',
                        description='')
@@ -185,6 +208,27 @@ class TestCrossSourcePass:
         gh = _make_job(source='Greenhouse', url='https://a.com/1', location='New York')
         ashby = _make_job(source='Ashby', url='https://b.com/1', location='London')
         assert len(deduplicate_jobs([gh, ashby])) == 2
+
+    def test_a_location_is_tokenized_once_per_posting(self, monkeypatch):
+        """A group of postings for one role must not re-tokenize every location pair."""
+        calls = []
+        real = dedup.location_tokens
+
+        def counting(value):
+            calls.append(value)
+            return real(value)
+
+        monkeypatch.setattr(dedup, "location_tokens", counting)
+        board = [_make_job(company='Acme', title='Business Development Associate', source='Naukri',
+                           location='Bengaluru, Karnataka, India', url=f'https://www.naukri.com/job-{i}')
+                 for i in range(5)]
+        employer = [_make_job(company='Acme', title='Business Development Associate',
+                              source='Employer Careers Site', location='Bengaluru, Karnataka, India',
+                              url=f'https://acme.com/careers/{i}') for i in range(5)]
+        result = deduplicate_jobs(board + employer)
+        assert len(result) == 5
+        # One token per posting, not one per pair of postings.
+        assert len(calls) == len(board) + len(employer)
 
     def test_blank_company_never_merged(self):
         a = _make_job(company='', source='Greenhouse', url='https://a.com/1')

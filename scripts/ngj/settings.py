@@ -112,6 +112,17 @@ DEFAULT_ICIMS_MAX_DETAILS_PER_PORTAL = 100
 DEFAULT_GOOGLE_MAX_PAGES = 3
 DEFAULT_GRAPHQL_MAX_JOBS_PER_SOURCE = 200
 
+# Indian job boards (six cities behind one JSON API). The cities together hold
+# ~95k postings, so every posting costs one detail request; the caps below
+# bound a run when the board grows.
+DEFAULT_INDIA_BOARDS_MAX_JOBS_PER_HUB = 40000
+# 0 = read the detail of every posting (the default: every published row then
+# carries the employer's own apply link).
+DEFAULT_INDIA_BOARDS_MAX_DETAILS_PER_HUB = 0
+DEFAULT_INDIA_BOARDS_TIMEOUT = 15
+# Parallel requests to the board, shared by every city.
+DEFAULT_INDIA_BOARDS_MAX_WORKERS = 24
+
 
 # JobSpy runs only when apis.jobspy.enabled is true. Every consumer (Settings,
 # the JobSpy adapter, health reporting) must use jobspy_enabled() so the
@@ -193,6 +204,13 @@ class Settings:
 
     jobspy_enabled: bool = False
 
+    india_boards_enabled: bool = False
+    india_boards_base_url: str = ""
+    india_boards_max_jobs_per_hub: int = DEFAULT_INDIA_BOARDS_MAX_JOBS_PER_HUB
+    india_boards_max_details_per_hub: int = DEFAULT_INDIA_BOARDS_MAX_DETAILS_PER_HUB
+    india_boards_timeout: int = DEFAULT_INDIA_BOARDS_TIMEOUT
+    india_boards_max_workers: int = DEFAULT_INDIA_BOARDS_MAX_WORKERS
+
     @property
     def jobs_json_path(self) -> Path:
         return self.output_dir / "jobs.json"
@@ -237,6 +255,28 @@ def _string_tuple(value: Any) -> tuple[str, ...]:
     return tuple(dict.fromkeys(v.strip() for v in value if isinstance(v, str) and v.strip()))
 
 
+def _non_negative_int(value: Any, default: int, name: str) -> int:
+    """Parse a non-negative integer or fall back to ``default`` (logging why).
+
+    Unlike :func:`ngj.util.coerce_positive_int` this accepts 0, which some
+    knobs use as "no limit" (e.g. read the detail of every posting).
+    """
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        logger.warning("  ⚠️  Invalid %s=%r; using default %s", name, value, default)
+        return default
+    try:
+        parsed = int(str(value).strip())
+    except (TypeError, ValueError):
+        logger.warning("  ⚠️  Invalid %s=%r; using default %s", name, value, default)
+        return default
+    if parsed < 0:
+        logger.warning("  ⚠️  Invalid %s=%r; using default %s", name, value, default)
+        return default
+    return parsed
+
+
 def build_settings(
     config: Mapping[str, Any],
     env: Mapping[str, str] | None = None,
@@ -257,6 +297,7 @@ def build_settings(
     google = _section(config, "apis", "google")
     graphql = _section(config, "apis", "graphql")
     jobspy = _section(config, "apis", "jobspy")
+    india_boards = _section(config, "apis", "india_boards")
 
     def pool(key: str, default: int) -> int:
         return coerce_positive_int(pools.get(key), default, f"worker_pools.{key}")
@@ -352,6 +393,19 @@ def build_settings(
             graphql.get("max_jobs_per_source"), DEFAULT_GRAPHQL_MAX_JOBS_PER_SOURCE,
             "apis.graphql.max_jobs_per_source"),
         jobspy_enabled=jobspy_enabled(jobspy),
+        india_boards_enabled=bool(india_boards.get("enabled", False)),
+        india_boards_base_url=str(india_boards.get("base_url") or "").strip(),
+        india_boards_max_jobs_per_hub=coerce_positive_int(
+            india_boards.get("max_jobs_per_hub"), DEFAULT_INDIA_BOARDS_MAX_JOBS_PER_HUB,
+            "apis.india_boards.max_jobs_per_hub"),
+        india_boards_max_details_per_hub=_non_negative_int(
+            india_boards.get("max_details_per_hub"), DEFAULT_INDIA_BOARDS_MAX_DETAILS_PER_HUB,
+            "apis.india_boards.max_details_per_hub"),
+        india_boards_timeout=coerce_positive_int(
+            india_boards.get("timeout"), DEFAULT_INDIA_BOARDS_TIMEOUT, "apis.india_boards.timeout"),
+        india_boards_max_workers=coerce_positive_int(
+            india_boards.get("max_workers"), DEFAULT_INDIA_BOARDS_MAX_WORKERS,
+            "apis.india_boards.max_workers"),
     )
 
 
@@ -381,6 +435,9 @@ def describe_settings(settings: Settings) -> None:
                 settings.icims_max_jobs_per_portal, settings.icims_max_details_per_portal)
     logger.info("     GraphQL: %s-%s", settings.graphql_min_workers, settings.graphql_max_workers)
     logger.info("     JobSpy: %s", settings.jobspy_workers)
+    logger.info("     India boards: %s (max_jobs_per_hub=%s, max_details_per_hub=%s, timeout=%ss)",
+                settings.india_boards_max_workers, settings.india_boards_max_jobs_per_hub,
+                settings.india_boards_max_details_per_hub or "all", settings.india_boards_timeout)
     logger.info("     Orchestrator: %s", settings.orchestrator_workers)
     logger.info(
         "     Workday: page_limit=%s, max_total=%s, timeout=%ss, max_workers=%s, max_location_lookups=%s",

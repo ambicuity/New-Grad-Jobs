@@ -16,7 +16,7 @@ from typing import Any
 ATS_COMPANY_SOURCES = ("greenhouse", "lever", "ashby", "smartrecruiters", "oracle_hcm", "rippling", "ukg", "adp", "workable", "paylocity", "successfactors", "icims")
 
 # Registry order is the fetch/plan order.
-SOURCE_ORDER = ("greenhouse", "lever", "ashby", "smartrecruiters", "oracle_hcm", "rippling", "ukg", "adp", "workable", "paylocity", "successfactors", "icims", "google", "jobspy", "workday", "graphql")
+SOURCE_ORDER = ("greenhouse", "lever", "ashby", "smartrecruiters", "oracle_hcm", "rippling", "ukg", "adp", "workable", "paylocity", "successfactors", "icims", "google", "jobspy", "india_boards", "workday", "graphql")
 
 
 @dataclass(frozen=True)
@@ -54,8 +54,9 @@ def source_registry(config: Mapping[str, Any]) -> dict[str, SourceSpec]:
     """Return the enabled sources in :data:`SOURCE_ORDER`.
 
     Defaults mirror the fetchers: ATS company sources and Google run unless
-    ``enabled: false``; JobSpy, Workday and GraphQL only with ``enabled: true``.
-    A source with nothing configured (no companies/terms/sources) is not enabled.
+    ``enabled: false``; JobSpy, the Indian job boards, Workday and GraphQL only
+    with ``enabled: true``. A source with nothing configured (no
+    companies/terms/sources) is not enabled.
     """
     apis = config.get("apis")
     specs: dict[str, SourceSpec] = {}
@@ -73,6 +74,10 @@ def source_registry(config: Mapping[str, Any]) -> dict[str, SourceSpec]:
     jobspy = _section(apis, "jobspy")
     if _enabled(jobspy, False):
         specs["jobspy"] = SourceSpec("jobspy", _items(jobspy, "search_terms"), company_api=False)
+
+    india_boards = _section(apis, "india_boards")
+    if _enabled(india_boards, False) and _items(india_boards, "hubs"):
+        specs["india_boards"] = SourceSpec("india_boards", _items(india_boards, "hubs"), company_api=False)
 
     workday = _section(apis, "workday")
     if _enabled(workday, False) and _items(workday, "companies"):

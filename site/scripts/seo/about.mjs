@@ -7,7 +7,7 @@ import { escapeHtml } from './text.mjs';
 import { CF_BEACON_TAG } from './web-analytics.mjs';
 
 export const ABOUT_PATH = 'about/';
-const SOURCE_LABEL = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', oracle_hcm: 'Oracle HCM', rippling: 'Rippling', ukg: 'UKG Pro Recruiting', adp: 'ADP Workforce Now', workable: 'Workable', paylocity: 'Paylocity', successfactors: 'SAP SuccessFactors', icims: 'iCIMS', workday: 'Workday', jobspy: 'Indeed (via JobSpy)', graphql: 'GraphQL', google: 'Google Jobs' };
+const SOURCE_LABEL = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', oracle_hcm: 'Oracle HCM', rippling: 'Rippling', ukg: 'UKG Pro Recruiting', adp: 'ADP Workforce Now', workable: 'Workable', paylocity: 'Paylocity', successfactors: 'SAP SuccessFactors', icims: 'iCIMS', workday: 'Workday', jobspy: 'Indeed (via JobSpy)', india_boards: 'Indian job boards', graphql: 'GraphQL', google: 'Google Jobs' };
 
 const num = (n) => (typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('en-US') : null);
 
@@ -49,7 +49,7 @@ const cell = (v) => (v == null || v === '' ? '<span class="dim">not reported</sp
 export function renderAboutPage(facts, { siteUrl }) {
   const root = '../';
   const canonical = `${siteUrl}/${ABOUT_PATH}`;
-  const description = `How NGJ works: ${facts.totalJobs || 'the'} open new grad roles pulled straight from ${facts.configuredCompanyApis || 'company'} career-site APIs and Indeed, filtered by rule, refreshed about every 30 minutes, with every number published as data.`;
+  const description = `How NGJ works: ${facts.totalJobs || 'the'} open new grad roles pulled straight from ${facts.configuredCompanyApis || 'company'} career-site APIs, Indian job boards and Indeed, filtered by rule, refreshed about every 30 minutes, with every number published as data.`;
   const rows = facts.rows.map((r) => (
     `<tr><td>${escapeHtml(r.label)}</td><td>${cell(r.raw)}</td><td>${cell(r.configured)}</td><td>${cell(r.status)}</td><td>${r.failed.length ? escapeHtml(r.failed.join(', ')) : '—'}</td></tr>`
   ));
@@ -77,7 +77,7 @@ export function renderAboutPage(facts, { siteUrl }) {
 <main>
 <nav class="crumb" aria-label="Breadcrumb"><a class="brand" href="${root}" aria-label="NGJ, New Grad Jobs, home">NGJ</a> › about</nav>
 <h1>How this board works</h1>
-<p>NGJ is a fully automated board of new grad and entry-level jobs in every field. A scraper in GitHub Actions pulls postings straight from company career-site APIs (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday) and Indeed about every 30 minutes, keeps only the roles that pass the rules below, and publishes the result as static files. There is no server, no database and no account.</p>
+<p>NGJ is a fully automated board of new grad and entry-level jobs in every field. A scraper in GitHub Actions pulls postings straight from company career-site APIs (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday), from Indeed and from Indian job boards, about every 30 minutes, keeps only the roles that pass the rules below, and publishes the result as static files. There is no server, no database and no account.</p>
 
 <h2>THIS RUN</h2>
 <dl>
@@ -110,7 +110,7 @@ ${rows.join('\n')}
 <li>The title carries a new-grad signal (new grad, graduate, entry level, junior, associate, early career, a cohort year, a level I/II marker) and names a role.</li>
 <li>Senior, staff, principal, lead, manager, director, level III+, intern, co-op, student and summer-analyst titles are excluded.</li>
 <li>Posted within the last 60 days, located in the United States, Canada or India (remote counts).</li>
-<li>Duplicates across sources collapse to one listing; the employer's own posting wins over an Indeed copy.</li>
+<li>Duplicates across sources collapse to one listing; the employer's own posting wins over an Indeed or job-board copy.</li>
 </ul>
 
 <h2>WHAT WE DELIBERATELY DO NOT DO</h2>
