@@ -47,7 +47,7 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 ## Byteful
 
 <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=new_grad_jobs_github_sponsorship">
-  <img src="byteful-banner.png" alt="Byteful: ethically sourced proxies. Use code NEWGRADJOBS10 for 10% off" width="480">
+  <img src="byteful-banner.png" alt="Byteful: ethically sourced proxies. Use code NEWGRADJOBS10 for 10% off">
 </a>
 
 [Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=new_grad_jobs_github_sponsorship) supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code **NEWGRADJOBS10**: 10% off residential proxies.

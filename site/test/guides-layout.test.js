@@ -11,6 +11,7 @@ import { parseFrontMatter, renderMarkdown } from '../scripts/seo/markdown.mjs';
 import { CF_BEACON_SRC, CF_BEACON_TAG } from '../scripts/seo/web-analytics.mjs';
 import { SITE_SPONSORS, SPONSOR_TIERS } from '../src/data/sponsors.js';
 import { GUIDE_PAGE_CSS } from '../scripts/seo/guides-style.mjs';
+import { escapeHtml } from '../scripts/seo/text.mjs';
 
 const SITE = 'https://jobs.example.test';
 const quiet = { log: () => {}, warn: () => {} };
@@ -190,7 +191,7 @@ describe('guide page sponsors', () => {
   it('shows every website sponsor with a same-origin logo, and a "your logo here" link to /sponsor/', () => {
     for (const box of [top, side]) {
       for (const s of SITE_SPONSORS) {
-        expect(box).toContain(`href="${s.url}"`);
+        expect(box).toContain(`href="${escapeHtml(s.url)}"`);
         expect(box).toContain(`src="../../${s.logo.replace('./', '')}"`);
         expect(box).toContain('rel="noopener noreferrer sponsored"');
       }

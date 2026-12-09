@@ -65,6 +65,15 @@ describe('website sponsor logos', () => {
     expect(utilio.url).toBe('https://utilio.riteshrana.engineer/');
   });
 
+  it('includes ExpertEdge with its campaign link and its own mark', () => {
+    const expertEdge = SITE_SPONSORS.find((s) => s.name === 'ExpertEdge');
+    expect(expertEdge).toBeTruthy();
+    expect(expertEdge.url).toBe(
+      'https://www.expertedge.org/roles/devops-engineer?utm_source=riteshrana&utm_medium=newsletter&utm_campaign=team-partner',
+    );
+    expect(expertEdge.logo).toBe('./assets/expertedge-mark.svg');
+  });
+
   it('logoOnly (phones): shows just each logo, keeps the name for screen readers and as a tooltip', () => {
     render(<SponsorMarquee sponsors={SITE_SPONSORS} logoOnly />);
     const region = screen.getByRole('region', { name: 'Website sponsors' });
