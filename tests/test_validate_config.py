@@ -221,6 +221,32 @@ def test_schema_errors(mutate, message):
     assert any(message in e for e in errors), errors
 
 
+def _india_boards(**overrides):
+    section = {"enabled": True, "base_url": "https://boards.example.in",
+               "hubs": [{"name": "Bangalore", "slug": "jobs-in-bangalore"},
+                        {"name": "Chennai", "slug": "jobs-in-chennai"}]}
+    section.update(overrides)
+    return section
+
+
+def test_india_boards_section_is_valid():
+    assert check_config(_valid(india_boards=_india_boards())).errors == []
+
+
+@pytest.mark.parametrize("section, message", [
+    (_india_boards(base_url="http://boards.example.in"), "apis.india_boards.base_url"),
+    (_india_boards(base_url=""), "apis.india_boards.base_url"),
+    (_india_boards(hubs=[]), "apis.india_boards.hubs"),
+    (_india_boards(hubs=[{"name": "B", "slug": "Jobs In Bangalore"}]), "apis.india_boards.hubs[0].slug"),
+    (_india_boards(hubs=[{"name": "B", "slug": "a"}, {"name": "C", "slug": "a"}]), "duplicate slug"),
+    (_india_boards(max_details_per_hub=-1), "apis.india_boards.max_details_per_hub"),
+    (_india_boards(max_workers=0), "apis.india_boards.max_workers"),
+])
+def test_india_boards_schema_errors(section, message):
+    errors = check_config(_valid(india_boards=section)).errors
+    assert any(message in e for e in errors), errors
+
+
 def test_company_on_two_atss_is_a_warning():
     config = _valid(ashby={"companies": [{"name": "Acme", "url": "https://api.ashbyhq.com/posting-api/job-board/acme"}]})
     report = check_config(config)

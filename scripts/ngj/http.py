@@ -262,6 +262,7 @@ def fetch_json_with_retry(
     timeout: int,
     json_body: Mapping[str, Any] | None = None,
     as_text: bool = False,
+    quiet: bool = False,
 ) -> SourceResult:
     """GET ``url`` once (POST ``json_body`` when given) and hand the decoded JSON to ``parse``.
 
@@ -271,6 +272,10 @@ def fetch_json_with_retry(
 
     ``as_text`` hands ``parse`` the raw body instead of decoded JSON, for
     sources that embed their data in an HTML page (Paylocity).
+
+    ``quiet`` suppresses the two per-request log lines. Sources that issue one
+    request per posting (the Indian job boards: ~95k of them per run) turn it
+    on so the log stays readable.
 
     Transient failures (connect/read errors, 429, 5xx) are retried by the
     session's urllib3 policy (:func:`build_retry`) — this function adds no
@@ -292,7 +297,8 @@ def fetch_json_with_retry(
     def failure(kind: str, message: str, status: int | None = None) -> SourceResult:
         return SourceResult(errors=(SourceError(company, source, kind, status, message),))
 
-    logger.info("Fetching jobs from %s (%s)...", company, source_label)
+    if not quiet:
+        logger.info("Fetching jobs from %s (%s)...", company, source_label)
     try:
         if json_body is None:
             response = limited_get(url, timeout=timeout)
@@ -300,33 +306,40 @@ def fetch_json_with_retry(
             response = limited_post(url, json=json_body, timeout=timeout)
     except requests.exceptions.RequestException as exc:
         if is_timeout_error(exc):
-            logger.error("  ❌ %s request timed out (timeout=%ss)", company, timeout)
+            if not quiet:
+                logger.error("  ❌ %s request timed out (timeout=%ss)", company, timeout)
             return failure(KIND_TIMEOUT, f"timed out (timeout={timeout}s, after transport retries)")
-        logger.error("  ❌ Request error for %s: %s", company, exc)
+        if not quiet:
+            logger.error("  ❌ Request error for %s: %s", company, exc)
         return failure(KIND_NETWORK, str(exc))
 
     if response.status_code == 403:
         return record_forbidden(company, source, url)
     if not response.ok:
-        logger.warning("  ⚠️  %s: HTTP %s", company, response.status_code)
+        if not quiet:
+            logger.warning("  ⚠️  %s: HTTP %s", company, response.status_code)
         return failure(KIND_HTTP, f"HTTP {response.status_code} for {url}", response.status_code)
 
     try:
         data = response.text if as_text else response.json()
     except ValueError as exc:  # requests' JSONDecodeError is a ValueError
-        logger.warning("  ⚠️  %s: response is not JSON: %s", company, exc)
+        if not quiet:
+            logger.warning("  ⚠️  %s: response is not JSON: %s", company, exc)
         return failure(KIND_PARSE, f"invalid JSON: {exc}", response.status_code)
 
     try:
         result = parse(data)
     except Exception as exc:  # malformed records: reported, not retried
-        logger.error("  ❌ Error parsing %s: %s", company, exc)
+        if not quiet:
+            logger.error("  ❌ Error parsing %s: %s", company, exc)
         return failure(KIND_UNEXPECTED, f"{type(exc).__name__}: {exc}", response.status_code)
     if result is None:
-        logger.warning("  ⚠️  %s: Unexpected API response format", company)
+        if not quiet:
+            logger.warning("  ⚠️  %s: Unexpected API response format", company)
         return failure(KIND_PARSE, "Unexpected API response format", response.status_code)
 
-    logger.info("  ✓ Found %s jobs from %s", len(result.jobs), company)
+    if not quiet:
+        logger.info("  ✓ Found %s jobs from %s", len(result.jobs), company)
     return result
 
 

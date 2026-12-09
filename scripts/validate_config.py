@@ -14,6 +14,8 @@ config path it is about:
   unique; numeric knobs within range;
 - ``apis.graphql`` sources, ``apis.google``, ``apis.jobspy``, ``worker_pools``:
   shapes and numeric ranges; every ``enabled`` flag is a boolean.
+- ``apis.india_boards``: one https ``base_url`` and a list of cities
+  (``{name, slug}``, unique slugs); numeric knobs within range.
 
 Null sections (``filtering:`` with no value) are reported, never crash. The
 company total counts only *enabled* sources (ngj.registry, which honours the
@@ -108,12 +110,19 @@ INT_RANGES: tuple[tuple[str, int, int], ...] = (
     ("apis.graphql.max_jobs_per_source", 1, 10_000),
     ("apis.jobspy.results_wanted", 1, 1_000),
     ("apis.jobspy.hours_old", 1, 24 * 365),
+    ("apis.india_boards.max_jobs_per_hub", 1, 100_000),
+    ("apis.india_boards.max_details_per_hub", 0, 100_000),
+    ("apis.india_boards.timeout", 1, 120),
+    ("apis.india_boards.max_workers", 1, 64),
 )
 WORKER_POOL_RANGE = (1, 1_000)
 REQUIRED_FILTERING_LISTS = ("new_grad_signals", "track_signals")
 OPTIONAL_FILTERING_LISTS = ("exclusion_signals", "strong_new_grad_signals", "level_signals", "internship_signals")
 SOURCE_NAMES = {"smartrecruiters": "SmartRecruiters", "oracle_hcm": "Oracle HCM", "rippling": "Rippling", "ukg": "UKG", "adp": "ADP", "workable": "Workable", "paylocity": "Paylocity", "successfactors": "SuccessFactors", "icims": "iCIMS"}
-ENABLED_FLAG_SECTIONS = ("greenhouse", "lever", "ashby", "smartrecruiters", "oracle_hcm", "rippling", "ukg", "adp", "workable", "paylocity", "successfactors", "icims", "google", "jobspy", "workday", "graphql")
+ENABLED_FLAG_SECTIONS = ("greenhouse", "lever", "ashby", "smartrecruiters", "oracle_hcm", "rippling", "ukg", "adp", "workable", "paylocity", "successfactors", "icims", "google", "jobspy", "india_boards", "workday", "graphql")
+
+# A city ("hub") slug of the Indian job boards: lowercase words joined by dashes.
+HUB_SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 @dataclass
@@ -224,6 +233,33 @@ def _check_graphql(report: ConfigReport, graphql: Mapping[str, Any]) -> None:
             report.errors.append(f"{where}.field_mappings: must map at least title and url")
 
 
+def _check_india_boards(report: ConfigReport, section: Mapping[str, Any]) -> None:
+    """Validate the Indian job boards: one API base URL and a list of cities."""
+    base_url = section.get("base_url")
+    if not isinstance(base_url, str) or not HTTPS_URL_PATTERN.match(base_url.strip()):
+        report.errors.append("apis.india_boards.base_url: must be an https URL")
+    hubs = section.get("hubs")
+    if not isinstance(hubs, list) or not hubs:
+        report.errors.append("apis.india_boards.hubs: required (a non-empty list of cities)")
+        return
+    slugs: Counter[str] = Counter()
+    for index, hub in enumerate(hubs):
+        where = f"apis.india_boards.hubs[{index}]"
+        if not isinstance(hub, Mapping):
+            report.errors.append(f"{where}: must be a mapping with name and slug")
+            continue
+        name, slug = hub.get("name"), hub.get("slug")
+        if not isinstance(name, str) or not name.strip():
+            report.errors.append(f"{where}.name: required non-empty string")
+        if not isinstance(slug, str) or not HUB_SLUG_PATTERN.match(slug.strip()):
+            report.errors.append(f"{where}.slug: {slug!r} must be lowercase words joined by dashes")
+            continue
+        slugs[slug.strip()] += 1
+    for slug, count in sorted(slugs.items()):
+        if count > 1:
+            report.errors.append(f"apis.india_boards.hubs: duplicate slug {slug!r} ({count} entries)")
+
+
 def _check_apis(report: ConfigReport, apis: Any) -> None:
     if not isinstance(apis, Mapping):
         report.errors.append("apis: must be a mapping (it is empty or null)")
@@ -273,6 +309,9 @@ def _check_apis(report: ConfigReport, apis: Any) -> None:
     jobspy = apis.get("jobspy")
     if isinstance(jobspy, Mapping) and jobspy.get("enabled") is True:
         _check_string_list(report, "apis.jobspy.search_terms", jobspy.get("search_terms", MISSING), required=True)
+    india_boards = apis.get("india_boards")
+    if isinstance(india_boards, Mapping) and india_boards.get("enabled") is True:
+        _check_india_boards(report, india_boards)
 
     for company, ats in sorted(names_by_ats.items()):
         if len(ats) > 1:

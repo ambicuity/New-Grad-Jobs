@@ -41,6 +41,7 @@ from ngj.sources.google import fetch_google_jobs
 from ngj.sources.graphql import fetch_all_graphql_jobs
 from ngj.sources.greenhouse import fetch_all_greenhouse_jobs, hydrate_greenhouse_descriptions
 from ngj.sources.icims import fetch_all_icims_jobs
+from ngj.sources.india_boards import fetch_all_india_boards_jobs
 from ngj.sources.jobspy import fetch_jobspy_jobs
 from ngj.sources.lever import fetch_all_lever_jobs
 from ngj.sources.oracle_hcm import fetch_all_oracle_hcm_jobs
@@ -137,6 +138,10 @@ def plan_sources(config: Mapping[str, Any], settings: Settings) -> dict[str, Sou
                            timeout=settings.http_timeout)
         if name == 'jobspy':
             return partial(fetch_jobspy_jobs, apis['jobspy'], workers=settings.jobspy_workers)
+        if name == 'india_boards':
+            # Detail requests for every posting the city lists (see the adapter).
+            return partial(fetch_all_india_boards_jobs, units, settings,
+                           filtering=config.get('filtering') or config.get('filters') or {})
         if name == 'workday':
             return partial(
                 fetch_workday_jobs, units,

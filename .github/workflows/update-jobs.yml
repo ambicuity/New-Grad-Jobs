@@ -44,8 +44,9 @@ jobs:
   scrape:
     runs-on: ubuntu-latest
     # Normal runs take a few minutes; the 360-min default would let a hung
-    # fetch burn six runner-hours and block every queued run behind it.
-    timeout-minutes: 25
+    # fetch burn six runner-hours and block every queued run behind it. The
+    # budget allows for the job boards' full posting sweep.
+    timeout-minutes: 40
     permissions:
       contents: read
     outputs:
