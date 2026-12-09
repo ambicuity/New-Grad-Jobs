@@ -57,47 +57,47 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 ---
 
 <!-- COUNTS:START - counts below are auto-synced from the scraper output jobs.json by scripts/sync_readme_counts.py -->
-## Browse <!-- COUNT:total -->6475<!-- /COUNT --> Jobs by Category
+## Browse <!-- COUNT:total -->6812<!-- /COUNT --> Jobs by Category
 
 | Category | Open Roles |
 |----------|-----------:|
-| [Software Engineering](#software-engineering) | <!-- COUNT:software_engineering -->1638<!-- /COUNT --> |
-| [Frontend Engineering](#frontend-engineering) | <!-- COUNT:frontend -->27<!-- /COUNT --> |
+| [Software Engineering](#software-engineering) | <!-- COUNT:software_engineering -->1671<!-- /COUNT --> |
+| [Frontend Engineering](#frontend-engineering) | <!-- COUNT:frontend -->30<!-- /COUNT --> |
 | [Backend Engineering](#backend-engineering) | <!-- COUNT:backend -->52<!-- /COUNT --> |
-| [Mobile Engineering](#mobile-engineering) | <!-- COUNT:mobile -->12<!-- /COUNT --> |
-| [Security Engineering](#security-engineering) | <!-- COUNT:security -->226<!-- /COUNT --> |
-| [Data Science & ML](#data-science--ml) | <!-- COUNT:data_ml -->239<!-- /COUNT --> |
-| [Data Engineering](#data-engineering) | <!-- COUNT:data_engineering -->172<!-- /COUNT --> |
+| [Mobile Engineering](#mobile-engineering) | <!-- COUNT:mobile -->14<!-- /COUNT --> |
+| [Security Engineering](#security-engineering) | <!-- COUNT:security -->225<!-- /COUNT --> |
+| [Data Science & ML](#data-science--ml) | <!-- COUNT:data_ml -->258<!-- /COUNT --> |
+| [Data Engineering](#data-engineering) | <!-- COUNT:data_engineering -->175<!-- /COUNT --> |
 | [Data Analyst](#data-analyst) | <!-- COUNT:data_analyst -->29<!-- /COUNT --> |
-| [Infrastructure & SRE](#infrastructure--sre) | <!-- COUNT:infrastructure_sre -->427<!-- /COUNT --> |
-| [Product Management](#product-management) | <!-- COUNT:product_management -->12<!-- /COUNT --> |
-| [Project Management](#project-management) | <!-- COUNT:project_management -->61<!-- /COUNT --> |
+| [Infrastructure & SRE](#infrastructure--sre) | <!-- COUNT:infrastructure_sre -->419<!-- /COUNT --> |
+| [Product Management](#product-management) | <!-- COUNT:product_management -->17<!-- /COUNT --> |
+| [Project Management](#project-management) | <!-- COUNT:project_management -->67<!-- /COUNT --> |
 | [Quantitative Finance](#quantitative-finance) | <!-- COUNT:quant_finance -->41<!-- /COUNT --> |
-| [Hardware Engineering](#hardware-engineering) | <!-- COUNT:hardware -->164<!-- /COUNT --> |
-| [Engineering and Development](#engineering-and-development) | <!-- COUNT:engineering -->859<!-- /COUNT --> |
-| [Creatives and Design](#creatives-and-design) | <!-- COUNT:design -->52<!-- /COUNT --> |
-| [Business Analyst](#business-analyst) | <!-- COUNT:business_analyst -->232<!-- /COUNT --> |
-| [Marketing](#marketing) | <!-- COUNT:marketing -->82<!-- /COUNT --> |
+| [Hardware Engineering](#hardware-engineering) | <!-- COUNT:hardware -->159<!-- /COUNT --> |
+| [Engineering and Development](#engineering-and-development) | <!-- COUNT:engineering -->912<!-- /COUNT --> |
+| [Creatives and Design](#creatives-and-design) | <!-- COUNT:design -->53<!-- /COUNT --> |
+| [Business Analyst](#business-analyst) | <!-- COUNT:business_analyst -->251<!-- /COUNT --> |
+| [Marketing](#marketing) | <!-- COUNT:marketing -->89<!-- /COUNT --> |
 | [Sales](#sales) | <!-- COUNT:sales -->500<!-- /COUNT --> |
-| [Accounting and Finance](#accounting-and-finance) | <!-- COUNT:accounting_finance -->223<!-- /COUNT --> |
-| [Consulting](#consulting) | <!-- COUNT:consulting -->84<!-- /COUNT --> |
+| [Accounting and Finance](#accounting-and-finance) | <!-- COUNT:accounting_finance -->262<!-- /COUNT --> |
+| [Consulting](#consulting) | <!-- COUNT:consulting -->91<!-- /COUNT --> |
 | [Human Resources](#human-resources) | <!-- COUNT:human_resources -->78<!-- /COUNT --> |
-| [Legal and Compliance](#legal-and-compliance) | <!-- COUNT:legal -->68<!-- /COUNT --> |
-| [Customer Service and Support](#customer-service-and-support) | <!-- COUNT:customer_support -->146<!-- /COUNT --> |
-| [Supply Chain](#supply-chain) | <!-- COUNT:supply_chain -->155<!-- /COUNT --> |
-| [Healthcare](#healthcare) | <!-- COUNT:healthcare -->359<!-- /COUNT --> |
-| [Education and Training](#education-and-training) | <!-- COUNT:education -->36<!-- /COUNT --> |
-| [Public Sector and Government](#public-sector-and-government) | <!-- COUNT:public_sector -->19<!-- /COUNT --> |
+| [Legal and Compliance](#legal-and-compliance) | <!-- COUNT:legal -->70<!-- /COUNT --> |
+| [Customer Service and Support](#customer-service-and-support) | <!-- COUNT:customer_support -->158<!-- /COUNT --> |
+| [Supply Chain](#supply-chain) | <!-- COUNT:supply_chain -->184<!-- /COUNT --> |
+| [Healthcare](#healthcare) | <!-- COUNT:healthcare -->388<!-- /COUNT --> |
+| [Education and Training](#education-and-training) | <!-- COUNT:education -->37<!-- /COUNT --> |
+| [Public Sector and Government](#public-sector-and-government) | <!-- COUNT:public_sector -->21<!-- /COUNT --> |
 | [Arts and Entertainment](#arts-and-entertainment) | <!-- COUNT:arts_entertainment -->7<!-- /COUNT --> |
-| [Management and Executive](#management-and-executive) | <!-- COUNT:management -->87<!-- /COUNT --> |
-| [Other](#other) | <!-- COUNT:other -->388<!-- /COUNT --> |
+| [Management and Executive](#management-and-executive) | <!-- COUNT:management -->113<!-- /COUNT --> |
+| [Other](#other) | <!-- COUNT:other -->441<!-- /COUNT --> |
 <!-- COUNTS:END -->
 
 ---
 
 <!-- CATEGORY-LISTINGS:START - auto-generated from the scraper output jobs.json by scripts/sync_readme_jobs.py; do not edit by hand -->
 
-> **Live listings** — the 10 most recently posted roles per category, refreshed about every 30 minutes. Browse and filter all **6,475** live roles on the **[live job board](https://jobs.riteshrana.engineer/)**.
+> **Live listings** — the 10 most recently posted roles per category, refreshed about every 30 minutes. Browse and filter all **6,812** live roles on the **[live job board](https://jobs.riteshrana.engineer/)**.
 
 ## Software Engineering
 
@@ -105,18 +105,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| SIXGEN | Journeyman/Junior CNO software developer | Onsite Columbia,MD | Today | [Apply](<https://job-boards.greenhouse.io/sixgeninc/jobs/5501785008>) |
+| Global Lending Services | Software Developer | Greenville, South Carolina | Today | [Apply](<https://jobs.lever.co/glsllc/abbe3134-5e75-47f4-b3b8-58ab1cb2ce98>) |
+| Gen II | Full Stack Software Engineer | New York, NY, United States; Boston, MA, United States; Boca Raton, FL, United States; Raleigh, NC, United States; Denver, CO, United States | Today | [Apply](<https://recruiting.ultipro.com/GEN1035GENFU/JobBoard/9ccf9681-5b6b-44d6-87dc-a0462f75a6e3/OpportunityDetail?opportunityId=564d9db1-2a82-4f6d-af7e-aee226337de6>) |
+| Reddit | Software Engineer | New York City, NY | Today | [Apply](<https://job-boards.greenhouse.io/reddit/jobs/8460679>) |
+| Lambda | Software Engineer - Fleet Orchestration Data Platform | San Francisco, California, United States | Today | [Apply](<https://jobs.ashbyhq.com/Lambda/1cdab162-9107-4a6a-9b06-4294b7e684cd>) |
 | AMD | Software Engineer in BIOS/UEFI Development | Bangalore, India | Today | [Apply](<https://careers.amd.com/jobs/101670>) |
 | Duke University | Systems Engineer, Enterprise AI &amp; Platform Services. | Durham, NC, United States | Today | [Apply](<https://careers.duke.edu/job/Durham-Systems-Engineer%2C-Enterprise-AI-&-Platform-Services_-NC-27710/1449587300/>) |
 | Teradyne | Software Engineer, \(Teradyne, North Reading, MA\) | North Reading, MA, United States | Today | [Apply](<https://jobs.teradyne.com/Teradyne/job/North-Reading-Software-Engineer%2C-%28Teradyne%2C-North-Reading%2C-MA%29-MA/1410993000/>) |
 | Leonardo DRS | Software Engineer I/II - Radar Software | Germantown, MD, United States | Today | [Apply](<https://careers.leonardodrs.com/job/Germantown-Software-Engineer-III-Radar-Software-MD-20876/1439248800/>) |
 | Teradyne | Software Engineer - DevOps \(System Test, North Reading | North Reading, MA, United States | Today | [Apply](<https://jobs.teradyne.com/Teradyne/job/North-Reading-Software-Engineer-DevOps-%28System-Test%2C-North-Reading-MA/1449401400/>) |
-| Skydio | Wireless Software Engineer | San Mateo, California, United States | Today | [Apply](<https://jobs.ashbyhq.com/skydio/f1ecf164-714c-4f1a-b672-d763f5724c03>) |
-| NewsBreak | IT &amp; Internal Systems Engineer \(AI-First\) | Mountain View, California, United States | Today | [Apply](<https://job-boards.greenhouse.io/newsbreak/jobs/4735084006>) |
-| Base Power | Software Engineer, Infrastructure | Austin, Texas, United States | Today | [Apply](<https://jobs.ashbyhq.com/base-power/10772e1c-dfad-4161-9e9e-5f34728c4745>) |
-| Base Power | Embedded Software Engineer, Platform | Austin, Texas, United States | Today | [Apply](<https://jobs.ashbyhq.com/base-power/2fd9d020-3f75-4ea1-bdd7-1fb5d7723ebc>) |
-| Base Power | Software Engineer, Product - Deployments | Austin, Texas, United States | Today | [Apply](<https://jobs.ashbyhq.com/base-power/71c01bd2-a940-43b1-9522-218204c201be>) |
 
-**[View all 1,638 Software Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 1,671 Software Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Frontend Engineering
 
@@ -124,7 +124,9 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| SIXGEN | Junior Software and Web Developer | Onsite Columbia,MD | Today | [Apply](<https://job-boards.greenhouse.io/sixgeninc/jobs/5501771008>) |
 | GuruSchools | Junior Front-End Developer | New Johnsonville, TN, US | 2 days ago | [Apply](<https://www.indeed.com/viewjob?jk=c541fd3599cf3935>) |
+| Light &amp; Wonder | Associate Front-end Software Engineer | Pune, India | 2 days ago | [Apply](<https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers/job/Pune-India/Associate-Front-end-Software-Engineer_R322528>) |
 | AbbVie | Associate Front-End Software Engineer II | North Chicago, IL, United States | 5 days ago | [Apply](<https://jobs.smartrecruiters.com/AbbVie/3743990017239446>) |
 | RC Willey | Backend Web Developer I | Salt Lake City, UT, US | 5 days ago | [Apply](<https://www.indeed.com/viewjob?jk=1daa6e4356ac5fd7>) |
 | Esri | Accessibility Web Developer II – ArcGIS Enterprise | Vienna, Virginia, United States | 5 days ago | [Apply](<https://www.esri.com/careers/5307673007?gh_jid=5307673007>) |
@@ -132,10 +134,8 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | nou Systems | Software Developer \(Frontend/ Backend/ Full-Stack\) | Dayton, OH, Wright-Patterson AFB, OH, US | 2026-12-01 | [Apply](<https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9e26f425-d064-4c19-9e7b-cc8236837a7c&jobId=522634>) |
 | Esri | Accessibility Web Developer II – ArcGIS Enterprise | Redlands, CA | 2026-11-30 | [Apply](<https://www.esri.com/careers/5307670007?gh_jid=5307670007>) |
 | The Trade Desk | Front-End Engineer II - Data Marketplace Experiences | New York | 2026-11-24 | [Apply](<https://job-boards.greenhouse.io/thetradedesk/jobs/5294066007>) |
-| The Trade Desk | Front-End Engineer II - Reporting | Bellevue | 2026-11-23 | [Apply](<https://job-boards.greenhouse.io/thetradedesk/jobs/5303374007>) |
-| HeartFlow | Software Engineer – Frontend | San Francisco, California | 2026-11-16 | [Apply](<https://job-boards.greenhouse.io/heartflowinc/jobs/6262467004>) |
 
-**[View all 27 Frontend Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 30 Frontend Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Backend Engineering
 
@@ -149,7 +149,7 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Base Power | Software Engineer, Backend - Core Experience | Austin, Texas, United States | Today | [Apply](<https://jobs.ashbyhq.com/base-power/02ca6e34-9827-4183-b05c-b73d06038640>) |
 | Affirm | Software Engineer I, Backend \(Edge Traffic\) | Remote Canada | 1 day ago | [Apply](<https://job-boards.greenhouse.io/affirm/jobs/8208526003>) |
 | Tennr | Backend Software Engineer | New York City, New York, USA | 1 day ago | [Apply](<https://jobs.ashbyhq.com/tennr/9aae43bf-3303-468e-aae0-038b7fb395f3>) |
-| Base Power | Software Engineer, Backend - Distributed Compute | Austin, Texas, United States | 1 day ago | [Apply](<https://jobs.ashbyhq.com/base-power/5ea771cb-099f-40e7-a73f-a813494dc037>) |
+| Base Power | Software Engineer, Backend - Distributed Compute | Austin, Texas, United States | 2 days ago | [Apply](<https://jobs.ashbyhq.com/base-power/5ea771cb-099f-40e7-a73f-a813494dc037>) |
 | BJAK | Backend Software Engineer - AI Finance Agent | India, India, India | 2 days ago | [Apply](<https://jobs.ashbyhq.com/bjakcareer/7f6692fb-eed1-4134-9baa-76cb68850037>) |
 | BJAK | Backend Software Engineer - AI Finance Agent | United States, United States, United States | 2 days ago | [Apply](<https://jobs.ashbyhq.com/bjakcareer/b40a76d9-d71e-47f1-a44e-1638d20990de>) |
 | Affirm | Software Engineer I, Backend | Remote Canada | 4 days ago | [Apply](<https://job-boards.greenhouse.io/affirm/jobs/8222698003>) |
@@ -162,18 +162,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| HP | Android / Linux Networking - Software Engineer - Poly | Austin, Texas, United States of America | 1 day ago | [Apply](<https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Austin-Texas-United-States-of-America/Embedded-Software-Engineer_3165869-1>) |
 | BJAK | Android Software Engineer | United States, United States, United States | 2 days ago | [Apply](<https://jobs.ashbyhq.com/bjakcareer/07e640e0-eb45-4a1b-98b8-1bcc12065cd1>) |
 | BJAK | Android Software Engineer | India, India, India | 2 days ago | [Apply](<https://jobs.ashbyhq.com/bjakcareer/763c619d-c688-41e0-bf11-155220e86c03>) |
 | BJAK | Android Software Engineer - AI Finance Agent | United States, United States, United States | 2 days ago | [Apply](<https://jobs.ashbyhq.com/bjakcareer/eb04a770-467b-4923-a719-efa24c3c6536>) |
 | BJAK | Android Software Engineer - AI Finance Agent | India, India, India | 2 days ago | [Apply](<https://jobs.ashbyhq.com/bjakcareer/8ae8267f-b14a-4762-af95-0a933eea9fcf>) |
+| PayPal | Software Engineer - Android | 2 Locations | 2 days ago | [Apply](<https://paypal.wd1.myworkdayjobs.com/jobs/job/Austin-Texas-United-States-of-America/Software-Engineer---Android_R0139259>) |
+| PayPal | Software Engineer - Android | 2 Locations | 2 days ago | [Apply](<https://paypal.wd1.myworkdayjobs.com/jobs/job/Austin-Texas-United-States-of-America/Software-Engineer---Android_R0139262-1>) |
 | Citi | Digital Android Software Engineer | Irving Texas United States | 5 days ago | [Apply](<https://citi.wd5.myworkdayjobs.com/2/job/Irving-Texas-United-States/Digital-Android-Software-Engineer_261011577-1>) |
-| Motorola Solutions | Android Software Engineer | Plantation, FL | 6 days ago | [Apply](<https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Plantation-FL/Android-Software-Engineer_R62561>) |
 | SentiLink | Founding Mobile Software Engineer | United States | 2026-12-01 | [Apply](<https://jobs.ashbyhq.com/sentilink/0ccde7e2-654c-4a86-ab82-d74eb445582c>) |
 | Lyft | Android Software Developer, Lyft Urban Solutions | Montreal, Canada | 2026-11-18 | [Apply](<https://app.careerpuck.com/job-board/lyft/job/8950102002?gh_jid=8950102002>) |
-| Cloudflare | Systems Engineer - iOS | In-Office | 2026-11-18 | [Apply](<https://boards.greenhouse.io/cloudflare/jobs/8398448?gh_jid=8398448>) |
-| Uber | Software Engineer II, iOS- Maps Mobile Platform | San Francisco, CA, United States | 2026-11-06 | [Apply](<https://iaziqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/UberCareers/job/303601>) |
 
-**[View all 12 Mobile Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 14 Mobile Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Security Engineering
 
@@ -182,17 +182,17 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
 | MIT Lincoln Laboratory | Summer Research Program 2027, Cyber-Physical Systems \(Group 05-51\) | Lexington, MA, United States | Today | [Apply](<https://careers.ll.mit.edu/job/Lexington-Summer-Research-Program-2027%2C-Cyber-Physical-Systems-%28Group-05-51%29-MA-02420/1449398400/>) |
+| Ford | Identity Security Engineer | Remote, India | Today | [Apply](<https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/75196>) |
 | SpaceX | Security Engineer \(Platform Security\) | Palo Alto, CA | Today | [Apply](<https://boards.greenhouse.io/spacex/jobs/8972642002?gh_jid=8972642002>) |
 | SpaceX | Security Engineer \(Application Security\) | Palo Alto, CA | Today | [Apply](<https://boards.greenhouse.io/spacex/jobs/8972637002?gh_jid=8972637002>) |
 | City of New York | Application Security Engineer | New York City, NY, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017301016>) |
 | Peraton | Cyber Security Engineer | Herndon, VA, United States | 1 day ago | [Apply](<https://careers-peraton.icims.com/jobs/182623/job>) |
 | ClickHouse | Offensive Security Engineer - AMER | San Francisco, California, United States | 1 day ago | [Apply](<https://jobs.ashbyhq.com/clickhouse/40afb024-2f2b-4045-8bed-48af9dd32cd6>) |
 | GuidePoint Security | Associate Application Security Engineer - Mid-Atlantic region \(Remote in VA, MD, PA, NC, DE, NJ, or DC\) | Remote | 1 day ago | [Apply](<https://boards.greenhouse.io/guidepointsecurity/jobs/6282580004?gh_jid=6282580004>) |
-| Lennar | Security Engineer II – PKI &amp; IAM | Irving, TX \(Job Posting Location\) | 1 day ago | [Apply](<https://lennar.wd1.myworkdayjobs.com/Lennar_Jobs/job/Irving-TX-Job-Posting-Location/Security-Engineer-II---PKI---IAM_R26_0000004912>) |
-| Check Point Software Technologies | Security Engineer, Healthcare | Remote, Kansas City, MO, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/CheckPointSoftwareTechnologies2/744000165837039>) |
-| Check Point Software Technologies | Security Engineer, Healthcare | Remote, Chicago, IL, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/CheckPointSoftwareTechnologies2/744000165836389>) |
+| HP | FW Security Engineer | 2 Locations | 1 day ago | [Apply](<https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Seongnam-Si-Gyeonggi-do-Korea-Republic-of/FW-Security-Engineer_3170973-1>) |
+| Rockwell Automation | Associate Software Engineer, Product Security | 2 Locations | 1 day ago | [Apply](<https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/Mayfield-Heights-Ohio-United-States/Software-Engineer---Product-Security_R26-6051-1>) |
 
-**[View all 226 Security Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 225 Security Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Data Science & ML
 
@@ -202,16 +202,16 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 |---------|------|----------|--------|-------|
 | City of New York | Data Scientist | Brooklyn, NY, United States | Today | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017332236>) |
 | Oak Ridge National Laboratory | Postdoctoral Research Associate - AI-Driven Autonomous Spectroscopy | Oak Ridge, TN, United States | Today | [Apply](<https://jobs.ornl.gov/job/Oak-Ridge-Postdoctoral-Research-Associate-AI-Driven-Autonomous-Spectroscopy-TN-37830/1449324900/>) |
-| CarParts.com | Data Scientist | Long Beach, CA, US | Today | [Apply](<https://www.indeed.com/viewjob?jk=6fc725b6b92e1e57>) |
+| Peraton | Data Scientist | Herndon, VA, United States | Today | [Apply](<https://careers-peraton.icims.com/jobs/183085/job>) |
 | Optum | Associate AI/ML Engineer | UP, IN | Today | [Apply](<https://in.indeed.com/viewjob?jk=b5cec3597b537e3c>) |
+| Amgen | Data Scientist, Imaging AI for Target Discovery | India - Hyderabad | Today | [Apply](<https://amgen.wd1.myworkdayjobs.com/Careers/job/India---Hyderabad/Data-Scientist--Imaging-AI-for-Target-Discovery_R-259661-1>) |
+| Steuart Nutrition | AI R&amp;D Formulation Scientist \(Entry Level\) | Erlanger, KY, US | Today | [Apply](<https://www.indeed.com/viewjob?jk=38cbca912c504826>) |
+| Texas Instruments | AI/ML Engineer - Smart Manufacturing and Automation | Richardson, TX, United States | Today | [Apply](<https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020710>) |
+| London Stock Exchange Group | Data Scientist | IND-Bangalore-A, RMZ Infinity | Today | [Apply](<https://lseg.wd3.myworkdayjobs.com/Careers/job/IND-Bangalore-A-RMZ-Infinity/Data-Scientist_R0125798>) |
 | Decagon | Data Scientist, Analytics | San Francisco, CA, United States | Today | [Apply](<https://jobs.ashbyhq.com/decagon/da7b2a8d-e090-4ee3-b4fb-359827c6a3ec>) |
 | Harvard University | Research Associate - Data Science and AI for Leaders, Division of Research and Faculty Development | Boston, MA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/HarvardUniversity/3743990017316684>) |
-| NICE | Data Scientist, Actimize\(Python, ML\) | India - Pune | Today | [Apply](<https://boards.eu.greenhouse.io/nice/jobs/5072026101?gh_jid=5072026101>) |
-| Nielsen | AI / ML Data Scientist \(Across levels\) | Bangalore, , India | Today | [Apply](<https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017302086>) |
-| Nielsen | AI / ML Data Scientist I | Bengaluru, , India | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017299276>) |
-| Peraton | Mid-level Data Scientist | Scott AFB, IL, United States | 1 day ago | [Apply](<https://careers-peraton.icims.com/jobs/181699/job>) |
 
-**[View all 239 Data Science & ML roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 258 Data Science & ML roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Data Engineering
 
@@ -228,9 +228,9 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Accenture Federal Services | Data Engineer | Crystal City, VA | Today | [Apply](<https://boards.greenhouse.io/accenturefederalservices/jobs/4735029006?gh_jid=4735029006>) |
 | City and County of San Francisco | Data Engineer \(1042\) - Data Enablement - DataSF, Office of City Administrator | San Francisco, CA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/CityAndCountyOfSanFrancisco1/3743990017326045>) |
 | Tower Research Capital | AI Data Engineer | New York | Today | [Apply](<https://www.tower-research.com/open-positions/?gh_jid=8446984>) |
-| OpenAI | 2026 Data Center OpenHouse, Eastland, Texas | United States | Today | [Apply](<https://jobs.ashbyhq.com/openai/c3c752e9-e996-40b0-b0d3-be58aa209d26>) |
+| OpenAI | 2026 Data Center OpenHouse, Eastland, Texas | United States | 1 day ago | [Apply](<https://jobs.ashbyhq.com/openai/c3c752e9-e996-40b0-b0d3-be58aa209d26>) |
 
-**[View all 172 Data Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 175 Data Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Data Analyst
 
@@ -246,8 +246,8 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Goldbelt | Data Analyst I \(ERIB\) | Remote, US | 2 days ago | [Apply](<https://www.indeed.com/viewjob?jk=7ded770809f541f6>) |
 | BMO Financial Group | Data Analyst \(New or Recent Graduate Opportunity\) Immediate Start Date | Chicago, IL, US | 2 days ago | [Apply](<https://www.indeed.com/viewjob?jk=ed407fdb94114971>) |
 | JPMorgan Chase | Migration Data Analytics Associate | Tampa, FL, United States | 2 days ago | [Apply](<https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/210807979>) |
+| Children's Hospital of Philadelphia | Healthcare Finance Data Analyst II | Philadelphia, PA, US | 2 days ago | [Apply](<https://www.indeed.com/viewjob?jk=0a3e3dea1275a585>) |
 | Oak Ridge National Laboratory | Postdoctoral Research Associate in Multimodal Earth Observation Data Analytics | Oak Ridge, TN, United States | 2 days ago | [Apply](<https://jobs.ornl.gov/job/Oak-Ridge-Postdoctoral-Research-Associate-in-Multimodal-Earth-Observation-Data-Analytics-TN-37830/1456536800/>) |
-| Armstrong World Industries | Junior Data Analyst | Lancaster, PA, US | 2 days ago | [Apply](<https://www.indeed.com/viewjob?jk=5ca914741bc2fc46>) |
 
 **[View all 29 Data Analyst roles on the live board](https://jobs.riteshrana.engineer/)**
 
@@ -257,18 +257,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| iCapital | Investor Relations - Analyst / Associate | New York, New York, United States | Today | [Apply](<https://job-boards.greenhouse.io/icapitalnetwork/jobs/8738689002>) |
+| SMX | DevOps Engineer \(CI/CD\) \(5901\) | Port Hueneme, CA | Today | [Apply](<https://www.smxtech.com/careers/?gh_jid=8229706003>) |
+| PepsiCo | Network Engineer | Hyderabad, India | Today | [Apply](<https://www.pepsicojobs.com/jobs/486706>) |
 | Hatch | Junior Operational Readiness Specialist | Pittsburgh, PA, United States | Today | [Apply](<https://jobs.hatch.com/job/Pittsburgh-Junior-Operational-Readiness-Specialist-PA-15122/1433433600/>) |
+| Peraton | Systems Administrator, Associate | Aurora, CO, United States; San Antonio, TX, United States; Falls Church, VA, United States; Joint Base Lewis-McChord, WA, United States | Today | [Apply](<https://careers-peraton.icims.com/jobs/181438/job>) |
 | Applied Intuition | Network Security Engineer | Sunnyvale, California, United States | Today | [Apply](<https://jobs.ashbyhq.com/applied/fa47dbfb-9c03-4446-a1cc-bdbe2a30d655>) |
 | AECOM | Campus Fiber Infrastructure Compliance Monitor, Data Centers | Houston, TX, United States | Today | [Apply](<https://jobs.smartrecruiters.com/AECOM2/744000166082442>) |
-| Kyndryl | Azure DevOps Engineer | 2 Locations | Today | [Apply](<https://kyndryl.wd5.myworkdayjobs.com/KyndrylProfessionalCareers/job/Bangalore-Karnataka-India/Azure-DevOps-Engineer_R-68622-1>) |
-| Scale AI | Site Reliability Engineer, Infrastructure &amp; Security | Washington, DC | Today | [Apply](<https://job-boards.greenhouse.io/scaleai/jobs/4761821005>) |
-| IMC Trading | HPC Network Engineer | Chicago, United States | Today | [Apply](<https://job-boards.eu.greenhouse.io/imc/jobs/5072921101>) |
-| IMC Trading | Backbone Network Engineer | Chicago, United States | Today | [Apply](<https://job-boards.eu.greenhouse.io/imc/jobs/5072893101>) |
-| Forgent Power Solutions | Network Engineer II | Columbus, OH, USA | Today | [Apply](<https://recruiting.paylocity.com/Recruiting/Jobs/Details/4636448>) |
-| Relativity Space | Infrastructure Engineer I | Stennis Space Center, Mississippi, United States | Today | [Apply](<https://boards.greenhouse.io/relativity/jobs/8975125002?gh_jid=8975125002>) |
-| Rocket Lab | Quality Inspector I | Long Beach, CA | 1 day ago | [Apply](<https://job-boards.greenhouse.io/rocketlab/jobs/8227842003>) |
+| Masters India Private Limited | Junior DevOps Engineer /DevOps Engineer \(Immediate Joiner preferred \) | UP, IN | Today | [Apply](<https://in.indeed.com/viewjob?jk=4a7184f6648cbc34>) |
+| London Stock Exchange Group | MagicOrange SRE Engineer - TCO &amp; Cost Modelling | 2 Locations | Today | [Apply](<https://lseg.wd3.myworkdayjobs.com/Careers/job/IND-BLR-Divyasree-Technopolis/MagicOrange-SRE-Engineer---TCO---Cost-Modelling_R0125265>) |
+| Amulya Infotech India | BCDR Systems Administrator I | TN, IN | Today | [Apply](<https://in.indeed.com/viewjob?jk=49e728da5c37915e>) |
 
-**[View all 427 Infrastructure & SRE roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 419 Infrastructure & SRE roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Product Management
 
@@ -276,18 +276,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| The Cigna Group | HO - Agile Product Owner Associate Advisor | Hyderabad, India | Today | [Apply](<https://cigna.wd5.myworkdayjobs.com/cignacareers/job/Hyderabad-India/HO---Agile-Product-Owner-Associate-Advisor_26014636>) |
 | Westinghouse | Configuration Management Engineer \(early career\) | Cranberry Township, PA, United States | 1 day ago | [Apply](<https://careers.westinghousenuclear.com/job/Cranberry-Township-Configuration-Management-Engineer-%28early-career%29-PA-16066/1449116300/>) |
 | Bosch | Associate Product Manager | Farmington Hills, MI, United States | 4 days ago | [Apply](<https://jobs.smartrecruiters.com/BoschGroup/744000165328699>) |
 | Lear | Continuous Improvement Specialist I | Flint, MI, United States | 2026-11-28 | [Apply](<https://jobs.lear.com/job/Auburn-Hills-Continuous-Improvement-Specialist-I-MI-48326/1426304733/>) |
 | Omada Health | Associate Product Manager, Data Governance | Remote, USA | 2026-11-24 | [Apply](<https://job-boards.greenhouse.io/omadahealth/jobs/8259191>) |
+| London Stock Exchange Group | Associate Product Manager, Enterprise AI | 2 Locations | 2026-11-19 | [Apply](<https://lseg.wd3.myworkdayjobs.com/Careers/job/London-United-Kingdom/Associate-Product-Manager--Enterprise-AI_R0124430-1>) |
 | Copart | Associate Product Manager | Dallas, TX - Headquarters | 2026-11-12 | [Apply](<https://copart.wd12.myworkdayjobs.com/Copart/job/Dallas-TX---Headquarters/Associate-Product-Manager_JR112795>) |
 | IXL Learning | IXL Associate Product Manager | San Mateo, CA | 2026-11-11 | [Apply](<https://www.ixl.com/company/jobs?gh_jid=8936808002>) |
-| Copart | Associate Product Manager | San Francisco, CA | 2026-11-09 | [Apply](<https://copart.wd12.myworkdayjobs.com/Copart/job/San-Francisco-CA/Associate-Product-Manager_JR112367>) |
-| Medpace | Business Analyst / Product Owner | Cincinnati, Ohio | 2026-11-06 | [Apply](<https://careers.medpace.com/jobs/13124>) |
-| Honeywell | Technical Product Owner II | Bengaluru, Karnataka, India | 2026-11-02 | [Apply](<https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/161252>) |
-| General Dynamics Ordnance and Tactical Systems | Continuous Imp Specialist II | Folsom, CA, United States; Healdsburg, CA, United States | 2026-10-21 | [Apply](<https://careers-gd-ots.icims.com/jobs/37185/job>) |
+| Globus Medical | Associate Product Manager | Audubon, PA | 2026-11-09 | [Apply](<https://globusmedical.wd5.myworkdayjobs.com/GMED_Careers/job/Audubon-PA/Associate-Product-Manager_JR105815>) |
+| Globus Medical | Associate Product Manager | 2 Locations | 2026-11-09 | [Apply](<https://globusmedical.wd5.myworkdayjobs.com/GMED_Careers/job/Pennsylvania---Collegeville/Associate-Product-Manager_JR107618>) |
 
-**[View all 12 Product Management roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 17 Product Management roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Project Management
 
@@ -295,18 +295,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| Turner &amp; Townsend | Construction Associate Project Manager - Onsite | Westborough, Massachusetts, United States | Today | [Apply](<https://jobs.smartrecruiters.com/TurnerTownsend/744000166270159>) |
 | State of Florida | PROGRAM ANALYST II - 42002559 | TALLAHASSEE, FL, United States | Today | [Apply](<https://jobs.myflorida.com/job/TALLAHASSEE-PROGRAM-ANALYST-II-42002559-FL-32301/1448189600/>) |
 | Westinghouse | Project Management Consultant-Level 1 | OTHER, MA, United States | Today | [Apply](<https://careers.westinghousenuclear.com/WECTEC_Staffing/job/OTHER-Project-Management-Consultant-Level-1-MA-0/1449485400/>) |
 | Rank &amp; File | Junior Project Coordinator | Toronto, ON, CA | Today | [Apply](<https://ca.indeed.com/viewjob?jk=8386af1686fc2031>) |
 | Bowhead \(UIC\) | Program Analyst II | Belcamp, Maryland | Today | [Apply](<https://talentconnect.uicalaska.com/jobs/26965>) |
 | Turner &amp; Townsend | Project Management Construction Project Analyst – Graduate Development Program | Seattle, Washington, United States | Today | [Apply](<https://jobs.smartrecruiters.com/TurnerTownsend/744000166048947>) |
-| Turner &amp; Townsend | Cost Management Construction Project Analyst – Graduate Development Program | Seattle, Washington, United States | Today | [Apply](<https://jobs.smartrecruiters.com/TurnerTownsend/744000166018739>) |
-| Turner &amp; Townsend | Project Management Construction Project Analyst – Graduate Development Program | San Francisco, California, United States | Today | [Apply](<https://jobs.smartrecruiters.com/TurnerTownsend/744000166006479>) |
-| Harvard University | Coordinator II \(Program Coordinator\) | Boston, MA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/HarvardUniversity/3743990017306786>) |
-| Turner &amp; Townsend | Cost Management Construction Project Analyst – Graduate Development Program | San Francisco, California, United States | Today | [Apply](<https://jobs.smartrecruiters.com/TurnerTownsend/744000165999849>) |
-| CGR Canada | Junior Project Coordinator | Nanaimo, BC, CA | 1 day ago | [Apply](<https://ca.indeed.com/viewjob?jk=d94677af3f0d42b8>) |
+| Turner &amp; Townsend | Cost Management Construction Project Analyst – Graduate Development Program | Seattle, Washington, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/TurnerTownsend/744000166018739>) |
+| Turner &amp; Townsend | Project Management Construction Project Analyst – Graduate Development Program | San Francisco, California, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/TurnerTownsend/744000166006479>) |
+| Harvard University | Coordinator II \(Program Coordinator\) | Boston, MA, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/HarvardUniversity/3743990017306786>) |
+| Turner &amp; Townsend | Cost Management Construction Project Analyst – Graduate Development Program | San Francisco, California, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/TurnerTownsend/744000165999849>) |
 
-**[View all 61 Project Management roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 67 Project Management roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Quantitative Finance
 
@@ -320,7 +320,7 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | NextEra Energy | Associate Trading Analyst - NextEra | Juno Beach, FL, United States | 1 day ago | [Apply](<https://jobs.nexteraenergy.com/job/Juno-Beach-Associate-Trading-Analyst-NextEra-FL-33408/1456944800/>) |
 | JPMorgan Chase | Quantitative Research - Wholesale Credit Risk - Associate | Plano, TX, United States | 1 day ago | [Apply](<https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/210802731>) |
 | First Citizens Bank | Fixed Income Research Analyst I | Boston, Massachusetts; Raleigh, North Carolina | 1 day ago | [Apply](<https://jobs.firstcitizens.com/jobs/40189>) |
-| Old Mission Capital | ETF Sales Trader - 2027 Graduate Program \(August Start\) | New York, New York, United States | 1 day ago | [Apply](<https://jobs.ashbyhq.com/old-mission-capital/51b799ec-7b0f-4b71-8549-d48a340bd95d>) |
+| Old Mission Capital | ETF Sales Trader - 2027 Graduate Program \(August Start\) | New York, New York, United States | 2 days ago | [Apply](<https://jobs.ashbyhq.com/old-mission-capital/51b799ec-7b0f-4b71-8549-d48a340bd95d>) |
 | Preferred Apartment Communities | Graduate Analyst - Christ University | KA, IN | 5 days ago | [Apply](<https://in.indeed.com/viewjob?jk=05bb2bc3fb6aa23d>) |
 | JPMorgan Chase | Associate - Quantitative Insights Analytics &amp; Advisory \(QIAA\) | Mumbai, Maharashtra, India | 5 days ago | [Apply](<https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/210812842>) |
 | Duke University | Quantitative Associate | Durham, NC, United States | 6 days ago | [Apply](<https://careers.duke.edu/job/Durham-Quantitative-Associate-NC-27710/1390904000/>) |
@@ -333,18 +333,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
-| Advanced Energy | Electronic Engineer I | Redwood City, CA, United States | Today | [Apply](<https://jobs.advanced-energy.com/job/Redwood-City-Electronic-Engineer-I-CA-94063/1449489800/>) |
 | Kimley-Horn | Entry-Level Electrical Engineer - Power Delivery | Saint Paul, Minnesota | Today | [Apply](<https://careers.kimley-horn.com/jobs/32083>) |
+| City of Austin | Power System Graduate Engineer \(Transmission Engineering\) - Austin Energy | Austin, TX, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=5a647f375d009cf7>) |
 | State of Florida | STATE ATTORNEY'S OFFICE, 5TH CIRCUIT- VICTIM WITNESS SPECIALIST I - 21015974 | OCALA, FL, United States | 1 day ago | [Apply](<https://jobs.myflorida.com/job/OCALA-STATE-ATTORNEY&apos;S-OFFICE%2C-5TH-CIRCUIT-VICTIM-WITNESS-SPECIALIST-I-21015974-FL-34475/1456987100/>) |
 | State of Florida | STATE ATTORNEY'S OFFICE, 4TH CIRCUIT- HUMAN RESOURCES SPECIALIST I - 21000640 | JACKSONVILLE, FL, United States | 1 day ago | [Apply](<https://jobs.myflorida.com/job/JACKSONVILLE-STATE-ATTORNEY&apos;S-OFFICE%2C-4TH-CIRCUIT-HUMAN-RESOURCES-SPECIALIST-I-21000640-FL-32202/1456715400/>) |
+| Northrop Grumman | 2027 Associate Electronics Engineer/Electronics Engineer | United States-California-San Diego | 1 day ago | [Apply](<https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-California-San-Diego/XMLNAME-2027-Associate-Electronics-Engineer-Electronics-Engineer_R10263444>) |
 | Oak Ridge National Laboratory | Associate Technician- Cleanroom Equipment Engineer | Oak Ridge, TN, United States | 1 day ago | [Apply](<https://jobs.ornl.gov/job/Oak-Ridge-Associate-Technician-Cleanroom-Equipment-Engineer-TN-37830/1456848000/>) |
-| Eversource Energy | Associate Engineer, Transmission System Planning \(MA, CT, NH\) | Manchester, NH, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=a28732a2a2a07bf2>) |
-| Eversource Energy | Associate Engineer, Transmission System Planning \(MA, CT, NH\) | Hartford, CT, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=07073ab959d50fc7>) |
-| State of Florida | STATE ATTORNEY'S OFFICE, 15TH CIRCUIT- CLERICAL SPECIALIST I - 21000672 | JACKSONVILLE, FL, United States | 1 day ago | [Apply](<https://jobs.myflorida.com/job/JACKSONVILLE-STATE-ATTORNEY&apos;S-OFFICE%2C-15TH-CIRCUIT-CLERICAL-SPECIALIST-I-21000672-FL-32202/1456851900/>) |
-| Sycamore Mission Critical | Entry Level Electrical or Mechanical Commissioning Engineer | New York, NY, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=5ffabe4e4531b1a0>) |
-| Ford | Software &amp; Embedded Engineering \(Talent Pipeline\) - Early Career Program, Advanced EV | Palo Alto, CA, United States | 1 day ago | [Apply](<https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/72607>) |
+| Constelli | Jr Embedded Engineer \(Telemetry\) | TS, IN | 1 day ago | [Apply](<https://in.indeed.com/viewjob?jk=fa50b89438d1340e>) |
+| Amentum | Junior EMC RF Engineer | US-VA-Dahlgren | 1 day ago | [Apply](<https://pae.wd1.myworkdayjobs.com/Amentum_Careers/job/US-VA-Dahlgren/Junior-EMC-RF-Engineer_R0177314>) |
+| State of Florida | STATE ATTORNEY'S OFFICE, 4H CIRCUIT- CLERICAL SPECIALIST I - 21000672 | JACKSONVILLE, FL, United States | 1 day ago | [Apply](<https://jobs.myflorida.com/job/JACKSONVILLE-STATE-ATTORNEY&apos;S-OFFICE%2C-4H-CIRCUIT-CLERICAL-SPECIALIST-I-21000672-FL-32202/1456851900/>) |
+| The Toro Company | Engineer I, Electrical - Boss Snowplow | Iron Mountain, MI | 1 day ago | [Apply](<https://ttc.wd1.myworkdayjobs.com/Toro_External_Careers/job/Iron-Mountain-MI/Engineer-I--Electrical---Boss-Snowplow_JR17119>) |
 
-**[View all 164 Hardware Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 159 Hardware Engineering roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Engineering and Development
 
@@ -352,6 +352,8 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| Kimley-Horn | Entry Level Civil Engineer - Land Development | Vero Beach, Florida | Today | [Apply](<https://careers.kimley-horn.com/jobs/32220>) |
+| Kimley-Horn | Entry Level Land Development Engineering Analyst | Lakeland, Florida | Today | [Apply](<https://careers.kimley-horn.com/jobs/32218>) |
 | City of New York | Junior Engineer \(Construction\) | New York City, NY, United States | Today | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017333381>) |
 | City of New York | Junior Engineer \(Design\) | New York City, NY, United States | Today | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017333366>) |
 | Leonardo DRS | Associate Project Engineer | Dallas, TX, United States | Today | [Apply](<https://careers.leonardodrs.com/job/Dallas-Associate-Project-Engineer-TX-75243/1436217100/>) |
@@ -360,10 +362,8 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Leonardo DRS | Quality Engineer II | Melbourne, FL, United States | Today | [Apply](<https://careers.leonardodrs.com/job/Melbourne-Quality-Engineer-II-FL-32935/1439205900/>) |
 | IonQ | RF Test Engineer II | Louisville, Colorado, United States | Today | [Apply](<https://ionq.com/job?gh_jid=6284037004>) |
 | Rocket Lab | Spacecraft GNC Engineer II | Long Beach, CA | Today | [Apply](<https://job-boards.greenhouse.io/rocketlab/jobs/8229087003>) |
-| AVL | Application Engineer II | Plymouth, MI, United States | Today | [Apply](<https://jobs.avl.com/job/Plymouth-Application-Engineer-II-MI/1406032533/>) |
-| Lincoln Electric | Jr. Project Engineer | Pune, MH, India | Today | [Apply](<https://jobs.lincolnelectric.com/job/Pune-Jr_-Project-Engineer-MH-411026/1422771833/>) |
 
-**[View all 859 Engineering and Development roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 912 Engineering and Development roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Creatives and Design
 
@@ -372,17 +372,17 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
 | Expeditors | UX Designer II, Global Technology | Seattle, WA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/Expeditors/744000166083019>) |
-| PwC | Design &amp; Video Creative Associate | 2 Locations | Today | [Apply](<https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers/job/Singapore/Design---Video-Creative-Associate_778967WD>) |
 | ROAM Adventure Co. | Junior Product Designer | Show Low, AZ, US | Today | [Apply](<https://www.indeed.com/viewjob?jk=6a20e4ffa8d42daf>) |
+| Honeywell Aerospace | Mech Design Engr II | India | Today | [Apply](<https://icfcjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/130709>) |
 | Amazon.com | UX Designer II, Amazon Customs and Trade | Arlington, VA, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=73550a3bb7d5359d>) |
 | Callaway Golf | Associate Product Graphic Designer | Carlsbad, CA, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=4deae3f06d333e65>) |
-| NASA Jet Propulsion Laboratory | User Interface Designer II | Pasadena, CA, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=97d148e91b6bd98e>) |
 | Honeywell Aerospace | Mech Design Engr II | Hyderabad, Telangana, India | 1 day ago | [Apply](<https://icfcjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/130713>) |
 | Konrad | Associate UI/UX Designer | New York | 1 day ago | [Apply](<https://www.konrad.com/careers/job/8227184003?gh_jid=8227184003>) |
 | Clearwater Analytics \(CWAN\) | UI/UX Designer I | New York, NY, US | 2 days ago | [Apply](<https://www.indeed.com/viewjob?jk=6e4d490e7d731698>) |
 | University of Toronto | 2027 S / Sessional Instructional Assistant / RSM459 / Business Design | Toronto, ON, Canada | 2 days ago | [Apply](<https://jobs.utoronto.ca/job/Toronto-2027-S-Sessional-Instructional-Assistant-RSM459-Business-Design-ON/608726217/>) |
+| EnergyScape Renewables LLP | PV Design Trainee | UP, IN | 2 days ago | [Apply](<https://in.indeed.com/viewjob?jk=25c108a36f2eb5d9>) |
 
-**[View all 52 Creatives and Design roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 53 Creatives and Design roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Business Analyst
 
@@ -390,18 +390,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| Texas A&amp;M University System | FBS Analyst I | College Station, TX | Today | [Apply](<https://tamus.wd1.myworkdayjobs.com/system-wide_external/job/College-Station-TX/FBS-Analyst-I_R-099303>) |
+| Solenis | Business Analyst | DE, US | Today | [Apply](<https://www.indeed.com/viewjob?jk=2385906a14650793>) |
+| Oracle | Business Analyst 2-Ops | BENGALURU, KARNATAKA, India | Today | [Apply](<https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/349768>) |
+| Mount Sinai Health System | Telecommunications Network Analyst I-59024-001 | United States | Today | [Apply](<https://ejis.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3044493>) |
+| Innova Business Consulting | Entry Level Business Account Representative | Indianapolis, IN, US | Today | [Apply](<https://www.indeed.com/viewjob?jk=89047143efa0f2c1>) |
+| Unknown | Business Analyst | Remote, CA | Today | [Apply](<https://ca.indeed.com/viewjob?jk=ff9d547a105e6195>) |
+| London Stock Exchange Group | Associate Content Analyst | IND-Bangalore-TowerE,RMZ Infin | Today | [Apply](<https://lseg.wd3.myworkdayjobs.com/Careers/job/IND-Bangalore-TowerERMZ-Infin/Associate-Content-Analyst_R0124691>) |
 | Eurofins | Laboratory Analyst I, Eurofins Environment Testing - Lima, OH | Lima, OH, United States | Today | [Apply](<https://jobs.smartrecruiters.com/Eurofins/744000166081619>) |
 | Eurofins | Lab Analyst II- \(Tues- Sat\) Eurofins Drinking Water and Wastewater Northeast, New Hampshire | Concord, NH, United States | Today | [Apply](<https://jobs.smartrecruiters.com/Eurofins/744000166072792>) |
 | Lawrence Livermore National Laboratory | Safety Basis Analyst Associate | Livermore, CA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/LLNL/3743990017312396>) |
-| Spry Methods | Business Analyst - Mid | Quantico, VA | Today | [Apply](<https://jobs.lever.co/sprymethods/3c829412-1a7b-46a9-a6e3-1bf42e55ad84>) |
-| Accenture Federal Services | ServiceNow Business Analyst | Fort Belvoir, VA | Today | [Apply](<https://boards.greenhouse.io/accenturefederalservices/jobs/4734703006?gh_jid=4734703006>) |
-| Coalition | Associate Incident Response Analyst | Denver, CO | Today | [Apply](<https://www.coalitioninc.com/job-posting?gh_jid=4760677005>) |
-| SGS | Analyst II, Chemistry Laboratory \(Wet Chemistry\) | Lincolnshire, IL, United States | Today | [Apply](<https://jobs.smartrecruiters.com/SGS/744000165995159>) |
-| Inadev | Business Analyst | Reston, VA, USA | Today | [Apply](<https://recruiting.paylocity.com/Recruiting/Jobs/Details/4640882>) |
-| City of New York | Business Analyst | New York City, NY, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017300866>) |
-| BJAK | Business Operations Associate | United States, United States, United States | 1 day ago | [Apply](<https://jobs.ashbyhq.com/bjakcareer/591e0e27-2ade-46f1-896e-d199b6564040>) |
 
-**[View all 232 Business Analyst roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 251 Business Analyst roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Marketing
 
@@ -409,7 +409,9 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| Skydio | Field Marketing Associate | United States | Today | [Apply](<https://jobs.ashbyhq.com/skydio/3950a007-d8a8-4d9b-ad82-997d76149bf4>) |
 | Advanced Energy | Corporate Communications Specialist II | Denver, CO, United States | Today | [Apply](<https://jobs.advanced-energy.com/job/Denver-Corporate-Communications-Specialist-II-CO-80202/1425594800/>) |
+| Amplyfy, Inc. | Junior Marketing Assistant - Entry Level | Edison, NJ, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=845253b16f07a65b>) |
 | Oikos Associati | Entry Level Marketing Coordinator | Miami, FL, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=139a25f1a4fafa1e>) |
 | Eli Lilly | Associate- Consumer Marketing- Dermatology | US, Indianapolis IN | 1 day ago | [Apply](<https://lilly.wd115.myworkdayjobs.com/lly/job/US-Indianapolis-IN/Associate--Consumer-Marketing--Dermatology_R-116478-1>) |
 | hhv | Event Marketing Assistant - Entry Level | Richmond, VA, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=5340607003146bc2>) |
@@ -417,10 +419,8 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Unknown | Marketing Associate - Immediate Start | Milwaukee, WI, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=8c2260dadadc5aa9>) |
 | Succession Staffing, Inc | Marketing Representative - Entry Level | Houston, TX, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=e74bec275b95777c>) |
 | Commure | Marketing Associate | Mountain View, CA, USA | 1 day ago | [Apply](<https://jobs.ashbyhq.com/Commure/c103d5a5-8464-4e24-b9e5-e0b94b71fe6a>) |
-| Aurelius consulting | Marketing Assistant \(Entry Level\) | Boston, MA, US | 2 days ago | [Apply](<https://www.indeed.com/viewjob?jk=9fc915e4cefb0756>) |
-| Dust of Gods / PD Lab | Junior Digital Marketing &amp; Content Creation Associate | Etobicoke, ON, CA | 2 days ago | [Apply](<https://ca.indeed.com/viewjob?jk=23c7dc58532386d4>) |
 
-**[View all 82 Marketing roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 89 Marketing roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Sales
 
@@ -433,11 +433,11 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Boston Scientific | Technical Sales Support Specialist II | Arden Hills, MN, United States | Today | [Apply](<https://jobs.bostonscientific.com/job/Arden-Hills-Technical-Sales-Support-Specialist-II-MN-55112/1449542000/>) |
 | The Knot Worldwide | Sales Associate, Venue New Business | RJ, IN | Today | [Apply](<https://in.indeed.com/viewjob?jk=a4a5567b42902f7e>) |
 | Verizon | Retail Sales Associate Spanish Bilingual | 18801 Limestone Commercial DR, Pflugerville, Texas | Today | [Apply](<https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/18801-Limestone-Commercial-DR-Pflugerville-Texas/Retail-Sales-Associate-Spanish-Bilingual_R-1101739-2>) |
+| PPG | Entry-Level Sales Representative – Aerospace | USA - Seattle Office | Today | [Apply](<https://ppg.wd5.myworkdayjobs.com/ppg_careers/job/USA---Seattle-Office/Entry-Level-Sales-Representative---Aerospace-Materials_JR2615885>) |
+| Verizon | Retail Sales Associate | 1305 S Alma School Rd, Mesa, Arizona | Today | [Apply](<https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/1305-S-Alma-School-Rd-Mesa-Arizona/Retail-Sales-Associate_R-1100588>) |
 | Ucertify | Inside Sales Associate | UP, IN | Today | [Apply](<https://in.indeed.com/viewjob?jk=8c212365f5f636ce>) |
-| Salesforce | Sales Compensation Associate Analyst | India - Hyderabad | Today | [Apply](<https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Sales-Compensation-Tableau-Associate-Analyst_JR366514>) |
-| Intuitive | Territory Sales Associate | Remote, San Antonio, TX, United States | Today | [Apply](<https://jobs.smartrecruiters.com/Intuitive/744000166080019>) |
-| Intuitive | Territory Sales Associate - Atlanta | Remote, Atlanta, GA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/Intuitive/744000166074697>) |
-| Intuitive | Territory Sales Associate | Remote, Panama City, FL, United States | Today | [Apply](<https://jobs.smartrecruiters.com/Intuitive/744000166012317>) |
+| Verizon | Retail Sales Associate | 2161 N Rock Rd, Wichita, Kansas | Today | [Apply](<https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/2161-N-Rock-Rd-Wichita-Kansas/Retail-Sales-Associate_R-1102046-1>) |
+| Verizon | Retail Sales Associate | 1123 Riverdale St, West Springfield, Massachusetts | Today | [Apply](<https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/1123-Riverdale-St-West-Springfield-Massachusetts/Retail-Sales-Associate_R-1104770>) |
 
 **[View all 500 Sales roles on the live board](https://jobs.riteshrana.engineer/)**
 
@@ -447,18 +447,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| Harvard University | Financial Analyst I | Cambridge, MA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/HarvardUniversity/3743990017336186>) |
+| First Citizens Bank | Associate II, Sponsor Finance - Innovation Banking | Boston, Massachusetts | Today | [Apply](<https://jobs.firstcitizens.com/jobs/40649>) |
 | SGS | Junior Invoicing &amp; Billing Specialist | Hyderabad, , India | Today | [Apply](<https://jobs.smartrecruiters.com/SGS/744000166197181>) |
 | State of Florida | FINANCIAL CRIME INVESTIGATOR I \(PENDING RECLASSIFICATION\)\) - 43061892 | MIAMI, FL, United States | Today | [Apply](<https://jobs.myflorida.com/job/MIAMI-FINANCIAL-CRIME-INVESTIGATOR-I-%28PENDING-RECLASSIFICATION%29%29-43061892-FL-33172/1432714900/>) |
+| JPMorgan Chase | Testing Associate - Client Tax | Mumbai, Maharashtra, India | Today | [Apply](<https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/210812793>) |
+| BDO USA | Accounting Assistant, Outsourced Finance &amp; Accounting - Winter 2027 \(Mobile\) | Mobile, AL, United States | Today | [Apply](<https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/14971>) |
 | Citi | Wealth - Model Risk Management Analyst II | Gurugram Haryana India | Today | [Apply](<https://citi.wd5.myworkdayjobs.com/2/job/Gurugram-Haryana-India/Wealth---Model-Risk-Management-Analyst-II_261013045>) |
-| Flex | Junior Financial Analyst - Cost Accounting Solutions | India, Chennai | Today | [Apply](<https://flextronics.wd1.myworkdayjobs.com/Careers/job/India-Chennai/Junior-Financial-Analyst---Cost-Accounting-Solutions_WD235419>) |
+| Texas A&amp;M University System | Financial Specialist I | College Station, TX | Today | [Apply](<https://tamus.wd1.myworkdayjobs.com/system-wide_external/job/College-Station-TX/Financial-Specialist-I_R-099519>) |
 | JPMorgan Chase | Associate - Legal Counsel - Cross Border - Asset &amp; Wealth Management | Mumbai, Maharashtra, India | Today | [Apply](<https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/210809187>) |
-| Qthics Offshore | Management Trainee – Crypto Accounting | GJ, IN | Today | [Apply](<https://in.indeed.com/viewjob?jk=21650b5dd0f8a2ec>) |
-| First Citizens Bank | Associate I, Credit Solutions - Innovation Banking | San Francisco, California | Today | [Apply](<https://jobs.firstcitizens.com/jobs/38933>) |
-| Harvard University | Predoctoral Research Associate in Finance \(Summer 2027\), Division of Research and Faculty Development | Boston, MA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/HarvardUniversity/3743990017317277>) |
-| State of Florida | 68063610 - ACCOUNTANT II | TALLAHASSEE, FL, United States | 1 day ago | [Apply](<https://jobs.myflorida.com/job/TALLAHASSEE-68063610-ACCOUNTANT-II-FL-32308/1436022600/>) |
-| Emory University | Financial Counselor I | Atlanta, Georgia | 1 day ago | [Apply](<https://careers.emory.edu/jobs/174524>) |
+| Citi | Corporate Banking Associate - Global Capital Management | New York New York United States | Today | [Apply](<https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Corporate-Banking-Associate---Global-Capital-Management_261012348>) |
 
-**[View all 223 Accounting and Finance roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 262 Accounting and Finance roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Consulting
 
@@ -468,16 +468,16 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 |---------|------|----------|--------|-------|
 | State of Florida | GOVERNMENT OPERATIONS CONSULTANT I - 37020862 | TALLAHASSEE, FL, United States | Today | [Apply](<https://jobs.myflorida.com/job/TALLAHASSEE-GOVERNMENT-OPERATIONS-CONSULTANT-I-37020862-FL-32399/1432702000/>) |
 | Independent Contractor/Consultant | Entry-Level Insurance Consultant, Investment Advisor and Mortgage Loan Originator | Remote, US | Today | [Apply](<https://www.indeed.com/viewjob?jk=30da90e62a363496>) |
-| PwC | Business Application Consulting - SAP Consulting Generalist - Associate - CS - T | Kolkata DN 57 | Today | [Apply](<https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers/job/Kolkata-DN-57/Business-Application-Consulting---SAP-Consulting-Generalist---Associate---CS---T_DB_004431-1>) |
+| The Cigna Group | Software Engineering Associate Advisor - HIH - Evernorth | Hyderabad, India | Today | [Apply](<https://cigna.wd5.myworkdayjobs.com/cignacareers/job/Hyderabad-India/Software-Engineering-Associate-Advisor---HIH---Evernorth_26014590>) |
 | Ramboll | Associate Consultant, Impact Assessment/Biodiversity/Ecology | Remote, Portland, Maine, , United States | Today | [Apply](<https://jobs.smartrecruiters.com/Ramboll3/744000166038850>) |
 | Ramboll | Associate Consultant, Impact Assessment/Biodiversity/Ecology | Remote, Syracuse, New York, , United States | Today | [Apply](<https://jobs.smartrecruiters.com/Ramboll3/744000166040899>) |
 | Ramboll | Associate Consultant, Impact Assessment/Biodiversity/Ecology | Remote, Raleigh, North Carolina, , United States | Today | [Apply](<https://jobs.smartrecruiters.com/Ramboll3/744000166040819>) |
 | Ramboll | Associate Consultant, Impact Assessment/Biodiversity/Ecology | Remote, Arlington, Virginia, , United States | Today | [Apply](<https://jobs.smartrecruiters.com/Ramboll3/744000166040749>) |
 | Ramboll | Associate Consultant, Impact Assessment/Biodiversity/Ecology | Remote, Houston, Texas, , United States | Today | [Apply](<https://jobs.smartrecruiters.com/Ramboll3/744000166040649>) |
-| Ramboll | Associate Consultant, Air Quality | Dublin, Ohio, , United States | Today | [Apply](<https://jobs.smartrecruiters.com/Ramboll3/744000165993610>) |
-| Ramboll | Associate Consultant, Impact Assessment/Biodiversity/Ecology | Remote, Los Angeles, California, , United States | Today | [Apply](<https://jobs.smartrecruiters.com/Ramboll3/744000165976282>) |
+| Ramboll | Associate Consultant, Air Quality | Dublin, Ohio, , United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/Ramboll3/744000165993610>) |
+| Ramboll | Associate Consultant, Impact Assessment/Biodiversity/Ecology | Remote, Los Angeles, California, , United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/Ramboll3/744000165976282>) |
 
-**[View all 84 Consulting roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 91 Consulting roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Human Resources
 
@@ -486,15 +486,15 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
 | Verkada | Associate Recruiter | San Mateo, CA United States | Today | [Apply](<https://job-boards.greenhouse.io/verkada/jobs/5320894007>) |
-| PwC | HR Admin– Associate | Bangalore \(SDC\) - Table Space Towers - Bangalore | Today | [Apply](<https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers/job/Bangalore-SDC---Table-Space-Towers---Bangalore/HR-Admin--Associate_763437WD-2>) |
+| Maxim Healthcare | Recruiter Trainee | La Quinta, CA, US | Today | [Apply](<https://www.indeed.com/viewjob?jk=467b8d4d144a506e>) |
+| Redient security | HR Trainee | Remote, IN | Today | [Apply](<https://in.indeed.com/viewjob?jk=d9dad764386f1e8c>) |
 | Instawork | HR Ops Associate - Background Verification | Bengaluru, Karnataka, India | 1 day ago | [Apply](<https://job-boards.greenhouse.io/instawork/jobs/4734632006>) |
-| Ryder System | Recruiter I | Jackson, MS, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=9591143528f79d60>) |
 | TP | Payroll Specialist II | HR, IN | 1 day ago | [Apply](<https://in.indeed.com/viewjob?jk=57019310e72bd5da>) |
 | Aramark | 2027 Management Accelerator Program \(MAP\) - HR - Corrections - Philadelphia - PA | Philadelphia, PA, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=c07d6d74a6cd6b29>) |
+| Merck | Associate Specialist, Talent Rotation | IND - Telangana - Hyderabad \(Hitec City Raidurg\) | 1 day ago | [Apply](<https://msd.wd5.myworkdayjobs.com/SearchJobs/job/IND---Telangana---Hyderabad-Hitec-City-Raidurg/Associate-Specialist--Talent-Rotation_R429897>) |
 | Hard Rock International | Workforce Planning Analyst I | Davie, FL, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=c5447bea4aa3cd5c>) |
 | Dillingham Insurance | Human Resources Generalist – Entry-Level | Tulsa, OK, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=9ceb0805ba9bc0f2>) |
 | Unknown | Entry-Level Payroll &amp; HR Specialist | Dallas, TX, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=4aa278daa49d2fbc>) |
-| Redient security | HR Trainee – 10 Days Practical Learning Program | Remote, IN | 1 day ago | [Apply](<https://in.indeed.com/viewjob?jk=7497028e6f0105c9>) |
 
 **[View all 78 Human Resources roles on the live board](https://jobs.riteshrana.engineer/)**
 
@@ -504,6 +504,8 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| Emory University | Associate Sponsored Research Analyst \(Contracts\) | Atlanta, Georgia | Today | [Apply](<https://careers.emory.edu/jobs/175745>) |
+| City of New York | Insurance Compliance Associate | New York City, NY, United States | Today | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017333506>) |
 | CU\*Answers | Entry-Level Compliance Support Associate | Grand Rapids, MI, USA | Today | [Apply](<https://recruiting.paylocity.com/Recruiting/Jobs/Details/4356954>) |
 | State of Florida | PARALEGAL SPECIALIST I - 41002041 | TAMPA, FL, United States | 1 day ago | [Apply](<https://jobs.myflorida.com/job/TAMPA-PARALEGAL-SPECIALIST-I-41002041-FL-33602/1416778300/>) |
 | Upstart | Associate, Regulatory Reporting &amp; Data Specialist | United States / Remote | 1 day ago | [Apply](<https://careers.upstart.com/jobs?gh_jid=8460862>) |
@@ -511,11 +513,9 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Cravath, Swaine &amp; Moore LLP | Litigation Paralegal \(February 2027 Start\) | New York, NY, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=b23fa231154b5287>) |
 | State of Florida | REGULATORY SPECIALIST II - 79010230 | TALLAHASSEE, FL, United States | 1 day ago | [Apply](<https://jobs.myflorida.com/job/TALLAHASSEE-REGULATORY-SPECIALIST-II-79010230-FL-32399/1456934100/>) |
 | Unknown | Legal Assistant/ Junior Conveyancer/ Receptionist | Surrey, BC, CA | 2 days ago | [Apply](<https://ca.indeed.com/viewjob?jk=66e88ebbeba97ca6>) |
-| Unknown | Junior Legal Associate – Corporate &amp; Real Estate Legal \(Gurugram\) | HR, IN | 2 days ago | [Apply](<https://in.indeed.com/viewjob?jk=1a2669ba8dbf4ee6>) |
 | EY | Associate-Global Compliance | KL, IN | 2 days ago | [Apply](<https://in.indeed.com/viewjob?jk=61dd95757bf9da39>) |
-| Swiss Re | Compliance Associate- Licensing | Kansas City, MO, United States | 2 days ago | [Apply](<https://careers.swissre.com/job/Kansas-City-Compliance-Associate-Licensing-MO-64101/1463680433/>) |
 
-**[View all 68 Legal and Compliance roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 70 Legal and Compliance roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Customer Service and Support
 
@@ -524,17 +524,17 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
 | ChargePoint | Associate Technical Support Engineer | IN-Karnataka-Bangalore | Today | [Apply](<https://www.chargepoint.com/about/opportunities/job/?gh_jid=8969193002>) |
+| Sherwin-Williams | Customer Service Associate - Automotive Finishes | North Charleston, SC, United States | Today | [Apply](<https://ejhp.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/2628809>) |
 | Vertiv | Customer Service Engineer II | Mumbai \(Vikhroli\), India | Today | [Apply](<https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20289978>) |
+| Sherwin-Williams | Customer Service Associate - Automotive Finishes | Nashville, TN, United States | Today | [Apply](<https://ejhp.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/2630638>) |
+| State of Florida | CUSTOMER SERVICE REPRESENTATIVE I - 73006040 | MARIANNA, FL, United States | Today | [Apply](<https://jobs.myflorida.com/job/MARIANNA-CUSTOMER-SERVICE-REPRESENTATIVE-I-73006040-FL-32446/1457105500/>) |
+| Sherwin-Williams | Customer Service Associate - Automotive Finishes | Langley, BC, Canada | Today | [Apply](<https://ejhp.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/2628811>) |
 | AbbVie | Customer Service Representative II | Austin, TX, United States | Today | [Apply](<https://jobs.smartrecruiters.com/AbbVie/3743990017324906>) |
 | AbbVie | Customer Service Representative I | Austin, TX, United States | Today | [Apply](<https://jobs.smartrecruiters.com/AbbVie/3743990017322917>) |
 | Jerry.ai | Customer Care Associate - Retail &amp; Hospitality Backgrounds Welcome \(Remote\) | Albany, New York, United States | Today | [Apply](<https://jobs.ashbyhq.com/Jerry.ai/9fdc4e66-27b1-46be-9ee4-02330c9a8eff>) |
 | NielsenIQ | Associate Support Specialist | Pune, MH, India | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/NielsenIQ/744000165930584>) |
-| Lear | Site IT Support Analyst I | Auburn Hills, MI, United States | 1 day ago | [Apply](<https://jobs.lear.com/job/Auburn-Hills-Site-IT-Support-Analyst-I-MI-48326/1455696733/>) |
-| Duke University | Customer Service Associate Incoming Call Center &amp; My chart | Durham, NC, United States | 1 day ago | [Apply](<https://careers.duke.edu/job/Durham-Customer-Service-Associate-Incoming-Call-Center-&-My-chart-NC-27710/1456902600/>) |
-| NextEra Energy | Customer Support Rep II - College PartTime | MIAMI, FL, United States | 1 day ago | [Apply](<https://jobs.nexteraenergy.com/job/MIAMI-Customer-Support-Rep-II-College-PartTime-FL-33199/1457013500/>) |
-| Red Hat | Associate Technical Support Engineer | KA, IN | 1 day ago | [Apply](<https://in.indeed.com/viewjob?jk=26d7f1c3dadd8106>) |
 
-**[View all 146 Customer Service and Support roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 158 Customer Service and Support roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Supply Chain
 
@@ -542,18 +542,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| City of New York | Associate Commissioner of Programs Strategy and Operations | East Elmhurst, NY, United States | Today | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017332722>) |
 | Schaeffler | Maintenance Mechanic II - 2nd Shift - Operations | Wooster, OH, OH, United States | Today | [Apply](<https://jobs.schaeffler.com/job/Wooster%2C-OH-Maintenance-Mechanic-II-2nd-Shift-Operations-OH-44691/1248646701/>) |
-| JLL | Junior Procurement Specialist | 2 Locations | Today | [Apply](<https://jll.wd1.myworkdayjobs.com/jllcareers/job/Bengaluru-KA/Junior-Procurement-Specialist_REQ517962>) |
+| Cleveland Clinic | Analyst II Pharmacy - Sourcing | Remote Location | Today | [Apply](<https://ccf.wd1.myworkdayjobs.com/ClevelandClinicCareers/job/Remote-Location/Analyst-II-Pharmacy---Sourcing_339454>) |
 | PepsiCo | Logistics Brokerage Team Associate | Plano, Texas | Today | [Apply](<https://www.pepsicojobs.com/jobs/485030>) |
 | AECOM | Entry-Level Transportation Engineer | Birmingham, AL, United States | Today | [Apply](<https://jobs.smartrecruiters.com/AECOM2/744000166038799>) |
 | Nielsen | Data Operations Coordinator II | Bengaluru, , India | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017299235>) |
 | Arcadis | Junior Transportation Designer– Utilities &amp; Highways | Toronto, ON, Canada | 1 day ago | [Apply](<https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/41955>) |
-| Compass Group USA | DIR, REGNL OPERATIONS I | Anchorage, AK, United States | 1 day ago | [Apply](<https://jobs.compassgroupcareers.com/United_States/job/Anchorage-DIR%2C-REGNL-OPERATIONS-I-AK-99501-2802/1456929900/>) |
+| PPG | Entry-level Material Planner, Supply &amp; Logistics | USA - Atlanta \(W Town Point Dr\) Office | 1 day ago | [Apply](<https://ppg.wd5.myworkdayjobs.com/ppg_careers/job/USA---Atlanta-W-Town-Point-Dr-Office/Entry-level-Material-Planner--Supply---Logistics_JR2616171>) |
 | CJ Logistics America | SCIL Management Trainee - Technology, Engineering and Supply Chain | Des Plaines, IL, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=d3ae30b0880dcdfc>) |
 | JPMorgan Chase | India Custody Operations - Trade and Settlement Associate | Mumbai, Maharashtra, India | 1 day ago | [Apply](<https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/210804684>) |
-| JPMorgan Chase | ETF Operations - Associate II | Boston, MA, United States | 1 day ago | [Apply](<https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/210802452>) |
 
-**[View all 155 Supply Chain roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 184 Supply Chain roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Healthcare
 
@@ -561,18 +561,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| AbbVie | Clinical Study Operations Associate II - Aesthetics Research Center | Pleasanton, CA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/AbbVie/3743990017338145>) |
+| AbbVie | Clinical Research Associate I | Remote, Edmonton, AB, Canada | Today | [Apply](<https://jobs.smartrecruiters.com/AbbVie/3743990017336206>) |
 | AbbVie | Clinical Research Associate II - Oncology \(Nebraska\) | Remote, Lincoln, NE, United States | Today | [Apply](<https://jobs.smartrecruiters.com/AbbVie/3743990017330136>) |
-| UNC Health | RN New Graduate Nurse- Inpatient Float Pool | Chapel Hill, NC, US | Today | [Apply](<https://www.indeed.com/viewjob?jk=0022aa7959487364>) |
-| AbbVie | Clinical Study Operations Associate II - Aesthetics Research Center | Remote, Pleasanton, CA, United States | Today | [Apply](<https://jobs.smartrecruiters.com/AbbVie/3743990017327506>) |
-| City of New York | Junior Public Health Nurse, Bureau of School Health | Long Island City, NY, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017301696>) |
-| City of New York | EH&amp;S Audits &amp; Assessments Section Chief - Associate Public Health Sanitarian III | Queens, NY, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017301296>) |
-| Duke University | Nursing Assistant I \(CNA\) Hospice PRN | Durham, NC, United States | 1 day ago | [Apply](<https://careers.duke.edu/job/Durham-Nursing-Assistant-I-%28CNA%29-Hospice-PRN-NC-27710/1449014400/>) |
-| Duke University | Clinical Nurse II-Duke Triangle Urology | Durham, NC, United States | 1 day ago | [Apply](<https://careers.duke.edu/job/Durham-Clinical-Nurse-II-Duke-Triangle-Urology-NC-27704/1383882600/>) |
-| NextEra Energy | Associate Health &amp; Safety Specialist | Houston, TX, United States | 1 day ago | [Apply](<https://jobs.nexteraenergy.com/job/Houston-Associate-Health-&-Safety-Specialist-TX-77002/1448894000/>) |
-| Mount Sinai Health System | Medical Assistant I - Urology | United States | 1 day ago | [Apply](<https://ejis.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3045228>) |
-| Denver Health | New Graduate Registered Nurse \(RN\) - Mom/Baby | Denver, CO, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=f02e64927081f9de>) |
+| Mount Sinai Health System | Pharmacist - Level 2; Mount Sinai Specialty Pharmacy; \(NYC/ Hicksville\) Full Time Days | United States | Today | [Apply](<https://ejis.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/3038961>) |
+| Mayo Clinic | Nurse Practitioner or Physician Assistant I– Sleep Medicine | Jacksonville, FL, United States | Today | [Apply](<https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Mayo-US/job/397393>) |
+| CVS Health | Oak Street Health New Graduate Nurse Practitioner Fellowship \(Open to PAs\) \*Spanish Required | AZ - Phoenix | Today | [Apply](<https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers/job/AZ---Phoenix/Oak-Street-Health-New-Graduate-Nurse-Practitioner-Fellowship--Spanish-Required-_R0916948-1>) |
+| Northeastern Nevada Regional Hospital | Registered Nurse \(RN\) New Graduate Neuro Science | Hickory, NC, United States | Today | [Apply](<https://ibnjjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/364819>) |
+| Duke University | Registered Nurse \(RN\) -PreOp- Duke Raleigh Campus-36hrs | Raleigh, NC, United States | Today | [Apply](<https://careers.duke.edu/job/Raleigh-Registered-Nurse-%28RN%29-PreOp-Duke-Raleigh-Campus-36hrs-NC-27710/1457183100/>) |
+| Merck | Specialist, Clinical Research Associate | IND - Haryana - Gurgaon \(Vatika Towers\) | Today | [Apply](<https://msd.wd5.myworkdayjobs.com/SearchJobs/job/IND---Haryana---Gurgaon-Vatika-Towers/Specialist--Clinical-Research-Associate_R419942-2>) |
+| Boston Scientific | Clinical Specialist II, SCS - Chicago, IL | Chicago, IL, United States | Today | [Apply](<https://jobs.bostonscientific.com/job/Chicago-Clinical-Specialist-II%2C-SCS-Chicago%2C-IL-IL-60290/1457147400/>) |
 
-**[View all 359 Healthcare roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 388 Healthcare roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Education and Training
 
@@ -581,17 +581,17 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
 | Mayo Clinic | Education Specialist I - MCL | Rochester, MN, United States | 1 day ago | [Apply](<https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Mayo-US/job/397317>) |
-| Third Future Schools | 2026-2027 Fifth Grade Math Teacher - Hirsch Middle School | San Antonio, TX, US | 1 day ago | [Apply](<https://www.indeed.com/viewjob?jk=01be8127278f2403>) |
 | State of Florida | Wellness Education Specialist I | DORAL, FL, United States | 1 day ago | [Apply](<https://jobs.myflorida.com/job/DORAL-Wellness-Education-Specialist-I-FL-33166/1456825100/>) |
 | Toronto Metropolitan University | Academic Assistant - Masters FND 100 Winter 2027 | Toronto, ON, CA | 1 day ago | [Apply](<https://ca.indeed.com/viewjob?jk=6ab1102876af362b>) |
-| Equinox | Spring 2027 Instructor Training Program - Westchester / Connecticut | Rye Brook, NY, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165761752>) |
-| Equinox | Spring 2027 Instructor Training Program - Philadelphia | Philadelphia, PA, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763999>) |
-| Equinox | Spring 2027 Instructor Training Program - New York City | Remote, New York, NY, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763769>) |
-| Equinox | Spring 2027 Instructor Training Program - Long Island | Roslyn, NY, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763559>) |
-| Equinox | Spring 2027 Instructor Training Program - Houston | Houston, TX, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763379>) |
-| Equinox | Spring 2027 Instructor Training Program - DMV | Washington, DC, United States | 1 day ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763249>) |
+| Equinox | Spring 2027 Instructor Training Program - Westchester / Connecticut | Rye Brook, NY, United States | 2 days ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165761752>) |
+| Equinox | Spring 2027 Instructor Training Program - Philadelphia | Philadelphia, PA, United States | 2 days ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763999>) |
+| Equinox | Spring 2027 Instructor Training Program - New York City | Remote, New York, NY, United States | 2 days ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763769>) |
+| Equinox | Spring 2027 Instructor Training Program - Long Island | Roslyn, NY, United States | 2 days ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763559>) |
+| Equinox | Spring 2027 Instructor Training Program - Houston | Houston, TX, United States | 2 days ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763379>) |
+| Equinox | Spring 2027 Instructor Training Program - DMV | Washington, DC, United States | 2 days ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763249>) |
+| Equinox | Spring 2027 Instructor Training Program - Chicago | Chicago, IL, United States | 2 days ago | [Apply](<https://jobs.smartrecruiters.com/Equinox/744000165763089>) |
 
-**[View all 36 Education and Training roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 37 Education and Training roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Public Sector and Government
 
@@ -599,6 +599,7 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| SIXGEN | Junior Data, Policy and Governance Specialist | Onsite Columbia,MD | Today | [Apply](<https://job-boards.greenhouse.io/sixgeninc/jobs/5501775008>) |
 | Duke University | Policy Research Associate, Duke Margolis Institute \(Hybrid\) Washington DC or Durham NC | Durham, NC, United States | 1 day ago | [Apply](<https://careers.duke.edu/job/Durham-Policy-Research-Associate%2C-Duke-Margolis-Institute-%28Hybrid%29-Washington-DC-or-Durham-NC-NC-27710/1419567300/>) |
 | State of Florida | GOVERNMENT ANALYST II - 60053043 | TALLAHASSEE, FL, United States | 1 day ago | [Apply](<https://jobs.myflorida.com/job/TALLAHASSEE-GOVERNMENT-ANALYST-II-60053043-FL-32303/1456885800/>) |
 | State of Florida | GOVERNMENT ANALYST I | TALLAHASSEE, FL, United States | 2 days ago | [Apply](<https://jobs.myflorida.com/job/TALLAHASSEE-GOVERNMENT-ANALYST-I-FL-32399/1456622900/>) |
@@ -608,9 +609,8 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | State of Florida | GOVERNMENT ANALYST II - 42005803 | TALLAHASSEE, FL, United States | 2026-12-01 | [Apply](<https://jobs.myflorida.com/job/TALLAHASSEE-GOVERNMENT-ANALYST-II-42005803-FL-32301/1454902800/>) |
 | UC San Francisco | Project Policy Analyst II | San Francisco, CA, United States | 2026-12-01 | [Apply](<https://iazuqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/11598>) |
 | Stifel | Annuity &amp; Insurance Operations Associate - Client Policy Support | Saint Louis, MO, United States | 2026-11-30 | [Apply](<https://careers-stifel.icims.com/jobs/11972/job>) |
-| State of Florida | GOVERNMENT ANALYST II - 40031152 | TALLAHASSEE, FL, United States | 2026-11-30 | [Apply](<https://jobs.myflorida.com/job/TALLAHASSEE-GOVERNMENT-ANALYST-II-40031152-FL-32399/1454349800/>) |
 
-**[View all 19 Public Sector and Government roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 21 Public Sector and Government roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Arts and Entertainment
 
@@ -619,7 +619,7 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
 | Klick Health | Associate Video Editor, Summer 2027 | Toronto, ON, CA | 1 day ago | [Apply](<https://ca.indeed.com/viewjob?jk=ecc54e1fd9e149a3>) |
-| Bank of America | Media Monitoring &amp; Intelligence Analyst II - Enterprise Media Monitoring | Charlotte, United States of America; Jacksonville; Atlanta; Newark; Plano; Boston; Phoenix; Tampa; Pennington; Chicago | 4 days ago | [Apply](<https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Charlotte/Media-Monitoring---Intelligence-Analyst-II---Enterprise-Media-Monitoring_26044697>) |
+| Bank of America | Media Monitoring &amp; Intelligence Analyst II - Enterprise Media Monitoring | 10 Locations | 4 days ago | [Apply](<https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Charlotte/Media-Monitoring---Intelligence-Analyst-II---Enterprise-Media-Monitoring_26044697>) |
 | Klick Health | Production Assistant, Summer 2027 | Toronto, ON, CA | 6 days ago | [Apply](<https://ca.indeed.com/viewjob?jk=190920157e77b027>) |
 | Klick Health | Associate Studio Artist, Summer 2027 | Toronto, ON, CA | 6 days ago | [Apply](<https://ca.indeed.com/viewjob?jk=36c3680b702edc0b>) |
 | Teradyne | Technical Writer, New College Graduate, \(Teradyne, North Reading, MA\) | North Reading, MA, United States | 2026-11-26 | [Apply](<https://jobs.teradyne.com/Teradyne/job/North-Reading-Technical-Writer%2C-New-College-Graduate%2C-%28Teradyne%2C-North-Reading%2C-MA%29-MA/1444529800/>) |
@@ -634,16 +634,16 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 |---------|------|----------|--------|-------|
 | Marble Health | Care Operations Associate \(Remote, Mountain/Pacific\) | United States | Today | [Apply](<https://jobs.ashbyhq.com/marblehealth/b61d52b0-0a79-4e57-ad4d-4ad5e06c9ea4>) |
 | Marble Health | Care Operations Associate | New York, NY, United States | Today | [Apply](<https://jobs.ashbyhq.com/marblehealth/de9e197d-ad27-498b-b450-b137c8416d78>) |
+| Worldwide Clinical Trials | Quality Management Associate- \(Argentina- Colombia - Mexico- Brazil\) | 5 Locations | Today | [Apply](<https://worldwide.wd1.myworkdayjobs.com/External/job/Mexico-City-Mexico/Quality-Management-Associate---Argentina--Colombia---Mexico--Brazil-_JR103472>) |
 | Goldman Sachs | Human Capital Management-Associate-Product Management -Bengaluru | Bengaluru, Karnataka, India | Today | [Apply](<https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/190516>) |
+| American Express | Associate-Digital Product Management | Gurugram, HR, India | Today | [Apply](<https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26017720>) |
 | Anduril Industries | Operations Associate, Corporate Technology \(Rotational Program\) | Costa Mesa, California, United States | Today | [Apply](<https://boards.greenhouse.io/andurilindustries/jobs/5308393007?gh_jid=5308393007>) |
 | Zocdoc | Provider Data Operations Associate | Pune, Maharashtra, India | 1 day ago | [Apply](<https://job-boards.greenhouse.io/zocdoc/jobs/8448639>) |
 | Peraton | Access Management Specialist, Associate | Fort Huachuca, AZ, United States | 1 day ago | [Apply](<https://careers-peraton.icims.com/jobs/182295/job>) |
 | Flexport | Global Operations Associate | Toronto, Ontario, Canada | 1 day ago | [Apply](<https://job-boards.greenhouse.io/flexport/jobs/8460962>) |
 | JPMorgan Chase | Technology Support II, Digital Enablement Production Management | Bengaluru, Karnataka, India | 1 day ago | [Apply](<https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/job/210812580>) |
-| Boston Scientific | Cardiology Commercial Leadership Development Program | Arden Hills, MN, United States | 1 day ago | [Apply](<https://jobs.bostonscientific.com/job/Arden-Hills-Cardiology-Commercial-Leadership-Development-Program-MN-55112/1456890500/>) |
-| WELLDONE ART ACADEMY | Operations Associate \(Academy Operations\) | DL, IN | 1 day ago | [Apply](<https://in.indeed.com/viewjob?jk=b1f116deedd7394f>) |
 
-**[View all 87 Management and Executive roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 113 Management and Executive roles on the live board](https://jobs.riteshrana.engineer/)**
 
 ## Other
 
@@ -651,18 +651,18 @@ Proxy-Seller gives you reliable proxy infrastructure for any workflow: private r
 
 | Company | Role | Location | Posted | Apply |
 |---------|------|----------|--------|-------|
+| SGS | Laboratory Technician, Sample Preparation - Mineral Processing \(Entry Level position\) | Burnaby, BC, Canada | Today | [Apply](<https://jobs.smartrecruiters.com/SGS/744000166268823>) |
+| LGC Group | Quality Control Technician II | Alexandria, MN, United States | Today | [Apply](<https://jobs.smartrecruiters.com/LGCGroup/744000166251405>) |
+| Bosch | On-Site Technician Hiring Event December 16th, 2026 | Florence, KY, United States | Today | [Apply](<https://jobs.smartrecruiters.com/BoschGroup/744000166246589>) |
+| EVERSANA | Program Specialist II | Remote, Chesterfield, MO, United States | Today | [Apply](<https://jobs.smartrecruiters.com/EVERSANA1/744000166238539>) |
 | City of New York | Child Care Program Associate, Bureau of Childcare | New York City, NY, United States | Today | [Apply](<https://jobs.smartrecruiters.com/CityOfNewYork/3743990017333416>) |
 | Compass Group USA | CAMPUS EXECUTIVE CHEF - UNIVERSITY OF NORTH CAROLINA GREENSBORO | GREENSBORO, NC, United States | Today | [Apply](<https://jobs.compassgroupcareers.com/United_States/job/GREENSBORO-CAMPUS-EXECUTIVE-CHEF-UNIVERSITY-OF-NORTH-CAROLINA-GREENSBORO-NC-27402/1449436200/>) |
 | Duke University | Emergency Dept. Tech - Emergency Dept - Duke Raleigh Campus | Raleigh, NC, United States | Today | [Apply](<https://careers.duke.edu/job/Raleigh-Emergency-Dept_-Tech-Emergency-Dept-Duke-Raleigh-Campus-NC-27710/1443154800/>) |
 | State of Florida | ELIGIBILITY SPECIALIST I - 60052300 | JACKSONVILLE, FL, United States | Today | [Apply](<https://jobs.myflorida.com/job/JACKSONVILLE-ELIGIBILITY-SPECIALIST-I-60052300-FL-32211/1391010700/>) |
 | Compass Group USA | BANQUET CATERING CHEF campus events- University of Central Oklahoma- Edmond, OK | Edmond, OK, United States | Today | [Apply](<https://jobs.compassgroupcareers.com/United_States/job/Edmond-BANQUET-CATERING-CHEF-campus-events-University-of-Central-Oklahoma-Edmond%2C-OK-OK-73034-5205/1449409900/>) |
 | Bunge | Quality Food Safety \(QFS\) Trainee | Channahon, IL -, United States | Today | [Apply](<https://jobs.bunge.com/job/Channahon-Quality-Food-Safety-%28QFS%29-Trainee-IL-60410/1456122533/>) |
-| Providence | Associate Sterile Processing Technician | Spokane, WA, United States | Today | [Apply](<https://evac.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/477168>) |
-| Baxter | Associate Quality Product Surveillance | Gurgaon, Haryana | Today | [Apply](<https://baxter.wd1.myworkdayjobs.com/baxter/job/Gurgaon-Haryana/Associate-Quality-Product-Surveillance_JR-213926>) |
-| Quadrantech | Process Associate | TS, IN | Today | [Apply](<https://in.indeed.com/viewjob?jk=7aadbbd7f80fd6d6>) |
-| Baxter | Associate I, Quality Product Surveillance | Gurgaon, Haryana | Today | [Apply](<https://baxter.wd1.myworkdayjobs.com/baxter/job/Gurgaon-Haryana/Associate-I--Quality-Product-Surveillance_JR-213927>) |
 
-**[View all 388 Other roles on the live board](https://jobs.riteshrana.engineer/)**
+**[View all 441 Other roles on the live board](https://jobs.riteshrana.engineer/)**
 
 <!-- CATEGORY-LISTINGS:END -->
 ---
@@ -827,4 +827,4 @@ The site's [Terms of Service](https://jobs.riteshrana.engineer/terms/), [Privacy
 
 **Star this repository** to stay updated with the latest new grad opportunities.
 
-*Last updated: 2026-12-09 11:40:30 UTC*
+*Last updated: 2026-12-09 16:29:18 UTC*
