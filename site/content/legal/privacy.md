@@ -2,7 +2,7 @@
 title: Privacy Policy
 description: What information NGJ (New Grad Jobs) and the services it relies on handle when you visit, why, for how long, and how to exercise your privacy rights. No accounts, no forms, no cookies set by NGJ.
 effective: 2026-10-15
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 This policy explains what information is handled when you use NGJ (New Grad Jobs) at [jobs.riteshrana.engineer](https://jobs.riteshrana.engineer/), who handles it, and the choices you have. It describes what the site's code actually does. You can check every statement against the [source code](https://github.com/ambicuity/New-Grad-Jobs).
@@ -74,7 +74,7 @@ Clearing your browser's site data for jobs.riteshrana.engineer deletes all of th
 - **Cloudflare Web Analytics**, as described in section 3.2.
 - **GoatCounter**, as described in section 3.3.
 - **Employers.** When you follow an APPLY link, you go to the employer's or job system's site, and its own privacy policy applies. NGJ adds no tracking or affiliate parameters to these links, and they are opened with `noreferrer`, which tells your browser not to send NGJ's address.
-- **Sponsor and donation links** (Tailr, Buy Me a Coffee) take you to those sites only if you click them.
+- **Sponsor and donation links** (Tailr, Utilio, ExpertEdge, Buy Me a Coffee) take you to those sites only if you click them. A sponsor's link can carry the campaign (`utm_*`) parameters that sponsor asked for, which tell it the visit came from NGJ.
 
 Fonts, styles and the job data are served from NGJ's own domain.
 

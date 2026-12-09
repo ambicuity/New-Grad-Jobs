@@ -64,6 +64,13 @@ export const CURRENT_SPONSORS = Object.freeze([
     logo: './assets/utilio-icon.svg',
     tagline: 'Free file, PDF, image and code tools that run in your browser',
   }),
+  Object.freeze({
+    name: 'ExpertEdge',
+    url: 'https://www.expertedge.org/roles/devops-engineer?utm_source=riteshrana&utm_medium=newsletter&utm_campaign=team-partner',
+    placements: Object.freeze(['site']),
+    logo: './assets/expertedge-mark.svg',
+    tagline: 'DevOps courses: Kubernetes, Terraform, Argo CD and OpenTelemetry',
+  }),
   // README Sponsor tier, 8 months from 2026-12-08 (through 2027-08-07).
   Object.freeze({
     name: 'Byteful',
