@@ -170,22 +170,24 @@ describe('guide typography', () => {
   });
 });
 
+const AD_BLOCKED_CLASSES = ['sponsor-box'];
+
 describe('guide page sponsors', () => {
   const html = renderGuidePage(guide(), { siteUrl: SITE, siblings: [] });
-  const top = html.slice(html.indexOf('<aside class="sponsor-box sponsor-top"'), html.indexOf('<aside class="brief"'));
+  const top = html.slice(html.indexOf('<aside class="guide-sponsors sponsor-top"'), html.indexOf('<aside class="brief"'));
   const sideStart = html.indexOf('<div class="side">');
   const side = html.slice(sideStart, html.indexOf('</div>\n</div>', sideStart));
 
   it('puts a sponsor box, styled like the brief, right above the 30-second brief', () => {
-    expect(html.indexOf('<aside class="sponsor-box sponsor-top"')).toBeGreaterThan(-1);
-    expect(html.indexOf('<aside class="sponsor-box sponsor-top"')).toBeLessThan(html.indexOf('<aside class="brief"'));
+    expect(html.indexOf('<aside class="guide-sponsors sponsor-top"')).toBeGreaterThan(-1);
+    expect(html.indexOf('<aside class="guide-sponsors sponsor-top"')).toBeLessThan(html.indexOf('<aside class="brief"'));
     expect(top).toContain('aria-label="Sponsors"');
   });
 
   it('puts a second sponsor box below "On this page" in the side column', () => {
     expect(sideStart).toBeGreaterThan(-1);
     expect(side.indexOf('<nav class="toc toc-side"')).toBeGreaterThan(-1);
-    expect(side.indexOf('<aside class="sponsor-box sponsor-side"')).toBeGreaterThan(side.indexOf('<nav class="toc toc-side"'));
+    expect(side.indexOf('<aside class="guide-sponsors sponsor-side"')).toBeGreaterThan(side.indexOf('<nav class="toc toc-side"'));
   });
 
   it('shows every website sponsor with a same-origin logo, and a "your logo here" link to /sponsor/', () => {
@@ -206,7 +208,16 @@ describe('guide page sponsors', () => {
     const { html: body, headings } = renderMarkdown('## Only\n\nx\n');
     const short = renderGuidePage(guide({ html: body, headings }), { siteUrl: SITE, siblings: [] });
     expect(short).not.toContain('<nav class="toc');
-    expect(short).toContain('<aside class="sponsor-box sponsor-side"');
+    expect(short).toContain('<aside class="guide-sponsors sponsor-side"');
+  });
+
+  it('avoids class names that ad blockers hide, so desktop readers with a blocker still see the boxes', () => {
+    // EasyList-style lists hide any element with the generic class .sponsor-box (seen in desktop Chrome,
+    // 2026-12-09: both boxes computed display:none while phones showed them). Keep it out of the markup and CSS.
+    for (const cls of AD_BLOCKED_CLASSES) {
+      expect(html).not.toMatch(new RegExp(`class="([^"]* )?${cls}( [^"]*)?"`));
+      expect(GUIDE_PAGE_CSS).not.toMatch(new RegExp(`\\.${cls}(?![\\w-])`));
+    }
   });
 
   it('uses no inline style, so the hashed stylesheet CSP still holds', () => {
