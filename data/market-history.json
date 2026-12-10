@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_updated": "2026-12-09T18:54:56.701047+00:00",
-    "total_snapshots": 77,
+    "last_updated": "2026-12-10T08:17:31.396168+00:00",
+    "total_snapshots": 78,
     "date_range": {
       "start": "2026-09-24",
-      "end": "2026-12-09"
+      "end": "2026-12-10"
     }
   },
   "snapshots": [
@@ -6605,6 +6605,92 @@
       "unique_companies": 1026,
       "avg_jobs_per_company": 6.61,
       "timestamp": "2026-12-09T18:54:56.701047+00:00"
+    },
+    {
+      "date": "2026-12-10",
+      "total_jobs": 8586,
+      "categories": {
+        "software_engineering": 2082,
+        "accounting_finance": 366,
+        "customer_support": 175,
+        "human_resources": 106,
+        "sales": 609,
+        "legal": 87,
+        "infrastructure_sre": 492,
+        "other": 582,
+        "data_ml": 312,
+        "backend": 57,
+        "design": 62,
+        "business_analyst": 293,
+        "supply_chain": 258,
+        "engineering": 1190,
+        "security": 267,
+        "management": 148,
+        "data_engineering": 210,
+        "mobile": 16,
+        "marketing": 102,
+        "healthcare": 503,
+        "frontend": 35,
+        "public_sector": 20,
+        "hardware": 240,
+        "education": 48,
+        "quant_finance": 43,
+        "consulting": 157,
+        "project_management": 72,
+        "arts_entertainment": 6,
+        "product_management": 18,
+        "data_analyst": 30
+      },
+      "tiers": {
+        "unicorn": 813,
+        "faang_plus": 1105,
+        "other": 6668
+      },
+      "top_companies": [
+        {
+          "company": "Accenture",
+          "jobs": 304
+        },
+        {
+          "company": "Verizon",
+          "jobs": 204
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 197
+        },
+        {
+          "company": "Peraton",
+          "jobs": 155
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 132
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 122
+        },
+        {
+          "company": "Boeing",
+          "jobs": 122
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 108
+        },
+        {
+          "company": "Booz Allen Hamilton",
+          "jobs": 107
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 102
+        }
+      ],
+      "unique_companies": 1097,
+      "avg_jobs_per_company": 7.83,
+      "timestamp": "2026-12-10T08:17:31.396168+00:00"
     }
   ]
 }
