@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-11T18:04:28.108337+00:00",
+    "last_updated": "2026-12-11T23:47:37.175712+00:00",
     "total_snapshots": 79,
     "date_range": {
       "start": "2026-09-24",
@@ -6694,89 +6694,89 @@
     },
     {
       "date": "2026-12-11",
-      "total_jobs": 8365,
+      "total_jobs": 9319,
       "categories": {
-        "software_engineering": 1998,
-        "accounting_finance": 375,
-        "customer_support": 181,
-        "human_resources": 105,
-        "sales": 640,
-        "legal": 88,
-        "infrastructure_sre": 489,
-        "other": 577,
-        "data_ml": 294,
-        "backend": 54,
-        "design": 58,
-        "business_analyst": 274,
-        "supply_chain": 239,
-        "engineering": 1159,
-        "security": 250,
-        "management": 147,
-        "data_engineering": 196,
-        "mobile": 16,
-        "marketing": 101,
-        "healthcare": 466,
-        "frontend": 32,
-        "public_sector": 18,
-        "hardware": 224,
-        "education": 40,
-        "quant_finance": 49,
-        "consulting": 157,
-        "project_management": 80,
-        "data_analyst": 34,
+        "software_engineering": 2240,
+        "accounting_finance": 384,
+        "customer_support": 195,
+        "human_resources": 120,
+        "sales": 830,
+        "legal": 91,
+        "infrastructure_sre": 530,
+        "other": 669,
+        "data_ml": 334,
+        "marketing": 108,
+        "backend": 55,
+        "design": 53,
+        "business_analyst": 310,
+        "supply_chain": 238,
+        "engineering": 1276,
+        "security": 280,
+        "management": 141,
+        "data_engineering": 206,
+        "mobile": 18,
+        "healthcare": 448,
+        "frontend": 35,
+        "public_sector": 19,
+        "hardware": 235,
+        "education": 53,
+        "quant_finance": 44,
+        "consulting": 260,
+        "project_management": 83,
+        "data_analyst": 39,
         "arts_entertainment": 4,
-        "product_management": 20
+        "product_management": 21
       },
       "tiers": {
-        "unicorn": 829,
-        "faang_plus": 1063,
-        "other": 6473
+        "unicorn": 869,
+        "faang_plus": 1095,
+        "other": 7355
       },
       "top_companies": [
         {
           "company": "Accenture",
-          "jobs": 299
+          "jobs": 276
         },
         {
           "company": "Verizon",
-          "jobs": 205
+          "jobs": 204
         },
         {
           "company": "SpaceX",
-          "jobs": 200
+          "jobs": 201
+        },
+        {
+          "company": "T-Mobile",
+          "jobs": 157
         },
         {
           "company": "Peraton",
-          "jobs": 149
+          "jobs": 151
         },
         {
           "company": "State of Florida",
-          "jobs": 141
-        },
-        {
-          "company": "Northrop Grumman",
-          "jobs": 135
+          "jobs": 150
         },
         {
           "company": "Boeing",
-          "jobs": 122
+          "jobs": 131
         },
         {
           "company": "Mount Sinai Health System",
-          "jobs": 119
+          "jobs": 121
         },
         {
-          "company": "Booz Allen Hamilton",
-          "jobs": 109
+          "company": "Northrop Grumman",
+          "jobs": 121
         },
         {
           "company": "Honeywell Aerospace",
-          "jobs": 104
+          "jobs": 108
         }
       ],
-      "unique_companies": 1071,
-      "avg_jobs_per_company": 7.81,
-      "timestamp": "2026-12-11T18:04:28.108337+00:00"
+      "unique_companies": 1106,
+      "avg_jobs_per_company": 8.43,
+      "timestamp": "2026-12-11T23:47:37.175712+00:00"
     }
   ]
 }
