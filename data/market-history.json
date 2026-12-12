@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_updated": "2026-12-11T23:47:37.175712+00:00",
-    "total_snapshots": 79,
+    "last_updated": "2026-12-12T09:29:42.306393+00:00",
+    "total_snapshots": 80,
     "date_range": {
       "start": "2026-09-24",
-      "end": "2026-12-11"
+      "end": "2026-12-12"
     }
   },
   "snapshots": [
@@ -6777,6 +6777,92 @@
       "unique_companies": 1106,
       "avg_jobs_per_company": 8.43,
       "timestamp": "2026-12-11T23:47:37.175712+00:00"
+    },
+    {
+      "date": "2026-12-12",
+      "total_jobs": 6457,
+      "categories": {
+        "software_engineering": 1593,
+        "accounting_finance": 244,
+        "customer_support": 164,
+        "human_resources": 88,
+        "sales": 473,
+        "legal": 78,
+        "infrastructure_sre": 409,
+        "other": 383,
+        "data_ml": 226,
+        "marketing": 89,
+        "backend": 49,
+        "design": 51,
+        "business_analyst": 196,
+        "supply_chain": 194,
+        "engineering": 804,
+        "security": 217,
+        "management": 101,
+        "data_engineering": 170,
+        "mobile": 12,
+        "healthcare": 408,
+        "frontend": 26,
+        "public_sector": 19,
+        "hardware": 155,
+        "education": 34,
+        "quant_finance": 40,
+        "consulting": 126,
+        "project_management": 62,
+        "data_analyst": 29,
+        "arts_entertainment": 3,
+        "product_management": 14
+      },
+      "tiers": {
+        "unicorn": 799,
+        "faang_plus": 447,
+        "other": 5211
+      },
+      "top_companies": [
+        {
+          "company": "Accenture",
+          "jobs": 296
+        },
+        {
+          "company": "Verizon",
+          "jobs": 203
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 201
+        },
+        {
+          "company": "Peraton",
+          "jobs": 152
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 144
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 119
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 109
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 99
+        },
+        {
+          "company": "General Dynamics Mission Systems",
+          "jobs": 94
+        },
+        {
+          "company": "Anduril Industries",
+          "jobs": 93
+        }
+      ],
+      "unique_companies": 940,
+      "avg_jobs_per_company": 6.87,
+      "timestamp": "2026-12-12T09:29:42.306393+00:00"
     }
   ]
 }
