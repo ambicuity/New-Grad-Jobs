@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_updated": "2026-12-12T15:00:31.760581+00:00",
-    "total_snapshots": 80,
+    "last_updated": "2026-12-13T01:33:39.392516+00:00",
+    "total_snapshots": 81,
     "date_range": {
       "start": "2026-09-24",
-      "end": "2026-12-12"
+      "end": "2026-12-13"
     }
   },
   "snapshots": [
@@ -6863,6 +6863,92 @@
       "unique_companies": 1090,
       "avg_jobs_per_company": 8.67,
       "timestamp": "2026-12-12T15:00:31.760581+00:00"
+    },
+    {
+      "date": "2026-12-13",
+      "total_jobs": 6374,
+      "categories": {
+        "software_engineering": 1603,
+        "accounting_finance": 221,
+        "customer_support": 151,
+        "human_resources": 78,
+        "sales": 477,
+        "legal": 73,
+        "infrastructure_sre": 430,
+        "other": 404,
+        "data_ml": 236,
+        "marketing": 89,
+        "backend": 49,
+        "business_analyst": 219,
+        "supply_chain": 140,
+        "engineering": 848,
+        "security": 224,
+        "management": 92,
+        "data_engineering": 171,
+        "mobile": 11,
+        "healthcare": 329,
+        "frontend": 23,
+        "public_sector": 19,
+        "hardware": 168,
+        "education": 32,
+        "quant_finance": 41,
+        "consulting": 96,
+        "project_management": 62,
+        "design": 43,
+        "data_analyst": 28,
+        "arts_entertainment": 4,
+        "product_management": 13
+      },
+      "tiers": {
+        "unicorn": 787,
+        "faang_plus": 504,
+        "other": 5083
+      },
+      "top_companies": [
+        {
+          "company": "Verizon",
+          "jobs": 203
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 201
+        },
+        {
+          "company": "Peraton",
+          "jobs": 150
+        },
+        {
+          "company": "State of Florida",
+          "jobs": 144
+        },
+        {
+          "company": "Leidos",
+          "jobs": 130
+        },
+        {
+          "company": "Mount Sinai Health System",
+          "jobs": 116
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 109
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 98
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 93
+        },
+        {
+          "company": "Anduril Industries",
+          "jobs": 92
+        }
+      ],
+      "unique_companies": 946,
+      "avg_jobs_per_company": 6.74,
+      "timestamp": "2026-12-13T01:33:39.392516+00:00"
     }
   ]
 }
