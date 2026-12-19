@@ -178,6 +178,17 @@ describe('guide page sponsors', () => {
   const sideStart = html.indexOf('<div class="side">');
   const side = html.slice(sideStart, html.indexOf('</div>\n</div>', sideStart));
 
+  it('shows one labelled placement on the guide directory with directory-relative assets', () => {
+    const index = renderGuidesIndex([guide()], { siteUrl: SITE });
+    expect(index.match(/<aside class="guide-sponsors/g)).toHaveLength(1);
+    const box = index.slice(index.indexOf('<aside class="guide-sponsors'), index.indexOf('</aside>', index.indexOf('<aside class="guide-sponsors')));
+    for (const sponsor of SITE_SPONSORS) {
+      expect(box).toContain(`href="${escapeHtml(sponsor.url)}" rel="noopener noreferrer sponsored"`);
+      expect(box).toContain(`src="../${sponsor.logo.slice(2)}"`);
+    }
+    expect(box).toContain('href="../sponsor/"');
+  });
+
   it('puts a sponsor box, styled like the brief, right above the 30-second brief', () => {
     expect(html.indexOf('<aside class="guide-sponsors sponsor-top"')).toBeGreaterThan(-1);
     expect(html.indexOf('<aside class="guide-sponsors sponsor-top"')).toBeLessThan(html.indexOf('<aside class="brief"'));

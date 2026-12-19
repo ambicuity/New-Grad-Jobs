@@ -409,6 +409,7 @@ ${toolbar(guides)}
 <nav class="chips" aria-label="Guide sections">
 ${chips}
 </nav>
+${renderSponsorBox({ root, variant: 'top' })}
 <p class="count" data-guides-count aria-live="polite" hidden></p>
 <p class="storage-note" data-guides-storage role="status" hidden>Browser storage is blocked, so saved and read marks last only until you leave the page.</p>
 <div class="empty" data-guides-empty hidden><p>No guides match these filters.</p><button type="button" class="linkish" data-reset>Clear search and filters</button></div>

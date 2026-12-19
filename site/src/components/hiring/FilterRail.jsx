@@ -8,7 +8,8 @@ import { RMT_ORDER, TIER_LABEL, TIER_ORDER, TYPE_LABEL, TYPE_ORDER } from '../..
 import { activeFilterCount, companyCounts, countryCounts, metroCounts } from '../../lib/filters.js';
 import { COUNTRY_FACET } from '../../lib/location.js';
 import { NEAR_MISS_INFO, NEAR_MISS_REASONS, reasonCounts } from '../../lib/near-miss.js';
-import { Chip, ChipGroup, DrawerToggle, MIN_TARGET, sectionLabel } from '../ui.jsx';
+import { FilterChips, FilterDropdown } from '../FilterDropdown.jsx';
+import { Chip, ChipGroup, DrawerToggle, MIN_TARGET } from '../ui.jsx';
 
 const MAX_METROS_LISTED = 15;
 
@@ -52,36 +53,35 @@ export function FilterRail({
               <Chip on onClick={onClearNew} label={`added in last ${filters.newWithinHours}h ×`} />
             </ChipGroup>
           ) : null}
-          <ChipGroup title="ROLE">
+          <FilterChips title="ROLE">
             {TYPE_ORDER.map((t) => (
               <Chip key={t} on={filters.type.has(t)} onClick={() => onToggle('type', t)} label={TYPE_LABEL[t]} />
             ))}
-          </ChipGroup>
-          <ChipGroup title="REMOTE">
+          </FilterChips>
+          <FilterChips title="REMOTE">
             {RMT_ORDER.map((r) => (
               <Chip key={r} on={filters.rmt.has(r)} onClick={() => onToggle('rmt', r)} label={r} />
             ))}
-          </ChipGroup>
+          </FilterChips>
           {countries.length > 1 && (
-            <ChipGroup title="COUNTRY">
+            <FilterChips title="COUNTRY">
               {countries.map(([code, label]) => (
                 <Chip key={code} on={filters.country.has(code)} onClick={() => onToggle('country', code)} label={label} />
               ))}
-            </ChipGroup>
+            </FilterChips>
           )}
           {/* The feed only knows whether a posting states a restriction; it
               can't say a role sponsors. Label exactly that. */}
-          <ChipGroup title="VISA / CITIZENSHIP">
+          <FilterChips title="VISA / CITIZENSHIP">
             <Chip on={filters.visa === true} onClick={() => onVisa(true)} label="no restriction stated" />
             <Chip on={filters.visa === false} onClick={() => onVisa(false)} label="restriction stated" />
-          </ChipGroup>
-          <ChipGroup title="COMPANY TIER">
+          </FilterChips>
+          <FilterChips title="COMPANY TIER">
             {tiers.map((t) => (
               <Chip key={t} on={filters.tier.has(t)} onClick={() => onToggle('tier', t)} label={TIER_LABEL[t]} />
             ))}
-          </ChipGroup>
+          </FilterChips>
           <CountedList
-            id="location-label"
             title="LOCATION · metros"
             counts={metros}
             selected={filters.metro}
@@ -91,7 +91,7 @@ export function FilterRail({
           />
           <HiringNow jobs={preCompanyFiltered} selected={filters.company} onToggle={(co) => onToggle('company', co)} isMobile={isMobile} />
           {/* Opt-in near misses (jobs-extended.json). Counts appear once the tier has loaded; a row is shown only when every one of its reasons is on. */}
-          <ChipGroup title="WIDEN SCOPE">
+          <FilterChips title="WIDEN SCOPE">
             {NEAR_MISS_REASONS.map((r) => {
               const n = nearMissCounts.get(r);
               const label = extended.status === 'ready' ? `${NEAR_MISS_INFO[r].label} (${n})` : NEAR_MISS_INFO[r].label;
@@ -99,7 +99,7 @@ export function FilterRail({
             })}
             {extended.status === 'loading' && <span style={{ color: BBG.dim, fontSize: 11, alignSelf: 'center' }}>loading…</span>}
             {extended.status === 'error' && <span style={{ color: BBG.warn, fontSize: 11, alignSelf: 'center' }}>near misses unavailable</span>}
-          </ChipGroup>
+          </FilterChips>
         </>
       )}
     </div>
@@ -108,17 +108,13 @@ export function FilterRail({
 
 function HiringNow({ jobs, selected, onToggle, isMobile }) {
   const counts = useMemo(() => companyCounts(jobs), [jobs]);
-  return <CountedList id="hiring-now-label" title="HIRING NOW · companies" counts={counts} selected={selected} onToggle={onToggle} isMobile={isMobile} noun="job" />;
+  return <CountedList title="HIRING NOW · companies" counts={counts} selected={selected} onToggle={onToggle} isMobile={isMobile} noun="job" />;
 }
 
 /** A scrollable list of [value, count] rows that doubles as a multi-select facet (HIRING NOW, LOCATION). */
-function CountedList({ id, title, counts, selected, onToggle, isMobile, noun }) {
+function CountedList({ title, counts, selected, onToggle, isMobile, noun }) {
   return (
-    <div role="group" aria-labelledby={id} style={{ padding: '12px 14px', borderTop: `1px solid ${BBG.rule}` }}>
-      <div style={{ ...sectionLabel, display: 'flex', justifyContent: 'space-between' }}>
-        <span id={id}>{title}</span>
-        <span style={{ color: BBG.acc }}>{counts.length}</span>
-      </div>
+    <FilterDropdown title={title} selected={[...selected]}>
       <div style={{ maxHeight: 220, overflowY: 'auto' }}>
         {counts.map(([co, n]) => {
           const active = selected.has(co);
@@ -145,6 +141,6 @@ function CountedList({ id, title, counts, selected, onToggle, isMobile, noun }) 
           );
         })}
       </div>
-    </div>
+    </FilterDropdown>
   );
 }

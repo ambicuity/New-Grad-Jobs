@@ -92,6 +92,20 @@ test.describe('guides without JavaScript', () => {
 });
 
 test.describe('guide sponsors', () => {
+  test('the directory loads sponsor logos and links to the sponsorship page', async ({ page }) => {
+    await page.goto('/guides/');
+    const box = page.getByRole('complementary', { name: 'Sponsors' });
+    await expect(box).toBeVisible();
+    await box.scrollIntoViewIfNeeded();
+    const logos = box.locator('a[rel~="sponsored"] img');
+    expect(await logos.count()).toBeGreaterThan(0);
+    for (const img of await logos.all()) {
+      await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
+    await box.getByRole('link', { name: /YOUR LOGO HERE/ }).click();
+    await expect(page).toHaveURL(/\/sponsor\/$/);
+  });
+
   test('a box above the brief and one under "On this page", with loaded logos and a "your logo here" link', async ({ page }) => {
     await page.goto('/guides/negotiation/');
     const top = page.locator('.sponsor-top');

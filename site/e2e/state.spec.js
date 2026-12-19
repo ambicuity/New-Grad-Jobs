@@ -61,6 +61,7 @@ test.describe('URL state', () => {
 
     const check = async () => {
       await expect(searchBox(page)).toHaveValue('twilio');
+      await page.getByRole('button', { name: 'Toggle ROLE' }).click();
       await expect(chip(page, 'ROLE', 'ml')).toHaveAttribute('aria-pressed', 'true');
       await expectResults(page, FIXTURE.mlJobs);
       await expectSelected(page, FIXTURE.mlSpain);

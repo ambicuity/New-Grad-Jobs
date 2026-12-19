@@ -37,6 +37,7 @@ export const SPONSOR_TIERS = Object.freeze([
     placements: Object.freeze([
       'Everything in README Top Sponsor',
       'Your logo, name and a one-line tagline in the moving sponsor strip at the top of the job board, jobs.riteshrana.engineer',
+      'A sponsor listing on the Guides index and individual guides',
       'Listed on this page',
     ]),
   }),

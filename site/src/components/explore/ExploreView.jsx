@@ -14,7 +14,8 @@ import {
 import { COUNTRY_FACET } from '../../lib/location.js';
 import { useCorpus } from '../../hooks/useCorpus.js';
 import { useIsMobile } from '../../hooks/useIsMobile.js';
-import { Chip, ChipGroup, DrawerToggle, MIN_TARGET, Metric, ellipsis, sectionLabel } from '../ui.jsx';
+import { FilterChips } from '../FilterDropdown.jsx';
+import { Chip, DrawerToggle, MIN_TARGET, Metric, ellipsis, sectionLabel } from '../ui.jsx';
 
 const ROW_HEIGHT = 46;
 const OVERSCAN = 10;
@@ -213,37 +214,39 @@ export function ExploreView({ view, updateView }) {
           <div style={{ padding: '10px 14px', borderBottom: `1px solid ${BBG.rule}`, color: BBG.dim, fontSize: 11, lineHeight: 1.6 }}>
             Every posting the scraper saw this run, before the new-grad rules. Words use the same matcher as config.yml, so a result is explainable.
           </div>
-          <ChipGroup title="SIGNALS · include">
+          <FilterChips title="SIGNALS · include">
             {INCLUDE_CHIPS.map((c) => <Chip key={c.id} on={chipIsOn(explore.include, c)} onClick={() => setInclude(toggleChipWords(explore.include, c))} label={c.label} />)}
-          </ChipGroup>
-          <ChipGroup title="SIGNALS · exclude">
+          </FilterChips>
+          <FilterChips title="SIGNALS · exclude">
             {EXCLUDE_CHIPS.map((c) => <Chip key={c.id} on={chipIsOn(explore.exclude, c)} onClick={() => setExclude(toggleChipWords(explore.exclude, c))} label={c.label} />)}
-          </ChipGroup>
+          </FilterChips>
           <WordList id="explore-include" label="INCLUDE · any of" words={explore.include} onChange={setInclude} placeholder="rust, engineer ii, 0-2 years… ⏎" />
           <WordList id="explore-exclude" label="EXCLUDE · none of" words={explore.exclude} onChange={setExclude} placeholder="senior, intern… ⏎" />
-          <ChipGroup title="PRESETS">
+          <FilterChips title="PRESETS">
             {PRESETS.map((p) => <Chip key={p.id} on={activePreset && activePreset.id === p.id} onClick={() => applyPreset(p)} label={p.label} />)}
-            <Chip on={false} onClick={clear} label="clear all" />
-          </ChipGroup>
-          <ChipGroup title="TIER">
+          </FilterChips>
+          <div style={{ padding: '8px 12px' }}>
+            <button type="button" style={btnStyle(false)} onClick={clear}>clear all</button>
+          </div>
+          <FilterChips title="TIER">
             {TIERS.map((t) => (
               <Chip key={t.key} on={explore.tiers.has(t.key)} onClick={() => toggleIn('tiers', t.key)} label={ready ? `${t.label} (${counts.tiers.get(t.key) || 0})` : t.label} />
             ))}
-          </ChipGroup>
-          <ChipGroup title="POSTED">
+          </FilterChips>
+          <FilterChips title="POSTED">
             {POSTED_WINDOWS.map((w) => <Chip key={w.days} on={explore.posted === w.days} onClick={() => setPosted(w.days)} label={`last ${w.label}`} />)}
-          </ChipGroup>
-          <ChipGroup title="COUNTRY">
+          </FilterChips>
+          <FilterChips title="COUNTRY">
             {COUNTRY_FACET.map(([code, label]) => (
               <Chip key={code} on={explore.countries.has(code)} onClick={() => toggleIn('countries', code)} label={ready ? `${label} (${counts.countries.get(code) || 0})` : label} />
             ))}
-          </ChipGroup>
-          <ChipGroup title="SOURCE">
+          </FilterChips>
+          <FilterChips title="SOURCE">
             {counts.sources.map(([src, n]) => <Chip key={src} on={explore.sources.has(src)} onClick={() => toggleIn('sources', src)} label={`${src} (${n})`} />)}
-          </ChipGroup>
-          <ChipGroup title="ROLE">
+          </FilterChips>
+          <FilterChips title="ROLE">
             {counts.roles.map(([cat, n]) => <Chip key={cat} on={explore.roles.has(cat)} onClick={() => toggleIn('roles', cat)} label={`${categoryLabel(cat)} (${n})`} />)}
-          </ChipGroup>
+          </FilterChips>
         </>
       )}
     </div>

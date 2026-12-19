@@ -72,6 +72,7 @@ test('the FILTERS drawer expands and reports active filters', async ({ page }) =
 
   await drawer.tap();
   await expect(drawer).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('button', { name: 'Toggle REMOTE' }).tap();
   await page.getByRole('group', { name: 'REMOTE' }).getByRole('button', { name: 'remote', exact: true }).tap();
 
   await expectResults(page, FIXTURE.remoteJobs);
@@ -87,4 +88,20 @@ test('the card star saves the job to localStorage', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Remove Palantir job' }).first()).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => savedIds(page)).toEqual([FIXTURE.first]);
   expect(SAVED_KEY).toBe('ngj:saved-jobs:v1');
+});
+
+test('Explore retains country selections across drawer and dropdown changes', async ({ page }) => {
+  await page.goto('/?tab=explore');
+  const drawer = page.getByRole('button', { name: /SIGNALS & FILTERS/ });
+  await drawer.tap();
+  const country = page.getByRole('button', { name: 'Toggle COUNTRY' });
+  await country.tap();
+  const india = page.getByRole('button', { name: /^india \(/ });
+  await india.tap();
+  await drawer.tap();
+  await drawer.tap();
+  await expect(country).toHaveAttribute('aria-expanded', 'false');
+  await expect(country).toContainText('india');
+  await country.tap();
+  await expect(india).toHaveAttribute('aria-pressed', 'true');
 });

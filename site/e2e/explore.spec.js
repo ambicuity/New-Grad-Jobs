@@ -36,6 +36,7 @@ test.describe('explore', () => {
     await page.getByRole('button', { name: 'remove rust' }).click();
     await expect(count(page)).toContainText('9 / 10 postings');
 
+    await page.getByRole('button', { name: 'Toggle TIER' }).click();
     await page.getByRole('group', { name: 'TIER' }).getByRole('button', { name: /^curated \(/ }).click();
     await expect(count(page)).toContainText('2 / 10 postings');
     await expectParams(page, { xt: ['curated'], xe: ['senior'] });
@@ -49,19 +50,23 @@ test.describe('explore', () => {
     await page.goto('/?tab=explore');
     await expect(count(page)).toContainText('10 / 10');
 
+    await page.getByRole('button', { name: 'Toggle SIGNALS · exclude' }).click();
     await chip(page, 'SIGNALS · exclude', 'senior').click();
     await expect(page.getByRole('list', { name: 'EXCLUDE · none of words' })).toContainText('senior');
     await expect(count(page)).toContainText('9 / 10');
     await expectParams(page, { xe: ['senior', 'sr', 'sr.'] });
 
+    await page.getByRole('button', { name: 'Toggle ROLE' }).click();
     await page.getByRole('group', { name: 'ROLE' }).getByRole('button', { name: /^swe \(/ }).click();
     await expect(count(page)).toContainText('7 / 10');
     await expectParams(page, { xr: ['software_engineering'] });
 
+    await page.getByRole('button', { name: 'Toggle SOURCE' }).click();
     await page.getByRole('group', { name: 'SOURCE' }).getByRole('button', { name: /^Lever \(/ }).click();
     await expect(count(page)).toContainText('2 / 10');
     await page.getByRole('group', { name: 'SOURCE' }).getByRole('button', { name: /^Lever \(/ }).click();
 
+    await page.getByRole('button', { name: 'Toggle COUNTRY' }).click();
     await page.getByRole('group', { name: 'COUNTRY' }).getByRole('button', { name: /^india \(/ }).click();
     await expect(count(page)).toContainText('1 / 10');
     await expectParams(page, { xc: ['IN'] });
@@ -111,6 +116,7 @@ test.describe('explore', () => {
     await page.goto('/?tab=explore');
     await expect(count(page)).toContainText('10 / 10');
 
+    await page.getByRole('button', { name: 'Toggle PRESETS' }).click();
     await page.getByRole('button', { name: 'level II / L4 software' }).click();
 
     await expect(count(page)).toContainText('1 / 10 postings');
