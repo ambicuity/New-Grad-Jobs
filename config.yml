@@ -2013,9 +2013,8 @@ apis:
 
   google:
     # Scrapes the public Google Careers results page (AF_initDataCallback
-    # payload; the old /api/v3/search JSON endpoint 404s). Verified working
-    # 2026-09-24. Left disabled pending a decision to add Google as a source.
-    enabled: false
+    # payload). Worldwide mode omits the US location constraint.
+    enabled: true
     max_pages: 3
     # Search terms, one results-page crawl each (up to max_pages pages)
     search_terms:

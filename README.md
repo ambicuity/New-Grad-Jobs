@@ -683,6 +683,7 @@ This repository automatically scrapes new graduate job opportunities from variou
 - **Paylocity**: <!-- COUNT:boards_paylocity -->11<!-- /COUNT --> configured direct employers (Interclypse, Concept Solutions, Trean, …), read from each public board page.
 - **SuccessFactors**: <!-- COUNT:boards_successfactors -->33<!-- /COUNT --> configured careers sites (Duke University, Boston Scientific, Leonardo DRS, …), read from each SAP SuccessFactors Career Site Builder search page.
 - **iCIMS**: <!-- COUNT:boards_icims -->34<!-- /COUNT --> configured career sites and portals (AMD, PepsiCo, RoviSys, Kimley-Horn, …), read from each career site's public job search API or each classic portal's search pages.
+- **Google Careers**: worldwide early-career search results from Google’s public careers site.
 - **JobSpy**: aggregation layer over Indeed (LinkedIn is disabled because of rate limits), searched in every Indeed market supported by the pinned JobSpy version.
 - **Community Submissions**: User-submitted jobs via GitHub Issues.
 
@@ -720,7 +721,7 @@ The full dataset is published at [`https://jobs.riteshrana.engineer/jobs.json`](
 | `url` | string | direct link to the posting on the source ATS |
 | `posted_at` | ISO 8601 | when the employer posted the role |
 | `first_seen` | ISO 8601 | when this board first saw the job (carried forward across runs; orders `feed.xml`) |
-| `source` | string | one of `Greenhouse`, `Ashby`, `Workday`, `Lever`, `SmartRecruiters`, `Oracle HCM`, `Rippling`, `UKG`, `ADP`, `Workable`, `Paylocity`, `SuccessFactors`, `iCIMS`, `JobSpy (Indeed)` (`GraphQL` when enabled) |
+| `source` | string | one of `Greenhouse`, `Ashby`, `Workday`, `Lever`, `SmartRecruiters`, `Oracle HCM`, `Rippling`, `UKG`, `ADP`, `Workable`, `Paylocity`, `SuccessFactors`, `iCIMS`, `Google Careers`, `JobSpy (Indeed)` (`GraphQL` when enabled) |
 | `category` | object | `{id, name, emoji}` — one of the 30 categories (`CATEGORY_PATTERNS` in `scripts/ngj/taxonomy.py`) |
 | `company_tier` | object | `{tier, emoji, label, sectors}` — FAANG+ / unicorn / other |
 | `flags` | object | `{no_sponsorship, us_citizenship_required}` |

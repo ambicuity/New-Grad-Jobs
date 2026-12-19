@@ -16,7 +16,7 @@ NGJ is not a list of every entry-level job. It is the output of a program that r
 
 The scraper reads an employer's own careers system only if that employer is in the repository's [config.yml](https://github.com/ambicuity/New-Grad-Jobs/blob/main/config.yml). An employer that is not in the file is not read, however many graduates it hires.
 
-The systems it can read are Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG Pro Recruiting, ADP Workforce Now, Workable, Paylocity, SAP SuccessFactors, iCIMS and Workday. The [data sources page](../../data-sources/) says what is read from each. Two more adapters exist in the code, for Google Careers and a generic GraphQL source, but both are switched off.
+The systems it can read are Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG Pro Recruiting, ADP Workforce Now, Workable, Paylocity, SAP SuccessFactors, iCIMS, Workday and Google Careers. The [data sources page](../../data-sources/) says what is read from each. Google Careers uses worldwide early-career searches. The generic GraphQL adapter has no employer configured.
 
 Three details narrow this further:
 

@@ -1,6 +1,7 @@
 // Hiring-view filtering. All functions are pure and never mutate their input:
 // every "toggle" returns a new filters object with new Sets.
 
+import { metroLabels } from './location.js';
 import { searchHaystack } from './jobs.js';
 import { passesScope } from './near-miss.js';
 
@@ -11,7 +12,7 @@ import { passesScope } from './near-miss.js';
  * @property {boolean|null} visa     true = no restriction stated, false = restriction stated, null = any.
  * @property {Set<string>} tier
  * @property {Set<string>} company
- * @property {Set<string>} metro    "City, ST" labels (lib/location.js metroOf).
+ * @property {Set<string>} metro    City labels from locationFacets.
  * @property {Set<string>} country  ISO country codes.
  * @property {Set<string>} include  Near-miss reasons the viewer opted into (WIDEN SCOPE); empty = curated only.
  * @property {number|null} newWithinHours  Only roles first seen in the last N hours (the ?new= link); null = any.
@@ -107,7 +108,7 @@ export function filterJobsExcept(jobs, { filters, q = '', saved = new Set(), sav
     if (filters.rmt.size && !filters.rmt.has(j.rmt)) return false;
     if (filters.visa !== null && j.visa !== filters.visa) return false;
     if (filters.tier.size && !filters.tier.has(j.tier)) return false;
-    if (!skip('metro') && filters.metro.size && !filters.metro.has(j.metro)) return false;
+    if (!skip('metro') && filters.metro.size && !metroLabels(j, skip('country') ? null : filters.country).some((m) => filters.metro.has(m))) return false;
     if (!skip('country') && filters.country.size && !(j.countries || [j.country]).some((code) => filters.country.has(code))) return false;
     if (filters.newWithinHours && !seenWithin(j, filters.newWithinHours, now)) return false;
     return matchesQuery(j, q);
@@ -125,8 +126,8 @@ export function companyCounts(jobs) {
 }
 
 /** [metro, count] pairs, most jobs first; jobs without a recognisable metro are left out. */
-export function metroCounts(jobs) {
-  return countBy(jobs, (j) => j.metro);
+export function metroCounts(jobs, countries) {
+  return countBy(jobs, (j) => metroLabels(j, countries));
 }
 
 /** [countryCode, count] pairs, most jobs first. */

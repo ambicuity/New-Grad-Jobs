@@ -1,7 +1,7 @@
 import { Children, useId, useState } from 'react';
 import { BBG } from '../lib/theme.js';
 import { COUNTRY_FACET } from '../lib/location.js';
-import { Chip, ellipsis, sectionLabel } from './ui.jsx';
+import { Chip, ellipsis, sectionLabel, MIN_TARGET } from './ui.jsx';
 
 export function FilterDropdown({ title, selected, children }) {
   const [expanded, setExpanded] = useState(false);
@@ -80,6 +80,75 @@ export function CountryDropdown({ counts, selected, onToggle, onClear, showCount
             label={showCounts || !counts.get(code) ? `${label} (${counts.get(code) || 0})` : label} />
         ))}
         {!matches.length && <span role="status" style={{ color: BBG.dim }}>No matching countries</span>}
+      </div>
+    </FilterDropdown>
+  );
+}
+
+const METRO_BATCH = 60;
+
+export function MetroDropdown({ counts, selected, onToggle, isMobile }) {
+  const [query, setQuery] = useState('');
+  const [limit, setLimit] = useState(METRO_BATCH);
+  const term = query.trim().toLowerCase();
+  const totals = new Map(counts);
+  const matching = [
+    ...Array.from(selected, (label) => [label, totals.get(label) || 0]),
+    ...counts.filter(([label]) => !selected.has(label)),
+  ].filter(([label]) => label.toLowerCase().includes(term));
+  return (
+    <CountedList title="LOCATION · metros" counts={matching.slice(0, limit)} selected={selected}
+      onToggle={onToggle} isMobile={isMobile} noun="job"
+      search={
+        <input type="search" aria-label="Find metro" placeholder="Find city or region" value={query}
+          onChange={(event) => { setQuery(event.target.value); setLimit(METRO_BATCH); }}
+          style={{
+            width: '100%', boxSizing: 'border-box', background: BBG.panel, color: BBG.ink, fontFamily: 'inherit',
+            padding: '8px 6px', border: `1px solid ${BBG.rule2}`, marginBottom: 8, fontSize: 12,
+          }} />
+      }
+      more={!matching.length ? <span role="status" style={{ color: BBG.dim }}>No matching metros</span>
+        : matching.length > limit && (
+          <button type="button" onClick={() => setLimit((n) => n + METRO_BATCH)}
+            style={{ font: 'inherit', cursor: 'pointer', width: '100%', minHeight: MIN_TARGET, color: BBG.acc, background: BBG.panel, border: 0 }}>
+            Show more ({matching.length - limit})
+          </button>
+        )}
+    />
+  );
+}
+
+/** A scrollable list of [value, count] rows that doubles as a multi-select facet (HIRING NOW, LOCATION). */
+export function CountedList({ title, counts, selected, onToggle, isMobile, noun, search, more }) {
+  return (
+    <FilterDropdown title={title} selected={[...selected]}>
+      {search}
+      <div style={{ maxHeight: 220, overflowY: 'auto' }}>
+        {counts.map(([co, n]) => {
+          const active = selected.has(co);
+          return (
+            <button
+              key={co}
+              type="button"
+              aria-pressed={active}
+              aria-label={`${co}, ${n} ${noun}${n === 1 ? '' : 's'}`}
+              title={active ? `clear filter: ${co}` : `filter to ${co}`}
+              onClick={() => onToggle(co)}
+              style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%',
+                fontSize: 11, padding: '1px 4px', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left',
+                minHeight: isMobile ? MIN_TARGET + 8 : MIN_TARGET,
+                border: 'none',
+                background: active ? BBG.panel2 : 'transparent',
+                borderLeft: `2px solid ${active ? BBG.acc : 'transparent'}`,
+              }}
+            >
+              <span style={{ color: active ? BBG.acc : BBG.ink }}>{co}</span>
+              <span style={{ color: BBG.acc }}>{n}</span>
+            </button>
+          );
+        })}
+        {more}
       </div>
     </FilterDropdown>
   );

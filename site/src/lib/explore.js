@@ -4,7 +4,7 @@
 // (lib/signals.js), so a word here means exactly what it means in config.yml.
 
 import { safeHttpUrl } from './safe-url.js';
-import { countriesOf } from './location.js';
+import { locationFacets, metroLabels } from './location.js';
 import { CATEGORY_TYPE, TYPE_LABEL } from './taxonomy.js';
 import { compileSignalSet, compileSignals, matchesAny, TRACK_SUFFIX } from './signals.js';
 
@@ -137,12 +137,14 @@ export function parseCorpusPayload(payload) {
     throw new Error(`corpus fields ${meta.fields.join()} do not match ${FIELDS.join()}`);
   }
   const rows = [];
+  const locations = new Map();
   payload.rows.forEach((r, i) => {
     if (!Array.isArray(r) || r.length !== FIELDS.length) return;
     const [co, title, loc, src, posted, cat, tier, url] = r;
     if (typeof title !== 'string' || !title || !TIER_BY_CODE.has(tier)) return;
     const location = typeof loc === 'string' ? loc : '';
-    const countries = countriesOf(location);
+    if (!locations.has(location)) locations.set(location, locationFacets(location));
+    const { countries, metros } = locations.get(location);
     const row = {
       id: `c${i}`,
       co: typeof co === 'string' ? co : '',
@@ -153,7 +155,7 @@ export function parseCorpusPayload(payload) {
       cat: typeof cat === 'string' && cat ? cat : 'other',
       tier: TIER_BY_CODE.get(tier).key,
       url: safeHttpUrl(url),
-      countries,
+      countries, metros,
       country: countries[0] || '',
     };
     row.hay = `${row.co} ${row.title} ${row.loc}`.toLowerCase();
@@ -162,9 +164,9 @@ export function parseCorpusPayload(payload) {
   return { rows, meta };
 }
 
-/** @returns {{include: string[], exclude: string[], tiers: Set<string>, roles: Set<string>, sources: Set<string>, countries: Set<string>, posted: number|null, q: string}} */
+/** @returns {{include: string[], exclude: string[], tiers: Set<string>, roles: Set<string>, sources: Set<string>, countries: Set<string>, metros: Set<string>, posted: number|null, q: string}} */
 export function EMPTY_EXPLORE() {
-  return { include: [], exclude: [], tiers: new Set(), roles: new Set(), sources: new Set(), countries: new Set(), posted: null, q: '' };
+  return { include: [], exclude: [], tiers: new Set(), roles: new Set(), sources: new Set(), countries: new Set(), metros: new Set(), posted: null, q: '' };
 }
 
 const DAY_MS = 24 * 3600 * 1000;
@@ -194,6 +196,7 @@ export function filterCorpus(rows, spec = EMPTY_EXPLORE(), { ignore = new Set(),
     if (on('roles', s.roles) && !s.roles.has(r.cat)) return false;
     if (on('sources', s.sources) && !s.sources.has(r.src)) return false;
     if (on('countries', s.countries) && !(r.countries || [r.country]).some((code) => s.countries.has(code))) return false;
+    if (on('metros', s.metros) && !metroLabels(r, ignore.has('countries') ? null : s.countries).some((m) => s.metros.has(m))) return false;
     if (cutoff && (!r.posted || r.posted < cutoff)) return false;
     if (!ignore.has('words') && !set.test(r.title)) return false;
     return terms.every((t) => r.hay.includes(t));

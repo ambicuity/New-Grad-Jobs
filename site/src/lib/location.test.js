@@ -39,8 +39,8 @@ describe('countryOf: Indian locations as employers write them', () => {
   });
 
   it('never makes an Indian city a US metro', () => {
-    expect(metroOf('Hyderabad, Telangana, IN')).toBe(null);
-    expect(metroOf('IN - Chennai')).toBe(null);
+    expect(metroOf('Hyderabad, Telangana, IN')?.label).toBe('Hyderabad, India');
+    expect(metroOf('IN - Chennai')?.label).toBe('Chennai, India');
     expect(metroOf('Indianapolis, IN')).toEqual({ locality: 'Indianapolis', code: 'IN', label: 'Indianapolis, IN' });
   });
 });
@@ -69,3 +69,14 @@ it.each([
   ['Tokyo', 'JP'], ['Kuala Lumpur', 'MY'], ['Herzogenaurach', 'DE'], ['Cairo - ETIC', 'EG'],
   ['New York, NY, USA', 'US'], ['Paris, TX', 'US'], ['Paris, France', 'FR'],
 ])('resolves %s with regional context', (loc, code) => expect(countryOf(loc)).toBe(code));
+
+it.each([
+  ['BENGALURU, India', 'Bengaluru, India'], ['bangalore, India', 'Bengaluru, India'],
+  ['new york, NY', 'New York, NY'], ['USA - New York - Malta', 'Malta, NY'],
+  ['Netherlands - ’s-Hertogenbosch', '’s-Hertogenbosch, Netherlands'],
+  ['IND - Telangana - Hyderabad (Hitec City Raidu)', 'Hyderabad, India'],
+  ['300 Montgomery St Suite 500 San Francisco, California, USA', undefined],
+  ['Singapore,SGP', 'Singapore, Singapore'], ['TN, IN', undefined],
+])('normalizes city data in %s', (value, expected) => {
+  expect(metroOf(value)?.label).toBe(expected);
+});

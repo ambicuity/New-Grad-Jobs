@@ -164,6 +164,7 @@ function countryFromAliases(segment, tokens) {
   // A standalone ISO token (including 'Remote - CA') denotes a country.
   // With a locality, prefer a state/province unless the city resolves it.
   if (tokens.length === 1 && Object.hasOwn(COUNTRY_NAME, tokens[0])) return tokens[0];
+  if (/^(?:USA|United States)\s*[-,]/i.test(segment)) return 'US';
   // Avoid common US place names that contain a country name.
   const text = segment.replace(/\b(new mexico|new jersey|jersey city|new england)\b/gi, ' ');
   for (const match of text.match(countryPattern) || []) {
@@ -185,8 +186,8 @@ function countryFromAliases(segment, tokens) {
 
 const tokensOf = (segment) => segment
   .replace(/\([^)]*\)/g, (m) => ` ${m.slice(1, -1)} `)
-  .split(/\s*,\s*|\s+-\s+|(?<=[a-z])-(?=[A-Z])|:\s*/)
-  .map((t) => t.replace(WORK_MODE_WORDS, ' ').replace(/[-–]+/g, ' ').replace(/\s+/g, ' ').trim())
+  .split(/\s*,\s*|\s+-\s+|(?<=[a-z]{2})-(?=[A-Z])|:\s*/)
+  .map((t) => t.replace(WORK_MODE_WORDS, ' ').replace(/^[-–]+|[-–]+$/g, ' ').replace(/\s+/g, ' ').trim())
   .filter(Boolean);
 
 /**
@@ -195,6 +196,8 @@ const tokensOf = (segment) => segment
  */
 export function parseSegment(segment) {
   const remote = isRemoteText(segment);
+  const exactCountry = aliasCodes.get(segment.trim().toLowerCase());
+  if (exactCountry) return { remote, country: exactCountry };
   const tokens = tokensOf(segment.replace(/\s*\(\d+\)$/, ''));
   let country = countryFromAliases(segment, tokens);
   let region;
@@ -221,7 +224,7 @@ export function parseSegment(segment) {
     const upper = tok.toUpperCase();
     if (country && (aliasCodes.get(lower) === country || tok === country)) continue;
     // Once a foreign country is explicit, abbreviations such as TN or WA are not US states.
-    if (country && country !== 'US' && country !== 'CA' && tok === upper && tok.length === 2) continue;
+    if (country && country !== 'US' && country !== 'CA' && /^[A-Z]{2}$/.test(tok)) continue;
     if (!region && tok.length === 2 && tok === upper && (US_STATES[upper] || CA_PROVINCES[upper])) {
       // "CA" is California unless a Canadian province was already seen.
       region = upper;
@@ -231,7 +234,7 @@ export function parseSegment(segment) {
       region = tok;
       continue;
     }
-    if (!locality && /[a-z]/i.test(tok) && tok.length > 1) locality = tok;
+    if (!locality && /\p{L}/u.test(tok) && tok.length > 1) locality = tok;
   }
   // Region → country when no explicit country was named.
   if (region) {
@@ -250,6 +253,11 @@ export function parseSegment(segment) {
     [locality, region] = [region, locality];
   }
   if (!country && tokens.length) country = cityCodes.get(tokens[0].toLowerCase());
+  if (country === 'IN' && tokens[0] === 'IND') {
+    locality = tokens.slice(1).find((t) => INDIA_PLACE_RE.test(t) && !/^(?:telangana|karnataka|maharashtra|tamil nadu)$/i.test(t));
+    if (locality) locality = locality.split(/\s+(?=Hitec City|Office|Campus)/i)[0];
+  }
+  if (country === 'SG' && locality === 'SGP') locality = 'Singapore';
   const out = { remote };
   if (locality) out.locality = locality;
   if (region) out.region = region;
@@ -277,26 +285,52 @@ export const COUNTRY_FACET = Object.freeze(COUNTRIES
   .sort((a, b) => a[1].localeCompare(b[1], 'en')));
 export const COUNTRY_CODES = Object.freeze(COUNTRY_FACET.map(([code]) => code));
 
-/**
- * "New York, NY": the first place in a location string with a recognisable
- * locality and a US/CA region code, or null. Used by the LOCATION facet and
- * the /jobs/in/<metro>/ landing pages, so both group jobs identically.
- * @returns {{locality: string, code: string, label: string}|null}
- */
-export function metroOf(location) {
-  const { places } = parseLocation(location);
-  for (const place of places) {
-    if (place.country !== 'US' && place.country !== 'CA') continue;
-    const code = regionCode(place.region);
-    if (place.locality && code) return { locality: place.locality, code, label: `${place.locality}, ${code}` };
+function cityLabel(value, country) {
+  if (!value || /\d|~|^(?:global|worldwide|multiple locations|locations?|anywhere|various)$/i.test(value)) return null;
+  if (/^[A-Z]{2}$/.test(value)) return null;
+  if (country === 'IN' && /^bangalore$/i.test(value)) return 'Bengaluru';
+  if (value === value.toUpperCase() || value === value.toLowerCase()) {
+    return value.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (letter) => letter.toUpperCase());
   }
-  return null;
+  return value;
 }
 
-// One posting can match several countries but counts only once in each.
-export function countriesOf(location) {
+/** Resolve every non-remote city once. Retain regional US/Canada labels for shared links. */
+export function locationFacets(location) {
   const { places, remoteCountries } = parseLocation(location);
-  return [...new Set([...places.map((p) => p.country), ...remoteCountries].filter(Boolean))];
+  const countries = [...new Set([...places.map((p) => p.country), ...remoteCountries].filter(Boolean))];
+  const metros = [];
+  const seen = new Set();
+  for (const place of places) {
+    const { country, region } = place;
+    const locality = cityLabel(place.locality, country);
+    if (!country || !locality) continue;
+    const regionLabel = country === 'US' || country === 'CA' ? regionCode(region) : null;
+    const code = regionLabel || COUNTRY_NAME[country];
+    const label = `${locality}, ${code}`;
+    const key = label.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    metros.push({ locality, code, label, country });
+  }
+  return { countries, metros };
+}
+
+export function metroOf(location) {
+  const first = locationFacets(location).metros[0];
+  if (!first) return null;
+  const { locality, code, label } = first;
+  return { locality, code, label };
+}
+
+/** Constrain both facets to the same office on a multi-country posting. */
+export function metroLabels(row, countries) {
+  if (!row.metros) return row.metro ? [row.metro] : [];
+  return row.metros.filter((m) => !countries?.size || countries.has(m.country)).map((m) => m.label);
+}
+
+export function countriesOf(location) {
+  return locationFacets(location).countries;
 }
 
 export function countryOf(location) {

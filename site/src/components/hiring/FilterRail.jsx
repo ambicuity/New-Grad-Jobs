@@ -6,10 +6,8 @@ import { BBG } from '../../lib/theme.js';
 import { RMT_ORDER, TIER_LABEL, TIER_ORDER, TYPE_LABEL, TYPE_ORDER } from '../../lib/taxonomy.js';
 import { activeFilterCount, companyCounts, countryCounts, metroCounts } from '../../lib/filters.js';
 import { NEAR_MISS_INFO, NEAR_MISS_REASONS, reasonCounts } from '../../lib/near-miss.js';
-import { CountryDropdown, FilterChips, FilterDropdown } from '../FilterDropdown.jsx';
-import { Chip, ChipGroup, DrawerToggle, MIN_TARGET } from '../ui.jsx';
-
-const MAX_METROS_LISTED = 15;
+import { CountryDropdown, FilterChips, CountedList, MetroDropdown } from '../FilterDropdown.jsx';
+import { Chip, ChipGroup, DrawerToggle } from '../ui.jsx';
 
 export function FilterRail({
   isMobile, open, onToggleOpen, filters, onToggle, onClearCountries, onVisa, onClearNew, jobs, preCompanyFiltered, preLocationFiltered = preCompanyFiltered,
@@ -17,7 +15,7 @@ export function FilterRail({
 }) {
   const nearMissCounts = useMemo(() => new Map(reasonCounts(extended.jobs)), [extended.jobs]);
   const countries = useMemo(() => new Map(countryCounts(jobs)), [jobs]);
-  const metros = useMemo(() => metroCounts(preLocationFiltered).slice(0, MAX_METROS_LISTED), [preLocationFiltered]);
+  const metros = useMemo(() => metroCounts(preLocationFiltered, filters.country), [preLocationFiltered, filters.country]);
   // Tiers present in the feed (no empty buckets).
   const tiers = useMemo(() => {
     const present = new Set(jobs.map((j) => j.tier));
@@ -69,13 +67,11 @@ export function FilterRail({
               <Chip key={t} on={filters.tier.has(t)} onClick={() => onToggle('tier', t)} label={TIER_LABEL[t]} />
             ))}
           </FilterChips>
-          <CountedList
-            title="LOCATION · metros"
+          <MetroDropdown
             counts={metros}
             selected={filters.metro}
             onToggle={(m) => onToggle('metro', m)}
             isMobile={isMobile}
-            noun="job"
           />
           <HiringNow jobs={preCompanyFiltered} selected={filters.company} onToggle={(co) => onToggle('company', co)} isMobile={isMobile} />
           {/* Opt-in near misses (jobs-extended.json). Counts appear once the tier has loaded; a row is shown only when every one of its reasons is on. */}
@@ -99,38 +95,4 @@ export function FilterRail({
 function HiringNow({ jobs, selected, onToggle, isMobile }) {
   const counts = useMemo(() => companyCounts(jobs), [jobs]);
   return <CountedList title="HIRING NOW · companies" counts={counts} selected={selected} onToggle={onToggle} isMobile={isMobile} noun="job" />;
-}
-
-/** A scrollable list of [value, count] rows that doubles as a multi-select facet (HIRING NOW, LOCATION). */
-function CountedList({ title, counts, selected, onToggle, isMobile, noun }) {
-  return (
-    <FilterDropdown title={title} selected={[...selected]}>
-      <div style={{ maxHeight: 220, overflowY: 'auto' }}>
-        {counts.map(([co, n]) => {
-          const active = selected.has(co);
-          return (
-            <button
-              key={co}
-              type="button"
-              aria-pressed={active}
-              aria-label={`${co}, ${n} ${noun}${n === 1 ? '' : 's'}`}
-              title={active ? `clear filter: ${co}` : `filter to ${co}`}
-              onClick={() => onToggle(co)}
-              style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%',
-                fontSize: 11, padding: '1px 4px', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left',
-                minHeight: isMobile ? MIN_TARGET + 8 : MIN_TARGET,
-                border: 'none',
-                background: active ? BBG.panel2 : 'transparent',
-                borderLeft: `2px solid ${active ? BBG.acc : 'transparent'}`,
-              }}
-            >
-              <span style={{ color: active ? BBG.acc : BBG.ink }}>{co}</span>
-              <span style={{ color: BBG.acc }}>{n}</span>
-            </button>
-          );
-        })}
-      </div>
-    </FilterDropdown>
-  );
 }

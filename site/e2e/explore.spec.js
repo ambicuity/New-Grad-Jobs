@@ -148,3 +148,17 @@ test.describe('explore', () => {
     await expectNoSeriousA11yViolations(page, testInfo);
   });
 });
+
+test('metro search follows country selection and survives reloading Explore', async ({ page }) => {
+  await page.goto('/?tab=explore&xc=IN');
+  await expect(count(page)).toContainText('2 / 10');
+  await page.getByRole('button', { name: 'Toggle LOCATION · metros' }).click();
+  const metros = page.getByRole('group', { name: 'LOCATION · metros' });
+  await expect(metros.getByRole('button', { name: /Denver/ })).toHaveCount(0);
+  await metros.getByRole('searchbox').fill('beng');
+  await metros.getByRole('button', { name: 'Bengaluru, India, 1 job' }).click();
+  await expectParams(page, { xm: ['Bengaluru, India'], xc: ['IN'] });
+  await page.reload();
+  await expect(count(page)).toContainText('1 / 10');
+  await expect(page.getByRole('button', { name: 'Toggle LOCATION · metros' })).toContainText('Bengaluru, India');
+});

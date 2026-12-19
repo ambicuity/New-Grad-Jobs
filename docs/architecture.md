@@ -31,7 +31,7 @@ flowchart LR
 |---|---|
 | `settings.py` | Frozen `Settings` built once from `config.yml` and the environment (`NGJ_OUTPUT_DIR`, default `site/public`; `NGJ_SITE_URL`). It is passed explicitly, with no globals. |
 | `registry.py` | The single decision on which sources are enabled. It is shared by the pipeline, `health.json` and `validate_config.py`. |
-| `sources/*.py` | One adapter per source (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday, JobSpy, plus optional Google and GraphQL). Each returns a `SourceResult`. |
+| `sources/*.py` | One adapter per source (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday, JobSpy, Google Careers and optional GraphQL). Each returns a `SourceResult`. |
 | `models.py` | `SourceResult(jobs, errors, raw_count)` and `SourceError(company, source, kind, status, message)`. A failed company is data, not an exception. |
 | `http.py` | Shared pooled `requests` session with retries, per-domain concurrency limits and the per-run 403 cooldown (`scripts/source_cooldown.py`). |
 | `dedup.py` | Same-posting dedup by `job_id`, then cross-source dedup. |
@@ -104,7 +104,7 @@ A Vite + React 18 single-page app ([ADR-0005](adr/0005-vite-site-and-actions-dep
   `job/<job_id>/index.html` for every open job, with `JobPosting` JSON-LD (`validThrough`
   = posted + 60 days). `scripts/seo/landing.mjs` adds landing pages (no scripts but the analytics beacon) under
   `jobs/`: one per category, the top 30 companies (`jobs/at/<slug>/`), the top 20 metros
-  and Canada / India (`jobs/in/<slug>/`), plus `remote/`, `no-visa-restriction/`,
+  and countries represented in the feed (`jobs/in/<slug>/`), plus `remote/`, `no-visa-restriction/`,
   `new-this-week/` and a `jobs/` hub, each with live counts and `ItemList` JSON-LD.
   `scripts/seo/guides.mjs` renders `site/content/guides/*.md` (front matter + a small
   in-repo Markdown renderer, `markdown.mjs`) to `guides/<slug>/` with `Article` JSON-LD, plus a

@@ -40,11 +40,11 @@ _IDX_DESCRIPTION = 10
 _IDX_DATE = 12
 
 
-def _page_url(search_term: str, page: int) -> str:
+def _page_url(search_term: str, page: int, *, worldwide: bool = False) -> str:
     params = urlencode({
         'q': search_term,
         'hl': 'en',
-        'location': 'United States',
+        **({} if worldwide else {'location': 'United States'}),
         'target_level': 'EARLY',
     })
     return f"{RESULTS_URL}?{params}&target_level=INTERN_AND_APPRENTICE&page={page}"
@@ -68,7 +68,7 @@ def _parse_row(job: list) -> dict[str, Any] | None:
     link = job[_IDX_LINK]
     if not isinstance(title, str) or not title.strip():
         return None
-    if not link:
+    if not link or (isinstance(link, str) and "/applications/signin?" in link):
         link = f"{RESULTS_URL}{job_id}"
     if not isinstance(link, str) or not link.strip():
         return None
@@ -137,6 +137,7 @@ def fetch_google_jobs(
     max_pages: int = DEFAULT_GOOGLE_MAX_PAGES,
     max_retries: int = 0,  # GETs are already retried by the session (ngj.http.build_retry)
     timeout: int = DEFAULT_HTTP_TIMEOUT,
+    *, worldwide: bool = False,
 ) -> SourceResult:
     """Scrape Google Careers result pages for each search term (deduplicated by URL).
 
@@ -156,7 +157,7 @@ def fetch_google_jobs(
     for search_term in search_terms:
         page = 1
         while True:
-            url = _page_url(search_term, page)
+            url = _page_url(search_term, page, worldwide=worldwide)
             html, error, abort_all = _fetch_page(url, max_retries, timeout)
             if error is not None:
                 errors.append(error)

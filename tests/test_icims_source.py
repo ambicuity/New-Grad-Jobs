@@ -288,3 +288,22 @@ def test_worldwide_stops_after_transient_failure_before_company_retry() -> None:
         result = fetch_icims_jobs("AMD", BASE, countries=COUNTRIES, worldwide=True)
     assert get.call_count == 1
     assert result.errors[0].kind == "timeout"
+
+
+def test_icims_retry_stays_within_the_site_pool_and_timeout() -> None:
+    from threading import current_thread
+
+    calls: list[tuple[str, int]] = []
+
+    def get(url: str, *, timeout: int) -> MagicMock:
+        calls.append((current_thread().name, timeout))
+        if len(calls) == 1:
+            raise requests.exceptions.ReadTimeout("slow")
+        return _response(200, _payload([_job("1")]))
+
+    settings = MagicMock(worldwide=True, icims_max_workers=2, icims_countries=(), icims_max_jobs_per_country=100,
+                         http_timeout=7)
+    with patch("ngj.http.limited_get", side_effect=get):
+        result = fetch_all_icims_jobs([{"name": "AMD", "url": BASE}], settings)
+    assert len(result.jobs) == 1 and not result.errors
+    assert calls == [(calls[0][0], 7)] * 2

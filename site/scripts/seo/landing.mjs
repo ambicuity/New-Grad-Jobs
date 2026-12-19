@@ -15,7 +15,7 @@
 import { CATEGORY_TYPE } from '../../src/lib/taxonomy.js';
 import { deriveRmt } from '../../src/lib/jobs.js';
 import { parsePostedAt } from './jobposting.mjs';
-import { COUNTRY_NAME, metroOf, countriesOf } from './location.mjs';
+import { COUNTRY_NAME, locationFacets, countriesOf } from './location.mjs';
 import { JOB_PAGE_CSP, JOB_PAGE_CSS, REPO_URL, jobPageUrl, jobPath, legalLinksHtml } from './render.mjs';
 import { MAIN_FEED, categoryFeedPath, feedlyUrl } from '../../src/lib/feeds.js';
 import { escapeHtml, jsonForScript, truncate } from './text.mjs';
@@ -151,13 +151,13 @@ function companyPages(entries, generatedAt, { minCompanyJobs, maxCompanies }) {
 function locationPages(entries, generatedAt, { minLocationJobs, maxLocations }) {
   const groups = new Map();
   for (const entry of entries) {
-    const metro = metroOf(entry.job.location);
-    if (!metro) continue;
-    const key = `${metro.locality.toLowerCase()}|${metro.code}`;
-    if (!groups.has(key)) groups.set(key, { spellings: new Map(), code: metro.code, entries: [] });
-    const group = groups.get(key);
-    group.spellings.set(metro.locality, (group.spellings.get(metro.locality) || 0) + 1);
-    group.entries.push(entry);
+    for (const metro of locationFacets(entry.job.location).metros) {
+      const key = `${metro.locality.toLowerCase()}|${metro.code}`;
+      if (!groups.has(key)) groups.set(key, { spellings: new Map(), code: metro.code, entries: [] });
+      const group = groups.get(key);
+      group.spellings.set(metro.locality, (group.spellings.get(metro.locality) || 0) + 1);
+      group.entries.push(entry);
+    }
   }
   const used = new Set(COUNTRY_PAGES.map((code) => slugify(COUNTRY_NAME[code])));
   return [...groups.values()]

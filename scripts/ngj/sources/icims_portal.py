@@ -388,8 +388,7 @@ def fetch_icims_portal_jobs(
     portal fails closed with a config error (they choose the job-page requests).
     A posting whose page is gone (404/410) is dropped. Any other job-page error
     keeps the posting with its list data and is reported. A timeout or network
-    error anywhere returns no jobs: ``retry_transient_failures`` keeps first-pass
-    jobs, so a partial result would be published twice.
+    error anywhere returns no jobs. The site worker retries the whole portal once.
     """
     base = portal_base(url)
     if base is None:

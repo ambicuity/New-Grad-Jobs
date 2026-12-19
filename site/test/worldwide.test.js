@@ -41,3 +41,26 @@ it('canonicalizes lowercase codes and the UK alias without accepting unknown cou
   expect([...view.filters.country]).toEqual(['GB', 'NZ']);
   expect([...view.explore.countries]).toEqual(['GB', 'CN']);
 });
+
+it('matches each listed metro once and keeps a country and city on the same site', () => {
+  const location = 'Auckland, New Zealand | Berlin, Germany | Berlin, Germany | 北京, China | Remote - UK';
+  const job = mapJob({ job_id: 'a', title: 'Analyst', location });
+  const { rows: corpus } = parseCorpusPayload({ rows: [['Co', 'Analyst', location, 'Lever', '', 'other', 0, '']] });
+  const view = parseViewState('?country=DE&metro=Berlin%2C+Germany&xc=DE&xm=Berlin%2C+Germany');
+  const { filters, explore } = parseViewState(serializeViewState(view));
+  expect([...explore.metros]).toEqual(['Berlin, Germany']);
+  expect(job.metros.map(m => m.label)).toEqual(['Auckland, New Zealand', 'Berlin, Germany', '北京, China']);
+  expect(filterJobsExcept([job], { filters })).toHaveLength(1);
+  expect(filterCorpus(corpus, explore)).toHaveLength(1);
+  expect(filterJobsExcept([job], { filters: { ...filters, country: new Set(['NZ']) } })).toHaveLength(0);
+  expect(filterCorpus(corpus, { ...explore, countries: new Set(['NZ']) })).toHaveLength(0);
+});
+
+it('includes city listings for every country and skips location-free listings', () => {
+  for (const code of COUNTRY_CODES) {
+    const location = code === 'GE' ? 'Tbilisi, Georgia' : `Exampleville, ${COUNTRY_NAME[code]}`;
+    expect(mapJob({ location }).metros.map(m => m.country), code).toEqual([code]);
+    expect(mapJob({ location: COUNTRY_NAME[code] }).metros, code).toEqual([]);
+  }
+  expect(mapJob({ location: 'Remote - Japan | 5 Locations' }).metros).toEqual([]);
+});

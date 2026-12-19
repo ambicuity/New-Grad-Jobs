@@ -153,8 +153,7 @@ def fetch_icims_jobs(
         result = _fetch_country(company_name, base, country, limit, timeout)
         results.append(result)
         if any(error.kind in ngj_http.TRANSIENT_KINDS for error in result.errors):
-            # The retry re-fetches the whole company and keeps first-pass jobs.
-            # Stop here to avoid duplicate jobs and repeated timeouts on this host.
+            # Stop here since the retry starts this company again from page one.
             return SourceResult(errors=tuple(error for page in results for error in page.errors))
     seen: set[str] = set()
     ordered: list[dict[str, Any]] = []
@@ -174,7 +173,8 @@ def fetch_all_icims_jobs(
 ) -> SourceResult:
     """Fetch every configured career site and classic portal, a few at a time (each is its own host)."""
 
-    def fetch(company: dict[str, Any], timeout: int) -> SourceResult:
+    def fetch(company: dict[str, Any]) -> SourceResult:
+        timeout = settings.http_timeout
         if portal_base(company["url"]) is not None:
             return fetch_icims_portal_jobs(
                 company["name"], company["url"], filtering=filtering,
@@ -184,17 +184,19 @@ def fetch_all_icims_jobs(
                                 worldwide=settings.worldwide,
                                 max_jobs_per_country=settings.icims_max_jobs_per_country, timeout=timeout)
 
-    first_pass = ngj_http.fan_out(
+    def fetch_site(company: dict[str, Any]) -> SourceResult:
+        # Retry once in the same worker. Independent hosts can recover concurrently
+        # without a serial backlog or a longer timeout on an unreachable site.
+        result = fetch(company)
+        if any(error.kind in ngj_http.TRANSIENT_KINDS for error in result.errors):
+            return fetch(company)
+        return result
+
+    return ngj_http.fan_out(
         list(companies),
-        lambda c: fetch(c, settings.http_timeout),
+        fetch_site,
         max_workers=min(settings.icims_max_workers, max(1, len(companies))),
         source=SOURCE,
         describe=lambda c: c.get("name", "<unknown>"),
         label=SOURCE_LABEL,
-    )
-    return ngj_http.retry_transient_failures(
-        list(companies),
-        first_pass,
-        lambda c: fetch(c, settings.http_timeout * 2),
-        describe=lambda c: c.get("name", "<unknown>"),
     )

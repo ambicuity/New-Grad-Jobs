@@ -31,7 +31,7 @@ import { Toast } from './Toast.jsx';
 // history.state marker on the entry pushed when a mobile detail opens, so
 // BACK can pop it (instead of stacking another entry).
 const DETAIL_STATE = { ngjDetail: true };
-const LOCATION_FACETS = new Set(['company', 'metro', 'country']);
+const LOCATION_FACETS = new Set(['metro']);
 
 /**
  * @param {{

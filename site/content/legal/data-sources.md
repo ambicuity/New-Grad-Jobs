@@ -31,9 +31,10 @@ This page lists every place NGJ (New Grad Jobs) collects job postings from, and 
 | SAP SuccessFactors | the public search and job pages of each employer's careers site | posting dates read from the job page |
 | iCIMS | each employer's careers-site job API, or the public iCIMS job portal and job pages | posting dates read from the job page |
 | Workday | each employer's public Workday job site (`*.myworkdayjobs.com`) | some postings' locations are looked up on the job's own page |
+| Google Careers | Google’s public job search and job detail pages | worldwide searches for early-career roles |
 | Indeed | Indeed's public job search results, read with the open-source [JobSpy](https://github.com/speedyapply/JobSpy) library, for a set of entry-level search terms in every Indeed market the installed library supports | dropped when an employer source has the same role; LinkedIn is not used |
 
-Other adapters exist in the code (Google Careers and a generic GraphQL source), but they are switched off and contribute nothing.
+The generic GraphQL adapter has no configured employer and is switched off.
 
 ## 3. What is stored and published
 

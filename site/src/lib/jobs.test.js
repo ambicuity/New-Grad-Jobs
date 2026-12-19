@@ -87,6 +87,7 @@ describe('mapJob', () => {
       role: 'Forward Deployed Software Engineer - US Government',
       loc: 'Kitsap, WA',
       metro: 'Kitsap, WA',
+      metros: [{ locality: 'Kitsap', code: 'WA', label: 'Kitsap, WA', country: 'US' }],
       countries: ['US'],
       country: 'US',
       url: 'https://jobs.lever.co/palantir/a2e9',

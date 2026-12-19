@@ -11,10 +11,10 @@ import {
   EMPTY_EXPLORE, EXCLUDE_CHIPS, INCLUDE_CHIPS, POSTED_WINDOWS, PRESETS, TIERS, categoryLabel, chipIsOn, cleanWords, facetCounts,
   filterCorpus, matchedWords, sortNewest, tierInfo, toCsv, toggleChipWords,
 } from '../../lib/explore.js';
-import { COUNTRY_FACET } from '../../lib/location.js';
+import { COUNTRY_FACET, metroLabels } from '../../lib/location.js';
 import { useCorpus } from '../../hooks/useCorpus.js';
 import { useIsMobile } from '../../hooks/useIsMobile.js';
-import { CountryDropdown, FilterChips } from '../FilterDropdown.jsx';
+import { CountryDropdown, FilterChips, MetroDropdown } from '../FilterDropdown.jsx';
 import { Chip, DrawerToggle, MIN_TARGET, Metric, ellipsis, sectionLabel } from '../ui.jsx';
 
 const ROW_HEIGHT = 46;
@@ -34,7 +34,7 @@ const btnStyle = (primary) => ({
   fontFamily: 'inherit', fontSize: 11, cursor: 'pointer', whiteSpace: 'nowrap', letterSpacing: 0.4,
 });
 
-const activeCount = (x) => x.include.length + x.exclude.length + x.tiers.size + x.roles.size + x.sources.size + x.countries.size + (x.posted ? 1 : 0);
+const activeCount = (x) => x.include.length + x.exclude.length + x.tiers.size + x.roles.size + x.sources.size + x.countries.size + x.metros.size + (x.posted ? 1 : 0);
 
 // Phones: filters, then the list and the detail pane sharing the rest of the height 2:1. The detail
 // pane scrolls on its own; with an `auto` row it took every pixel and squeezed the list to nothing.
@@ -168,6 +168,7 @@ export function ExploreView({ view, updateView }) {
     tiers: new Map(facetCounts(sorted, deferred, 'tiers', (r) => r.tier, { now })),
     roles: facetCounts(sorted, deferred, 'roles', (r) => r.cat, { now }).slice(0, MAX_ROLE_CHIPS),
     sources: facetCounts(sorted, deferred, 'sources', (r) => r.src, { now }),
+    metros: facetCounts(sorted, deferred, 'metros', (r) => metroLabels(r, deferred.countries), { now }),
     countries: new Map(facetCounts(sorted, deferred, 'countries', (r) => r.countries, { now })),
   }), [sorted, deferred, now]);
 
@@ -238,6 +239,8 @@ export function ExploreView({ view, updateView }) {
           </FilterChips>
           <CountryDropdown counts={counts.countries} selected={explore.countries}
             onClear={() => patch(() => ({ countries: new Set() }))} onToggle={(code) => toggleIn('countries', code)} showCounts />
+          <MetroDropdown counts={counts.metros} selected={explore.metros} isMobile={isMobile}
+            onToggle={(label) => toggleIn('metros', label)} />
           <FilterChips title="SOURCE">
             {counts.sources.map(([src, n]) => <Chip key={src} on={explore.sources.has(src)} onClick={() => toggleIn('sources', src)} label={`${src} (${n})`} />)}
           </FilterChips>

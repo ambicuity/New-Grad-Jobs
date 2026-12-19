@@ -7,7 +7,7 @@ import { escapeHtml } from './text.mjs';
 import { CF_BEACON_TAG } from './web-analytics.mjs';
 
 export const ABOUT_PATH = 'about/';
-const SOURCE_LABEL = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', oracle_hcm: 'Oracle HCM', rippling: 'Rippling', ukg: 'UKG Pro Recruiting', adp: 'ADP Workforce Now', workable: 'Workable', paylocity: 'Paylocity', successfactors: 'SAP SuccessFactors', icims: 'iCIMS', workday: 'Workday', jobspy: 'Indeed (via JobSpy)', graphql: 'GraphQL', google: 'Google Jobs' };
+const SOURCE_LABEL = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', oracle_hcm: 'Oracle HCM', rippling: 'Rippling', ukg: 'UKG Pro Recruiting', adp: 'ADP Workforce Now', workable: 'Workable', paylocity: 'Paylocity', successfactors: 'SAP SuccessFactors', icims: 'iCIMS', workday: 'Workday', jobspy: 'Indeed (via JobSpy)', graphql: 'GraphQL', google: 'Google Careers' };
 
 const num = (n) => (typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('en-US') : null);
 

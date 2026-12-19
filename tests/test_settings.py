@@ -261,7 +261,7 @@ def test_google_max_pages_and_timeout_reach_fetcher(tmp_path):
     config = _config(google={"enabled": True, "search_terms": ["new grad"]})
     with patch("ngj.pipeline.fetch_google_jobs") as fetch:
         pipeline.plan_sources(config, settings)["google"]()
-    fetch.assert_called_once_with(["new grad"], max_pages=4, timeout=9)
+    fetch.assert_called_once_with(["new grad"], max_pages=4, timeout=9, worldwide=False)
 
 
 def test_google_is_not_planned_when_disabled(tmp_path):
