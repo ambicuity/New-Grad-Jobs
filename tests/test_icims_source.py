@@ -280,3 +280,10 @@ def test_worldwide_adds_one_unfiltered_page_without_duplicate_jobs() -> None:
     assert "country=" in get.call_args_list[0].args[0]
     assert "country=" not in get.call_args_list[1].args[0]
     assert len(result.jobs) == PAGE_SIZE
+
+
+def test_worldwide_stops_after_transient_failure_before_company_retry() -> None:
+    with patch("ngj.http.limited_get", side_effect=requests.exceptions.ReadTimeout("slow")) as get:
+        result = fetch_icims_jobs("AMD", BASE, countries=COUNTRIES, worldwide=True)
+    assert get.call_count == 1
+    assert result.errors[0].kind == "timeout"

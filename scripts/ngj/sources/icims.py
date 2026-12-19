@@ -148,10 +148,14 @@ def fetch_icims_jobs(
         message = f"not an iCIMS career-site root (https://<host>, not *.icims.com): {url}"
         return SourceResult(errors=(SourceError(company_name, SOURCE, KIND_CONFIG, None, message),))
 
-    results = [
-        _fetch_country(company_name, base, country, limit, timeout)
-        for country, limit in country_queries(countries, max_jobs_per_country, PAGE_SIZE, worldwide=worldwide)
-    ]
+    results = []
+    for country, limit in country_queries(countries, max_jobs_per_country, PAGE_SIZE, worldwide=worldwide):
+        result = _fetch_country(company_name, base, country, limit, timeout)
+        results.append(result)
+        if any(error.kind in ngj_http.TRANSIENT_KINDS for error in result.errors):
+            # The retry re-fetches the whole company and keeps first-pass jobs.
+            # Stop here to avoid duplicate jobs and repeated timeouts on this host.
+            return SourceResult(errors=tuple(error for page in results for error in page.errors))
     seen: set[str] = set()
     ordered: list[dict[str, Any]] = []
     for job in (job for result in results for job in result.jobs):
@@ -159,10 +163,6 @@ def fetch_icims_jobs(
             seen.add(job["url"])
             ordered.append(job)
     errors = tuple(error for result in results for error in result.errors)
-    if any(error.kind in ngj_http.TRANSIENT_KINDS for error in errors):
-        # All or nothing on a timeout/network error: retry_transient_failures
-        # keeps first-pass jobs, so partial pages would be published twice.
-        return SourceResult(errors=errors)
     return SourceResult(jobs=tuple(ordered), errors=errors, raw_count=sum(r.raw_count for r in results))
 
 
