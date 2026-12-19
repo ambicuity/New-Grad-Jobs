@@ -184,3 +184,13 @@ class TestExtendedJson:
 
     def test_check_extended_missing_file_is_not_an_error(self, tmp_path):
         assert check_extended(tmp_path / "jobs-extended.json", curated_jobs=[]) == []
+
+
+@pytest.mark.parametrize("place", ["London, UK", "Auckland, NZ", "Sydney, Australia", "Berlin, Germany",
+                                   "Shanghai, China", "Accra, Ghana"])
+def test_worldwide_keeps_local_graduates_but_preserves_other_rules(place: str) -> None:
+    config = _config()
+    config["filtering"]["worldwide"] = True
+    assert classify_job(_job("New Grad Engineer", location=place), config, now=NOW).kept
+    assert classify_job(_job("Engineering Intern", location=place), config, now=NOW).reasons == ("intern_or_coop",)
+    assert not classify_job(_job("Senior Software Engineer", location=place), config, now=NOW).kept

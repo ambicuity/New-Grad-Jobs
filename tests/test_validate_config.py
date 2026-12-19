@@ -240,3 +240,9 @@ def test_repository_config_passes_schema():
     config = yaml.safe_load((REPO_ROOT / "config.yml").read_text(encoding="utf-8"))
     report = check_config(config)
     assert report.errors == []
+
+
+def test_worldwide_requires_a_boolean() -> None:
+    config = _valid()
+    config["filtering"]["worldwide"] = "false"
+    assert "filtering.worldwide: must be a boolean" in check_config(config).errors

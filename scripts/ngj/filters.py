@@ -372,7 +372,7 @@ def classify_job(job: dict[str, Any], config: dict[str, Any], *, now: datetime |
         reasons.append(REASON_INTERN)
     if has_excluded_level(title):
         reasons.append(REASON_LEVEL)
-    if not is_valid_location(job.get('location', '')):
+    if not is_valid_location(job.get('location', ''), worldwide=filters.get('worldwide') is True):
         reasons.append(REASON_LOCATION)
     if not recent:
         reasons.append(REASON_AGE)

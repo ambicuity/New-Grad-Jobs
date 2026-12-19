@@ -164,7 +164,12 @@ def fetch_jobspy_jobs(
     hours_old = config_jobspy.get('hours_old', 72)
     countries = config_jobspy.get('countries', list(DEFAULT_JOBSPY_COUNTRIES))
 
-    tasks = [(site, term, country) for site in sites for term in search_terms for country in countries]
+    tasks = [
+        (site, term, country)
+        for site in sites
+        for country in countries
+        for term in country.get('search_terms', search_terms)
+    ]
     total = len(tasks)
     logger.info(
         "🚀 Starting PARALLEL job search: %s searches across %s sites and %s countries",

@@ -2,7 +2,7 @@
 title: Terms of Service
 description: The rules for using NGJ (New Grad Jobs): what the board is and is not, how job listings work, acceptable use, the public data files, intellectual property, disclaimers and how to reach the maintainer.
 effective: 2026-10-15
-updated: 2026-10-15
+updated: 2026-12-19
 ---
 
 These terms apply to the NGJ (New Grad Jobs) website at [jobs.riteshrana.engineer](https://jobs.riteshrana.engineer/), its static pages, its public data files and feeds, and the source code repository at [github.com/ambicuity/New-Grad-Jobs](https://github.com/ambicuity/New-Grad-Jobs). By using the site you agree to them. If you do not agree, please do not use the site.
@@ -15,7 +15,7 @@ In these terms, "NGJ" or "the service" means the website, its pages and the file
 
 ## 2. What NGJ is, and what it is not
 
-NGJ is a free job-discovery service. An automated program collects postings from employers' own careers systems (such as Greenhouse, Lever, Ashby, Workday and others) and from Indeed. It keeps the postings that look like new grad or entry-level roles in the United States, Canada and India, and publishes them as static web pages and files about every 30 minutes. The [data sources page](../data-sources/) lists every source.
+NGJ is a free job-discovery service. An automated program collects postings from employers' own careers systems (such as Greenhouse, Lever, Ashby, Workday and others) and from Indeed. It keeps the postings that look like new grad or entry-level roles worldwide, and publishes them as static web pages and files about every 30 minutes. The [data sources page](../data-sources/) lists every source.
 
 NGJ is **not** an employer, recruiter, staffing agency, employment agency or placement service. It does not represent you or any employer, and it does not receive, read, forward or screen applications. When you choose APPLY, you leave NGJ for the employer's own site, where the employer's terms apply. NGJ charges nothing and does not take payment from anyone to list a job. The site shows sponsor and donation links, which are labelled.
 

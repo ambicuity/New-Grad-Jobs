@@ -674,8 +674,8 @@ This repository automatically scrapes new graduate job opportunities from variou
 - **Ashby**: <!-- COUNT:boards_ashby -->154<!-- /COUNT --> configured boards covering AI labs and modern devtools (OpenAI, Notion, Cursor, Mistral AI, Cohere, Perplexity, Linear, Snowflake, Plaid, ElevenLabs, …). Returns structured compensation when companies opt in.
 - **Workday**: <!-- COUNT:boards_workday -->243<!-- /COUNT --> configured boards (Boeing, Lockheed, Citi, The Home Depot, GE Aerospace, etc.). A cohort of enterprise tenants rejects the public jobs API (HTTP 422/400); per-company errors are reported in [`health.json`](https://jobs.riteshrana.engineer/health.json) — see [`docs/operations.md`](docs/operations.md#a-source-returns-far-fewer-jobs).
 - **Lever**: <!-- COUNT:boards_lever -->59<!-- /COUNT --> active boards (Palantir, Spotify, Layup Parts, …) — most legacy Lever boards have migrated to other ATSes; see [`docs/removed-companies.md`](docs/removed-companies.md).
-- **SmartRecruiters**: <!-- COUNT:boards_smartrecruiters -->58<!-- /COUNT --> configured companies (AbbVie, Bosch, ServiceNow, Western Digital, LinkedIn, …), queried once per target country (US, Canada, India).
-- **Oracle HCM**: <!-- COUNT:boards_oracle_hcm -->46<!-- /COUNT --> configured careers sites (Texas Instruments, American Express, Uber, Nokia, Mayo Clinic, …), queried once per target country (US, Canada, India).
+- **SmartRecruiters**: <!-- COUNT:boards_smartrecruiters -->58<!-- /COUNT --> configured companies (AbbVie, Bosch, ServiceNow, Western Digital, LinkedIn, …), queried once per configured country (the US, Canada, India, the UK, New Zealand, Australia, Germany and China).
+- **Oracle HCM**: <!-- COUNT:boards_oracle_hcm -->46<!-- /COUNT --> configured careers sites (Texas Instruments, American Express, Uber, Nokia, Mayo Clinic, …), queried once per configured country (the US, Canada, India, the UK, New Zealand, Australia, Germany and China).
 - **Rippling**: <!-- COUNT:boards_rippling -->16<!-- /COUNT --> configured boards (Rippling, Webull, Lyte, Eridu, …); postings that can pass the filter get their date, description and pay from the detail endpoint.
 - **UKG Pro Recruiting**: <!-- COUNT:boards_ukg -->22<!-- /COUNT --> configured job boards (AFL, Gray Media, Brown and Caldwell, Scripps Research, Toshiba America, …), searched newest first.
 - **ADP Workforce Now**: <!-- COUNT:boards_adp -->4<!-- /COUNT --> configured career centers (Moran Environmental Recovery, Arcarithm, nou Systems).
@@ -683,7 +683,7 @@ This repository automatically scrapes new graduate job opportunities from variou
 - **Paylocity**: <!-- COUNT:boards_paylocity -->11<!-- /COUNT --> configured direct employers (Interclypse, Concept Solutions, Trean, …), read from each public board page.
 - **SuccessFactors**: <!-- COUNT:boards_successfactors -->33<!-- /COUNT --> configured careers sites (Duke University, Boston Scientific, Leonardo DRS, …), read from each SAP SuccessFactors Career Site Builder search page.
 - **iCIMS**: <!-- COUNT:boards_icims -->34<!-- /COUNT --> configured career sites and portals (AMD, PepsiCo, RoviSys, Kimley-Horn, …), read from each career site's public job search API or each classic portal's search pages.
-- **JobSpy**: aggregation layer over Indeed (LinkedIn is disabled because of rate limits), searched in the US, Canada and India.
+- **JobSpy**: aggregation layer over Indeed (LinkedIn is disabled because of rate limits), searched in the US, Canada, India, the UK, New Zealand, Australia, Germany and China.
 - **Community Submissions**: User-submitted jobs via GitHub Issues.
 
 The complete authoritative source list lives in [`config.yml`](config.yml); the snapshot in [`docs/removed-companies.md`](docs/removed-companies.md) documents why entries were pruned or added.
@@ -694,7 +694,7 @@ The complete authoritative source list lives in [`config.yml`](config.yml); the 
 - **Real compensation ranges** extracted from each posting where US pay-transparency laws make them available. Ashby's structured `compensationTiers` is preferred when present; otherwise regex-parses CA/NY/CO/WA disclosure text from the description body.
 - **Real "About the role"** copy from each posting (Greenhouse / Ashby / Lever) is published in `descriptions/*.json` (lazy-loaded) and rendered in the detail panel.
 - **Real-time Updates**: Automatic refresh about every 30 minutes via `.github/workflows/update-jobs.yml`.
-- **Smart Filtering**: new-grad signal detection + US / Canada / India locations + 60-day recency.
+- **Smart Filtering**: new-grad signal detection + worldwide locations + 60-day recency.
 - **Company Badges**: FAANG+ and unicorn companies highlighted.
 
 ### Filtering Criteria
@@ -702,7 +702,7 @@ The complete authoritative source list lives in [`config.yml`](config.yml); the 
 - **New Grad Signals**: new grad, entry-level, junior, associate, campus, early career, graduate programs, entry levels ("Engineer I/II", L3/L4); titles at level III and above, senior, staff, lead, manager, intern, co-op, student and summer-analyst roles are excluded
 - **Track Focus**: every profession, from software, data and engineering to finance, marketing, sales, HR, legal, healthcare, education and the public sector. A title needs both a new-grad signal and a recognisable role word, so a bare "Associate" never passes
 - **Recency**: Jobs posted within the last 60 days
-- **Location**: United States, Canada and India (including remote roles there)
+- **Location**: Worldwide. Employer coverage varies by country. Use COUNTRY in Hiring or Explore to filter recognized locations.
 
 ### `jobs.json` schema
 
@@ -732,7 +732,7 @@ The site itself loads two lighter artifacts generated alongside it:
 
 - [`jobs-index.json`](https://jobs.riteshrana.engineer/jobs-index.json): the same `meta` and jobs, minus `description`, minified. This is what the terminal UI fetches on page load.
 - `descriptions/<0-f>.json`: `{job_id: full "About the role" text}`, sharded by the first hex digit of `job_id`. The UI fetches one shard the first time a job's detail pane opens.
-- [`jobs-extended.json`](https://jobs.riteshrana.engineer/jobs-extended.json): the **near-miss tier**. Postings that pass every hard rule but fail a soft one (internship or co-op, level III+, outside US/CA/IN, posted 60–120 days ago) with `near_miss.reasons` attached, newest first, capped, without descriptions. The board fetches it only when a WIDEN SCOPE toggle is on and shows a row only when every one of its reasons is toggled on; every count elsewhere is the curated set.
+- [`jobs-extended.json`](https://jobs.riteshrana.engineer/jobs-extended.json): the **near-miss tier**. Postings that pass every hard rule but fail a soft one (internship or co-op, level III+, posted 60–120 days ago) with `near_miss.reasons` attached, newest first, capped, without descriptions. The board fetches it only when a WIDEN SCOPE toggle is on and shows a row only when every one of its reasons is toggled on; every count elsewhere is the curated set.
 - [`corpus-index.json`](https://jobs.riteshrana.engineer/corpus-index.json): every unique posting the run saw (about 54k), titles only, as compact rows tagged with the tier they landed in (curated / near miss / out). Research and "bring your own signal" material; nothing on the site loads it by default.
 - Each of the three data files also has a Brotli sibling (`<file>.br`) that the site prefers when the browser can decode it natively; GitHub Pages itself only gzips.
 
@@ -771,7 +771,7 @@ The site itself loads two lighter artifacts generated alongside it:
 
 <!-- COMPANY-LISTINGS:END -->
 
-**JobSpy**: Indeed (US, Canada, India)
+**JobSpy**: Indeed (US, Canada, India, UK, New Zealand, Australia, Germany, China)
 
 See [`docs/removed-companies.md`](docs/removed-companies.md) for the audit trail of pruned / re-routed entries.
 

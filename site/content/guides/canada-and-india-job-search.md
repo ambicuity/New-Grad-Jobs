@@ -1,7 +1,7 @@
 ---
 title: Searching for new grad jobs in Canada and India
 description: How campus and graduate hiring work in Canada and India, where to check work authorization, and how to narrow the board to either country.
-updated: 2026-10-15
+updated: 2026-12-19
 published: 2026-10-15
 section: Job search strategy
 order: 7
@@ -10,7 +10,7 @@ use_when: Read this when you are looking for a first full-time role in Canada or
 you_get: You get how campus hiring differs in each country, official work-permit pointers, offer-letter questions and board filters to use.
 ---
 
-The board covers the United States, Canada and India, but the three hiring systems differ. This guide is for graduates searching in Canada or India, including international graduates. It explains how campus hiring tends to run in each country, where work-authorization rules are published, and how to set up the board for either country. Rules on permits and employment change, so treat everything here as a starting point and confirm it with the official source.
+This guide is for graduates searching in Canada or India, including international graduates. It explains how campus hiring tends to run in each country, where work-authorization rules are published, and how to set up the board for either country. Rules on permits and employment change, so treat everything here as a starting point and confirm it with the official source.
 
 ## How graduate hiring works in Canada
 

@@ -95,7 +95,7 @@ describe('buildLandingPages', () => {
     expect(byPath['jobs/in/canada/'].entries).toHaveLength(3);
     expect(byPath['jobs/in/india/'].entries).toHaveLength(2);
     expect(byPath['jobs/in/canada/'].boardQuery).toBe('country=CA');
-    expect(pages.some((p) => p.path === 'jobs/in/united-states/')).toBe(false);
+    expect(byPath['jobs/in/united-states/'].boardQuery).toBe('country=US');
   });
 
   it('remote, no-visa-restriction and new-this-week pages use the same rules as the board filters', () => {

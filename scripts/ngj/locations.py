@@ -179,10 +179,9 @@ def _segment_is_valid(segment: str) -> bool:
     return bool(STATE_CODE_PATTERN.search(segment))
 
 
-def is_valid_location(location: Any) -> bool:
-    """True when the location is in USA/Canada/India, remote without a foreign
-    country, or unknown (empty / missing)."""
-    if not isinstance(location, str):
+def is_valid_location(location: Any, *, worldwide: bool = False) -> bool:
+    """Accept all locations in worldwide mode, otherwise use the regional rules above."""
+    if worldwide or not isinstance(location, str):
         return True
     segments = [seg for seg in _SEGMENT_SPLIT_RE.split(location.strip().lower()) if seg.strip()]
     if not segments:

@@ -57,7 +57,7 @@ Supporting modules at `scripts/` top level: `contracts.py` (jobs.json schema 1.1
 3. **Filter** ([ADR-0003](adr/0003-filtering-algorithm.md)): exclusion signals and
    level III+ titles drop first. Then a job needs a new-grad signal and either a strong
    new-grad signal or a track signal. The posting must be no older than
-   `filtering.max_age_days`, and the location must be in the US, Canada or India. Every
+   `filtering.max_age_days`, with all countries eligible when `filtering.worldwide` is true. Every
    signal matches at token boundaries.
 4. **Enrich:** category (title first, description only as a fallback), company tier and
    sectors, sponsorship/citizenship flags, closed detection.

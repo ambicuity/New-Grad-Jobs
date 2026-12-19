@@ -1,7 +1,7 @@
 ---
 title: Choosing where to search for your first job
 description: How to choose locations for a first-job search: metros and regional employers, remote and hybrid terms, relocation questions and official cost data.
-updated: 2026-10-15
+updated: 2026-12-19
 published: 2026-10-15
 section: Job search strategy
 order: 6
@@ -67,7 +67,7 @@ Ask payroll or a tax professional how relocation payments will be treated for ta
 
 The board has three location tools, and they combine with the role and other filters:
 
-- **COUNTRY** narrows to the United States, Canada or India.
+- **COUNTRY** lists recognized countries in the results. Search by name or country code and select one or more. A job with several locations can match more than one country.
 - **LOCATION** lists the metros with the most current postings. Choose one or several.
 - **REMOTE** has remote, hybrid and onsite chips. The board reads these from the words "remote" and "hybrid" in a posting's location and title. A posting with neither word is shown as onsite, so check the posting itself before relying on the label.
 

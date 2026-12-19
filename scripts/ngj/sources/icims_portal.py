@@ -12,8 +12,8 @@ the span's ``title`` (``10/14/2026 5:23 PM``). Many portals show no date.
 
 An undated posting never passes the recency rule, so, as for SuccessFactors,
 a second pass fetches the job page of each posting whose title passes
-:func:`ngj.filters.passes_title_rules` and whose location is empty or in the
-US/Canada/India. Its JSON-LD ``JobPosting`` gives ``datePosted``, the
+:func:`ngj.filters.passes_title_rules` and whose location passes the configured
+geographic filter. Its JSON-LD ``JobPosting`` gives ``datePosted``, the
 addresses, ``employmentType`` and the description. The pass is capped per
 portal; the rest keep their list data so the Explore corpus stays complete.
 
@@ -350,7 +350,9 @@ def _list_portal(company_name: str, base: str, max_jobs: int, timeout: int) -> S
 
 
 def _wants_detail(row: Mapping[str, Any], rules: Mapping[str, Any]) -> bool:
-    return passes_title_rules(row["title"], dict(rules)) and (not row["location"] or is_valid_location(row["location"]))
+    return passes_title_rules(row["title"], dict(rules)) and is_valid_location(
+        row["location"], worldwide=rules.get("worldwide") is True
+    )
 
 
 def _to_job(company_name: str, row: Mapping[str, Any], detail: Mapping[str, Any] | None) -> dict[str, Any]:

@@ -195,3 +195,10 @@ describe('newWithinHours (?new=<hours>)', () => {
     expect(filters.newWithinHours).toBe(72);
   });
 });
+
+it('counts and matches secondary countries without duplicating a posting', () => {
+  const jobs = [job({ country: 'GB', countries: ['GB', 'NZ'] })];
+  expect(countryCounts(jobs)).toEqual([['GB', 1], ['NZ', 1]]);
+  const filters = toggleFacet(EMPTY_FILTERS(), 'country', 'NZ');
+  expect(filterJobsExcept(jobs, { filters })).toEqual(jobs);
+});

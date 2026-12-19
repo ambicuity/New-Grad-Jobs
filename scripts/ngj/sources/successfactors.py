@@ -19,7 +19,7 @@ change shows up in health.json.
 Several sites show no date column, and an undated posting never passes the
 recency rule. So, as for Rippling, a second pass fetches the job page of each
 posting whose title passes :func:`ngj.filters.passes_title_rules` and whose
-list location is empty or in the US/Canada/India. Its microdata gives the date
+list location passes the configured geographic filter. Its microdata gives the date
 (``itemprop="datePosted"``), a structured address and the description
 (``span.jobdescription``). The pass is capped per site; the rest keep their
 list data so the Explore corpus stays complete.
@@ -346,7 +346,9 @@ def _joined_location(raw_locations: Sequence[str], codes_are_countries: bool) ->
 
 
 def _wants_detail(row: Mapping[str, str], rules: Mapping[str, Any]) -> bool:
-    return passes_title_rules(row["title"], dict(rules)) and (not row["location"] or is_valid_location(row["location"]))
+    return passes_title_rules(row["title"], dict(rules)) and is_valid_location(
+        row["location"], worldwide=rules.get("worldwide") is True
+    )
 
 
 def fetch_successfactors_jobs(

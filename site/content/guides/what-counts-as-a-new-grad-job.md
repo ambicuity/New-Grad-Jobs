@@ -1,7 +1,7 @@
 ---
 title: What counts as a new grad job?
 description: The definition this board uses, why it is stricter than "junior", and the kinds of roles it deliberately leaves out.
-updated: 2026-10-15
+updated: 2026-12-19
 published: 2026-09-25
 section: Getting started
 order: 2
@@ -20,8 +20,7 @@ A posting is a new grad job here when all of the following hold:
 2. **It carries an entry-level signal in the title.** Examples include "new grad", "entry level", "junior", "associate", "early career", a configured level marker or cohort year, "rotational program", "graduate program", or a common entry role name. A signal only in the description is not enough for the curated title filter.
 3. **It has no seniority word.** Titles with "senior", "staff", "principal", "lead", "manager", "director", "VP", "head of", "architect", "distinguished" or "fellow" are out, and so are titles demanding five or more years of experience.
 4. **It is not an internship or co-op.** Those are a different search and a different season. They are still visible with a toggle: see [Finding hidden new grad roles](../finding-hidden-new-grad-roles/).
-5. **It is in the United States, Canada or India,** or remote without naming another country.
-6. **It was posted in the last 60 days.**
+5. **It was posted in the last 60 days.**
 
 The details, including the exact word lists, are in [How NGJ classifies jobs](../how-ngj-classifies-jobs/).
 

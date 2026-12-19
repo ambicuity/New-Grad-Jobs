@@ -165,6 +165,15 @@ test.describe('location facets', () => {
     await expect(page.getByRole('group', { name: 'LOCATION · metros' }).getByRole('button', { name: 'Kitsap, WA, 2 jobs' })).toBeVisible();
   });
 
+  test('country search finds international postings by code', async ({ page }) => {
+    await openBoard(page);
+    await page.getByRole('button', { name: 'Toggle COUNTRY' }).click();
+    await page.getByRole('searchbox', { name: 'Find country' }).fill('ES');
+    await chip(page, 'COUNTRY', 'spain').click();
+    await expectResults(page, 2);
+    await expectParams(page, { country: ['ES'] });
+  });
+
   test('COUNTRY chips narrow to Canada or India', async ({ page }) => {
     await openBoard(page);
 

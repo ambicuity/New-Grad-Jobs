@@ -1,6 +1,7 @@
 import { Children, useId, useState } from 'react';
 import { BBG } from '../lib/theme.js';
-import { ellipsis, sectionLabel } from './ui.jsx';
+import { COUNTRY_FACET } from '../lib/location.js';
+import { Chip, ellipsis, sectionLabel } from './ui.jsx';
 
 export function FilterDropdown({ title, selected, children }) {
   const [expanded, setExpanded] = useState(false);
@@ -43,6 +44,35 @@ export function FilterChips({ title, children }) {
   return (
     <FilterDropdown title={title} selected={selected}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>{children}</div>
+    </FilterDropdown>
+  );
+}
+
+export function CountryDropdown({ counts, selected, onToggle, showCounts = false }) {
+  const [query, setQuery] = useState('');
+  const available = COUNTRY_FACET.filter(([code]) => counts.has(code) || selected.has(code));
+  const term = query.trim().toLowerCase();
+  const matches = available.filter(([code, label]) =>
+    label.includes(term) || code.toLowerCase() === term || (code === 'GB' && term === 'uk'));
+  const labels = available.filter(([code]) => selected.has(code)).map(([, label]) => label);
+  if (!available.length) return null;
+  return (
+    <FilterDropdown title="COUNTRY" selected={labels}>
+      <input
+        type="search" aria-label="Find country" placeholder="Find country or code" value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        style={{
+          width: '100%', boxSizing: 'border-box', background: BBG.panel, color: BBG.ink, fontFamily: 'inherit',
+          padding: '8px 6px', border: `1px solid ${BBG.rule2}`, marginBottom: 8, fontSize: 12,
+        }}
+      />
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxHeight: 240, overflowY: 'auto' }}>
+        {matches.map(([code, label]) => (
+          <Chip key={code} on={selected.has(code)} onClick={() => onToggle(code)}
+            label={showCounts ? `${label} (${counts.get(code) || 0})` : label} />
+        ))}
+        {!matches.length && <span role="status" style={{ color: BBG.dim }}>No matching countries</span>}
+      </div>
     </FilterDropdown>
   );
 }

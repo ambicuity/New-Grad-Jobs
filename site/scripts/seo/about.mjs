@@ -92,7 +92,7 @@ export function renderAboutPage(facts, { siteUrl }) {
 <dt>near misses published</dt><dd>${cell(facts.nearMissJobs)}</dd>
 <dt>unique postings seen (EXPLORE)</dt><dd>${cell(facts.corpusJobs)}</dd>
 </dl>
-<p class="dim">Near misses are postings that pass every hard rule but fail a soft one (internship or co-op, level III+, outside US/CA/IN, 60–120 days old). They live in a separate file the board loads only when you widen the scope, and they are never counted above.</p>
+<p class="dim">Near misses are postings that pass every hard rule but fail a soft one (internship or co-op, level III+, 60–120 days old). They live in a separate file the board loads only when you widen the scope, and they are never counted above.</p>
 
 <h2>SOURCES</h2>
 <div class="list">
@@ -109,7 +109,7 @@ ${rows.join('\n')}
 <ul class="list">
 <li>The title carries a new-grad signal (new grad, graduate, entry level, junior, associate, early career, a cohort year, a level I/II marker) and names a role.</li>
 <li>Senior, staff, principal, lead, manager, director, level III+, intern, co-op, student and summer-analyst titles are excluded.</li>
-<li>Posted within the last 60 days, located in the United States, Canada or India (remote counts).</li>
+<li>Posted within the last 60 days. Roles in any country can qualify, including remote roles.</li>
 <li>Duplicates across sources collapse to one listing; the employer's own posting wins over an Indeed copy.</li>
 </ul>
 

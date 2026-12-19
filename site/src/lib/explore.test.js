@@ -29,7 +29,7 @@ describe('parseCorpusPayload', () => {
     expect(rows[0]).toMatchObject({ id: 'c0', co: 'Acme', tier: 'curated', url: 'https://a.test/1', country: 'US', cat: 'software_engineering' });
     expect(rows[1].tier).toBe('near_miss');
     expect(rows[3].url).toBe('');
-    expect(rows[3].country).toBe('');
+    expect(rows[3].country).toBe('DE');
     expect(rows[4].country).toBe('CA');
     expect(rows[5].cat).toBe('other');
     expect(rows[0].hay).toBe('acme software engineer, new grad austin, tx');
@@ -145,4 +145,13 @@ describe('explainability and export', () => {
   it('posted windows are the documented days', () => {
     expect(POSTED_DAYS).toEqual([1, 7, 30]);
   });
+});
+
+it('includes each country once per multi-location posting', () => {
+  const { rows } = parseCorpusPayload({ ...PAYLOAD, rows: [
+    ['Acme', 'Analyst', 'Sydney, Australia; Berlin, Germany; Munich, Germany', 'Lever', '', 'other', 0, 'https://a.test/7'],
+  ] });
+  const filters = spec({ countries: new Set(['DE']) });
+  expect(facetCounts(rows, filters, 'countries', (row) => row.countries)).toEqual([['AU', 1], ['DE', 1]]);
+  expect(filterCorpus(rows, filters)).toHaveLength(1);
 });

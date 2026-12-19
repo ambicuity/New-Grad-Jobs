@@ -120,7 +120,7 @@ describe('explore state (?tab=explore)', () => {
     expect(p.getAll('xc')).toEqual(['CA']);
     expect(p.get('xp')).toBe('7');
     expect(parseViewState(out)).toEqual(v);
-    expect(parseViewState('?tab=explore&xr=nope&xp=9&xc=DE').explore).toMatchObject({ roles: new Set(), posted: null, countries: new Set() });
+    expect(parseViewState('?tab=explore&xr=nope&xp=9&xc=ZZ').explore).toMatchObject({ roles: new Set(), posted: null, countries: new Set() });
     const junk = parseViewState('?tab=explore&xi=rust&xi=rust&xi=&xt=nope&xt=curated');
     expect(junk.explore.include).toEqual(['rust']);
     expect([...junk.explore.tiers]).toEqual(['curated']);
@@ -148,4 +148,10 @@ describe('new-roles window (?new=<hours>)', () => {
     expect(serializeViewState(v, '?utm_source=newsletter&utm_campaign=weekly')).toBe('?utm_source=newsletter&utm_campaign=weekly&new=24');
     expect(serializeViewState({ ...v, filters: { ...v.filters, newWithinHours: null } }, '?utm_source=newsletter')).toBe('?utm_source=newsletter');
   });
+});
+
+it('accepts international country filters in both views', () => {
+  const v = parseViewState('?country=GB&country=NZ&country=AU&xc=DE&xc=CN');
+  expect([...v.filters.country]).toEqual(['GB', 'NZ', 'AU']);
+  expect([...v.explore.countries]).toEqual(['DE', 'CN']);
 });

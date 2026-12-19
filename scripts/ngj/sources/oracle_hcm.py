@@ -12,7 +12,7 @@ Results are newest first, so a per-query cap keeps the most recent postings.
 Each company is queried once per target country (``location=United States``):
 global tenants (Uber, Nokia, WSP) list most postings abroad. The location
 search is the tenant's own geography match and can return a few postings
-elsewhere; the location gate drops those. ``location=India`` does not match
+elsewhere. Worldwide mode retains those jobs. ``location=India`` does not match
 Indiana.
 
 The posting page is ``<careers site>/job/<Id>``. Descriptions would cost one

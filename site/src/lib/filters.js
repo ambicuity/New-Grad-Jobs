@@ -12,7 +12,7 @@ import { passesScope } from './near-miss.js';
  * @property {Set<string>} tier
  * @property {Set<string>} company
  * @property {Set<string>} metro    "City, ST" labels (lib/location.js metroOf).
- * @property {Set<string>} country  ISO codes: US, CA, IN.
+ * @property {Set<string>} country  ISO country codes.
  * @property {Set<string>} include  Near-miss reasons the viewer opted into (WIDEN SCOPE); empty = curated only.
  * @property {number|null} newWithinHours  Only roles first seen in the last N hours (the ?new= link); null = any.
  */
@@ -108,7 +108,7 @@ export function filterJobsExcept(jobs, { filters, q = '', saved = new Set(), sav
     if (filters.visa !== null && j.visa !== filters.visa) return false;
     if (filters.tier.size && !filters.tier.has(j.tier)) return false;
     if (!skip('metro') && filters.metro.size && !filters.metro.has(j.metro)) return false;
-    if (!skip('country') && filters.country.size && !filters.country.has(j.country)) return false;
+    if (!skip('country') && filters.country.size && !(j.countries || [j.country]).some((code) => filters.country.has(code))) return false;
     if (filters.newWithinHours && !seenWithin(j, filters.newWithinHours, now)) return false;
     return matchesQuery(j, q);
   });
@@ -131,14 +131,16 @@ export function metroCounts(jobs) {
 
 /** [countryCode, count] pairs, most jobs first. */
 export function countryCounts(jobs) {
-  return countBy(jobs, (j) => j.country);
+  return countBy(jobs, (j) => j.countries || j.country);
 }
 
 function countBy(jobs, key) {
   const m = new Map();
   jobs.forEach((j) => {
     const k = key(j);
-    if (k) m.set(k, (m.get(k) || 0) + 1);
+    if (Array.isArray(k)) {
+      for (const code of k) m.set(code, (m.get(code) || 0) + 1);
+    } else if (k) m.set(k, (m.get(k) || 0) + 1);
   });
   return [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
 }

@@ -6,9 +6,8 @@ import { useMemo } from 'react';
 import { BBG } from '../../lib/theme.js';
 import { RMT_ORDER, TIER_LABEL, TIER_ORDER, TYPE_LABEL, TYPE_ORDER } from '../../lib/taxonomy.js';
 import { activeFilterCount, companyCounts, countryCounts, metroCounts } from '../../lib/filters.js';
-import { COUNTRY_FACET } from '../../lib/location.js';
 import { NEAR_MISS_INFO, NEAR_MISS_REASONS, reasonCounts } from '../../lib/near-miss.js';
-import { FilterChips, FilterDropdown } from '../FilterDropdown.jsx';
+import { CountryDropdown, FilterChips, FilterDropdown } from '../FilterDropdown.jsx';
 import { Chip, ChipGroup, DrawerToggle, MIN_TARGET } from '../ui.jsx';
 
 const MAX_METROS_LISTED = 15;
@@ -18,11 +17,7 @@ export function FilterRail({
   extended = { jobs: [], status: 'idle' },
 }) {
   const nearMissCounts = useMemo(() => new Map(reasonCounts(extended.jobs)), [extended.jobs]);
-  // Countries present in the feed, as [code, label, count].
-  const countries = useMemo(() => {
-    const counts = new Map(countryCounts(jobs));
-    return COUNTRY_FACET.filter(([code]) => counts.has(code)).map(([code, label]) => [code, label, counts.get(code)]);
-  }, [jobs]);
+  const countries = useMemo(() => new Map(countryCounts(jobs)), [jobs]);
   const metros = useMemo(() => metroCounts(preLocationFiltered).slice(0, MAX_METROS_LISTED), [preLocationFiltered]);
   // Tiers present in the feed (no empty buckets).
   const tiers = useMemo(() => {
@@ -63,13 +58,7 @@ export function FilterRail({
               <Chip key={r} on={filters.rmt.has(r)} onClick={() => onToggle('rmt', r)} label={r} />
             ))}
           </FilterChips>
-          {countries.length > 1 && (
-            <FilterChips title="COUNTRY">
-              {countries.map(([code, label]) => (
-                <Chip key={code} on={filters.country.has(code)} onClick={() => onToggle('country', code)} label={label} />
-              ))}
-            </FilterChips>
-          )}
+          <CountryDropdown counts={countries} selected={filters.country} onToggle={(code) => onToggle('country', code)} />
           {/* The feed only knows whether a posting states a restriction; it
               can't say a role sponsors. Label exactly that. */}
           <FilterChips title="VISA / CITIZENSHIP">
@@ -94,6 +83,8 @@ export function FilterRail({
           <FilterChips title="WIDEN SCOPE">
             {NEAR_MISS_REASONS.map((r) => {
               const n = nearMissCounts.get(r);
+              // Older snapshots may still contain the regional near-miss reason.
+              if (r === 'outside_target_countries' && !n && !filters.include.has(r)) return null;
               const label = extended.status === 'ready' ? `${NEAR_MISS_INFO[r].label} (${n})` : NEAR_MISS_INFO[r].label;
               return <Chip key={r} on={filters.include.has(r)} onClick={() => onToggle('include', r)} label={label} />;
             })}

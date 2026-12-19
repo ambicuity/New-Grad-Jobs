@@ -14,7 +14,7 @@ import {
 import { COUNTRY_FACET } from '../../lib/location.js';
 import { useCorpus } from '../../hooks/useCorpus.js';
 import { useIsMobile } from '../../hooks/useIsMobile.js';
-import { FilterChips } from '../FilterDropdown.jsx';
+import { CountryDropdown, FilterChips } from '../FilterDropdown.jsx';
 import { Chip, DrawerToggle, MIN_TARGET, Metric, ellipsis, sectionLabel } from '../ui.jsx';
 
 const ROW_HEIGHT = 46;
@@ -168,7 +168,7 @@ export function ExploreView({ view, updateView }) {
     tiers: new Map(facetCounts(sorted, deferred, 'tiers', (r) => r.tier, { now })),
     roles: facetCounts(sorted, deferred, 'roles', (r) => r.cat, { now }).slice(0, MAX_ROLE_CHIPS),
     sources: facetCounts(sorted, deferred, 'sources', (r) => r.src, { now }),
-    countries: new Map(facetCounts(sorted, deferred, 'countries', (r) => r.country, { now })),
+    countries: new Map(facetCounts(sorted, deferred, 'countries', (r) => r.countries, { now })),
   }), [sorted, deferred, now]);
 
   const selected = useMemo(() => filtered.find((r) => r.id === selectedId) || filtered[0] || null, [filtered, selectedId]);
@@ -236,11 +236,7 @@ export function ExploreView({ view, updateView }) {
           <FilterChips title="POSTED">
             {POSTED_WINDOWS.map((w) => <Chip key={w.days} on={explore.posted === w.days} onClick={() => setPosted(w.days)} label={`last ${w.label}`} />)}
           </FilterChips>
-          <FilterChips title="COUNTRY">
-            {COUNTRY_FACET.map(([code, label]) => (
-              <Chip key={code} on={explore.countries.has(code)} onClick={() => toggleIn('countries', code)} label={ready ? `${label} (${counts.countries.get(code) || 0})` : label} />
-            ))}
-          </FilterChips>
+          <CountryDropdown counts={counts.countries} selected={explore.countries} onToggle={(code) => toggleIn('countries', code)} showCounts />
           <FilterChips title="SOURCE">
             {counts.sources.map(([src, n]) => <Chip key={src} on={explore.sources.has(src)} onClick={() => toggleIn('sources', src)} label={`${src} (${n})`} />)}
           </FilterChips>

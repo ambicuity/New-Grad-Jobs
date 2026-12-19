@@ -15,7 +15,7 @@
 import { CATEGORY_TYPE } from '../../src/lib/taxonomy.js';
 import { deriveRmt } from '../../src/lib/jobs.js';
 import { parsePostedAt } from './jobposting.mjs';
-import { COUNTRY_NAME, metroOf, parseLocation } from './location.mjs';
+import { COUNTRY_NAME, metroOf, countriesOf } from './location.mjs';
 import { JOB_PAGE_CSP, JOB_PAGE_CSS, REPO_URL, jobPageUrl, jobPath, legalLinksHtml } from './render.mjs';
 import { MAIN_FEED, categoryFeedPath, feedlyUrl } from '../../src/lib/feeds.js';
 import { escapeHtml, jsonForScript, truncate } from './text.mjs';
@@ -33,7 +33,7 @@ const NEW_WINDOW_HOURS = 168;
 const META_DESCRIPTION_CHARS = 155;
 const SLUG_MAX = 60;
 const TOP_COMPANIES_IN_INTRO = 5;
-const COUNTRY_PAGES = ['CA', 'IN'];
+const COUNTRY_PAGES = Object.keys(COUNTRY_NAME);
 const RESERVED_SLUGS = new Set(['at', 'in', 'remote', 'no-visa-restriction', 'new-this-week']);
 
 /** URL slug: ASCII lower-case words joined by single dashes, '' when nothing usable remains. */
@@ -67,11 +67,6 @@ function firstSeen(entry) {
 function isVisaUnrestricted(job) {
   const flags = job.flags;
   return Boolean(flags && typeof flags === 'object' && flags.no_sponsorship === false && flags.us_citizenship_required === false);
-}
-
-function countriesOf(location) {
-  const { places, remoteCountries } = parseLocation(location);
-  return new Set([...places.map((p) => p.country), ...remoteCountries].filter(Boolean));
 }
 
 const boardQueryFor = (params) => new URLSearchParams(params).toString();
@@ -181,8 +176,14 @@ function locationPages(entries, generatedAt, { minLocationJobs, maxLocations }) 
 }
 
 function countryPages(entries, generatedAt, { minCountryJobs }) {
-  return COUNTRY_PAGES.map((code) => {
-    const list = entries.filter((e) => countriesOf(e.job.location).has(code));
+  const groups = new Map();
+  for (const entry of entries) {
+    for (const code of countriesOf(entry.job.location)) {
+      if (!groups.has(code)) groups.set(code, []);
+      groups.get(code).push(entry);
+    }
+  }
+  return [...groups].map(([code, list]) => {
     if (list.length < minCountryJobs) return null;
     const name = COUNTRY_NAME[code];
     return makePage('country', name, `${LANDING_ROOT}/in/${slugify(name)}/`, boardQueryFor({ country: code }), list, generatedAt);

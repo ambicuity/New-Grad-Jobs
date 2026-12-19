@@ -2,6 +2,9 @@
 
 # Job filtering settings
 filtering:
+  # Accept jobs from any country. Country-specific APIs below still need explicit queries.
+  worldwide: true
+
   # Minimum expected number of companies across all APIs
   min_expected_companies: 200
 
@@ -1453,7 +1456,7 @@ apis:
     # newest first, capped per country. An unknown company id answers 200 with
     # 0 postings, so probe an id before adding it. Every id below was probed
     # live on 2026-10-14 and returned postings (#392).
-    countries: ["us", "ca", "in"]
+    countries: ["us", "ca", "in", "gb", "nz", "au", "de", "cn"]
     max_jobs_per_country: 1000
     companies:
       - name: "AbbVie"
@@ -1583,7 +1586,7 @@ apis:
     # entry is the public careers site; the adapter queries the same tenant's
     # REST search once per country, newest first, capped per country. Every
     # site below was probed live on 2026-10-14 and returned postings (#394).
-    countries: ["United States", "Canada", "India"]
+    countries: ["United States", "Canada", "India", "United Kingdom", "New Zealand", "Australia", "Germany", "China"]
     max_jobs_per_country: 1000
     # Some tenants take > 30 s per page.
     timeout: 45
@@ -1918,6 +1921,7 @@ apis:
         url: "https://netjets.jobs.hr.cloud.sap"
 
   icims:
+    countries: ["United States", "Canada", "India", "United Kingdom", "New Zealand", "Australia", "Germany", "China"]
     # iCIMS career sites on the employer's own host (no key; the adapter reads
     # the site's /api/jobs search once per country, newest first). Each site's
     # apply_url was checked to be iCIMS, not a job system read elsewhere.
@@ -2275,6 +2279,22 @@ apis:
         location: "Canada"
       - code: "India"
         location: "India"
+      # Keep the additional queries bounded instead of repeating employer-specific searches.
+      - code: "UK"
+        location: "United Kingdom"
+        search_terms: &graduate_searches ["graduate", "graduate engineer", "junior analyst", "entry level", "graduate programme"]
+      - code: "New Zealand"
+        location: "New Zealand"
+        search_terms: *graduate_searches
+      - code: "Australia"
+        location: "Australia"
+        search_terms: *graduate_searches
+      - code: "Germany"
+        location: "Germany"
+        search_terms: *graduate_searches
+      - code: "China"
+        location: "China"
+        search_terms: *graduate_searches
     results_wanted: 30  # Reduced from 50 for faster responses
     hours_old: 168
 
