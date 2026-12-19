@@ -58,6 +58,11 @@ function readSet(params, name, isValid, max = Infinity) {
   return new Set(params.getAll(name).filter(isValid).slice(0, max));
 }
 
+function readCountries(params, name) {
+  const codes = params.getAll(name).map((value) => value.toUpperCase());
+  return new Set(codes.map((code) => code === 'UK' ? 'GB' : code).filter(allowed(COUNTRY_CODES)));
+}
+
 function readSort(value) {
   const m = /^([a-z]+)-(asc|desc)$/.exec(value || '');
   if (!m || !SORT_KEYS.includes(m[1])) return { ...DEFAULT_SORT };
@@ -90,7 +95,7 @@ export function parseViewState(search, hash = '') {
       tier: readSet(params, P.tier, allowed(TIER_ORDER)),
       company: readSet(params, P.company, shortString, MAX_COMPANIES),
       metro: readSet(params, P.metro, shortString, MAX_METROS),
-      country: readSet(params, P.country, allowed(COUNTRY_CODES)),
+      country: readCountries(params, P.country),
       include: readSet(params, P.include, allowed(NEAR_MISS_REASONS)),
       visa: Object.hasOwn(VISA_PARAM, visa) ? VISA_PARAM[visa] : null,
       newWithinHours: readNewHours(params.get(P.newHours)),
@@ -104,7 +109,7 @@ export function parseViewState(search, hash = '') {
       tiers: readSet(params, P.xTier, allowed(TIER_KEYS)),
       roles: readSet(params, P.xRole, (v) => Object.hasOwn(CATEGORY_TYPE, v)),
       sources: readSet(params, P.xSource, shortString, MAX_SOURCES),
-      countries: readSet(params, P.xCountry, allowed(COUNTRY_CODES)),
+      countries: readCountries(params, P.xCountry),
       posted: POSTED_DAYS.includes(Number(params.get(P.xPosted))) ? Number(params.get(P.xPosted)) : null,
       q: (params.get(P.xQuery) || '').slice(0, MAX_QUERY),
     },

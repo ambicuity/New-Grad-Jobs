@@ -111,13 +111,39 @@ const countryPattern = new RegExp(
     .map(({ alias }) => escapeRe(alias)).join('|')})(?![a-z])`, 'gi',
 );
 const CITY_COUNTRIES = {
-  US: ['san francisco', 'chicago', 'new york city', 'nyc', 'seattle', 'los angeles'],
+  US: ['san francisco', 'chicago', 'new york city', 'nyc', 'seattle', 'los angeles', 'austin', 'washington dc', 'greater seattle area'],
   CA: ['toronto', 'vancouver', 'montréal', 'montreal'],
   IE: ['dublin'],
+  JP: ['tokyo', 'osaka', 'yokohama'],
+  NL: ['amsterdam', 'rotterdam', 'utrecht', 'eindhoven'],
+  MY: ['kuala lumpur', 'penang'],
+  EG: ['cairo'],
+  FR: ['paris', 'lyon'],
+  BR: ['são paulo', 'sao paulo', 'rio de janeiro'],
+  PL: ['warsaw', 'kraków', 'krakow', 'wrocław', 'wroclaw'],
+  ES: ['madrid', 'barcelona'],
+  IL: ['tel aviv', 'tel aviv-yafo', 'herzliya'],
+  CO: ['bogotá', 'bogota', 'medellín', 'medellin'],
+  AR: ['buenos aires'],
+  PE: ['lima'],
+  SK: ['bratislava'],
+  AE: ['dubai', 'abu dhabi'],
+  KR: ['seoul'],
+  ZA: ['cape town', 'johannesburg'],
+  KE: ['nairobi'],
+  NG: ['lagos'],
+  ID: ['jakarta'],
+  TH: ['bangkok'],
+  PT: ['lisbon'],
+  CH: ['zurich', 'zürich', 'geneva'],
+  IT: ['milan', 'rome'],
+  SE: ['stockholm'],
+  CZ: ['prague'],
+  GE: ['tbilisi', 'batumi'],
   GB: ['london', 'manchester', 'edinburgh', 'glasgow', 'belfast', 'leeds', 'bristol'],
   NZ: ['auckland', 'wellington', 'christchurch', 'dunedin', 'queenstown'],
   AU: ['sydney', 'melbourne', 'brisbane', 'adelaide', 'perth', 'canberra'],
-  DE: ['berlin', 'hamburg', 'munich', 'münchen', 'frankfurt', 'cologne', 'köln', 'stuttgart', 'düsseldorf'],
+  DE: ['berlin', 'hamburg', 'munich', 'münchen', 'frankfurt', 'cologne', 'köln', 'stuttgart', 'düsseldorf', 'herzogenaurach'],
   CN: ['shanghai', 'beijing', 'shenzhen', 'guangzhou', 'hangzhou', 'chengdu', 'wuhan', 'nanjing', 'suzhou', '北京', '上海', '深圳', '广州'],
 };
 const cityCodes = new Map(Object.entries(CITY_COUNTRIES).flatMap(([code, cities]) => cities.map((city) => [city, code])));
@@ -135,11 +161,14 @@ export function splitLocations(location) {
 }
 
 function countryFromAliases(segment, tokens) {
+  // A standalone ISO token (including 'Remote - CA') denotes a country.
+  // With a locality, prefer a state/province unless the city resolves it.
+  if (tokens.length === 1 && Object.hasOwn(COUNTRY_NAME, tokens[0])) return tokens[0];
   // Avoid common US place names that contain a country name.
   const text = segment.replace(/\b(new mexico|new jersey|jersey city|new england)\b/gi, ' ');
   for (const match of text.match(countryPattern) || []) {
     const alias = match.toLowerCase();
-    if (alias === 'georgia' && !/\btbilisi\b/i.test(segment)) continue;
+    if (alias === 'georgia' && tokens.length > 1 && cityCodes.get(tokens[0].toLowerCase()) !== 'GE') continue;
     return aliasCodes.get(alias);
   }
   const short = segment.match(/\b(?:USA|US|UK|UAE)\b/);
@@ -150,7 +179,7 @@ function countryFromAliases(segment, tokens) {
   const first = tokens[0].toLowerCase();
   if (last === 'WA' && first === 'perth') return 'AU';
   if (!Object.hasOwn(COUNTRY_NAME, last)) return null;
-  if (last === 'DE' && (cityCodes.get(first) === 'DE' || tokens.length === 1)) return 'DE';
+  if (cityCodes.get(first) === last) return last;
   return US_STATES[last] || CA_PROVINCES[last] ? null : last;
 }
 

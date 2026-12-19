@@ -62,3 +62,10 @@ it.each([
   ['Hong Kong SAR, China', 'HK'], ['Shanghai, China', 'CN'], ['Remote - DE', 'DE'],
   ['Washington, DC', 'US'], ['Berlin, BE, DE', 'DE'], ['Newark, DE', 'US'],
 ])('keeps ambiguous regions in context for %s', (loc, code) => expect(countryOf(loc)).toBe(code));
+
+it.each([
+  ['Atlanta, Georgia', 'US'], ['Georgia, United States', 'US'], ['Tbilisi, Georgia', 'GE'],
+  ['San Diego, CA', 'US'], ['Vancouver, BC, CA', 'CA'], ['Amsterdam, NL', 'NL'],
+  ['Tokyo', 'JP'], ['Kuala Lumpur', 'MY'], ['Herzogenaurach', 'DE'], ['Cairo - ETIC', 'EG'],
+  ['New York, NY, USA', 'US'], ['Paris, TX', 'US'], ['Paris, France', 'FR'],
+])('resolves %s with regional context', (loc, code) => expect(countryOf(loc)).toBe(code));

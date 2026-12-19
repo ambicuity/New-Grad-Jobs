@@ -32,7 +32,7 @@ The data sources page also notes that Indeed is read through JobSpy and not thro
 
 ## Country coverage
 
-Employer boards can contribute roles from any country. SmartRecruiters, Oracle HCM and the iCIMS search API use country queries for the US, Canada, India, the UK, New Zealand, Australia, Germany and China. Coverage depends on the employers, query limits and title language. A posting marked only "Remote" or missing its location can still appear. Neither tells you that you can work from your country, so read the posting. [How NGJ classifies jobs](../how-ngj-classifies-jobs/) has the full location rule.
+Employer boards can contribute roles from any country. SmartRecruiters, Oracle HCM and the iCIMS search API use country queries for the US, Canada, India, the UK, New Zealand, Australia, Germany and China. They also request the newest page without a country filter, subject to the source time limit. Jobs outside those eight markets can fall off that page between runs. Coverage depends on the employers, query limits and title language. A posting marked only "Remote" or missing its location can still appear. Neither tells you that you can work from your country, so read the posting. [How NGJ classifies jobs](../how-ngj-classifies-jobs/) has the full location rule.
 
 ## The filter reads titles
 

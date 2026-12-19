@@ -32,6 +32,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from ngj import http as ngj_http
+from ngj.locations import country_queries
 from ngj.models import KIND_CONFIG, SourceError, SourceResult
 from ngj.settings import DEFAULT_HTTP_TIMEOUT, Settings
 from ngj.sources.icims_portal import fetch_icims_portal_jobs, portal_base
@@ -102,12 +103,14 @@ def _page_parser(company_name: str, base: str, totals: list[int]) -> Callable[[A
     return parse
 
 
-def _page_url(base: str, page: int, country: str) -> str:
-    query = {"page": page, "limit": PAGE_SIZE, "sortBy": "posted_date", "descending": "true", "country": country}
+def _page_url(base: str, page: int, country: str | None) -> str:
+    query = {"page": page, "limit": PAGE_SIZE, "sortBy": "posted_date", "descending": "true"}
+    if country:
+        query["country"] = country
     return f"{base}/api/jobs?{urlencode(query)}"
 
 
-def _fetch_country(company_name: str, base: str, country: str, max_jobs: int, timeout: int) -> SourceResult:
+def _fetch_country(company_name: str, base: str, country: str | None, max_jobs: int, timeout: int) -> SourceResult:
     """Page one country query until a short page, ``totalCount`` or ``max_jobs`` ends it.
 
     Paging is bounded by request count (``max_jobs`` / ``PAGE_SIZE`` pages).
@@ -136,6 +139,7 @@ def fetch_icims_jobs(
     *,
     countries: Sequence[str] = ("United States", "Canada", "India"),
     max_jobs_per_country: int = 1000,
+    worldwide: bool = False,
     timeout: int = DEFAULT_HTTP_TIMEOUT,
 ) -> SourceResult:
     """Fetch one career site, one query per country; a posting found twice is kept once."""
@@ -144,7 +148,10 @@ def fetch_icims_jobs(
         message = f"not an iCIMS career-site root (https://<host>, not *.icims.com): {url}"
         return SourceResult(errors=(SourceError(company_name, SOURCE, KIND_CONFIG, None, message),))
 
-    results = [_fetch_country(company_name, base, country, max_jobs_per_country, timeout) for country in countries]
+    results = [
+        _fetch_country(company_name, base, country, limit, timeout)
+        for country, limit in country_queries(countries, max_jobs_per_country, PAGE_SIZE, worldwide=worldwide)
+    ]
     seen: set[str] = set()
     ordered: list[dict[str, Any]] = []
     for job in (job for result in results for job in result.jobs):
@@ -174,6 +181,7 @@ def fetch_all_icims_jobs(
                 max_jobs=settings.icims_max_jobs_per_portal, max_details=settings.icims_max_details_per_portal,
                 timeout=timeout)
         return fetch_icims_jobs(company["name"], company["url"], countries=settings.icims_countries,
+                                worldwide=settings.worldwide,
                                 max_jobs_per_country=settings.icims_max_jobs_per_country, timeout=timeout)
 
     first_pass = ngj_http.fan_out(

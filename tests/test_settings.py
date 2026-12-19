@@ -317,3 +317,8 @@ def test_workday_location_lookups_knob(tmp_path):
     assert build_settings(_config(), env={}, repo_root=tmp_path).workday_max_location_lookups == 100
     config = {"apis": {"workday": {"max_location_lookups": 10}}}
     assert build_settings(config, env={}, repo_root=tmp_path).workday_max_location_lookups == 10
+
+
+def test_worldwide_queries_follow_the_filtering_switch() -> None:
+    assert not build_settings({}).worldwide
+    assert build_settings({"filtering": {"worldwide": True}}).worldwide

@@ -1,4 +1,7 @@
-"""Location gate: is a posting in a target country (USA, Canada, India)?
+"""Worldwide collection and the optional regional location gate.
+
+Worldwide mode accepts every location. Regional mode targets the US, Canada
+and India using the following rules.
 
 A location string is split into segments ("A; B", "A | B", "A or B"); the
 job passes when any segment passes. Each segment is decided in this order:
@@ -25,6 +28,7 @@ reach the same outcome through rule 3.)
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from typing import Any
 
 USA_STATE_NAMES: tuple[str, ...] = (
@@ -187,3 +191,15 @@ def is_valid_location(location: Any, *, worldwide: bool = False) -> bool:
     if not segments:
         return True
     return any(_segment_is_valid(seg.strip()) for seg in segments)
+
+
+def country_queries(
+    countries: Sequence[str], max_jobs: int, page_size: int, *, worldwide: bool
+) -> list[tuple[str | None, int]]:
+    """Keep priority markets paged and sample the newest global page once per board."""
+    if not countries:
+        return [(None, max_jobs)]
+    queries: list[tuple[str | None, int]] = [(country, max_jobs) for country in countries]
+    if worldwide:
+        queries.append((None, min(page_size, max_jobs)))
+    return queries
