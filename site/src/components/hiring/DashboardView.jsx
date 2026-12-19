@@ -186,6 +186,7 @@ export function DashboardView({ jobs: curated, meta, view, updateView }) {
           onToggleOpen={() => setFiltersOpen((o) => !o)}
           filters={filters}
           onToggle={toggleSet}
+          onClearCountries={() => patch((v) => ({ filters: { ...v.filters, country: new Set() } }))}
           onVisa={setVisa}
           onClearNew={clearNew}
           jobs={jobs}

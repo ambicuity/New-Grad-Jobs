@@ -2295,6 +2295,71 @@ apis:
       - code: "China"
         location: "China"
         search_terms: *graduate_searches
+      # One graduate search for each remaining Indeed market supported by JobSpy.
+      - {code: "Argentina", location: "Argentina", search_terms: ["graduate"]}
+      - {code: "Austria", location: "Austria", search_terms: ["graduate"]}
+      - {code: "Bahrain", location: "Bahrain", search_terms: ["graduate"]}
+      - {code: "Bangladesh", location: "Bangladesh", search_terms: ["graduate"]}
+      - {code: "Belgium", location: "Belgium", search_terms: ["graduate"]}
+      - {code: "Bulgaria", location: "Bulgaria", search_terms: ["graduate"]}
+      - {code: "Brazil", location: "Brazil", search_terms: ["graduate"]}
+      - {code: "Chile", location: "Chile", search_terms: ["graduate"]}
+      - {code: "Colombia", location: "Colombia", search_terms: ["graduate"]}
+      - {code: "Costa Rica", location: "Costa Rica", search_terms: ["graduate"]}
+      - {code: "Croatia", location: "Croatia", search_terms: ["graduate"]}
+      - {code: "Cyprus", location: "Cyprus", search_terms: ["graduate"]}
+      - {code: "Czech Republic", location: "Czech Republic", search_terms: ["graduate"]}
+      - {code: "Denmark", location: "Denmark", search_terms: ["graduate"]}
+      - {code: "Ecuador", location: "Ecuador", search_terms: ["graduate"]}
+      - {code: "Egypt", location: "Egypt", search_terms: ["graduate"]}
+      - {code: "Estonia", location: "Estonia", search_terms: ["graduate"]}
+      - {code: "Finland", location: "Finland", search_terms: ["graduate"]}
+      - {code: "France", location: "France", search_terms: ["graduate"]}
+      - {code: "Greece", location: "Greece", search_terms: ["graduate"]}
+      - {code: "Hong Kong", location: "Hong Kong", search_terms: ["graduate"]}
+      - {code: "Hungary", location: "Hungary", search_terms: ["graduate"]}
+      - {code: "Indonesia", location: "Indonesia", search_terms: ["graduate"]}
+      - {code: "Ireland", location: "Ireland", search_terms: ["graduate"]}
+      - {code: "Israel", location: "Israel", search_terms: ["graduate"]}
+      - {code: "Italy", location: "Italy", search_terms: ["graduate"]}
+      - {code: "Japan", location: "Japan", search_terms: ["graduate"]}
+      - {code: "Kuwait", location: "Kuwait", search_terms: ["graduate"]}
+      - {code: "Latvia", location: "Latvia", search_terms: ["graduate"]}
+      - {code: "Lithuania", location: "Lithuania", search_terms: ["graduate"]}
+      - {code: "Luxembourg", location: "Luxembourg", search_terms: ["graduate"]}
+      - {code: "Malaysia", location: "Malaysia", search_terms: ["graduate"]}
+      - {code: "Malta", location: "Malta", search_terms: ["graduate"]}
+      - {code: "Mexico", location: "Mexico", search_terms: ["graduate"]}
+      - {code: "Morocco", location: "Morocco", search_terms: ["graduate"]}
+      - {code: "Netherlands", location: "Netherlands", search_terms: ["graduate"]}
+      - {code: "Nigeria", location: "Nigeria", search_terms: ["graduate"]}
+      - {code: "Norway", location: "Norway", search_terms: ["graduate"]}
+      - {code: "Oman", location: "Oman", search_terms: ["graduate"]}
+      - {code: "Pakistan", location: "Pakistan", search_terms: ["graduate"]}
+      - {code: "Panama", location: "Panama", search_terms: ["graduate"]}
+      - {code: "Peru", location: "Peru", search_terms: ["graduate"]}
+      - {code: "Philippines", location: "Philippines", search_terms: ["graduate"]}
+      - {code: "Poland", location: "Poland", search_terms: ["graduate"]}
+      - {code: "Portugal", location: "Portugal", search_terms: ["graduate"]}
+      - {code: "Qatar", location: "Qatar", search_terms: ["graduate"]}
+      - {code: "Romania", location: "Romania", search_terms: ["graduate"]}
+      - {code: "Saudi Arabia", location: "Saudi Arabia", search_terms: ["graduate"]}
+      - {code: "Singapore", location: "Singapore", search_terms: ["graduate"]}
+      - {code: "Slovakia", location: "Slovakia", search_terms: ["graduate"]}
+      - {code: "Slovenia", location: "Slovenia", search_terms: ["graduate"]}
+      - {code: "South Africa", location: "South Africa", search_terms: ["graduate"]}
+      - {code: "South Korea", location: "South Korea", search_terms: ["graduate"]}
+      - {code: "Spain", location: "Spain", search_terms: ["graduate"]}
+      - {code: "Sweden", location: "Sweden", search_terms: ["graduate"]}
+      - {code: "Switzerland", location: "Switzerland", search_terms: ["graduate"]}
+      - {code: "Taiwan", location: "Taiwan", search_terms: ["graduate"]}
+      - {code: "Thailand", location: "Thailand", search_terms: ["graduate"]}
+      - {code: "Türkiye", location: "Türkiye", search_terms: ["graduate"]}
+      - {code: "Ukraine", location: "Ukraine", search_terms: ["graduate"]}
+      - {code: "United Arab Emirates", location: "United Arab Emirates", search_terms: ["graduate"]}
+      - {code: "Uruguay", location: "Uruguay", search_terms: ["graduate"]}
+      - {code: "Venezuela", location: "Venezuela", search_terms: ["graduate"]}
+      - {code: "Vietnam", location: "Vietnam", search_terms: ["graduate"]}
     results_wanted: 30  # Reduced from 50 for faster responses
     hours_old: 168
 

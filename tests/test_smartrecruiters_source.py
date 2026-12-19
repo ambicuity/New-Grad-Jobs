@@ -259,12 +259,13 @@ class TestRobustness:
         assert result.errors == ()
 
 
-def test_worldwide_adds_one_unfiltered_page_without_duplicate_jobs() -> None:
+def test_worldwide_pages_global_results_first_without_duplicate_jobs() -> None:
     api = _Api({
         ("us", 0): _response(200, _page([_posting("0")], 1)),
-        (None, 0): _response(200, _page([_posting(str(i), country="jp") for i in range(PAGE_SIZE)], 500)),
+        (None, 0): _response(200, _page([_posting(str(i), country="jp") for i in range(PAGE_SIZE)], 101)),
+        (None, PAGE_SIZE): _response(200, _page([_posting("extra")], 101)),
     })
     with patch("ngj.http.limited_get", side_effect=api):
         result = fetch_smartrecruiters_jobs("AbbVie", URL, countries=("us",), worldwide=True)
-    assert [q.get("country") for q in api.calls] == ["us", None]
-    assert len(result.jobs) == PAGE_SIZE
+    assert [q.get("country") for q in api.calls] == [None, None, "us"]
+    assert len(result.jobs) == PAGE_SIZE + 1

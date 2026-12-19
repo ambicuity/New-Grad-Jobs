@@ -674,8 +674,8 @@ This repository automatically scrapes new graduate job opportunities from variou
 - **Ashby**: <!-- COUNT:boards_ashby -->154<!-- /COUNT --> configured boards covering AI labs and modern devtools (OpenAI, Notion, Cursor, Mistral AI, Cohere, Perplexity, Linear, Snowflake, Plaid, ElevenLabs, …). Returns structured compensation when companies opt in.
 - **Workday**: <!-- COUNT:boards_workday -->243<!-- /COUNT --> configured boards (Boeing, Lockheed, Citi, The Home Depot, GE Aerospace, etc.). A cohort of enterprise tenants rejects the public jobs API (HTTP 422/400); per-company errors are reported in [`health.json`](https://jobs.riteshrana.engineer/health.json) — see [`docs/operations.md`](docs/operations.md#a-source-returns-far-fewer-jobs).
 - **Lever**: <!-- COUNT:boards_lever -->59<!-- /COUNT --> active boards (Palantir, Spotify, Layup Parts, …) — most legacy Lever boards have migrated to other ATSes; see [`docs/removed-companies.md`](docs/removed-companies.md).
-- **SmartRecruiters**: <!-- COUNT:boards_smartrecruiters -->58<!-- /COUNT --> configured companies (AbbVie, Bosch, ServiceNow, Western Digital, LinkedIn, …), queried once per configured country (the US, Canada, India, the UK, New Zealand, Australia, Germany and China).
-- **Oracle HCM**: <!-- COUNT:boards_oracle_hcm -->46<!-- /COUNT --> configured careers sites (Texas Instruments, American Express, Uber, Nokia, Mayo Clinic, …), queried once per configured country (the US, Canada, India, the UK, New Zealand, Australia, Germany and China).
+- **SmartRecruiters**: <!-- COUNT:boards_smartrecruiters -->58<!-- /COUNT --> configured companies (AbbVie, Bosch, ServiceNow, Western Digital, LinkedIn, …), queried worldwide with supplemental country searches.
+- **Oracle HCM**: <!-- COUNT:boards_oracle_hcm -->46<!-- /COUNT --> configured careers sites (Texas Instruments, American Express, Uber, Nokia, Mayo Clinic, …), queried worldwide with supplemental country searches.
 - **Rippling**: <!-- COUNT:boards_rippling -->16<!-- /COUNT --> configured boards (Rippling, Webull, Lyte, Eridu, …); postings that can pass the filter get their date, description and pay from the detail endpoint.
 - **UKG Pro Recruiting**: <!-- COUNT:boards_ukg -->22<!-- /COUNT --> configured job boards (AFL, Gray Media, Brown and Caldwell, Scripps Research, Toshiba America, …), searched newest first.
 - **ADP Workforce Now**: <!-- COUNT:boards_adp -->4<!-- /COUNT --> configured career centers (Moran Environmental Recovery, Arcarithm, nou Systems).
@@ -683,7 +683,7 @@ This repository automatically scrapes new graduate job opportunities from variou
 - **Paylocity**: <!-- COUNT:boards_paylocity -->11<!-- /COUNT --> configured direct employers (Interclypse, Concept Solutions, Trean, …), read from each public board page.
 - **SuccessFactors**: <!-- COUNT:boards_successfactors -->33<!-- /COUNT --> configured careers sites (Duke University, Boston Scientific, Leonardo DRS, …), read from each SAP SuccessFactors Career Site Builder search page.
 - **iCIMS**: <!-- COUNT:boards_icims -->34<!-- /COUNT --> configured career sites and portals (AMD, PepsiCo, RoviSys, Kimley-Horn, …), read from each career site's public job search API or each classic portal's search pages.
-- **JobSpy**: aggregation layer over Indeed (LinkedIn is disabled because of rate limits), searched in the US, Canada, India, the UK, New Zealand, Australia, Germany and China.
+- **JobSpy**: aggregation layer over Indeed (LinkedIn is disabled because of rate limits), searched in every Indeed market supported by the pinned JobSpy version.
 - **Community Submissions**: User-submitted jobs via GitHub Issues.
 
 The complete authoritative source list lives in [`config.yml`](config.yml); the snapshot in [`docs/removed-companies.md`](docs/removed-companies.md) documents why entries were pruned or added.
@@ -771,7 +771,7 @@ The site itself loads two lighter artifacts generated alongside it:
 
 <!-- COMPANY-LISTINGS:END -->
 
-**JobSpy**: Indeed (US, Canada, India, UK, New Zealand, Australia, Germany, China)
+**JobSpy**: Indeed (all supported markets)
 
 See [`docs/removed-companies.md`](docs/removed-companies.md) for the audit trail of pruned / re-routed entries.
 

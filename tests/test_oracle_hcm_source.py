@@ -318,12 +318,13 @@ class TestInputHardening:
         assert len(result.jobs) == 1 and result.errors == ()
 
 
-def test_worldwide_adds_one_unfiltered_page_without_duplicate_jobs() -> None:
+def test_worldwide_pages_global_results_first_without_duplicate_jobs() -> None:
     api = _Api({
         ("United States", 0): _response(200, _page([_req("0")], 1)),
-        (None, 0): _response(200, _page([_req(str(i)) for i in range(PAGE_SIZE)], 500)),
+        (None, 0): _response(200, _page([_req(str(i)) for i in range(PAGE_SIZE)], 101)),
+        (None, PAGE_SIZE): _response(200, _page([_req("extra")], 101)),
     })
     with patch("ngj.http.limited_get", side_effect=api):
         result = fetch_oracle_hcm_jobs("Uber", URL, countries=("United States",), worldwide=True)
-    assert [q.get("location") for q in api.calls] == ["United States", None]
-    assert len(result.jobs) == PAGE_SIZE
+    assert [q.get("location") for q in api.calls] == [None, None, "United States"]
+    assert len(result.jobs) == PAGE_SIZE + 1

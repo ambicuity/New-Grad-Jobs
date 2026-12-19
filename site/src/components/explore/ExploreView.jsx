@@ -236,7 +236,8 @@ export function ExploreView({ view, updateView }) {
           <FilterChips title="POSTED">
             {POSTED_WINDOWS.map((w) => <Chip key={w.days} on={explore.posted === w.days} onClick={() => setPosted(w.days)} label={`last ${w.label}`} />)}
           </FilterChips>
-          <CountryDropdown counts={counts.countries} selected={explore.countries} onToggle={(code) => toggleIn('countries', code)} showCounts />
+          <CountryDropdown counts={counts.countries} selected={explore.countries}
+            onClear={() => patch(() => ({ countries: new Set() }))} onToggle={(code) => toggleIn('countries', code)} showCounts />
           <FilterChips title="SOURCE">
             {counts.sources.map(([src, n]) => <Chip key={src} on={explore.sources.has(src)} onClick={() => toggleIn('sources', src)} label={`${src} (${n})`} />)}
           </FilterChips>

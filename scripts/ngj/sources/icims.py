@@ -149,7 +149,7 @@ def fetch_icims_jobs(
         return SourceResult(errors=(SourceError(company_name, SOURCE, KIND_CONFIG, None, message),))
 
     results = []
-    for country, limit in country_queries(countries, max_jobs_per_country, PAGE_SIZE, worldwide=worldwide):
+    for country, limit in country_queries(countries, max_jobs_per_country, worldwide=worldwide):
         result = _fetch_country(company_name, base, country, limit, timeout)
         results.append(result)
         if any(error.kind in ngj_http.TRANSIENT_KINDS for error in result.errors):

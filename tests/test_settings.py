@@ -322,3 +322,14 @@ def test_workday_location_lookups_knob(tmp_path):
 def test_worldwide_queries_follow_the_filtering_switch() -> None:
     assert not build_settings({}).worldwide
     assert build_settings({"filtering": {"worldwide": True}}).worldwide
+
+
+def test_indeed_covers_every_jobspy_country_once() -> None:
+    import yaml
+    from jobspy.model import Country
+
+    config = yaml.safe_load((Path(__file__).resolve().parents[1] / "config.yml").read_text())
+    markets = config["apis"]["jobspy"]["countries"]
+    codes = [Country.from_string(market["code"]) for market in markets]
+    assert len(codes) == len(set(codes))
+    assert set(codes) == set(Country) - {Country.US_CANADA, Country.WORLDWIDE}

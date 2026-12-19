@@ -3,7 +3,7 @@
 The list endpoint needs no key, is paged (``limit`` <= 100, ``offset``) and is
 sorted newest first, so a per-query cap keeps the most recent postings. Each
 company is queried per configured country (``country=us``). In worldwide mode
-we also read the newest page without a country filter.
+we first page through the newest postings without a country filter.
 
 The list carries no posting URL and no description. The posting page is
 ``jobs.smartrecruiters.com/<id>/<postingId>`` (the title slug some links add is
@@ -142,7 +142,7 @@ def fetch_smartrecruiters_jobs(
     base = url.strip().rstrip("/")
     results = [
         _fetch_country(company_name, identifier, base, country, limit, timeout)
-        for country, limit in country_queries(countries, max_jobs_per_country, PAGE_SIZE, worldwide=worldwide)
+        for country, limit in country_queries(countries, max_jobs_per_country, worldwide=worldwide)
     ]
     # A posting has one country, but a remote one can surface in several queries.
     seen: set[str] = set()

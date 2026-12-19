@@ -272,14 +272,15 @@ class TestReviewHardening:
         assert is_recent_job("2026-10-14T20:05:00+0000", 30, now=datetime(2026, 10, 15, tzinfo=UTC))
 
 
-def test_worldwide_adds_one_unfiltered_page_without_duplicate_jobs() -> None:
-    pages = [_payload([_job("0")]), _payload([_job(str(i)) for i in range(PAGE_SIZE)], 500)]
+def test_worldwide_pages_global_results_first_without_duplicate_jobs() -> None:
+    pages = [_payload([_job(str(i)) for i in range(PAGE_SIZE)], 101),
+             _payload([_job("extra")], 101), _payload([_job("0")])]
     with patch("ngj.http.limited_get", side_effect=[_response(200, p) for p in pages]) as get:
         result = fetch_icims_jobs("AMD", BASE, countries=("United States",), worldwide=True)
-    assert get.call_count == 2
-    assert "country=" in get.call_args_list[0].args[0]
+    assert get.call_count == 3
+    assert "country=" in get.call_args_list[2].args[0]
     assert "country=" not in get.call_args_list[1].args[0]
-    assert len(result.jobs) == PAGE_SIZE
+    assert len(result.jobs) == PAGE_SIZE + 1
 
 
 def test_worldwide_stops_after_transient_failure_before_company_retry() -> None:

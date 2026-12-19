@@ -1,6 +1,5 @@
 // Left rail of the hiring view: facet chips and the HIRING NOW company list
-// (which doubles as the company facet). Only facets the feed actually
-// publishes are offered, and only values that occur in it.
+// (which doubles as the company facet). Country search includes markets with no listings.
 
 import { useMemo } from 'react';
 import { BBG } from '../../lib/theme.js';
@@ -13,7 +12,7 @@ import { Chip, ChipGroup, DrawerToggle, MIN_TARGET } from '../ui.jsx';
 const MAX_METROS_LISTED = 15;
 
 export function FilterRail({
-  isMobile, open, onToggleOpen, filters, onToggle, onVisa, onClearNew, jobs, preCompanyFiltered, preLocationFiltered = preCompanyFiltered,
+  isMobile, open, onToggleOpen, filters, onToggle, onClearCountries, onVisa, onClearNew, jobs, preCompanyFiltered, preLocationFiltered = preCompanyFiltered,
   extended = { jobs: [], status: 'idle' },
 }) {
   const nearMissCounts = useMemo(() => new Map(reasonCounts(extended.jobs)), [extended.jobs]);
@@ -58,7 +57,7 @@ export function FilterRail({
               <Chip key={r} on={filters.rmt.has(r)} onClick={() => onToggle('rmt', r)} label={r} />
             ))}
           </FilterChips>
-          <CountryDropdown counts={countries} selected={filters.country} onToggle={(code) => onToggle('country', code)} />
+          <CountryDropdown counts={countries} selected={filters.country} onClear={onClearCountries} onToggle={(code) => onToggle('country', code)} />
           {/* The feed only knows whether a posting states a restriction; it
               can't say a role sponsors. Label exactly that. */}
           <FilterChips title="VISA / CITIZENSHIP">

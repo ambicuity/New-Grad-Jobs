@@ -173,7 +173,7 @@ def fetch_oracle_hcm_jobs(
     site_url = f"https://{host}/hcmUI/CandidateExperience/{language}/sites/{site}"
     deadline = time.monotonic() + max_seconds if max_seconds else None
     results: list[SourceResult] = []
-    for country, limit in country_queries(countries, max_jobs_per_country, PAGE_SIZE, worldwide=worldwide):
+    for country, limit in country_queries(countries, max_jobs_per_country, worldwide=worldwide):
         if results and _out_of_time(deadline):
             break
         result = _fetch_country(

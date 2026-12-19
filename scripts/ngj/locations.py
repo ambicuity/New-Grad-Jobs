@@ -194,12 +194,8 @@ def is_valid_location(location: Any, *, worldwide: bool = False) -> bool:
 
 
 def country_queries(
-    countries: Sequence[str], max_jobs: int, page_size: int, *, worldwide: bool
+    countries: Sequence[str], max_jobs: int, *, worldwide: bool
 ) -> list[tuple[str | None, int]]:
-    """Keep priority markets paged and sample the newest global page once per board."""
-    if not countries:
-        return [(None, max_jobs)]
-    queries: list[tuple[str | None, int]] = [(country, max_jobs) for country in countries]
-    if worldwide:
-        queries.append((None, min(page_size, max_jobs)))
-    return queries
+    """Page the global board first, then supplement it with configured country searches."""
+    queries: list[tuple[str | None, int]] = [(None, max_jobs)] if worldwide or not countries else []
+    return [*queries, *((country, max_jobs) for country in countries)]

@@ -48,16 +48,24 @@ export function FilterChips({ title, children }) {
   );
 }
 
-export function CountryDropdown({ counts, selected, onToggle, showCounts = false }) {
+export function CountryDropdown({ counts, selected, onToggle, onClear, showCounts = false }) {
   const [query, setQuery] = useState('');
   const available = COUNTRY_FACET.filter(([code]) => counts.has(code) || selected.has(code));
+  const empty = COUNTRY_FACET.filter(([code]) => !counts.has(code) && !selected.has(code));
   const term = query.trim().toLowerCase();
-  const matches = available.filter(([code, label]) =>
+  const matches = [...available, ...empty].filter(([code, label]) =>
     label.includes(term) || code.toLowerCase() === term || (code === 'GB' && term === 'uk'));
   const labels = available.filter(([code]) => selected.has(code)).map(([, label]) => label);
-  if (!available.length) return null;
   return (
     <FilterDropdown title="COUNTRY" selected={labels}>
+      <button
+        type="button"
+        onClick={() => { setQuery(''); onClear(); }}
+        style={{
+          background: selected.size ? 'transparent' : BBG.acc, color: selected.size ? BBG.ink : '#000',
+          border: `1px solid ${BBG.rule2}`, width: '100%', marginBottom: 8, padding: 6, cursor: 'pointer', font: 'inherit',
+        }}
+      >All countries</button>
       <input
         type="search" aria-label="Find country" placeholder="Find country or code" value={query}
         onChange={(event) => setQuery(event.target.value)}
@@ -69,7 +77,7 @@ export function CountryDropdown({ counts, selected, onToggle, showCounts = false
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxHeight: 240, overflowY: 'auto' }}>
         {matches.map(([code, label]) => (
           <Chip key={code} on={selected.has(code)} onClick={() => onToggle(code)}
-            label={showCounts ? `${label} (${counts.get(code) || 0})` : label} />
+            label={showCounts || !counts.get(code) ? `${label} (${counts.get(code) || 0})` : label} />
         ))}
         {!matches.length && <span role="status" style={{ color: BBG.dim }}>No matching countries</span>}
       </div>
