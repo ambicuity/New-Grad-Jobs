@@ -251,3 +251,18 @@ def test_a_run_queued_behind_another_save_pushes_when_it_starts_from_that_save(r
     result = _run_step(fresh, env)
     assert result.returncode == 0, result.stdout + result.stderr
     assert json.loads(_origin_file(origin, env, "data/market-history.json"))["snapshots"][-1] == "queued"
+
+
+def test_site_only_rebuild_requires_explicit_dispatch_and_never_persists() -> None:
+    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    # PyYAML interprets the unquoted workflow key "on" as True.
+    option = workflow[True]["workflow_dispatch"]["inputs"]["site_only"]
+    assert option["type"] == "boolean" and option["default"] is False
+    jobs = workflow["jobs"]
+    steps = {step["name"]: step for step in jobs["scrape"]["steps"]}
+    assert steps["Run job scraper"]["if"] == "${{ !inputs.site_only }}"
+    assert steps["Download published job data"]["if"] == "inputs.site_only"
+    assert "if" not in steps["Verify published artifacts"]
+    assert steps["Upload persistent state"]["if"] == "${{ !inputs.site_only }}"
+    assert "!inputs.site_only" in jobs["persist"]["if"]
+    assert jobs["deploy"]["if"] == "github.ref == 'refs/heads/main'"
