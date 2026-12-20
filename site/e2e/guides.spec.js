@@ -129,3 +129,57 @@ test.describe('guide sponsors', () => {
     }
   });
 });
+
+// Load only local build artifacts under the production origin. Never request a real impression.
+for (const path of ['/guides/', '/guides/start-here/']) {
+  test(`guide side units stay outside content and inline ads load on scroll: ${path}`, async ({ page, baseURL, request }) => {
+    const origin = 'https://jobs.riteshrana.engineer';
+    await page.route(origin + '/**', async (route) => {
+      const url = new URL(route.request().url());
+      const response = await request.get(new URL(url.pathname, baseURL).href, { maxRedirects: 0 });
+      await route.fulfill({ response });
+    });
+    const requests = [];
+    await page.route('https://pagead2.googlesyndication.com/**', async (route) => {
+      requests.push(route.request().url());
+      await route.fulfill({
+        contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' },
+        body: 'document.querySelectorAll("ins.adsbygoogle").forEach(el => el.dataset.adStatus="filled");',
+      });
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + path);
+    await expect(page.locator('[data-guide-tools], [data-guides-count]').first()).toBeVisible();
+    const slots = page.locator('.guide-margin ins');
+    await expect(slots).toHaveCount(2);
+    await expect(slots.first()).toBeHidden();
+    expect(requests).toEqual([]);
+    for (const [width, size] of [[1440, 160], [1680, 200], [1920, 300]]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(page.locator('.guide-margin [data-ad-status="filled"]')).toHaveCount(2);
+      await expect(slots.first()).toHaveCSS('width', size + 'px');
+      const [left, main, right] = await Promise.all([slots.first(), page.locator('main'), slots.last()].map((el) => el.boundingBox()));
+      expect(left.x).toBeGreaterThanOrEqual(0);
+      expect(left.x + left.width).toBeLessThanOrEqual(main.x);
+      expect(main.x + main.width).toBeLessThanOrEqual(right.x);
+      expect(right.x + right.width).toBeLessThanOrEqual(width);
+      expect([left.height, right.height]).toEqual([600, 600]);
+    }
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await expect(slots.last()).toBeHidden();
+    expect(requests).toEqual(['https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7749035898311062']);
+    expect(await page.evaluate(() => window.adsbygoogle.length)).toBe(2);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const inline = page.locator('.guide-inline').first();
+    await inline.scrollIntoViewIfNeeded();
+    await expect(inline.locator('ins[data-ad-slot="7395964507"]')).toBeVisible();
+    expect(await page.evaluate(() => window.adsbygoogle.length)).toBe(3);
+    expect(requests).toHaveLength(1);
+    await page.goto(origin + path);
+    await page.locator('.guide-inline').first().scrollIntoViewIfNeeded();
+    await expect(page.locator('.guide-inline [data-ad-status="filled"]')).toHaveCount(1);
+    await expect(page.locator('.guide-margin ins.adsbygoogle')).toHaveCount(0);
+    expect(await page.evaluate(() => window.adsbygoogle.length)).toBe(1);
+    expect(requests).toHaveLength(2);
+  });
+}

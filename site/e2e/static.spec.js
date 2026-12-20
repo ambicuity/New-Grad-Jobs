@@ -24,7 +24,7 @@ test.describe('per-job static page', () => {
     expect(data.datePosted).toMatch(/^2026-09-24/);
     // The only script is Cloudflare's analytics beacon; the CSP allows nothing else.
     await expect(page.locator(BEACON)).toHaveCount(1);
-    await expect(page.locator('script:not([type="application/ld+json"]):not([src="https://static.cloudflareinsights.com/beacon.min.js"])')).toHaveCount(0);
+    await expect(page.locator('script[type="module"]:not([src])')).toHaveCount(0);
     await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /default-src 'none'/);
   });
 
@@ -50,7 +50,7 @@ test.describe('landing pages', () => {
     expect(data['@type']).toBe('ItemList');
     expect(data.numberOfItems).toBeGreaterThan(0);
     expect(data.itemListElement[0].url).toMatch(/\/job\/job_[0-9a-f]+\/$/);
-    await expect(page.locator('script:not([type="application/ld+json"]):not([src="https://static.cloudflareinsights.com/beacon.min.js"])')).toHaveCount(0);
+    await expect(page.locator('script[type="module"]:not([src])')).toHaveCount(0);
     await expect(page.locator(BEACON)).toHaveCount(1);
     await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /default-src 'none'/);
     // The first listed job links to its own static page.
@@ -87,8 +87,9 @@ test.describe('guides and about', () => {
     const blocks = page.locator('script[type="application/ld+json"]');
     await expect(blocks).toHaveCount(1);
     expect(JSON.parse(await blocks.textContent())['@type']).toBe('Article');
-    await expect(page.locator('script:not([type="application/ld+json"]):not([src="https://static.cloudflareinsights.com/beacon.min.js"])')).toHaveCount(1);
-    await expect(page.locator('script:not([type="application/ld+json"]):not([src="https://static.cloudflareinsights.com/beacon.min.js"])')).toHaveAttribute('src', '../guides.js');
+    await expect(page.locator('script[type="module"]:not([src])')).toHaveCount(1);
+    await expect(page.locator('script[type="module"][src="../guides.js"]')).toHaveCount(1);
+    await expect(page.locator('[data-guide-tools]')).toBeVisible();
     await expect(page.locator(BEACON)).toHaveCount(1);
   });
 

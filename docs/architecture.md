@@ -110,7 +110,10 @@ A Vite + React 18 single-page app ([ADR-0005](adr/0005-vite-site-and-actions-dep
   in-repo Markdown renderer, `markdown.mjs`) to `guides/<slug>/` with `Article` JSON-LD, plus a
   `guides/` index with reading paths (`guide-paths.mjs`) and section cards. The pages are complete
   static HTML; one same-origin script (`src/lib/guides-client.js`, copied to `guides/guides.js`)
-  adds search, filters and read/saved marks kept in `localStorage`. And
+  adds search, filters and read/saved marks kept in `localStorage`. A hash-authorized bootstrap
+  loads this module and Cloudflare Analytics. Production guides can request AdSense units
+  between sections as they come into view and in both margins at 1440px or wider.
+  Global Privacy Control suppresses ad requests. Local previews never request ads.
   `scripts/seo/about.mjs` writes `about/` from `health.json` (sources, rules, this run). Jobs
   the scraper marked `is_closed` keep a `noindex` page with a CLOSED notice so shared links
   still explain themselves; they are left out of the sitemap, the landing pages and JSON-LD.

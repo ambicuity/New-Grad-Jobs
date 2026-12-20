@@ -118,7 +118,7 @@ ${rows.join('\n')}
 <li>No invented, estimated or placeholder numbers, anywhere. Every count on this site is computed from the published data.</li>
 <li>No scraping of LinkedIn, and no reselling of your clicks: APPLY goes to the employer's own page.</li>
 <li>No guessing whether a role sponsors visas. We only report what the posting states, so "no restriction stated" means exactly that.</li>
-<li>No accounts, tracking pixels or third-party scripts beyond a privacy-preserving page counter on the board itself. The <a href="${root}privacy/">privacy policy</a> lists exactly what it sends.</li>
+<li>No accounts. Guide pages can display Google AdSense ads. The <a href="${root}privacy/">privacy policy</a> explains analytics, advertising and your choices.</li>
 </ul>
 
 <h2>USE THE DATA</h2>

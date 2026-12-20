@@ -9,12 +9,11 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { READING_PATHS } from './guide-paths.mjs';
-import { GUIDE_PAGE_CSP, GUIDE_PAGE_CSS } from './guides-style.mjs';
+import { GUIDE_BOOT, GUIDE_PAGE_CSP, GUIDE_PAGE_CSS } from './guides-style.mjs';
 import { renderSponsorBox } from './sponsor-box.mjs';
 import { parseFrontMatter, portableMarkdown, renderMarkdown, slugifyHeading } from './markdown.mjs';
 import { REPO_URL, legalLinksHtml } from './render.mjs';
 import { escapeHtml, jsonForScript, truncate } from './text.mjs';
-import { CF_BEACON_TAG } from './web-analytics.mjs';
 
 export { GUIDE_PAGE_CSP, READING_PATHS };
 export const GUIDES_ROOT = 'guides';
@@ -222,6 +221,10 @@ ${markdown ? '<link rel="alternate" type="text/markdown" href="index.md">\n' : '
 ${jsonLd ? `<script type="application/ld+json">${jsonForScript(jsonLd)}</script>\n` : ''}</head>`;
 }
 
+const guideMargins = `
+<aside class="guide-margin left" aria-label="Left advertisement"><ins data-ad-client="ca-pub-7749035898311062" data-ad-slot="4961372852"></ins></aside>
+<aside class="guide-margin right" aria-label="Right advertisement"><ins data-ad-client="ca-pub-7749035898311062" data-ad-slot="6384291856"></ins></aside>`;
+
 const footer = (root) => `<footer>
 <a href="${root}">← all new grad jobs</a> · <a href="${root}guides/">guides</a> · <a href="${root}jobs/">browse</a> · <a href="${root}feed.xml">RSS</a> · <a href="${REPO_URL}">GitHub</a>
 ${legalLinksHtml(root)}
@@ -288,6 +291,7 @@ ${guide.youGet ? briefLine(guide.youGet, 'You get') : ''}
 <html lang="en" data-ngj-guides="page">
 ${head({ title: `${guide.title} · NGJ`, description, canonical, siteUrl, root, jsonLd, markdown: true })}
 <body>
+<div class="guide-shell">
 <main class="wide guide">
 <nav class="crumb" aria-label="Breadcrumb"><a class="brand" href="${root}" aria-label="NGJ, New Grad Jobs, home">NGJ</a> › <a href="${root}guides/">guides</a>${sectionCrumb} › <span aria-current="page">${escapeHtml(guide.title)}</span></nav>
 <div class="layout">
@@ -322,8 +326,9 @@ ${pager(guide, ordered, root)}
 ${more.length ? `<h2>${moreTitle}</h2>\n<div class="list"><ul>\n${more.map((g) => `<li><a href="${root}${guidePath(g.slug)}">${escapeHtml(g.title)}</a></li>`).join('\n')}\n</ul></div>` : ''}
 ${footer(root)}
 </main>
-<script type="module" src="../${GUIDES_SCRIPT}"></script>
-${CF_BEACON_TAG}
+${guideMargins}
+</div>
+<script type="module">${GUIDE_BOOT}</script>
 </body>
 </html>
 `;
@@ -397,6 +402,7 @@ ${s.guides.map((g) => card(g, root)).join('\n')}
 <html lang="en" data-ngj-guides="index">
 ${head({ title: 'New Grad Job Search Guides · NGJ', description, canonical, siteUrl, root, jsonLd: null })}
 <body>
+<div class="guide-shell">
 <main class="wide">
 <nav class="crumb" aria-label="Breadcrumb"><a class="brand" href="${root}" aria-label="NGJ, New Grad Jobs, home">NGJ</a> › guides</nav>
 <header class="hero">
@@ -416,8 +422,9 @@ ${renderSponsorBox({ root, variant: 'top' })}
 ${sections.join('\n')}
 ${footer(root)}
 </main>
-<script type="module" src="${GUIDES_SCRIPT}"></script>
-${CF_BEACON_TAG}
+${guideMargins}
+</div>
+<script type="module">${GUIDE_BOOT}</script>
 </body>
 </html>
 `;

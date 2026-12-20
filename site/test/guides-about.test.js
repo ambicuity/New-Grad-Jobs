@@ -10,6 +10,7 @@ import { aboutFacts, renderAboutPage } from '../scripts/seo/about.mjs';
 import { generateSeo } from '../scripts/seo/generate.mjs';
 import { PRERENDER_MARKER } from '../scripts/seo/render.mjs';
 import { escapeHtml } from '../scripts/seo/text.mjs';
+import { GUIDE_BOOT } from '../scripts/seo/guides-style.mjs';
 import { CF_BEACON_TAG } from '../scripts/seo/web-analytics.mjs';
 import { parseFrontMatter } from '../scripts/seo/markdown.mjs';
 
@@ -107,9 +108,9 @@ describe('guide rendering', () => {
     expect(ld).toMatchObject({ '@type': 'Article', headline: guide.title, dateModified: '2026-09-25', url: `${SITE}/guides/reading-a-posting/` });
     expect(html).toContain('href="../../guides/visa-flags/"');
     expect(html).not.toContain('href="../../guides/reading-a-posting/"');
-    expect(html.match(/<script\b/gi)).toHaveLength(3); // JSON-LD, guides.js, analytics beacon
-    expect(html).toContain(CF_BEACON_TAG);
-    expect(html).toContain('<script type="module" src="../guides.js"></script>');
+    expect(html.match(/<script\b/gi)).toHaveLength(2); // JSON-LD and the hash-authorized guide bootstrap
+    expect(html).toContain(`<script type="module">${GUIDE_BOOT}</script>`);
+    expect(GUIDE_BOOT).toContain('../guides.js');
     expect(html).toContain('Updated <time datetime="2026-09-25">2026-09-25</time>');
   });
 
