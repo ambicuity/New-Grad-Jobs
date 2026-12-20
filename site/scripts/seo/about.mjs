@@ -7,7 +7,7 @@ import { escapeHtml } from './text.mjs';
 import { CF_BEACON_TAG } from './web-analytics.mjs';
 
 export const ABOUT_PATH = 'about/';
-const SOURCE_LABEL = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', oracle_hcm: 'Oracle HCM', rippling: 'Rippling', ukg: 'UKG Pro Recruiting', adp: 'ADP Workforce Now', workable: 'Workable', paylocity: 'Paylocity', successfactors: 'SAP SuccessFactors', icims: 'iCIMS', workday: 'Workday', jobspy: 'Indeed (via JobSpy)', graphql: 'GraphQL', google: 'Google Jobs' };
+const SOURCE_LABEL = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', oracle_hcm: 'Oracle HCM', rippling: 'Rippling', ukg: 'UKG Pro Recruiting', adp: 'ADP Workforce Now', workable: 'Workable', paylocity: 'Paylocity', successfactors: 'SAP SuccessFactors', icims: 'iCIMS', workday: 'Workday', jobspy: 'Indeed (via JobSpy)', graphql: 'GraphQL', google: 'Google Careers' };
 
 const num = (n) => (typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('en-US') : null);
 
@@ -92,7 +92,7 @@ export function renderAboutPage(facts, { siteUrl }) {
 <dt>near misses published</dt><dd>${cell(facts.nearMissJobs)}</dd>
 <dt>unique postings seen (EXPLORE)</dt><dd>${cell(facts.corpusJobs)}</dd>
 </dl>
-<p class="dim">Near misses are postings that pass every hard rule but fail a soft one (internship or co-op, level III+, outside US/CA/IN, 60–120 days old). They live in a separate file the board loads only when you widen the scope, and they are never counted above.</p>
+<p class="dim">Near misses are postings that pass every hard rule but fail a soft one (internship or co-op, level III+, 60–120 days old). They live in a separate file the board loads only when you widen the scope, and they are never counted above.</p>
 
 <h2>SOURCES</h2>
 <div class="list">
@@ -109,7 +109,7 @@ ${rows.join('\n')}
 <ul class="list">
 <li>The title carries a new-grad signal (new grad, graduate, entry level, junior, associate, early career, a cohort year, a level I/II marker) and names a role.</li>
 <li>Senior, staff, principal, lead, manager, director, level III+, intern, co-op, student and summer-analyst titles are excluded.</li>
-<li>Posted within the last 60 days, located in the United States, Canada or India (remote counts).</li>
+<li>Posted within the last 60 days. Roles in any country can qualify, including remote roles.</li>
 <li>Duplicates across sources collapse to one listing; the employer's own posting wins over an Indeed copy.</li>
 </ul>
 
@@ -118,7 +118,7 @@ ${rows.join('\n')}
 <li>No invented, estimated or placeholder numbers, anywhere. Every count on this site is computed from the published data.</li>
 <li>No scraping of LinkedIn, and no reselling of your clicks: APPLY goes to the employer's own page.</li>
 <li>No guessing whether a role sponsors visas. We only report what the posting states, so "no restriction stated" means exactly that.</li>
-<li>No accounts, tracking pixels or third-party scripts beyond a privacy-preserving page counter on the board itself. The <a href="${root}privacy/">privacy policy</a> lists exactly what it sends.</li>
+<li>No accounts. Guide pages can display Google AdSense ads. The <a href="${root}privacy/">privacy policy</a> explains analytics, advertising and your choices.</li>
 </ul>
 
 <h2>USE THE DATA</h2>

@@ -31,7 +31,7 @@ flowchart LR
 |---|---|
 | `settings.py` | Frozen `Settings` built once from `config.yml` and the environment (`NGJ_OUTPUT_DIR`, default `site/public`; `NGJ_SITE_URL`). It is passed explicitly, with no globals. |
 | `registry.py` | The single decision on which sources are enabled. It is shared by the pipeline, `health.json` and `validate_config.py`. |
-| `sources/*.py` | One adapter per source (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday, JobSpy, plus optional Google and GraphQL). Each returns a `SourceResult`. |
+| `sources/*.py` | One adapter per source (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday, JobSpy, Google Careers and optional GraphQL). Each returns a `SourceResult`. |
 | `models.py` | `SourceResult(jobs, errors, raw_count)` and `SourceError(company, source, kind, status, message)`. A failed company is data, not an exception. |
 | `http.py` | Shared pooled `requests` session with retries, per-domain concurrency limits and the per-run 403 cooldown (`scripts/source_cooldown.py`). |
 | `dedup.py` | Same-posting dedup by `job_id`, then cross-source dedup. |
@@ -57,7 +57,7 @@ Supporting modules at `scripts/` top level: `contracts.py` (jobs.json schema 1.1
 3. **Filter** ([ADR-0003](adr/0003-filtering-algorithm.md)): exclusion signals and
    level III+ titles drop first. Then a job needs a new-grad signal and either a strong
    new-grad signal or a track signal. The posting must be no older than
-   `filtering.max_age_days`, and the location must be in the US, Canada or India. Every
+   `filtering.max_age_days`, with all countries eligible when `filtering.worldwide` is true. Every
    signal matches at token boundaries.
 4. **Enrich:** category (title first, description only as a fallback), company tier and
    sectors, sponsorship/citizenship flags, closed detection.
@@ -104,13 +104,16 @@ A Vite + React 18 single-page app ([ADR-0005](adr/0005-vite-site-and-actions-dep
   `job/<job_id>/index.html` for every open job, with `JobPosting` JSON-LD (`validThrough`
   = posted + 60 days). `scripts/seo/landing.mjs` adds landing pages (no scripts but the analytics beacon) under
   `jobs/`: one per category, the top 30 companies (`jobs/at/<slug>/`), the top 20 metros
-  and Canada / India (`jobs/in/<slug>/`), plus `remote/`, `no-visa-restriction/`,
+  and countries represented in the feed (`jobs/in/<slug>/`), plus `remote/`, `no-visa-restriction/`,
   `new-this-week/` and a `jobs/` hub, each with live counts and `ItemList` JSON-LD.
   `scripts/seo/guides.mjs` renders `site/content/guides/*.md` (front matter + a small
   in-repo Markdown renderer, `markdown.mjs`) to `guides/<slug>/` with `Article` JSON-LD, plus a
   `guides/` index with reading paths (`guide-paths.mjs`) and section cards. The pages are complete
   static HTML; one same-origin script (`src/lib/guides-client.js`, copied to `guides/guides.js`)
-  adds search, filters and read/saved marks kept in `localStorage`. And
+  adds search, filters and read/saved marks kept in `localStorage`. A hash-authorized bootstrap
+  loads this module and Cloudflare Analytics. Production guides can request AdSense units
+  between sections as they come into view and in both margins at 1440px or wider.
+  Global Privacy Control suppresses ad requests. Local previews never request ads.
   `scripts/seo/about.mjs` writes `about/` from `health.json` (sources, rules, this run). Jobs
   the scraper marked `is_closed` keep a `noindex` page with a CLOSED notice so shared links
   still explain themselves; they are left out of the sitemap, the landing pages and JSON-LD.

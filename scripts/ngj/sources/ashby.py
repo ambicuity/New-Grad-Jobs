@@ -42,10 +42,18 @@ def _structured_comp(raw: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
-def _location(raw: dict[str, Any]) -> str:
+def _place(raw: dict[str, Any]) -> str:
     addr = (raw.get('address') or {}).get('postalAddress') or {}
     parts = [addr.get(k) for k in ('addressLocality', 'addressRegion', 'addressCountry')]
     return ', '.join([p for p in parts if p]) or raw.get('location') or ''
+
+
+def _location(raw: dict[str, Any]) -> str:
+    extra = raw.get("secondaryLocations")
+    places = [_place(raw)]
+    if isinstance(extra, list):
+        places.extend(_place(item) for item in extra if isinstance(item, dict))
+    return " | ".join(dict.fromkeys(place for place in places if place))
 
 
 def _to_job(company_name: str, raw: dict[str, Any]) -> dict[str, Any]:

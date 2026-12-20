@@ -133,7 +133,7 @@ def plan_sources(config: Mapping[str, Any], settings: Settings) -> dict[str, Sou
             return partial(fetch_all_icims_jobs, units, settings,
                            filtering=config.get('filtering') or config.get('filters') or {})
         if name == 'google':
-            return partial(fetch_google_jobs, units, max_pages=settings.google_max_pages,
+            return partial(fetch_google_jobs, units, max_pages=settings.google_max_pages, worldwide=settings.worldwide,
                            timeout=settings.http_timeout)
         if name == 'jobspy':
             return partial(fetch_jobspy_jobs, apis['jobspy'], workers=settings.jobspy_workers)

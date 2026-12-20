@@ -2,18 +2,14 @@
 
 The list endpoint needs no key, is paged (``limit`` <= 100, ``offset``) and is
 sorted newest first, so a per-query cap keeps the most recent postings. Each
-company is queried once per target country (``country=us``): large employers
-list thousands of postings abroad that the location gate would drop anyway.
+company is queried per configured country (``country=us``). In worldwide mode
+we first page through the newest postings without a country filter.
 
 The list carries no posting URL and no description. The posting page is
 ``jobs.smartrecruiters.com/<id>/<postingId>`` (the title slug some links add is
 cosmetic), which keeps ``job_id`` stable when a title is edited. Descriptions
 would cost one detail request per posting, so they are left empty, as for
 Workday. ``customField`` (hiring-manager names, internal codes) is never copied.
-
-Only postings whose country is a target country are queried, so a remote
-posting the employer files under another country is not seen; the location
-gate would treat it as foreign anyway.
 
 An unknown company id answers HTTP 200 with ``totalFound: 0``, so a mistyped id
 looks like an empty board: probe new ids before adding them to config.yml.
@@ -26,6 +22,7 @@ from collections.abc import Callable, Sequence
 from typing import Any
 
 from ngj import http as ngj_http
+from ngj.locations import country_queries
 from ngj.models import KIND_CONFIG, SourceError, SourceResult
 from ngj.settings import DEFAULT_HTTP_TIMEOUT, Settings
 
@@ -133,6 +130,7 @@ def fetch_smartrecruiters_jobs(
     *,
     countries: Sequence[str] = (),
     max_jobs_per_country: int = 1000,
+    worldwide: bool = False,
     timeout: int = DEFAULT_HTTP_TIMEOUT,
 ) -> SourceResult:
     """Fetch one company's postings, one query per country (the whole board when none)."""
@@ -143,8 +141,8 @@ def fetch_smartrecruiters_jobs(
 
     base = url.strip().rstrip("/")
     results = [
-        _fetch_country(company_name, identifier, base, country, max_jobs_per_country, timeout)
-        for country in (tuple(countries) or (None,))
+        _fetch_country(company_name, identifier, base, country, limit, timeout)
+        for country, limit in country_queries(countries, max_jobs_per_country, worldwide=worldwide)
     ]
     # A posting has one country, but a remote one can surface in several queries.
     seen: set[str] = set()
@@ -172,7 +170,7 @@ def fetch_all_smartrecruiters_jobs(companies: Sequence[dict[str, Any]], settings
     def fetch(company: dict[str, Any], timeout: int) -> SourceResult:
         return fetch_smartrecruiters_jobs(
             company["name"], company["url"],
-            countries=settings.smartrecruiters_countries,
+            countries=settings.smartrecruiters_countries, worldwide=settings.worldwide,
             max_jobs_per_country=settings.smartrecruiters_max_jobs_per_country,
             timeout=timeout,
         )

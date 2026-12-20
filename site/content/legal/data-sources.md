@@ -2,7 +2,7 @@
 title: Data Sources
 description: Where every NGJ (New Grad Jobs) listing comes from, how and how often it is collected, what is stored and published, and how employers can correct or remove their listings.
 effective: 2026-10-15
-updated: 2026-10-15
+updated: 2026-12-19
 ---
 
 This page lists every place NGJ (New Grad Jobs) collects job postings from, and explains how they are collected, stored and published. The [about page](../about/) shows live figures for the latest run: how many postings each source returned, how many boards are configured and which ones failed. The full list of employers and their board addresses is in [config.yml](https://github.com/ambicuity/New-Grad-Jobs/blob/main/config.yml).
@@ -12,7 +12,7 @@ This page lists every place NGJ (New Grad Jobs) collects job postings from, and 
 - **Schedule.** A program in GitHub Actions runs at 7 and 37 minutes past every hour, and also when the code changes. A run that fails publishes nothing, and the previous data stays live.
 - **Method.** For each configured employer, the program requests the public job list from the employer's own careers system, using the same address that the employer's careers page uses. It does not log in, solve CAPTCHAs, or use credentials. It identifies itself with the user agent `NewGradJobs-Aggregator/3.0`, except for two sources that send a browser-style user agent: Workday, whose job sites expect one (NGJ also reads the session token the Workday careers page itself issues), and Indeed, read through JobSpy.
 - **Politeness.** Requests are limited per domain, retried with back-off after temporary errors, and paused for a while when a site answers "forbidden" (HTTP 403). Where a source needs a separate request for a job's details, that request is made only for postings that pass the title rules.
-- **Filtering.** Only postings that look like new grad or entry-level roles in the United States, Canada or India, and that were posted in the last 60 days, are published. The [about page](../about/) states the rules.
+- **Filtering.** Only postings that look like new grad or entry-level roles worldwide, and that were posted in the last 60 days, are published. The [about page](../about/) states the rules.
 
 ## 2. Sources
 
@@ -31,9 +31,10 @@ This page lists every place NGJ (New Grad Jobs) collects job postings from, and 
 | SAP SuccessFactors | the public search and job pages of each employer's careers site | posting dates read from the job page |
 | iCIMS | each employer's careers-site job API, or the public iCIMS job portal and job pages | posting dates read from the job page |
 | Workday | each employer's public Workday job site (`*.myworkdayjobs.com`) | some postings' locations are looked up on the job's own page |
-| Indeed | Indeed's public job search results, read with the open-source [JobSpy](https://github.com/speedyapply/JobSpy) library, for a set of entry-level search terms in the US, Canada and India | dropped when an employer source has the same role; LinkedIn is not used |
+| Google Careers | Google’s public job search and job detail pages | worldwide searches for early-career roles |
+| Indeed | Indeed's public job search results, read with the open-source [JobSpy](https://github.com/speedyapply/JobSpy) library, for a set of entry-level search terms in every Indeed market the installed library supports | dropped when an employer source has the same role; LinkedIn is not used |
 
-Other adapters exist in the code (Google Careers and a generic GraphQL source), but they are switched off and contribute nothing.
+The generic GraphQL adapter has no configured employer and is switched off.
 
 ## 3. What is stored and published
 

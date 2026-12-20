@@ -2,15 +2,24 @@
 // page CSS plus the guides layout: cards, reading paths, the 30-second brief,
 // a sticky "On this page" column on wide screens. One font everywhere: the
 // system monospace stack every static page uses (#488); no web fonts, no CDN.
-// The CSP is the static-page one (analytics beacon only) plus our own same-origin script (guides.js),
-// which only filters the list and remembers read/saved guides in localStorage.
+// Only guides allow display advertising. Other page policies stay independent.
 
 import { createHash } from 'node:crypto';
 import { JOB_PAGE_CSS } from './render.mjs';
-import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SRC } from './web-analytics.mjs';
+import { CF_BEACON_REPORT_ORIGIN, CF_BEACON_SRC, CF_BEACON_TOKEN } from './web-analytics.mjs';
 
 const GUIDE_CSS = [
-  'main.wide{max-width:1180px}',
+  'main.wide{max-width:1180px;min-width:0;width:100%}',
+  '.guide-margin{display:none}',
+  '.guide-inline{margin:36px auto;text-align:center;min-height:100px;max-width:728px}',
+  '.guide-inline ins{display:block;width:100%;height:100px}',
+  '.guide-inline:has([data-ad-status="filled"])::before{content:"Advertisements";display:block;color:#a0a0a0;font-size:11px;letter-spacing:1px;text-transform:uppercase}',
+  '.guide-inline:has([data-ad-status="unfilled"]),main:has(.card[hidden]) .guide-inline{display:none}',
+  '@media print{.guide-inline{display:none}}',
+  // These are in-flow placements. They scroll away with the document.
+  '@media screen and (min-width:1440px){.guide-shell{--rail:160px;display:grid;grid-template-columns:var(--rail) minmax(0,1180px) var(--rail);gap:16px;justify-content:center;padding:0 16px}.guide-shell main{grid-area:1/2}.guide-margin{display:block;grid-area:1/1;align-self:start;margin-top:24px;text-align:center}.guide-margin.right{grid-column:3}.guide-margin ins{display:block;width:var(--rail);height:600px}.guide-margin:has([data-ad-status="filled"])::before{content:"Advertisements";display:block;color:#a0a0a0;font-size:11px;letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}}',
+  '@media screen and (min-width:1640px){.guide-shell{--rail:200px}}',
+  '@media screen and (min-width:1860px){.guide-shell{--rail:300px}}',
   // Author display rules (grid, flex) would otherwise override the hidden attribute.
   '[hidden]{display:none!important}',
   '.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
@@ -134,12 +143,28 @@ export const GUIDE_PAGE_CSS = JOB_PAGE_CSS + GUIDE_CSS;
 
 const cspHash = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
 
+// GitHub Pages serves static files, so trust the exact bootstrap bytes rather
+// than embedding a reusable nonce. Only a trusted script may load further JS.
+export const GUIDE_BOOT = `const beacon=document.createElement("script");
+beacon.type="module";
+beacon.src="${CF_BEACON_SRC}";
+beacon.dataset.cfBeacon='${JSON.stringify({ token: CF_BEACON_TOKEN })}';
+document.head.append(beacon);
+const guides=document.createElement("script");
+guides.type="module";
+guides.src=document.documentElement.dataset.ngjGuides==="index"?"./guides.js":"../guides.js";
+document.head.append(guides);`;
+
+const googleAds = 'https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.google.com https://*.googleusercontent.com https://*.gstatic.com https://*.adtrafficquality.google';
+
 export const GUIDE_PAGE_CSP = [
   "default-src 'none'",
-  `script-src 'self' ${CF_BEACON_SRC}`,
-  `style-src ${cspHash(GUIDE_PAGE_CSS)}`,
-  "img-src 'self'",
-  `connect-src 'self' ${CF_BEACON_REPORT_ORIGIN}`,
+  `script-src ${cspHash(GUIDE_BOOT)} 'strict-dynamic' 'self' ${CF_BEACON_SRC} https://pagead2.googlesyndication.com`,
+  // AdSense and the consent dialog supply their own styles on these pages.
+  "style-src 'unsafe-inline'",
+  `img-src 'self' data: ${googleAds}`,
+  `connect-src 'self' ${CF_BEACON_REPORT_ORIGIN} ${googleAds}`,
+  `frame-src 'self' ${googleAds}`,
   "base-uri 'none'",
   "form-action 'none'",
   "object-src 'none'",

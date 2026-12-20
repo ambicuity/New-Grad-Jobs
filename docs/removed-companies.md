@@ -5,6 +5,17 @@ contributors don't unknowingly re-add a dead endpoint. Each removal cites the
 source (`HTTP 404`, moved ATS, defunct) and the date. Additions that came out of a
 board audit are logged here too, so the reasoning survives.
 
+## 2026-12-19 — Greenhouse additions across the US, Canada and India
+
+Checked the public listings with `fetch_greenhouse_jobs` and `filter_jobs`.
+Each board returned at least one curated match before cross-source deduplication.
+
+- US matches included Avride, CLEAR, Netskope and Two Six Technologies.
+- Canadian matches included Asana (active again), DoorDash Canada (separate from
+  the US board) and StackAdapt. Geotab returned both US and Canadian matches.
+- Indian matches included Deliveroo, Groww and Tide. HighRadius and PubMatic
+  returned both US and Indian matches.
+
 ## 2026-11-30 — Board audit: 9 boards re-pointed, 1 removed, 125 added
 
 Every candidate below was probed live and then measured through the real adapters and filters

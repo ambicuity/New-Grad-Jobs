@@ -14,7 +14,7 @@ NGJ lists new grad and entry-level postings collected from configured company ca
 
 ## Filtering
 
-The left rail holds the facets: ROLE (thirty categories from software engineering to healthcare), REMOTE, COUNTRY, VISA / CITIZENSHIP, COMPANY TIER, LOCATION (the busiest metros) and HIRING NOW (every company with open roles). Chips combine: pick a role and a metro and you see only that intersection. The search box matches company, title and location, and every word you type must appear.
+The left rail holds the facets: ROLE (thirty categories from software engineering to healthcare), REMOTE, COUNTRY, VISA / CITIZENSHIP, COMPANY TIER, LOCATION (searchable metros worldwide) and HIRING NOW (every company with open roles). Chips combine: pick a role and a metro and you see only that intersection. The search box matches company, title and location, and every word you type must appear.
 
 Everything you set lives in the URL, so a filtered view is a link you can share or bookmark. Esc clears the whole thing.
 

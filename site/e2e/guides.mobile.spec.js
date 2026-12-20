@@ -11,6 +11,7 @@ test.describe('guides at 375px', () => {
   test('index fits the screen with search on the first screen', async ({ page }) => {
     await page.goto('/guides/');
     await noOverflow(page);
+    await expect(page.locator('.guide-sponsors')).toBeVisible();
     const search = page.getByLabel('Search guides');
     await expect(search).toBeInViewport();
     await search.fill('offer');

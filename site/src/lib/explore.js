@@ -4,14 +4,14 @@
 // (lib/signals.js), so a word here means exactly what it means in config.yml.
 
 import { safeHttpUrl } from './safe-url.js';
-import { countryOf } from './location.js';
+import { locationFacets, metroLabels } from './location.js';
 import { CATEGORY_TYPE, TYPE_LABEL } from './taxonomy.js';
 import { compileSignalSet, compileSignals, matchesAny, TRACK_SUFFIX } from './signals.js';
 
 /** Tier codes exactly as corpus-index.json publishes them. */
 export const TIERS = Object.freeze([
   { code: 0, key: 'curated', label: 'curated', tag: 'board', why: 'on the board: passes every rule' },
-  { code: 1, key: 'near_miss', label: 'near miss', tag: 'near', why: 'near miss: fails one soft rule (internship, level III+, outside US/CA/IN, or 60–120 days old)' },
+  { code: 1, key: 'near_miss', label: 'near miss', tag: 'near', why: 'near miss: fails one soft rule (internship, level III+, or 60–120 days old)' },
   { code: 2, key: 'out', label: 'out', tag: 'out', why: 'out: a senior/manager word, no early-career signal, or no role word' },
 ]);
 export const TIER_KEYS = Object.freeze(TIERS.map((t) => t.key));
@@ -137,11 +137,14 @@ export function parseCorpusPayload(payload) {
     throw new Error(`corpus fields ${meta.fields.join()} do not match ${FIELDS.join()}`);
   }
   const rows = [];
+  const locations = new Map();
   payload.rows.forEach((r, i) => {
     if (!Array.isArray(r) || r.length !== FIELDS.length) return;
     const [co, title, loc, src, posted, cat, tier, url] = r;
     if (typeof title !== 'string' || !title || !TIER_BY_CODE.has(tier)) return;
     const location = typeof loc === 'string' ? loc : '';
+    if (!locations.has(location)) locations.set(location, locationFacets(location));
+    const { countries, metros } = locations.get(location);
     const row = {
       id: `c${i}`,
       co: typeof co === 'string' ? co : '',
@@ -152,7 +155,8 @@ export function parseCorpusPayload(payload) {
       cat: typeof cat === 'string' && cat ? cat : 'other',
       tier: TIER_BY_CODE.get(tier).key,
       url: safeHttpUrl(url),
-      country: countryOf(location),
+      countries, metros,
+      country: countries[0] || '',
     };
     row.hay = `${row.co} ${row.title} ${row.loc}`.toLowerCase();
     rows.push(row);
@@ -160,9 +164,9 @@ export function parseCorpusPayload(payload) {
   return { rows, meta };
 }
 
-/** @returns {{include: string[], exclude: string[], tiers: Set<string>, roles: Set<string>, sources: Set<string>, countries: Set<string>, posted: number|null, q: string}} */
+/** @returns {{include: string[], exclude: string[], tiers: Set<string>, roles: Set<string>, sources: Set<string>, countries: Set<string>, metros: Set<string>, posted: number|null, q: string}} */
 export function EMPTY_EXPLORE() {
-  return { include: [], exclude: [], tiers: new Set(), roles: new Set(), sources: new Set(), countries: new Set(), posted: null, q: '' };
+  return { include: [], exclude: [], tiers: new Set(), roles: new Set(), sources: new Set(), countries: new Set(), metros: new Set(), posted: null, q: '' };
 }
 
 const DAY_MS = 24 * 3600 * 1000;
@@ -191,7 +195,8 @@ export function filterCorpus(rows, spec = EMPTY_EXPLORE(), { ignore = new Set(),
     if (on('tiers', s.tiers) && !s.tiers.has(r.tier)) return false;
     if (on('roles', s.roles) && !s.roles.has(r.cat)) return false;
     if (on('sources', s.sources) && !s.sources.has(r.src)) return false;
-    if (on('countries', s.countries) && !s.countries.has(r.country)) return false;
+    if (on('countries', s.countries) && !(r.countries || [r.country]).some((code) => s.countries.has(code))) return false;
+    if (on('metros', s.metros) && !metroLabels(r, ignore.has('countries') ? null : s.countries).some((m) => s.metros.has(m))) return false;
     if (cutoff && (!r.posted || r.posted < cutoff)) return false;
     if (!ignore.has('words') && !set.test(r.title)) return false;
     return terms.every((t) => r.hay.includes(t));
@@ -203,7 +208,9 @@ export function countBy(rows, key) {
   const m = new Map();
   for (const r of rows || []) {
     const k = key(r);
-    if (k) m.set(k, (m.get(k) || 0) + 1);
+    if (Array.isArray(k)) {
+      for (const code of k) m.set(code, (m.get(code) || 0) + 1);
+    } else if (k) m.set(k, (m.get(k) || 0) + 1);
   }
   return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
 }

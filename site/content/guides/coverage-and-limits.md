@@ -1,7 +1,7 @@
 ---
 title: Coverage and limits: what the board misses
 description: What NGJ reads and what it leaves out, by employer, job system, country, title, role type and age, and where to look for the rest.
-updated: 2026-11-30
+updated: 2026-12-19
 published: 2026-11-30
 section: NGJ data
 order: 8
@@ -16,7 +16,7 @@ NGJ is not a list of every entry-level job. It is the output of a program that r
 
 The scraper reads an employer's own careers system only if that employer is in the repository's [config.yml](https://github.com/ambicuity/New-Grad-Jobs/blob/main/config.yml). An employer that is not in the file is not read, however many graduates it hires.
 
-The systems it can read are Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG Pro Recruiting, ADP Workforce Now, Workable, Paylocity, SAP SuccessFactors, iCIMS and Workday. The [data sources page](../../data-sources/) says what is read from each. Two more adapters exist in the code, for Google Careers and a generic GraphQL source, but both are switched off.
+The systems it can read are Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG Pro Recruiting, ADP Workforce Now, Workable, Paylocity, SAP SuccessFactors, iCIMS, Workday and Google Careers. The [data sources page](../../data-sources/) says what is read from each. Google Careers uses worldwide early-career searches. The generic GraphQL adapter has no employer configured.
 
 Three details narrow this further:
 
@@ -26,17 +26,17 @@ Three details narrow this further:
 
 ## Indeed is a sample
 
-Employers outside the list can still appear through Indeed, which the scraper reads with the JobSpy library. This is a sample, not a crawl. The scraper runs a fixed list of search terms from config.yml, once each for the United States, Canada and India. Each search asks for up to 30 results posted in the last 168 hours, which is seven days. A role that matches none of the search terms, or sits below the first 30 results, is not collected. LinkedIn is not read.
+Employers outside the list can still appear through Indeed, which the scraper reads with the JobSpy library. This is a sample, not a crawl. The scraper searches every Indeed market supported by the installed JobSpy library. It runs the full list of terms in the US, Canada and India, a shorter list in the UK, New Zealand, Australia, Germany and China, and a single search for “graduate” in the remaining markets. Each search asks for up to 30 results posted in the last 168 hours, which is seven days. A role that matches none of the search terms, or sits below the first 30 results, is not collected. LinkedIn is not read.
 
 The data sources page also notes that Indeed is read through JobSpy and not through an official API, so it is the source most likely to change or stop working.
 
-## Three countries
+## Country coverage
 
-The board keeps roles in the United States, Canada and India. A posting located anywhere else can only be a near miss. Two cases are looser than you might expect: an unqualified "Remote" passes, and so does a posting with no location at all. Neither tells you that you can work from your country, so read the posting. [How NGJ classifies jobs](../how-ngj-classifies-jobs/) has the full location rule.
+Employer boards can contribute roles from any country. SmartRecruiters, Oracle HCM and the iCIMS search API first request up to 1,000 of each employer’s newest postings worldwide. They supplement that search with country queries for the US, Canada, India, the UK, New Zealand, Australia, Germany and China. Older postings can fall outside these limits, and a source can time out before returning every page. Coverage depends on the employers, query limits and title language. A posting marked only "Remote" or missing its location can still appear. Neither tells you that you can work from your country, so read the posting. [How NGJ classifies jobs](../how-ngj-classifies-jobs/) has the full location rule.
 
 ## The filter reads titles
 
-Apart from the location and date rules, every inclusion rule reads only the job title, as whole words. That causes errors in both directions:
+Apart from the date rules, every inclusion rule reads only the job title, as whole words. That causes errors in both directions:
 
 - **Missed.** A real entry-level role whose title carries none of the configured signals is left out, even when its description welcomes new graduates.
 - **Let in.** A title with a signal such as "associate" or "junior" passes even when the description asks for several years of experience. The experience exclusions, such as "5+ years", are also matched against the title only.
@@ -73,7 +73,7 @@ The scraper is scheduled to run at 7 and 37 minutes past each hour. A role poste
 
 - **Your target employer is not listed.** Check its own careers page on a schedule, and suggest the company with the steps in [How to report a bad listing](../report-a-bad-listing/). [Build a target company list](../build-a-target-company-list/) helps you decide which employers to watch.
 - **The title rules hide a role.** Open the EXPLORE tab. It holds every unique posting the last run fetched, and you filter it with your own words. Your words are matched against titles only. [Finding hidden new grad roles](../finding-hidden-new-grad-roles/) explains it.
-- **You want internships, older postings, other countries or level III titles.** Turn on the matching WIDEN SCOPE toggles. A row appears only when every rule it fails is switched on, and the near-miss tier is capped, so the oldest rows drop first.
+- **You want internships, older postings or level III titles.** Turn on the matching WIDEN SCOPE toggles. A row appears only when every rule it fails is switched on, and the near-miss tier is capped, so the oldest rows drop first.
 - **You want part-time, seasonal or contract work.** Use EXPLORE or another site. WIDEN SCOPE does not bring these back.
 - **Your employer's system is not read, or the role is not public.** The board cannot help here. Use the employer's site, your university's career service and the methods in [How to search for new grad jobs](../how-to-search-for-new-grad-jobs/).
 - **A listing looks wrong.** Check the employer's page first, because it is the source of truth. Then report it.

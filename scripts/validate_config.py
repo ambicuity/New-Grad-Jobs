@@ -161,6 +161,8 @@ def _check_filtering(report: ConfigReport, filtering: Any) -> None:
     if not isinstance(filtering, Mapping):
         report.errors.append("filtering: must be a mapping (it is empty or null)")
         return
+    if not isinstance(filtering.get("worldwide", False), bool):
+        report.errors.append("filtering.worldwide: must be a boolean")
     if "max_age_days" not in filtering:
         report.errors.append("filtering.max_age_days: required")
     for key in REQUIRED_FILTERING_LISTS:
@@ -273,6 +275,19 @@ def _check_apis(report: ConfigReport, apis: Any) -> None:
     jobspy = apis.get("jobspy")
     if isinstance(jobspy, Mapping) and jobspy.get("enabled") is True:
         _check_string_list(report, "apis.jobspy.search_terms", jobspy.get("search_terms", MISSING), required=True)
+
+        countries = jobspy.get("countries", [])
+        if not isinstance(countries, list):
+            report.errors.append("apis.jobspy.countries: must be a list")
+        else:
+            for index, country in enumerate(countries):
+                path = f"apis.jobspy.countries[{index}]"
+                if not isinstance(country, Mapping) or not all(
+                    isinstance(country.get(key), str) and country[key].strip() for key in ("code", "location")
+                ):
+                    report.errors.append(f"{path}: expected a code and location")
+                elif "search_terms" in country:
+                    _check_string_list(report, f"{path}.search_terms", country["search_terms"], required=True)
 
     for company, ats in sorted(names_by_ats.items()):
         if len(ats) > 1:

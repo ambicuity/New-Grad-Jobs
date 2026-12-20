@@ -261,7 +261,7 @@ def test_google_max_pages_and_timeout_reach_fetcher(tmp_path):
     config = _config(google={"enabled": True, "search_terms": ["new grad"]})
     with patch("ngj.pipeline.fetch_google_jobs") as fetch:
         pipeline.plan_sources(config, settings)["google"]()
-    fetch.assert_called_once_with(["new grad"], max_pages=4, timeout=9)
+    fetch.assert_called_once_with(["new grad"], max_pages=4, timeout=9, worldwide=False)
 
 
 def test_google_is_not_planned_when_disabled(tmp_path):
@@ -317,3 +317,19 @@ def test_workday_location_lookups_knob(tmp_path):
     assert build_settings(_config(), env={}, repo_root=tmp_path).workday_max_location_lookups == 100
     config = {"apis": {"workday": {"max_location_lookups": 10}}}
     assert build_settings(config, env={}, repo_root=tmp_path).workday_max_location_lookups == 10
+
+
+def test_worldwide_queries_follow_the_filtering_switch() -> None:
+    assert not build_settings({}).worldwide
+    assert build_settings({"filtering": {"worldwide": True}}).worldwide
+
+
+def test_indeed_covers_every_jobspy_country_once() -> None:
+    import yaml
+    from jobspy.model import Country
+
+    config = yaml.safe_load((Path(__file__).resolve().parents[1] / "config.yml").read_text())
+    markets = config["apis"]["jobspy"]["countries"]
+    codes = [Country.from_string(market["code"]) for market in markets]
+    assert len(codes) == len(set(codes))
+    assert set(codes) == set(Country) - {Country.US_CANADA, Country.WORLDWIDE}

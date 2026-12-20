@@ -46,15 +46,19 @@ describe('content security policies', () => {
   const cases = [
     ['app', APP_CSP, ["'self'", 'https://gc.zgo.at'], ["'self'", 'https://api.github.com', 'https://*.goatcounter.com']],
     ['static pages', JOB_PAGE_CSP, [], ["'self'"]],
-    ['guides', GUIDE_PAGE_CSP, ["'self'"], ["'self'"]],
   ];
   it('allows the exact beacon file, not the host, so an auto-injected /beacon.min.js/v<hash> is blocked', () => {
-    for (const [, csp] of cases) {
+    for (const csp of [...cases.map((row) => row[1]), GUIDE_PAGE_CSP]) {
       const sources = directive(csp, 'script-src');
       expect(sources).toContain('https://static.cloudflareinsights.com/beacon.min.js');
       expect(sources.filter((s) => s.includes('cloudflareinsights'))).toEqual([CF_BEACON_SRC]);
       expect(CF_BEACON_SRC.endsWith('/')).toBe(false);
     }
+  });
+  it('limits AdSense to guides and preserves analytics reporting', () => {
+    expect(directive(GUIDE_PAGE_CSP, 'script-src')).toContain('https://pagead2.googlesyndication.com');
+    expect(directive(GUIDE_PAGE_CSP, 'connect-src')).toContain(CF_BEACON_REPORT_ORIGIN);
+    for (const [, csp] of cases) expect(csp).not.toMatch(/googlesyndication|doubleclick/);
   });
   for (const [name, csp, scripts, connects] of cases) {
     it(`${name}: adds only the beacon origins to script-src and connect-src`, () => {
@@ -121,7 +125,9 @@ describe('generateSeo output', () => {
     for (const f of files) {
       const html = await readFile(f, 'utf8');
       expect(beaconCount(html), f).toBe(1);
-      expect(html.indexOf(CF_BEACON_TAG), f).toBeLessThan(html.lastIndexOf('</body>'));
+      const beacon = html.includes('data-ngj-guides=') ? `beacon.src="${CF_BEACON_SRC}"` : CF_BEACON_TAG;
+      expect(html.indexOf(beacon), f).toBeGreaterThanOrEqual(0);
+      expect(html.indexOf(beacon), f).toBeLessThan(html.lastIndexOf('</body>'));
       const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"');
       expect(directive(csp, 'script-src'), f).toContain(CF_BEACON_SRC);
       expect(directive(csp, 'connect-src'), f).toContain(CF_BEACON_REPORT_ORIGIN);

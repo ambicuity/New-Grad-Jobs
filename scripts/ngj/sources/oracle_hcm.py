@@ -12,7 +12,7 @@ Results are newest first, so a per-query cap keeps the most recent postings.
 Each company is queried once per target country (``location=United States``):
 global tenants (Uber, Nokia, WSP) list most postings abroad. The location
 search is the tenant's own geography match and can return a few postings
-elsewhere; the location gate drops those. ``location=India`` does not match
+elsewhere. Worldwide mode retains those jobs. ``location=India`` does not match
 Indiana.
 
 The posting page is ``<careers site>/job/<Id>``. Descriptions would cost one
@@ -36,6 +36,7 @@ from typing import Any
 from urllib.parse import quote
 
 from ngj import http as ngj_http
+from ngj.locations import country_queries
 from ngj.models import KIND_CONFIG, SourceError, SourceResult
 from ngj.settings import DEFAULT_ORACLE_HCM_TIMEOUT, Settings
 
@@ -154,6 +155,7 @@ def fetch_oracle_hcm_jobs(
     *,
     countries: Sequence[str] = (),
     max_jobs_per_country: int = 1000,
+    worldwide: bool = False,
     timeout: int = DEFAULT_ORACLE_HCM_TIMEOUT,
     max_seconds: float | None = None,
 ) -> SourceResult:
@@ -171,11 +173,11 @@ def fetch_oracle_hcm_jobs(
     site_url = f"https://{host}/hcmUI/CandidateExperience/{language}/sites/{site}"
     deadline = time.monotonic() + max_seconds if max_seconds else None
     results: list[SourceResult] = []
-    for country in tuple(countries) or (None,):
+    for country, limit in country_queries(countries, max_jobs_per_country, worldwide=worldwide):
         if results and _out_of_time(deadline):
             break
         result = _fetch_country(
-            company_name, host, site, site_url, country, max_jobs_per_country, timeout, deadline)
+            company_name, host, site, site_url, country, limit, timeout, deadline)
         if any(error.kind in ngj_http.TRANSIENT_KINDS for error in result.errors):
             # All or nothing on a timeout/network error: retry_transient_failures
             # re-fetches the company and keeps first-pass jobs, so partial pages
@@ -203,7 +205,7 @@ def fetch_all_oracle_hcm_jobs(companies: Sequence[dict[str, Any]], settings: Set
     def fetch(company: dict[str, Any], timeout: int) -> SourceResult:
         return fetch_oracle_hcm_jobs(
             company["name"], company["url"],
-            countries=settings.oracle_hcm_countries,
+            countries=settings.oracle_hcm_countries, worldwide=settings.worldwide,
             max_jobs_per_country=settings.oracle_hcm_max_jobs_per_country,
             timeout=timeout,
             max_seconds=settings.oracle_hcm_max_seconds_per_company,

@@ -197,7 +197,7 @@ class TestErrors:
                 return _response(200, _page(first, PAGE_SIZE + 1))
             return _response(200, _page([_req("last")], PAGE_SIZE + 1))
 
-        settings = MagicMock(oracle_hcm_max_workers=1, oracle_hcm_countries=("United States",),
+        settings = MagicMock(worldwide=False, oracle_hcm_max_workers=1, oracle_hcm_countries=("United States",),
                              oracle_hcm_max_jobs_per_country=1000, oracle_hcm_timeout=5,
                              oracle_hcm_max_seconds_per_company=300)
         with (
@@ -217,7 +217,7 @@ class TestFetchAll:
                 return _response(404)
             return _response(200, _page([_req("1")], 1))
 
-        settings = MagicMock(oracle_hcm_max_workers=2, oracle_hcm_countries=("United States",),
+        settings = MagicMock(worldwide=False, oracle_hcm_max_workers=2, oracle_hcm_countries=("United States",),
                              oracle_hcm_max_jobs_per_country=100, oracle_hcm_timeout=5,
                              oracle_hcm_max_seconds_per_company=300)
         companies = [{"name": "Uber", "url": URL},
@@ -281,7 +281,7 @@ class TestRunTimeBounds:
             timeouts.append(timeout)
             raise requests.exceptions.ReadTimeout("slow tenant")
 
-        settings = MagicMock(oracle_hcm_max_workers=1, oracle_hcm_countries=("United States",),
+        settings = MagicMock(worldwide=False, oracle_hcm_max_workers=1, oracle_hcm_countries=("United States",),
                              oracle_hcm_max_jobs_per_country=100, oracle_hcm_timeout=7,
                              oracle_hcm_max_seconds_per_company=300)
         with (
@@ -316,3 +316,15 @@ class TestInputHardening:
                                                                       "requisitionList": [_req("1")]}]})})
         result = _fetch(api)
         assert len(result.jobs) == 1 and result.errors == ()
+
+
+def test_worldwide_pages_global_results_first_without_duplicate_jobs() -> None:
+    api = _Api({
+        ("United States", 0): _response(200, _page([_req("0")], 1)),
+        (None, 0): _response(200, _page([_req(str(i)) for i in range(PAGE_SIZE)], 101)),
+        (None, PAGE_SIZE): _response(200, _page([_req("extra")], 101)),
+    })
+    with patch("ngj.http.limited_get", side_effect=api):
+        result = fetch_oracle_hcm_jobs("Uber", URL, countries=("United States",), worldwide=True)
+    assert [q.get("location") for q in api.calls] == [None, None, "United States"]
+    assert len(result.jobs) == PAGE_SIZE + 1

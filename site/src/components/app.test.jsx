@@ -220,6 +220,7 @@ describe('hiring view (desktop)', () => {
     expect(twilio).toBeGreaterThan(0);
     expect(twilio).toBeLessThan(20);
     fireEvent.change(screen.getByLabelText('Search jobs'), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle HIRING NOW · companies' }));
     fireEvent.click(screen.getByTitle('filter to Palantir'));
     expect(rows().length).toBeLessThan(20);
     rows().forEach((r) => expectText(r, 'Palantir'));
@@ -228,8 +229,22 @@ describe('hiring view (desktop)', () => {
     expect(screen.getByRole('status').textContent).toBe('filters cleared');
   });
 
+  it('collapses role options without losing selections', () => {
+    renderApp();
+    const toggle = screen.getByRole('button', { name: 'Toggle ROLE' });
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(toggle);
+    fireEvent.click(screen.getByRole('button', { name: 'swe' }));
+    fireEvent.click(toggle);
+    expect(screen.queryByRole('button', { name: 'swe' })).toBeNull();
+    expectText(toggle, 'swe');
+    fireEvent.click(toggle);
+    expect(screen.getByRole('button', { name: 'swe' }).getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('chips expose aria-pressed and the visa facet is honestly labelled', () => {
     renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle VISA / CITIZENSHIP' }));
     const chip = screen.getByRole('button', { name: 'no restriction stated' });
     expect(chip.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(chip);
@@ -239,6 +254,7 @@ describe('hiring view (desktop)', () => {
   it('shortcuts stand aside for focused buttons, inputs and modifier keys', () => {
     renderApp();
     const first = selectedRow().dataset.jobId;
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle ROLE' }));
     const chip = screen.getByRole('button', { name: 'swe' });
     key('j', {}, chip);
     key('j', { ctrlKey: true });
@@ -287,6 +303,7 @@ describe('hiring view (desktop)', () => {
   it('writes filters, search, sort and selection to the URL and restores them on load', async () => {
     const { unmount } = renderApp();
     fireEvent.change(screen.getByLabelText('Search jobs'), { target: { value: 'engineer' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle REMOTE' }));
     fireEvent.click(screen.getByRole('button', { name: 'remote' }));
     fireEvent.click(screen.getByRole('button', { name: /^COMP, / }));
     key('j');
@@ -300,6 +317,7 @@ describe('hiring view (desktop)', () => {
 
     renderApp();
     expect(screen.getByLabelText('Search jobs').value).toBe('engineer');
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle REMOTE' }));
     expect(screen.getByRole('button', { name: 'remote' }).getAttribute('aria-pressed')).toBe('true');
     expect(selectedRow().dataset.jobId).toBe(picked);
     expectText(screen.getByRole('button', { name: /^COMP, / }), '▼');

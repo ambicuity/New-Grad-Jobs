@@ -522,3 +522,21 @@ def test_coerce_google_max_pages_accepts_positive_string_value(caplog):
     with caplog.at_level("WARNING"):
         assert _coerce_positive_int("5", DEFAULT_GOOGLE_MAX_PAGES, "apis.google.MAX_PAGES") == 5
     assert caplog.text == ""
+
+
+def test_google_global_search_links_to_public_job() -> None:
+    rows = [["12345", "Graduate", "https://www.google.com/about/careers/applications/signin?jobId=abc"]]
+    with patch("ngj.http.limited_get", return_value=MagicMock(status_code=200, text=create_mock_google_html(rows))) as get:
+        result = fetch_google_jobs(["graduate"], max_pages=1, worldwide=True)
+    assert "location=" not in get.call_args.args[0]
+    assert result.jobs[0]["url"] == "https://www.google.com/about/careers/applications/jobs/results/12345"
+
+
+def test_secondary_locations_survive_source_normalization() -> None:
+    from ngj.sources import ashby, lever
+
+    job = ashby._to_job("Example", {"location": "Paris, France", "secondaryLocations": [
+        {"location": "Paris, France"}, {"location": "Berlin, Germany"}]})
+    assert job["location"] == "Paris, France | Berlin, Germany"
+    job = lever._to_job("Example", {"categories": {"location": "Paris", "allLocations": ["Paris", "Berlin"]}})
+    assert job["location"] == "Paris | Berlin"

@@ -5,19 +5,19 @@
 // confidently is left out rather than guessed.
 
 // [ISO code, display name, ...aliases (lowercase)]
-const COUNTRIES = [
-  ['US', 'United States', 'united states of america', 'united states', 'usa', 'u.s.a.', 'u.s.', 'us', 'puerto rico'],
+const NAMED_COUNTRIES = [
+  ['US', 'United States', 'united states of america', 'united states', 'usa', 'u.s.a.', 'u.s.', 'us'],
   ['CA', 'Canada', 'canada'],
-  ['GB', 'United Kingdom', 'united kingdom', 'uk', 'england', 'scotland', 'wales', 'great britain'],
+  ['GB', 'United Kingdom', 'united kingdom', 'uk', 'u.k.', 'britain', 'northern ireland', 'england', 'scotland', 'wales', 'great britain'],
   ['IE', 'Ireland', 'ireland'], ['ES', 'Spain', 'spain'], ['CO', 'Colombia', 'colombia'],
   ['PL', 'Poland', 'poland'], ['MX', 'Mexico', 'mexico'], ['SG', 'Singapore', 'singapore'],
-  ['BR', 'Brazil', 'brazil'], ['IN', 'India', 'india'], ['AU', 'Australia', 'australia'],
-  ['IL', 'Israel', 'israel'], ['DE', 'Germany', 'germany'], ['FR', 'France', 'france'],
-  ['NL', 'Netherlands', 'netherlands'], ['JP', 'Japan', 'japan'], ['CN', 'China', 'china'],
+  ['BR', 'Brazil', 'brazil'], ['IN', 'India', 'india'], ['AU', 'Australia', 'australia', 'new south wales', 'western australia', 'queensland'],
+  ['IL', 'Israel', 'israel'], ['DE', 'Germany', 'germany', 'deutschland'], ['FR', 'France', 'france'],
+  ['NL', 'Netherlands', 'netherlands'], ['JP', 'Japan', 'japan'], ['CN', 'China', 'china', '中国', '中國', 'mainland china'],
   ['KR', 'South Korea', 'south korea', 'korea'], ['TW', 'Taiwan', 'taiwan'],
   ['CH', 'Switzerland', 'switzerland'], ['SE', 'Sweden', 'sweden'], ['PT', 'Portugal', 'portugal'],
   ['AR', 'Argentina', 'argentina'], ['PH', 'Philippines', 'philippines'], ['RO', 'Romania', 'romania'],
-  ['CZ', 'Czechia', 'czech republic', 'czechia'], ['HK', 'Hong Kong', 'hong kong'],
+  ['CZ', 'Czechia', 'czech republic', 'czechia'], ['HK', 'Hong Kong', 'hong kong', 'hong kong sar china'],
   ['NZ', 'New Zealand', 'new zealand'], ['AE', 'United Arab Emirates', 'united arab emirates', 'uae'],
   ['IT', 'Italy', 'italy'], ['BE', 'Belgium', 'belgium'], ['DK', 'Denmark', 'denmark'],
   ['NO', 'Norway', 'norway'], ['FI', 'Finland', 'finland'], ['AT', 'Austria', 'austria'],
@@ -26,8 +26,25 @@ const COUNTRIES = [
   ['KE', 'Kenya', 'kenya'], ['ZA', 'South Africa', 'south africa'], ['CL', 'Chile', 'chile'],
   ['PE', 'Peru', 'peru'], ['UA', 'Ukraine', 'ukraine'], ['GR', 'Greece', 'greece'],
   ['PK', 'Pakistan', 'pakistan'], ['BD', 'Bangladesh', 'bangladesh'], ['LK', 'Sri Lanka', 'sri lanka'], ['NP', 'Nepal', 'nepal'],
+  ['TR', 'Türkiye', 'turkey', 'türkiye'], ['MO', 'Macao', 'macau', 'macao'],
   ['HU', 'Hungary', 'hungary'], ['EE', 'Estonia', 'estonia'], ['LT', 'Lithuania', 'lithuania'],
 ];
+
+// ISO 3166-1 alpha-2 (IANA tzdata iso3166.tab). Limit URLs to assigned codes.
+// Keep established names and aliases, using English region names for the rest.
+const ISO_CODES = `AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW
+BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI
+FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN
+IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME
+MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF
+PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV
+SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE
+YT ZA ZM ZW`.split(/\s+/);
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+const COUNTRIES = ISO_CODES.map((code) => {
+  const name = regionNames.of(code);
+  return NAMED_COUNTRIES.find(([id]) => id === code) || [code, name, name.toLowerCase()];
+});
 
 export const COUNTRY_NAME = Object.freeze(Object.fromEntries(COUNTRIES.map(([code, name]) => [code, name])));
 
@@ -86,7 +103,50 @@ const INDIA_PLACES = [
 const WORK_MODE_WORDS = /\b(remote|hybrid|on-?site|in[- ]office|flexible|friendly|hq|preferred|select locations|amer|apac|emea|latam)\b/gi;
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const aliasRe = new Map(COUNTRY_ALIASES.map(({ alias }) => [alias, new RegExp(`(^|[^a-z])${escapeRe(alias)}($|[^a-z])`, 'i')]));
+// One compiled expression for the corpus. Short codes are matched separately
+// because uppercase matters and many are also state or province abbreviations.
+const aliasCodes = new Map(COUNTRY_ALIASES.map(({ alias, code }) => [alias, code]));
+const countryPattern = new RegExp(
+  `(?<![a-z])(?:${COUNTRY_ALIASES.filter(({ alias }) => alias.length > 3 || alias.includes('.'))
+    .map(({ alias }) => escapeRe(alias)).join('|')})(?![a-z])`, 'gi',
+);
+const CITY_COUNTRIES = {
+  US: ['san francisco', 'chicago', 'new york city', 'nyc', 'seattle', 'los angeles', 'austin', 'washington dc', 'greater seattle area'],
+  CA: ['toronto', 'vancouver', 'montréal', 'montreal'],
+  IE: ['dublin'],
+  JP: ['tokyo', 'osaka', 'yokohama'],
+  NL: ['amsterdam', 'rotterdam', 'utrecht', 'eindhoven'],
+  MY: ['kuala lumpur', 'penang'],
+  EG: ['cairo'],
+  FR: ['paris', 'lyon'],
+  BR: ['são paulo', 'sao paulo', 'rio de janeiro'],
+  PL: ['warsaw', 'kraków', 'krakow', 'wrocław', 'wroclaw'],
+  ES: ['madrid', 'barcelona'],
+  IL: ['tel aviv', 'tel aviv-yafo', 'herzliya'],
+  CO: ['bogotá', 'bogota', 'medellín', 'medellin'],
+  AR: ['buenos aires'],
+  PE: ['lima'],
+  SK: ['bratislava'],
+  AE: ['dubai', 'abu dhabi'],
+  KR: ['seoul'],
+  ZA: ['cape town', 'johannesburg'],
+  KE: ['nairobi'],
+  NG: ['lagos'],
+  ID: ['jakarta'],
+  TH: ['bangkok'],
+  PT: ['lisbon'],
+  CH: ['zurich', 'zürich', 'geneva'],
+  IT: ['milan', 'rome'],
+  SE: ['stockholm'],
+  CZ: ['prague'],
+  GE: ['tbilisi', 'batumi'],
+  GB: ['london', 'manchester', 'edinburgh', 'glasgow', 'belfast', 'leeds', 'bristol'],
+  NZ: ['auckland', 'wellington', 'christchurch', 'dunedin', 'queenstown'],
+  AU: ['sydney', 'melbourne', 'brisbane', 'adelaide', 'perth', 'canberra'],
+  DE: ['berlin', 'hamburg', 'munich', 'münchen', 'frankfurt', 'cologne', 'köln', 'stuttgart', 'düsseldorf', 'herzogenaurach'],
+  CN: ['shanghai', 'beijing', 'shenzhen', 'guangzhou', 'hangzhou', 'chengdu', 'wuhan', 'nanjing', 'suzhou', '北京', '上海', '深圳', '广州'],
+};
+const cityCodes = new Map(Object.entries(CITY_COUNTRIES).flatMap(([code, cities]) => cities.map((city) => [city, code])));
 
 const INDIA_PLACE_RE = new RegExp(`(^|[^a-z])(${INDIA_PLACES.map(escapeRe).join('|')})($|[^a-z])`, 'i');
 
@@ -95,27 +155,39 @@ export const isRemoteText = (text) => /\bremote\b/i.test(text || '') && !/\bremo
 /** Split a multi-location string into individual segments. */
 export function splitLocations(location) {
   return String(location || '')
-    .split(/\s*(?:;|\||•|·|\/|\bor\b)\s*/i)
+    .split(/\s*(?:;|\||•|·|\/|(?<!,)\s+or\s+)\s*/i)
     .map((s) => s.trim())
     .filter(Boolean);
 }
 
-function countryFromAliases(segment) {
-  // Two-letter aliases ("us", "uk") are only trusted as standalone uppercase tokens.
-  for (const { code, alias } of COUNTRY_ALIASES) {
-    if (alias.length <= 3 && !alias.includes('.')) {
-      if (new RegExp(`(^|[^A-Za-z])${alias.toUpperCase()}($|[^A-Za-z])`).test(segment)) return code;
-    } else if (aliasRe.get(alias).test(segment)) {
-      return code;
-    }
+function countryFromAliases(segment, tokens) {
+  // A standalone ISO token (including 'Remote - CA') denotes a country.
+  // With a locality, prefer a state/province unless the city resolves it.
+  if (tokens.length === 1 && Object.hasOwn(COUNTRY_NAME, tokens[0])) return tokens[0];
+  if (/^(?:USA|United States)\s*[-,]/i.test(segment)) return 'US';
+  // Avoid common US place names that contain a country name.
+  const text = segment.replace(/\b(new mexico|new jersey|jersey city|new england)\b/gi, ' ');
+  for (const match of text.match(countryPattern) || []) {
+    const alias = match.toLowerCase();
+    if (alias === 'georgia' && tokens.length > 1 && cityCodes.get(tokens[0].toLowerCase()) !== 'GE') continue;
+    return aliasCodes.get(alias);
   }
-  return null;
+  const short = segment.match(/\b(?:USA|US|UK|UAE)\b/);
+  if (short) return aliasCodes.get(short[0].toLowerCase());
+  const last = tokens.at(-1);
+  if (!last) return null;
+  // State codes take precedence unless the surrounding place resolves the ambiguity.
+  const first = tokens[0].toLowerCase();
+  if (last === 'WA' && first === 'perth') return 'AU';
+  if (!Object.hasOwn(COUNTRY_NAME, last)) return null;
+  if (cityCodes.get(first) === last) return last;
+  return US_STATES[last] || CA_PROVINCES[last] ? null : last;
 }
 
 const tokensOf = (segment) => segment
   .replace(/\([^)]*\)/g, (m) => ` ${m.slice(1, -1)} `)
-  .split(/\s*,\s*|\s+-\s+|(?<=[a-z])-(?=[A-Z])|:\s*/)
-  .map((t) => t.replace(WORK_MODE_WORDS, ' ').replace(/[-–]+/g, ' ').replace(/\s+/g, ' ').trim())
+  .split(/\s*,\s*|\s+-\s+|(?<=[a-z]{2})-(?=[A-Z])|:\s*/)
+  .map((t) => t.replace(WORK_MODE_WORDS, ' ').replace(/^[-–]+|[-–]+$/g, ' ').replace(/\s+/g, ' ').trim())
   .filter(Boolean);
 
 /**
@@ -124,8 +196,10 @@ const tokensOf = (segment) => segment
  */
 export function parseSegment(segment) {
   const remote = isRemoteText(segment);
-  const tokens = tokensOf(segment);
-  let country = countryFromAliases(segment);
+  const exactCountry = aliasCodes.get(segment.trim().toLowerCase());
+  if (exactCountry) return { remote, country: exactCountry };
+  const tokens = tokensOf(segment.replace(/\s*\(\d+\)$/, ''));
+  let country = countryFromAliases(segment, tokens);
   let region;
   let locality;
   // "KA, IN" / "MH, IN": an Indian state code followed by IN is India, not
@@ -148,10 +222,9 @@ export function parseSegment(segment) {
   for (const tok of tokens) {
     const lower = tok.toLowerCase();
     const upper = tok.toUpperCase();
-    const isCountry = COUNTRY_ALIASES.some(({ alias }) => alias === lower) || lower === 'united states of america';
-    if (isCountry) continue;
-    // In India, "IN" is the country and a two-letter token is an Indian state code ("TN", "GA"), not a US region.
-    if (india && tok.length === 2 && tok === upper) continue;
+    if (country && (aliasCodes.get(lower) === country || tok === country)) continue;
+    // Once a foreign country is explicit, abbreviations such as TN or WA are not US states.
+    if (country && country !== 'US' && country !== 'CA' && /^[A-Z]{2}$/.test(tok)) continue;
     if (!region && tok.length === 2 && tok === upper && (US_STATES[upper] || CA_PROVINCES[upper])) {
       // "CA" is California unless a Canadian province was already seen.
       region = upper;
@@ -161,7 +234,7 @@ export function parseSegment(segment) {
       region = tok;
       continue;
     }
-    if (!locality && /[a-z]/i.test(tok) && tok.length > 1) locality = tok;
+    if (!locality && /\p{L}/u.test(tok) && tok.length > 1) locality = tok;
   }
   // Region → country when no explicit country was named.
   if (region) {
@@ -179,6 +252,12 @@ export function parseSegment(segment) {
     && (US_STATES[locality] || CA_PROVINCES[locality]) && region.length > 2) {
     [locality, region] = [region, locality];
   }
+  if (!country && tokens.length) country = cityCodes.get(tokens[0].toLowerCase());
+  if (country === 'IN' && tokens[0] === 'IND') {
+    locality = tokens.slice(1).find((t) => INDIA_PLACE_RE.test(t) && !/^(?:telangana|karnataka|maharashtra|tamil nadu)$/i.test(t));
+    if (locality) locality = locality.split(/\s+(?=Hitec City|Office|Campus)/i)[0];
+  }
+  if (country === 'SG' && locality === 'SGP') locality = 'Singapore';
   const out = { remote };
   if (locality) out.locality = locality;
   if (region) out.region = region;
@@ -201,34 +280,59 @@ export function parseLocation(location) {
 }
 
 /** Countries the board covers, as facet values (ISO codes) with labels. */
-export const COUNTRY_FACET = Object.freeze([
-  ['US', 'united states'],
-  ['CA', 'canada'],
-  ['IN', 'india'],
-]);
+export const COUNTRY_FACET = Object.freeze(COUNTRIES
+  .map(([code, name]) => [code, name.toLowerCase()])
+  .sort((a, b) => a[1].localeCompare(b[1], 'en')));
 export const COUNTRY_CODES = Object.freeze(COUNTRY_FACET.map(([code]) => code));
 
-/**
- * "New York, NY": the first place in a location string with a recognisable
- * locality and a US/CA region code, or null. Used by the LOCATION facet and
- * the /jobs/in/<metro>/ landing pages, so both group jobs identically.
- * @returns {{locality: string, code: string, label: string}|null}
- */
-export function metroOf(location) {
-  const { places } = parseLocation(location);
-  for (const place of places) {
-    const code = regionCode(place.region);
-    if (place.locality && code) return { locality: place.locality, code, label: `${place.locality}, ${code}` };
+function cityLabel(value, country) {
+  if (!value || /\d|~|^(?:global|worldwide|multiple locations|locations?|anywhere|various)$/i.test(value)) return null;
+  if (/^[A-Z]{2}$/.test(value)) return null;
+  if (country === 'IN' && /^bangalore$/i.test(value)) return 'Bengaluru';
+  if (value === value.toUpperCase() || value === value.toLowerCase()) {
+    return value.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (letter) => letter.toUpperCase());
   }
-  return null;
+  return value;
 }
 
-/**
- * The first covered country (US, CA, IN) a location names, on-site or remote,
- * or '' when none is recognisable. A Remote-anywhere posting stays ''.
- */
-export function countryOf(location) {
+/** Resolve every non-remote city once. Retain regional US/Canada labels for shared links. */
+export function locationFacets(location) {
   const { places, remoteCountries } = parseLocation(location);
-  const codes = [...places.map((p) => p.country), ...remoteCountries];
-  return codes.find((c) => COUNTRY_CODES.includes(c)) || '';
+  const countries = [...new Set([...places.map((p) => p.country), ...remoteCountries].filter(Boolean))];
+  const metros = [];
+  const seen = new Set();
+  for (const place of places) {
+    const { country, region } = place;
+    const locality = cityLabel(place.locality, country);
+    if (!country || !locality) continue;
+    const regionLabel = country === 'US' || country === 'CA' ? regionCode(region) : null;
+    const code = regionLabel || COUNTRY_NAME[country];
+    const label = `${locality}, ${code}`;
+    const key = label.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    metros.push({ locality, code, label, country });
+  }
+  return { countries, metros };
+}
+
+export function metroOf(location) {
+  const first = locationFacets(location).metros[0];
+  if (!first) return null;
+  const { locality, code, label } = first;
+  return { locality, code, label };
+}
+
+/** Constrain both facets to the same office on a multi-country posting. */
+export function metroLabels(row, countries) {
+  if (!row.metros) return row.metro ? [row.metro] : [];
+  return row.metros.filter((m) => !countries?.size || countries.has(m.country)).map((m) => m.label);
+}
+
+export function countriesOf(location) {
+  return locationFacets(location).countries;
+}
+
+export function countryOf(location) {
+  return countriesOf(location)[0] || '';
 }

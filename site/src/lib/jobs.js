@@ -4,7 +4,7 @@
 import { CATEGORY_TYPE, TIER_ORDER } from './taxonomy.js';
 import { ageString, parseTimestamp } from './time.js';
 import { safeHttpUrl } from './safe-url.js';
-import { countryOf, metroOf } from './location.js';
+import { locationFacets } from './location.js';
 import { nearMissReasons } from './near-miss.js';
 
 /**
@@ -35,8 +35,9 @@ import { nearMissReasons } from './near-miss.js';
  * @property {string} co              Company.
  * @property {string} role            Title.
  * @property {string} loc             Location.
- * @property {string} metro           "City, ST" when the location names a recognisable US/CA metro, else ''.
- * @property {string} country         'US' | 'CA' | 'IN' when recognisable, else ''.
+ * @property {string} metro           First recognised city label, else ''.
+ * @property {string[]} countries    All recognised ISO country codes.
+ * @property {string} country         First recognised country code, else ''.
  * @property {string} url             http(s) application URL, or '' (see safeHttpUrl).
  * @property {'remote'|'hybrid'|'onsite'} rmt
  * @property {boolean} visa           True when the posting states NO visa/citizenship restriction
@@ -122,13 +123,16 @@ export function mapJob(j, now = Date.now()) {
   // When the board first saw the role: what ?new=<hours> filters on.
   const firstSeen = parseTimestamp(raw.first_seen);
   const jobId = typeof raw.job_id === 'string' ? raw.job_id : '';
+  const { countries, metros } = locationFacets(raw.location);
   const base = {
     id: jobId || (raw.id != null ? String(raw.id) : ''),
     co: raw.company || '—',
     role: raw.title || '—',
     loc: raw.location || '—',
-    metro: (metroOf(raw.location) || { label: '' }).label,
-    country: countryOf(raw.location),
+    metro: metros[0]?.label || '',
+    metros,
+    countries,
+    country: countries[0] || '',
     url: safeHttpUrl(raw.url),
     rmt: deriveRmt(raw),
     visa: visaNote === null,

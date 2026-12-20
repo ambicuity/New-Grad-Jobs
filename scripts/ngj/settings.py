@@ -166,6 +166,7 @@ class Settings:
     workday_max_seconds_per_company: int = DEFAULT_WORKDAY_MAX_SECONDS_PER_COMPANY
     workday_max_location_lookups: int = DEFAULT_WORKDAY_MAX_LOCATION_LOOKUPS
 
+    worldwide: bool = False
     smartrecruiters_countries: tuple[str, ...] = DEFAULT_SMARTRECRUITERS_COUNTRIES
     smartrecruiters_max_jobs_per_country: int = DEFAULT_SMARTRECRUITERS_MAX_JOBS_PER_COUNTRY
 
@@ -267,6 +268,7 @@ def build_settings(
 
     return Settings(
         repo_root=repo_root,
+        worldwide=_section(config, "filtering").get("worldwide") is True,
         output_dir=resolve_output_dir(repo_root, env),
         history_path=repo_root / HISTORY_SUBPATH,
         site_url=resolve_site_url(env),

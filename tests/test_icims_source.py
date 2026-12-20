@@ -181,7 +181,7 @@ class TestErrors:
                 return _response(200, _payload([_job("1")]))
             return _response(200, _payload([]))
 
-        settings = MagicMock(icims_max_workers=2, icims_countries=COUNTRIES, icims_max_jobs_per_country=100,
+        settings = MagicMock(worldwide=False, icims_max_workers=2, icims_countries=COUNTRIES, icims_max_jobs_per_country=100,
                              http_timeout=5)
         with (
             patch("ngj.http.limited_get", side_effect=get),
@@ -202,7 +202,7 @@ class TestFetchAll:
                 return _response(200, _payload([]))
             return _response(200, _payload([_job("1" if host == "careers.amd.com" else "2")]))
 
-        settings = MagicMock(icims_max_workers=2, icims_countries=COUNTRIES, icims_max_jobs_per_country=100,
+        settings = MagicMock(worldwide=False, icims_max_workers=2, icims_countries=COUNTRIES, icims_max_jobs_per_country=100,
                              http_timeout=5)
         companies = [{"name": "AMD", "url": BASE}, {"name": "Emory", "url": "https://careers.emory.edu"},
                      {"name": "Broken", "url": "https://jobs.broken.com"}]
@@ -232,7 +232,7 @@ class TestPortals:
             query = parse_qs(urlparse(url).query)
             return _response(200, _payload([_job("1")] if query["country"][0] == "United States" else []))
 
-        settings = MagicMock(icims_max_workers=2, icims_countries=COUNTRIES, icims_max_jobs_per_country=100,
+        settings = MagicMock(worldwide=False, icims_max_workers=2, icims_countries=COUNTRIES, icims_max_jobs_per_country=100,
                              icims_max_jobs_per_portal=100, icims_max_details_per_portal=10, http_timeout=5)
         companies = [{"name": "AMD", "url": BASE}, {"name": "RoviSys", "url": "https://careers-rovisys.icims.com"}]
         with (
@@ -270,3 +270,40 @@ class TestReviewHardening:
         from ngj.dates import is_recent_job
 
         assert is_recent_job("2026-10-14T20:05:00+0000", 30, now=datetime(2026, 10, 15, tzinfo=UTC))
+
+
+def test_worldwide_pages_global_results_first_without_duplicate_jobs() -> None:
+    pages = [_payload([_job(str(i)) for i in range(PAGE_SIZE)], 101),
+             _payload([_job("extra")], 101), _payload([_job("0")])]
+    with patch("ngj.http.limited_get", side_effect=[_response(200, p) for p in pages]) as get:
+        result = fetch_icims_jobs("AMD", BASE, countries=("United States",), worldwide=True)
+    assert get.call_count == 3
+    assert "country=" in get.call_args_list[2].args[0]
+    assert "country=" not in get.call_args_list[1].args[0]
+    assert len(result.jobs) == PAGE_SIZE + 1
+
+
+def test_worldwide_stops_after_transient_failure_before_company_retry() -> None:
+    with patch("ngj.http.limited_get", side_effect=requests.exceptions.ReadTimeout("slow")) as get:
+        result = fetch_icims_jobs("AMD", BASE, countries=COUNTRIES, worldwide=True)
+    assert get.call_count == 1
+    assert result.errors[0].kind == "timeout"
+
+
+def test_icims_retry_stays_within_the_site_pool_and_timeout() -> None:
+    from threading import current_thread
+
+    calls: list[tuple[str, int]] = []
+
+    def get(url: str, *, timeout: int) -> MagicMock:
+        calls.append((current_thread().name, timeout))
+        if len(calls) == 1:
+            raise requests.exceptions.ReadTimeout("slow")
+        return _response(200, _payload([_job("1")]))
+
+    settings = MagicMock(worldwide=True, icims_max_workers=2, icims_countries=(), icims_max_jobs_per_country=100,
+                         http_timeout=7)
+    with patch("ngj.http.limited_get", side_effect=get):
+        result = fetch_all_icims_jobs([{"name": "AMD", "url": BASE}], settings)
+    assert len(result.jobs) == 1 and not result.errors
+    assert calls == [(calls[0][0], 7)] * 2

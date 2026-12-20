@@ -1,7 +1,7 @@
 ---
 title: Searching for new grad jobs in Canada and India
 description: How campus and graduate hiring work in Canada and India, where to check work authorization, and how to narrow the board to either country.
-updated: 2026-10-15
+updated: 2026-12-19
 published: 2026-10-15
 section: Job search strategy
 order: 7
@@ -10,7 +10,7 @@ use_when: Read this when you are looking for a first full-time role in Canada or
 you_get: You get how campus hiring differs in each country, official work-permit pointers, offer-letter questions and board filters to use.
 ---
 
-The board covers the United States, Canada and India, but the three hiring systems differ. This guide is for graduates searching in Canada or India, including international graduates. It explains how campus hiring tends to run in each country, where work-authorization rules are published, and how to set up the board for either country. Rules on permits and employment change, so treat everything here as a starting point and confirm it with the official source.
+This guide is for graduates searching in Canada or India, including international graduates. It explains how campus hiring tends to run in each country, where work-authorization rules are published, and how to set up the board for either country. Rules on permits and employment change, so treat everything here as a starting point and confirm it with the official source.
 
 ## How graduate hiring works in Canada
 
@@ -66,7 +66,7 @@ If you hold more than one offer, read your placement cell's rules and [Questions
 ## Set up the board for Canada or India
 
 1. Pick your ROLE, then choose **canada** or **india** under COUNTRY. You can select both.
-2. The LOCATION facet lists US and Canadian metros only. For Indian cities, and any city not listed, type it into the search box, for example `Toronto`, `Bengaluru` or `Pune`. Search matches company, title and location.
+2. Open LOCATION in Hiring or Explore and search for a city such as `Toronto`, `Bengaluru` or `Pune`. If an employer lists only an office name, try the main search box. Search matches company, title and location.
 3. Bookmark the URL. Your filters are saved in it.
 4. If you need sponsorship in Canada, the "no restriction stated" chip hides postings whose text matches NGJ's sponsorship and citizenship phrases, which are written mainly for US postings. Canadian wording such as "legally eligible to work in Canada" may not be caught, so read the posting. A posting that states no restriction is not making a promise, so confirm with the employer.
 5. Follow the routine in [How to search for new grad jobs](../how-to-search-for-new-grad-jobs/), and check the [browse pages](../../jobs/) for company pages.

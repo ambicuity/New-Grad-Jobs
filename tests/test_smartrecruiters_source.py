@@ -197,7 +197,7 @@ class TestFetchAll:
                 return _response(404)
             return _response(200, _page([_posting(url.split("/companies/")[1].split("/")[0])], 1))
 
-        settings = MagicMock(smartrecruiters_max_workers=2, smartrecruiters_countries=("us",),
+        settings = MagicMock(worldwide=False, smartrecruiters_max_workers=2, smartrecruiters_countries=("us",),
                              smartrecruiters_max_jobs_per_country=100, http_timeout=5)
         companies = [{"name": "AbbVie", "url": URL},
                      {"name": "Broken", "url": "https://api.smartrecruiters.com/v1/companies/Broken/postings"}]
@@ -246,7 +246,7 @@ class TestRobustness:
                 return _response(200, _page(first, PAGE_SIZE + 1))
             return _response(200, _page([_posting("last")], PAGE_SIZE + 1))
 
-        settings = MagicMock(smartrecruiters_max_workers=1, smartrecruiters_countries=("us",),
+        settings = MagicMock(worldwide=False, smartrecruiters_max_workers=1, smartrecruiters_countries=("us",),
                              smartrecruiters_max_jobs_per_country=1000, http_timeout=5)
         with (
             patch("ngj.http.limited_get", side_effect=get),
@@ -257,3 +257,15 @@ class TestRobustness:
         assert len(urls) == len(set(urls)) == PAGE_SIZE + 1
         assert result.raw_count == PAGE_SIZE + 1
         assert result.errors == ()
+
+
+def test_worldwide_pages_global_results_first_without_duplicate_jobs() -> None:
+    api = _Api({
+        ("us", 0): _response(200, _page([_posting("0")], 1)),
+        (None, 0): _response(200, _page([_posting(str(i), country="jp") for i in range(PAGE_SIZE)], 101)),
+        (None, PAGE_SIZE): _response(200, _page([_posting("extra")], 101)),
+    })
+    with patch("ngj.http.limited_get", side_effect=api):
+        result = fetch_smartrecruiters_jobs("AbbVie", URL, countries=("us",), worldwide=True)
+    assert [q.get("country") for q in api.calls] == [None, None, "us"]
+    assert len(result.jobs) == PAGE_SIZE + 1

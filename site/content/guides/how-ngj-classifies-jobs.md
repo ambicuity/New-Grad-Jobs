@@ -1,7 +1,7 @@
 ---
 title: How NGJ classifies jobs
 description: The rules that decide whether a posting is a new grad job, which category it lands in, and which flags it gets, in the order they run.
-updated: 2026-09-30
+updated: 2026-12-19
 published: 2026-09-25
 section: NGJ data
 order: 2
@@ -26,10 +26,9 @@ A posting that passes the hard rules but fails one or more of these becomes a ne
 
 - it is an internship, co-op, student placement or summer program
 - its title is level III or higher
-- its location is outside the United States, Canada and India, and it is not plainly remote
 - it was posted 60 to 120 days ago
 
-Older than 120 days is out. The location rule reads the text in segments: an explicit target country passes, a named foreign country or city fails, an unqualified "Remote" passes, a US state or a known city passes. An empty location passes as a permissive fallback; it does not establish eligibility to work from any particular country.
+Older than 120 days is out. Postings from any country can qualify. A missing location or a remote label alone does not establish where you can work.
 
 ## 3. Category
 

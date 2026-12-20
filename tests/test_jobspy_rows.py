@@ -133,3 +133,16 @@ def test_nan_amounts_give_no_structured_comp_and_enrich_falls_back_to_regex():
     assert job["comp"] is None
     [enriched] = enrich_jobs([job])
     assert enriched["comp"] == {"min": 100000, "max": 130000, "currency": "USD", "source": "posting"}
+
+
+def test_country_can_limit_indeed_search_terms() -> None:
+    with patch("ngj.sources.jobspy.load_scrape_jobs") as load:
+        load.return_value.return_value = None
+        fetch_jobspy_jobs({
+            "enabled": True, "sites": ["indeed"], "search_terms": ["new grad", "campus hire"],
+            "countries": [{"code": "USA", "location": "United States"},
+                          {"code": "UK", "location": "United Kingdom", "search_terms": ["graduate scheme"]}],
+        })
+        assert sorted((c.kwargs["country_indeed"], c.kwargs["search_term"]) for c in load.return_value.call_args_list) == [
+            ("UK", "graduate scheme"), ("USA", "campus hire"), ("USA", "new grad"),
+        ]

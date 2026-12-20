@@ -76,6 +76,7 @@ test.describe('search', () => {
 test.describe('facet filters', () => {
   test('ROLE chip narrows to the category and is reflected in aria-pressed + URL', async ({ page }) => {
     await openBoard(page);
+    await page.getByRole('button', { name: 'Toggle ROLE' }).click();
     const ml = chip(page, 'ROLE', 'ml');
 
     await ml.click();
@@ -93,6 +94,7 @@ test.describe('facet filters', () => {
   test('REMOTE chip filters on the derived remote/hybrid/onsite bucket', async ({ page }) => {
     await openBoard(page);
 
+    await page.getByRole('button', { name: 'Toggle REMOTE' }).click();
     await chip(page, 'REMOTE', 'remote').click();
     await expectResults(page, FIXTURE.remoteJobs);
 
@@ -104,6 +106,7 @@ test.describe('facet filters', () => {
   test('COMPANY TIER chip filters on company_tier.tier', async ({ page }) => {
     await openBoard(page);
 
+    await page.getByRole('button', { name: 'Toggle COMPANY TIER' }).click();
     await chip(page, 'COMPANY TIER', 'faang+').click();
 
     await expectResults(page, FIXTURE.faangJobs);
@@ -113,6 +116,7 @@ test.describe('facet filters', () => {
 
   test('VISA chips are a tri-state toggle', async ({ page }) => {
     await openBoard(page);
+    await page.getByRole('button', { name: 'Toggle VISA / CITIZENSHIP' }).click();
     const restricted = chip(page, 'VISA / CITIZENSHIP', 'restriction stated');
     const none = chip(page, 'VISA / CITIZENSHIP', 'no restriction stated');
 
@@ -132,6 +136,7 @@ test.describe('facet filters', () => {
 
   test('HIRING NOW company list filters to one company and keeps the other companies listed', async ({ page }) => {
     await openBoard(page);
+    await page.getByRole('button', { name: 'Toggle HIRING NOW · companies' }).click();
     const hiringNow = page.getByRole('group', { name: /HIRING NOW/ });
     const anduril = hiringNow.getByRole('button', { name: `${FIXTURE.anduril.name}, ${FIXTURE.anduril.jobs} jobs` });
     const companiesBefore = await hiringNow.getByRole('button').count();
@@ -148,6 +153,7 @@ test.describe('facet filters', () => {
 test.describe('location facets', () => {
   test('a metro row narrows to that city and is reflected in the URL', async ({ page }) => {
     await openBoard(page);
+    await page.getByRole('button', { name: 'Toggle LOCATION · metros' }).click();
     const lexington = page.getByRole('group', { name: 'LOCATION · metros' }).getByRole('button', { name: 'Lexington, MA, 2 jobs' });
 
     await lexington.click();
@@ -159,9 +165,19 @@ test.describe('location facets', () => {
     await expect(page.getByRole('group', { name: 'LOCATION · metros' }).getByRole('button', { name: 'Kitsap, WA, 2 jobs' })).toBeVisible();
   });
 
+  test('country search finds international postings by code', async ({ page }) => {
+    await openBoard(page);
+    await page.getByRole('button', { name: 'Toggle COUNTRY' }).click();
+    await page.getByRole('searchbox', { name: 'Find country' }).fill('ES');
+    await chip(page, 'COUNTRY', 'spain').click();
+    await expectResults(page, 2);
+    await expectParams(page, { country: ['ES'] });
+  });
+
   test('COUNTRY chips narrow to Canada or India', async ({ page }) => {
     await openBoard(page);
 
+    await page.getByRole('button', { name: 'Toggle COUNTRY' }).click();
     await chip(page, 'COUNTRY', 'canada').click();
     await expectResults(page, 1);
     await expectParams(page, { country: ['CA'] });
@@ -176,6 +192,7 @@ test.describe('WIDEN SCOPE (near misses)', () => {
   test('near misses are hidden by default and appear only for the toggled reasons', async ({ page }) => {
     await openBoard(page);
     await expectResults(page, FIXTURE.total);
+    await page.getByRole('button', { name: 'Toggle WIDEN SCOPE' }).click();
     const interns = chip(page, 'WIDEN SCOPE', 'internships & co-ops');
 
     await interns.click();
@@ -197,6 +214,7 @@ test.describe('WIDEN SCOPE (near misses)', () => {
   test('a copied near-miss link opens the board with that posting selected in a fresh view', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await openBoard(page);
+    await page.getByRole('button', { name: 'Toggle WIDEN SCOPE' }).click();
     await chip(page, 'WIDEN SCOPE', 'internships & co-ops').click();
     await chip(page, 'WIDEN SCOPE', 'outside US / CA / IN (1)').click();
     const coop = 'job_e003ffffffffffffffff';
@@ -248,10 +266,12 @@ test.describe('applied tracking and alerts', () => {
     // The generic feed lives in the footer; the status bar only shows a filter-specific slice.
     await expect(link).toHaveCount(0);
 
+    await page.getByRole('button', { name: 'Toggle ROLE' }).click();
     await chip(page, 'ROLE', 'ml').click();
     await expect(link).toHaveAttribute('href', './feeds/data-ml.xml');
 
     await chip(page, 'ROLE', 'ml').click();
+    await page.getByRole('button', { name: 'Toggle REMOTE' }).click();
     await chip(page, 'REMOTE', 'remote').click();
     await expect(link).toHaveAttribute('href', './feeds/remote.xml');
   });

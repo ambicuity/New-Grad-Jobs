@@ -1,7 +1,7 @@
 ---
 title: Finding hidden new grad roles
 description: Using WIDEN SCOPE and the EXPLORE tab to see the postings the strict rules leave out, with your own signals.
-updated: 2026-09-30
+updated: 2026-12-19
 published: 2026-09-25
 section: Understanding jobs
 order: 4
@@ -18,10 +18,9 @@ Under the filters is a group of toggles for postings that passed the hard rules 
 
 - **internships & co-ops**: internships, co-ops, student placements and summer programs
 - **level III+**: titles at level III or higher
-- **outside US / CA / IN**: roles located in other countries
 - **posted 60–120 days ago**: roles older than the 60-day window but not yet 120 days
 
-A row appears only when every rule it fails is toggled on, so an internship in Germany needs both toggles. These rows are tagged with the reason, they are never counted in the board's numbers, and they are never in the feeds. The near-miss set is capped, so on a busy week the oldest ones drop off first.
+A row appears only when every rule it fails is toggled on, so a 75-day-old internship needs both the internship and age toggles. These rows are tagged with the reason, they are never counted in the board's numbers, and they are never in the feeds. The near-miss set is capped, so on a busy week the oldest ones drop off first.
 
 ## EXPLORE
 
@@ -42,4 +41,4 @@ An EXPLORE result is a lead, not a verdict. Open the posting and read the requir
 
 ## When to use which
 
-Use WIDEN SCOPE when you want to relax selected soft rules: you are open to co-ops, or you will relocate abroad. Enable every reason a posting fails. Use EXPLORE when you disagree with the hard rules, or when you are hunting in a niche where an entry-level signal may be missing from the title.
+Use WIDEN SCOPE when you want to relax selected soft rules: you are open to co-ops, or you want to check older listings. Enable every reason a posting fails. Use EXPLORE when you disagree with the hard rules, or when you are hunting in a niche where an entry-level signal may be missing from the title.

@@ -13,10 +13,16 @@ SOURCE = "lever"
 
 
 def _to_job(company_name: str, raw: dict[str, Any]) -> dict[str, Any]:
+    categories = raw.get("categories") or {}
+    places = [categories.get("location")]
+    extra = categories.get("allLocations")
+    if isinstance(extra, list):
+        places.extend(extra)
+    locations = dict.fromkeys(place.strip() for place in places if isinstance(place, str) and place.strip())
     return {
         'company': company_name,
         'title': raw.get('text') or '',
-        'location': (raw.get('categories') or {}).get('location') or '',
+        'location': " | ".join(locations),
         'url': raw.get('hostedUrl') or '',
         'posted_at': raw.get('createdAt'),
         'source': 'Lever',

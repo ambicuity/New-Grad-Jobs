@@ -11,10 +11,11 @@ import {
   EMPTY_EXPLORE, EXCLUDE_CHIPS, INCLUDE_CHIPS, POSTED_WINDOWS, PRESETS, TIERS, categoryLabel, chipIsOn, cleanWords, facetCounts,
   filterCorpus, matchedWords, sortNewest, tierInfo, toCsv, toggleChipWords,
 } from '../../lib/explore.js';
-import { COUNTRY_FACET } from '../../lib/location.js';
+import { COUNTRY_FACET, metroLabels } from '../../lib/location.js';
 import { useCorpus } from '../../hooks/useCorpus.js';
 import { useIsMobile } from '../../hooks/useIsMobile.js';
-import { Chip, ChipGroup, DrawerToggle, MIN_TARGET, Metric, ellipsis, sectionLabel } from '../ui.jsx';
+import { CountryDropdown, FilterChips, MetroDropdown } from '../FilterDropdown.jsx';
+import { Chip, DrawerToggle, MIN_TARGET, Metric, ellipsis, sectionLabel } from '../ui.jsx';
 
 const ROW_HEIGHT = 46;
 const OVERSCAN = 10;
@@ -33,7 +34,7 @@ const btnStyle = (primary) => ({
   fontFamily: 'inherit', fontSize: 11, cursor: 'pointer', whiteSpace: 'nowrap', letterSpacing: 0.4,
 });
 
-const activeCount = (x) => x.include.length + x.exclude.length + x.tiers.size + x.roles.size + x.sources.size + x.countries.size + (x.posted ? 1 : 0);
+const activeCount = (x) => x.include.length + x.exclude.length + x.tiers.size + x.roles.size + x.sources.size + x.countries.size + x.metros.size + (x.posted ? 1 : 0);
 
 // Phones: filters, then the list and the detail pane sharing the rest of the height 2:1. The detail
 // pane scrolls on its own; with an `auto` row it took every pixel and squeezed the list to nothing.
@@ -167,7 +168,8 @@ export function ExploreView({ view, updateView }) {
     tiers: new Map(facetCounts(sorted, deferred, 'tiers', (r) => r.tier, { now })),
     roles: facetCounts(sorted, deferred, 'roles', (r) => r.cat, { now }).slice(0, MAX_ROLE_CHIPS),
     sources: facetCounts(sorted, deferred, 'sources', (r) => r.src, { now }),
-    countries: new Map(facetCounts(sorted, deferred, 'countries', (r) => r.country, { now })),
+    metros: facetCounts(sorted, deferred, 'metros', (r) => metroLabels(r, deferred.countries), { now }),
+    countries: new Map(facetCounts(sorted, deferred, 'countries', (r) => r.countries, { now })),
   }), [sorted, deferred, now]);
 
   const selected = useMemo(() => filtered.find((r) => r.id === selectedId) || filtered[0] || null, [filtered, selectedId]);
@@ -213,37 +215,38 @@ export function ExploreView({ view, updateView }) {
           <div style={{ padding: '10px 14px', borderBottom: `1px solid ${BBG.rule}`, color: BBG.dim, fontSize: 11, lineHeight: 1.6 }}>
             Every posting the scraper saw this run, before the new-grad rules. Words use the same matcher as config.yml, so a result is explainable.
           </div>
-          <ChipGroup title="SIGNALS · include">
+          <FilterChips title="SIGNALS · include">
             {INCLUDE_CHIPS.map((c) => <Chip key={c.id} on={chipIsOn(explore.include, c)} onClick={() => setInclude(toggleChipWords(explore.include, c))} label={c.label} />)}
-          </ChipGroup>
-          <ChipGroup title="SIGNALS · exclude">
+          </FilterChips>
+          <FilterChips title="SIGNALS · exclude">
             {EXCLUDE_CHIPS.map((c) => <Chip key={c.id} on={chipIsOn(explore.exclude, c)} onClick={() => setExclude(toggleChipWords(explore.exclude, c))} label={c.label} />)}
-          </ChipGroup>
+          </FilterChips>
           <WordList id="explore-include" label="INCLUDE · any of" words={explore.include} onChange={setInclude} placeholder="rust, engineer ii, 0-2 years… ⏎" />
           <WordList id="explore-exclude" label="EXCLUDE · none of" words={explore.exclude} onChange={setExclude} placeholder="senior, intern… ⏎" />
-          <ChipGroup title="PRESETS">
+          <FilterChips title="PRESETS">
             {PRESETS.map((p) => <Chip key={p.id} on={activePreset && activePreset.id === p.id} onClick={() => applyPreset(p)} label={p.label} />)}
-            <Chip on={false} onClick={clear} label="clear all" />
-          </ChipGroup>
-          <ChipGroup title="TIER">
+          </FilterChips>
+          <div style={{ padding: '8px 12px' }}>
+            <button type="button" style={btnStyle(false)} onClick={clear}>clear all</button>
+          </div>
+          <FilterChips title="TIER">
             {TIERS.map((t) => (
               <Chip key={t.key} on={explore.tiers.has(t.key)} onClick={() => toggleIn('tiers', t.key)} label={ready ? `${t.label} (${counts.tiers.get(t.key) || 0})` : t.label} />
             ))}
-          </ChipGroup>
-          <ChipGroup title="POSTED">
+          </FilterChips>
+          <FilterChips title="POSTED">
             {POSTED_WINDOWS.map((w) => <Chip key={w.days} on={explore.posted === w.days} onClick={() => setPosted(w.days)} label={`last ${w.label}`} />)}
-          </ChipGroup>
-          <ChipGroup title="COUNTRY">
-            {COUNTRY_FACET.map(([code, label]) => (
-              <Chip key={code} on={explore.countries.has(code)} onClick={() => toggleIn('countries', code)} label={ready ? `${label} (${counts.countries.get(code) || 0})` : label} />
-            ))}
-          </ChipGroup>
-          <ChipGroup title="SOURCE">
+          </FilterChips>
+          <CountryDropdown counts={counts.countries} selected={explore.countries}
+            onClear={() => patch(() => ({ countries: new Set() }))} onToggle={(code) => toggleIn('countries', code)} showCounts />
+          <MetroDropdown counts={counts.metros} selected={explore.metros} isMobile={isMobile}
+            onToggle={(label) => toggleIn('metros', label)} />
+          <FilterChips title="SOURCE">
             {counts.sources.map(([src, n]) => <Chip key={src} on={explore.sources.has(src)} onClick={() => toggleIn('sources', src)} label={`${src} (${n})`} />)}
-          </ChipGroup>
-          <ChipGroup title="ROLE">
+          </FilterChips>
+          <FilterChips title="ROLE">
             {counts.roles.map(([cat, n]) => <Chip key={cat} on={explore.roles.has(cat)} onClick={() => toggleIn('roles', cat)} label={`${categoryLabel(cat)} (${n})`} />)}
-          </ChipGroup>
+          </FilterChips>
         </>
       )}
     </div>

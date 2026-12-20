@@ -95,6 +95,7 @@ test.describe('shortcuts', () => {
 
   test('Esc clears the search and every filter in one go (URL back to the default view)', async ({ page }) => {
     await openBoard(page, '?q=engineer&remote=remote&tier=unicorn');
+    await page.getByRole('button', { name: 'Toggle ROLE' }).click();
     await chip(page, 'ROLE', 'ml').click();
     await expectResults(page, 3);
 
@@ -104,6 +105,7 @@ test.describe('shortcuts', () => {
     await expectResults(page, FIXTURE.total);
     await expect(searchBox(page)).toHaveValue('');
     await expect(chip(page, 'ROLE', 'ml')).toHaveAttribute('aria-pressed', 'false');
+    await page.getByRole('button', { name: 'Toggle REMOTE' }).click();
     await expect(chip(page, 'REMOTE', 'remote')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.getByRole('status')).toContainText('filters cleared');
     await expectSearch(page, '');

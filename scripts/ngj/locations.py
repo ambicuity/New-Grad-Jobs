@@ -1,4 +1,7 @@
-"""Location gate: is a posting in a target country (USA, Canada, India)?
+"""Worldwide collection and the optional regional location gate.
+
+Worldwide mode accepts every location. Regional mode targets the US, Canada
+and India using the following rules.
 
 A location string is split into segments ("A; B", "A | B", "A or B"); the
 job passes when any segment passes. Each segment is decided in this order:
@@ -25,6 +28,7 @@ reach the same outcome through rule 3.)
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from typing import Any
 
 USA_STATE_NAMES: tuple[str, ...] = (
@@ -179,12 +183,19 @@ def _segment_is_valid(segment: str) -> bool:
     return bool(STATE_CODE_PATTERN.search(segment))
 
 
-def is_valid_location(location: Any) -> bool:
-    """True when the location is in USA/Canada/India, remote without a foreign
-    country, or unknown (empty / missing)."""
-    if not isinstance(location, str):
+def is_valid_location(location: Any, *, worldwide: bool = False) -> bool:
+    """Accept all locations in worldwide mode, otherwise use the regional rules above."""
+    if worldwide or not isinstance(location, str):
         return True
     segments = [seg for seg in _SEGMENT_SPLIT_RE.split(location.strip().lower()) if seg.strip()]
     if not segments:
         return True
     return any(_segment_is_valid(seg.strip()) for seg in segments)
+
+
+def country_queries(
+    countries: Sequence[str], max_jobs: int, *, worldwide: bool
+) -> list[tuple[str | None, int]]:
+    """Page the global board first, then supplement it with configured country searches."""
+    queries: list[tuple[str | None, int]] = [(None, max_jobs)] if worldwide or not countries else []
+    return [*queries, *((country, max_jobs) for country in countries)]

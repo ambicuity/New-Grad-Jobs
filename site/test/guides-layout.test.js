@@ -8,9 +8,10 @@ import {
   GUIDE_FORMATS, GUIDE_PAGE_CSP, READING_PATHS, loadGuides, readingMinutes, readingPaths, renderGuidePage, renderGuidesIndex,
 } from '../scripts/seo/guides.mjs';
 import { parseFrontMatter, renderMarkdown } from '../scripts/seo/markdown.mjs';
-import { CF_BEACON_SRC, CF_BEACON_TAG } from '../scripts/seo/web-analytics.mjs';
+import { CF_BEACON_SRC } from '../scripts/seo/web-analytics.mjs';
 import { SITE_SPONSORS, SPONSOR_TIERS } from '../src/data/sponsors.js';
-import { GUIDE_PAGE_CSS } from '../scripts/seo/guides-style.mjs';
+import { createHash } from 'node:crypto';
+import { GUIDE_BOOT, GUIDE_PAGE_CSS } from '../scripts/seo/guides-style.mjs';
 import { escapeHtml } from '../scripts/seo/text.mjs';
 
 const SITE = 'https://jobs.example.test';
@@ -152,12 +153,15 @@ describe('guides index layout', () => {
     expect(html).not.toContain('<option value="worksheet">');
   });
 
-  it('loads one same-origin module script and nothing from other origins', () => {
+  it('authorizes only the fixed module bootstrap with a strict hash', () => {
     expect(html).toContain('<html lang="en" data-ngj-guides="index">');
-    expect(html.match(/<script(?![^>]*ld\+json)[^>]*>/g)).toEqual(['<script type="module" src="guides.js">', CF_BEACON_TAG.replace('</script>', '')]);
+    expect(html.match(/<script(?![^>]*ld\+json)[^>]*>/g)).toEqual(['<script type="module">']);
     expect(html).not.toMatch(/https:\/\/(?:cdn|fonts)\./);
-    expect(GUIDE_PAGE_CSP).toContain(`script-src 'self' ${CF_BEACON_SRC};`);
-    expect(GUIDE_PAGE_CSP).not.toContain('unsafe-inline');
+    expect(html).toContain(`<script type="module">${GUIDE_BOOT}</script>`);
+    expect(GUIDE_BOOT).toContain(CF_BEACON_SRC);
+    const hash = createHash('sha256').update(GUIDE_BOOT).digest('base64');
+    expect(GUIDE_PAGE_CSP).toContain(`script-src 'sha256-${hash}' 'strict-dynamic'`);
+    expect(GUIDE_PAGE_CSP).not.toMatch(/script-src[^;]*unsafe-(inline|eval)/);
     expect(html).toContain(GUIDE_PAGE_CSP.replace(/'/g, '&#39;'));
   });
 });
@@ -177,6 +181,17 @@ describe('guide page sponsors', () => {
   const top = html.slice(html.indexOf('<aside class="guide-sponsors sponsor-top"'), html.indexOf('<aside class="brief"'));
   const sideStart = html.indexOf('<div class="side">');
   const side = html.slice(sideStart, html.indexOf('</div>\n</div>', sideStart));
+
+  it('shows one labelled placement on the guide directory with directory-relative assets', () => {
+    const index = renderGuidesIndex([guide()], { siteUrl: SITE });
+    expect(index.match(/<aside class="guide-sponsors/g)).toHaveLength(1);
+    const box = index.slice(index.indexOf('<aside class="guide-sponsors'), index.indexOf('</aside>', index.indexOf('<aside class="guide-sponsors')));
+    for (const sponsor of SITE_SPONSORS) {
+      expect(box).toContain(`href="${escapeHtml(sponsor.url)}" rel="noopener noreferrer sponsored"`);
+      expect(box).toContain(`src="../${sponsor.logo.slice(2)}"`);
+    }
+    expect(box).toContain('href="../sponsor/"');
+  });
 
   it('puts a sponsor box, styled like the brief, right above the 30-second brief', () => {
     expect(html.indexOf('<aside class="guide-sponsors sponsor-top"')).toBeGreaterThan(-1);
@@ -276,9 +291,19 @@ describe('guide page layout', () => {
     expect(ld).toMatchObject({ '@type': 'Article', datePublished: '2026-09-25', dateModified: '2026-09-30', articleSection: 'Understanding jobs', wordCount: 900 });
   });
 
-  it('keeps Mark read and Save hidden until the script runs, and loads only the same-origin script', () => {
+  it('keeps Mark read and Save hidden until the script runs, and uses the shared bootstrap', () => {
     expect(html).toContain('<div class="tools" data-guide-tools data-guide="reading-a-posting" hidden>');
-    expect(html.match(/<script(?![^>]*ld\+json)[^>]*>/g)).toEqual(['<script type="module" src="../guides.js">', CF_BEACON_TAG.replace('</script>', '')]);
+    expect(html.match(/<script(?![^>]*ld\+json)[^>]*>/g)).toEqual(['<script type="module">']);
     expect(html).toContain('data-ngj-guides="page"');
+  });
+});
+
+describe('guide margin ads', () => {
+  it('uses one verified unit per side outside main on both layouts', () => {
+    for (const html of [renderGuidesIndex([guide()], { siteUrl: SITE }), renderGuidePage(guide(), { siteUrl: SITE, siblings: [] })]) {
+      expect(html.match(/data-ad-client="ca-pub-7749035898311062"/g)).toHaveLength(2);
+      expect(html.match(/data-ad-slot="\d+"/g)).toEqual(['data-ad-slot="4961372852"', 'data-ad-slot="6384291856"']);
+      expect(html.indexOf('data-ad-slot')).toBeGreaterThan(html.indexOf('</main>'));
+    }
   });
 });

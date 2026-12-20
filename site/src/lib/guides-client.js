@@ -3,7 +3,7 @@
 // are complete without it. With it, the index gains search, All / Unread /
 // Saved views and a format filter, and every guide gains "Mark as read" and
 // "Save". Read and saved guides stay in this browser's localStorage and are
-// never sent anywhere. No network requests, no third-party code.
+// never passed to AdSense. Production pages can request side and inline ads.
 
 import { loadSavedIds, storeSavedIds } from './saved.js';
 
@@ -181,7 +181,83 @@ export function initGuides(doc, getStorage) {
   return kind;
 }
 
+// Use natural breaks. Never split a paragraph or put a unit inside a card grid.
+function inlineBreaks(doc) {
+  const groups = [...doc.querySelectorAll('[data-section]')];
+  if (groups.length) return groups.filter((_, i) => i > 0 && i % 3 === 0).slice(0, 4);
+  const prose = doc.querySelector('.prose');
+  if (!prose) return [];
+  const candidates = [];
+  let words = 0;
+  for (const block of prose.children) {
+    if (block.tagName === 'H2') candidates.push({ block, offset: words });
+    words += block.textContent.trim().split(/\s+/).length;
+  }
+  const breaks = [];
+  let last = 0;
+  for (const { block, offset } of candidates) {
+    if (offset - last < 400 || words - offset < 120) continue;
+    breaks.push(block);
+    last = offset;
+  }
+  // Compact articles get at most one break, near the middle.
+  if (!breaks.length) {
+    const distance = ({ offset }) => Math.abs(offset - words / 2);
+    const middle = candidates.sort((a, b) => distance(a) - distance(b))[0];
+    if (middle && middle.offset >= 100 && words - middle.offset >= 100) breaks.push(middle.block);
+  }
+  return breaks.slice(0, 3);
+}
+
+export function initGuideAds(doc, win) {
+  if (win.location.origin !== 'https://jobs.riteshrana.engineer' || win.navigator.globalPrivacyControl) return;
+  const slots = doc.querySelectorAll('.guide-margin ins[data-ad-client]');
+  if (!slots.length || doc.querySelector('script[data-guide-ads], .guide-inline')) return;
+  const client = slots[0].dataset.adClient;
+  const request = () => {
+    if (!doc.querySelector('script[data-guide-ads]')) {
+      const script = doc.createElement('script');
+      script.dataset.guideAds = '';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
+      doc.head.append(script);
+    }
+    (win.adsbygoogle ||= []).push({});
+  };
+  const screen = win.matchMedia('screen and (min-width:1440px)');
+  const margins = () => slots.forEach((slot) => {
+    if (slot.classList.contains('adsbygoogle')) return;
+    slot.classList.add('adsbygoogle');
+    request();
+  });
+  if (screen.matches) margins();
+  else screen.addEventListener('change', margins, { once: true });
+
+  const breaks = inlineBreaks(doc);
+  if (!breaks.length) return;
+  const observer = new win.IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.clientWidth || target.firstChild) continue;
+      observer.unobserve(target);
+      const unit = doc.createElement('ins');
+      unit.className = 'adsbygoogle';
+      unit.dataset.adClient = client;
+      unit.dataset.adSlot = '7395964507';
+      target.append(unit);
+      request();
+    }
+  }, { rootMargin: '400px 0px' });
+  for (const block of breaks) {
+    const box = doc.createElement('div');
+    box.className = 'guide-inline';
+    block.before(box);
+    observer.observe(box);
+  }
+}
+
 // Self-start only on a guides page (never under test, where the attribute is absent at import).
 if (typeof document !== 'undefined' && document.documentElement?.dataset.ngjGuides) {
   initGuides(document, () => window.localStorage);
+  initGuideAds(document, window);
 }

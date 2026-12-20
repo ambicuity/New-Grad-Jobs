@@ -1,25 +1,25 @@
 ---
 title: Privacy Policy
-description: What information NGJ (New Grad Jobs) and the services it relies on handle when you visit, why, for how long, and how to exercise your privacy rights. No accounts, no forms, no cookies set by NGJ.
+description: What information NGJ (New Grad Jobs) and the services it relies on handle when you visit, why, for how long, and how to exercise your privacy rights. Includes Google AdSense on guide pages.
 effective: 2026-10-15
-updated: 2026-12-09
+updated: 2026-12-19
 ---
 
 This policy explains what information is handled when you use NGJ (New Grad Jobs) at [jobs.riteshrana.engineer](https://jobs.riteshrana.engineer/), who handles it, and the choices you have. It describes what the site's code actually does. You can check every statement against the [source code](https://github.com/ambicuity/New-Grad-Jobs).
 
 ## 1. Summary
 
-- NGJ has **no accounts, no sign-up, no forms, no ad networks or ad trackers, and no newsletter**. It does not ask for your name, email or résumé.
-- NGJ sets **no cookies**. Your saved and applied jobs, and the guides you save or mark as read, stay in your own browser's storage and are never sent anywhere.
-- Every page loads **Cloudflare Web Analytics**, which measures how fast pages load and counts visits. Cloudflare says it stores nothing in your browser and does not keep your IP address. The main job board also loads **GoatCounter**, a privacy-focused page counter. GoatCounter says it does not store IP addresses or set cookies. The guides also run one small script from NGJ's own domain, which searches the guide list and remembers the guides you save or mark as read, and sends nothing anywhere. No other scripts run on the job pages, landing pages, policies, the about page or the sponsor page.
+- NGJ has **no accounts, no sign-up, no forms and no newsletter**. It does not ask for your name, email or résumé.
+- NGJ’s own code sets no cookies. Google and its ad partners may use cookies on guides. Your saved and applied jobs, and the guides you save or mark as read, stay in your own browser's storage and are never sent anywhere.
+- Every page loads **Cloudflare Web Analytics**, which measures how fast pages load and counts visits. Cloudflare says it stores nothing in your browser and does not keep your IP address. The main job board also loads **GoatCounter**, a privacy-focused page counter. GoatCounter says it does not store IP addresses or set cookies. The guides also run one small script from NGJ's own domain, which searches the guide list and remembers the guides you save or mark as read, without sending those choices to NGJ. No other scripts run on the job pages, landing pages, policies, the about page or the sponsor page.
 - The site is hosted on **GitHub Pages** and reaches you through **Cloudflare**, which passes requests on and caches pages. Both receive visitors' IP addresses, and GitHub logs them for security. Cloudflare sets no cookies.
-- NGJ does **not sell** personal information, and does not share it for targeted advertising.
+- **Google AdSense** can display ads between guide sections and in the side margins on wide screens. See section 3.5 for the data involved and section 8 for your choices.
 
 ## 2. Who is responsible
 
 NGJ is maintained by Ritesh Rana (the "maintainer", "we" or "us"), who decides how the site works and is responsible for this policy. For any privacy question or request, email **contact@riteshrana.engineer**.
 
-Cloudflare, GitHub and GoatCounter run their own services and are responsible for how they handle data under their own policies, which are linked below.
+Cloudflare, GitHub, Google and GoatCounter run their own services and are responsible for how they handle data under their own policies, which are linked below.
 
 ## 3. Information NGJ handles
 
@@ -51,7 +51,7 @@ The interactive job board (the home page) loads GoatCounter's script from `gc.zg
 
 According to [GoatCounter's privacy policy](https://www.goatcounter.com/help/privacy), GoatCounter does not store IP addresses. It works out your country from the IP address and your browser and operating system from the user-agent, and it stores those as aggregate counts. It keeps a mapping of site, IP address and user-agent in memory for up to eight hours, so that repeat views can be counted as one visit, and stores only a random ID for it. GoatCounter states that it does not store anything in your browser, so it uses no cookies or local storage. The maintainer sees only GoatCounter's aggregate dashboard and has no way to identify you from it.
 
-The job pages, guides, landing pages, policies and the about page do not load GoatCounter. Apart from Cloudflare's Web Analytics script (section 3.2), the guides' security policy allows only scripts from NGJ's own domain, and the other pages' policy forbids all other scripts.
+The job pages, guides, landing pages, policies and the about page do not load GoatCounter. The guides can load Google AdSense as described in section 3.5.
 
 ### 3.4 Storage in your browser
 
@@ -73,10 +73,11 @@ Clearing your browser's site data for jobs.riteshrana.engineer deletes all of th
 - **GitHub API.** When you open the CONTRIBUTORS tab, your browser asks `api.github.com` for public repository statistics and recent commits. Contributor avatars load from `avatars.githubusercontent.com`. GitHub receives your IP address and browser details with these requests.
 - **Cloudflare Web Analytics**, as described in section 3.2.
 - **GoatCounter**, as described in section 3.3.
+- **Google AdSense.** The guide directory and longer articles can request ads between sections as you scroll. Screens at least 1,440 CSS pixels wide can also show two side ads. Google and its partners may receive your IP address, device and browser details, page URL, cookie identifiers and interactions with ads. They may use cookies or similar storage to manage consent, deliver and measure ads, limit repetition, detect fraud and personalise ads depending on your settings and region. A request can occur even when no ad is displayed. See [how Google uses data from partner sites](https://policies.google.com/technologies/partner-sites) and [Google’s advertising technologies](https://policies.google.com/technologies/ads).
 - **Employers.** When you follow an APPLY link, you go to the employer's or job system's site, and its own privacy policy applies. NGJ adds no tracking or affiliate parameters to these links, and they are opened with `noreferrer`, which tells your browser not to send NGJ's address.
 - **Sponsor and donation links** (Tailr, Utilio, ExpertEdge, Buy Me a Coffee) take you to those sites only if you click them. A sponsor's link can carry the campaign (`utm_*`) parameters that sponsor asked for, which tell it the visit came from NGJ.
 
-Fonts, styles and the job data are served from NGJ's own domain.
+NGJ’s own fonts, styles and job data are served from NGJ's own domain.
 
 ### 3.6 Personal information inside job listings and public pages
 
@@ -93,6 +94,7 @@ Where the EU or UK General Data Protection Regulation (GDPR) applies, these are 
 | Delivering the site and keeping it secure | request data handled by Cloudflare and GitHub Pages | legitimate interests in running a secure website (Art. 6(1)(f)) |
 | Measuring page speed and counting visits in aggregate | the Cloudflare Web Analytics data in section 3.2 | legitimate interests in keeping a free service fast and understanding its use with minimal data (Art. 6(1)(f)) |
 | Counting visits in aggregate to see how the board is used | the GoatCounter data in section 3.3 | legitimate interests in understanding use of a free service with minimal data (Art. 6(1)(f)) |
+| Guide advertising | Google AdSense data in section 3.5 | consent where required for storage and ad personalisation |
 | Saved and applied lists, contributor statistics | browser storage in section 3.4 | stored only on your device, at your request, to provide the feature you use |
 | Publishing job listings that may contain names | names or work contact details in public postings | legitimate interests in helping job seekers find openings that employers chose to advertise publicly (Art. 6(1)(f)) |
 | Replying to you | your email and message | legitimate interests in answering you (Art. 6(1)(f)), or a legal obligation where your request is a legal one (Art. 6(1)(c)) |
@@ -101,7 +103,7 @@ You may object to processing based on legitimate interests (section 8).
 
 ## 5. Sharing and disclosure
 
-NGJ does not sell personal information, rent it, or share it for cross-context behavioural or targeted advertising. There are no advertising scripts or tracking pixels on the site. Information reaches others only in these ways:
+Google and its advertising partners can receive information through AdSense on guide pages. Depending on applicable law, advertising disclosures may count as selling or sharing personal information. See section 8 for choices. Other recipients include the following.
 
 - **Service providers**: Cloudflare (DNS, delivery, caching and Web Analytics), GitHub (hosting, the GitHub API) and GoatCounter (page counts), as described above. Each runs its own service under its own policy, and NGJ does not claim that they act only on its instructions.
 - **Employers and other sites** you choose to visit.
@@ -110,7 +112,7 @@ NGJ does not sell personal information, rent it, or share it for cross-context b
 
 ## 6. International transfers
 
-Cloudflare handles requests in the data centre nearest you, which may be in another country. GitHub processes data in the United States and other countries. GoatCounter processes data under its own policy. If you visit from another country, your request data is handled in those countries. NGJ itself stores no visitor data on any server.
+Cloudflare handles requests in the data centre nearest you, which may be in another country. GitHub processes data in the United States and other countries. Google and its partners may process advertising data in other countries under their own policies. GoatCounter processes data under its own policy. If you visit from another country, your request data is handled in those countries. NGJ itself stores no visitor data on any server.
 
 ## 7. How long information is kept
 
@@ -118,6 +120,7 @@ Cloudflare handles requests in the data centre nearest you, which may be in anot
 - **GoatCounter**: aggregate counts stay in the maintainer's GoatCounter account until the maintainer deletes them. They contain no IP addresses.
 - **Cloudflare Web Analytics**: aggregate statistics, kept by Cloudflare according to its policies. They contain no IP addresses.
 - **Cloudflare and GitHub Pages request data**: kept by Cloudflare and GitHub according to their policies.
+- **Advertising** — Google and its partners set their own retention periods. See [Google’s retention policy](https://policies.google.com/technologies/retention).
 - **Email**: kept only as long as needed to handle your message, and to keep a record of any legal request and how it was handled.
 - **Job data**: each published file is replaced on every run (about every 30 minutes). The repository's `README.md` job tables are committed after each run, so earlier listings remain visible in the public git history. Daily aggregate market snapshots (counts only, no listing text) are kept for 90 days.
 
@@ -125,6 +128,8 @@ Cloudflare handles requests in the data centre nearest you, which may be in anot
 
 ### 8.1 Choices you can make now
 
+- Use the privacy controls Google shows on eligible guide pages to review or change your choices. [My Ad Center](https://myadcenter.google.com/) also lets you manage Google ad personalisation. You can restrict cookies in your browser.
+- Enabling [Global Privacy Control](https://globalprivacycontrol.org/) in a supporting browser before loading a guide prevents NGJ from requesting AdSense ads on that page.
 - Clear the site data in your browser to delete saved and applied jobs.
 - Block `gc.zgo.at` and `static.cloudflareinsights.com` with a content blocker, or browse with JavaScript off, to stop the page counter and Web Analytics. The static pages and the data files work without them.
 - Avoid putting anything private in the board's search box if you do not want it in the address bar, and so in your browser history and the page counts.
@@ -138,7 +143,7 @@ Depending on where you live, you may have the right to:
 - delete it;
 - object to processing, or ask for it to be restricted;
 - withdraw consent where processing is based on consent;
-- opt out of the sale of personal information, of sharing for targeted advertising, and of profiling (NGJ does none of these);
+- opt out of the sale of personal information, of sharing for targeted advertising, and of profiling;
 - appeal a decision on your request, and complain to a regulator.
 
 These rights come from laws such as the GDPR and UK GDPR, the California Consumer Privacy Act, the Texas Data Privacy and Security Act and other US state laws, Canada's PIPEDA, and India's Digital Personal Data Protection Act. Not every right applies to every person or to every service. Which laws apply to NGJ depends on facts such as where you live and the size and nature of the service, and the maintainer does not claim that any particular law does or does not apply. The maintainer will still handle requests from anyone, wherever they live.
@@ -147,7 +152,7 @@ These rights come from laws such as the GDPR and UK GDPR, the California Consume
 
 The maintainer aims to respond within one month, and within any shorter period your law requires. If your request is refused, you will be told why, and you can appeal by replying with the subject "Privacy appeal". The appeal will be reviewed again and answered in writing. You will not be treated differently for using your rights.
 
-**Requests to Cloudflare, GitHub or GoatCounter.** NGJ cannot access or delete data that Cloudflare, GitHub or GoatCounter holds. Contact them using the links in section 3.
+**Requests to Cloudflare, GitHub, Google or GoatCounter.** NGJ cannot access or delete data that Cloudflare, GitHub, Google or GoatCounter holds. Contact them using the links in section 3.
 
 **Complaints.** You can complain to your data protection authority, for example the UK [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/), the authority in your EU member state ([list from the EDPB](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en)), or, in the United States, your state attorney general.
 

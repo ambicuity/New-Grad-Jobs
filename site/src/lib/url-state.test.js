@@ -107,7 +107,7 @@ describe('parseViewState', () => {
 
 describe('explore state (?tab=explore)', () => {
   it('round-trips include / exclude words, tiers and the query, bounded and validated', () => {
-    const v = view({ tab: 'explore', explore: { include: ['rust', 'c++'], exclude: ['senior'], tiers: new Set(['out']), roles: new Set(['data_ml']), sources: new Set(['Ashby']), countries: new Set(['CA']), posted: 7, q: 'berlin' } });
+    const v = view({ tab: 'explore', explore: { include: ['rust', 'c++'], exclude: ['senior'], tiers: new Set(['out']), roles: new Set(['data_ml']), sources: new Set(['Ashby']), countries: new Set(['CA']), metros: new Set(['Toronto, ON']), posted: 7, q: 'berlin' } });
     const out = serializeViewState(v);
     const p = new URLSearchParams(out);
     expect(p.get('tab')).toBe('explore');
@@ -120,11 +120,11 @@ describe('explore state (?tab=explore)', () => {
     expect(p.getAll('xc')).toEqual(['CA']);
     expect(p.get('xp')).toBe('7');
     expect(parseViewState(out)).toEqual(v);
-    expect(parseViewState('?tab=explore&xr=nope&xp=9&xc=DE').explore).toMatchObject({ roles: new Set(), posted: null, countries: new Set() });
+    expect(parseViewState('?tab=explore&xr=nope&xp=9&xc=ZZ').explore).toMatchObject({ roles: new Set(), posted: null, countries: new Set() });
     const junk = parseViewState('?tab=explore&xi=rust&xi=rust&xi=&xt=nope&xt=curated');
     expect(junk.explore.include).toEqual(['rust']);
     expect([...junk.explore.tiers]).toEqual(['curated']);
-    expect(parseViewState('?tab=explore').explore).toEqual({ include: [], exclude: [], tiers: new Set(), roles: new Set(), sources: new Set(), countries: new Set(), posted: null, q: '' });
+    expect(parseViewState('?tab=explore').explore).toEqual({ include: [], exclude: [], tiers: new Set(), roles: new Set(), sources: new Set(), countries: new Set(), metros: new Set(), posted: null, q: '' });
   });
 });
 
@@ -148,4 +148,10 @@ describe('new-roles window (?new=<hours>)', () => {
     expect(serializeViewState(v, '?utm_source=newsletter&utm_campaign=weekly')).toBe('?utm_source=newsletter&utm_campaign=weekly&new=24');
     expect(serializeViewState({ ...v, filters: { ...v.filters, newWithinHours: null } }, '?utm_source=newsletter')).toBe('?utm_source=newsletter');
   });
+});
+
+it('accepts international country filters in both views', () => {
+  const v = parseViewState('?country=GB&country=NZ&country=AU&xc=DE&xc=CN');
+  expect([...v.filters.country]).toEqual(['GB', 'NZ', 'AU']);
+  expect([...v.explore.countries]).toEqual(['DE', 'CN']);
 });
