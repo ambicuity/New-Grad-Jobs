@@ -14,6 +14,13 @@ workflow that deploys the site.
 | `workflow_dispatch` | By hand (Actions tab, or `gh workflow run update-jobs.yml --ref main`) |
 | `push` to `main` | When `scripts/**`, `config.yml`, `requirements.txt`, `site/**` or the workflow itself changes |
 
+For a site release during a source outage, run
+`gh workflow run update-jobs.yml --ref main -f site_only=true`. This downloads the published
+indexes, job data, description shards, health and all RSS feeds and runs the same integrity
+checks before building. Missing files or integrity errors stop deployment. This preserves
+the original freshness timestamp and skips README and history writes. It does not recover
+missing sources. Pushes, schedules and default dispatches still scrape with the guard enabled.
+
 Runs queue rather than cancel (`concurrency: update-jobs`), so a scrape that is already
 running always gets to finish and deploy.
 

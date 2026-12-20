@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Download the live generated data into public/ for local development:
+// Download the live generated data into public/ for local development or a site-only rebuild:
 //   npm run fetch-data            (defaults to https://jobs.riteshrana.engineer)
 //   NGJ_DATA_ORIGIN=https://... npm run fetch-data
 // These files are written by the scraper at CI time and are gitignored.
 
+import { CATEGORY_TYPE } from '../src/lib/taxonomy.js';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 const ORIGIN = (process.env.NGJ_DATA_ORIGIN || 'https://jobs.riteshrana.engineer').replace(/\/+$/, '');
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const SHARDS = '0123456789abcdef'.split('').map((k) => `descriptions/${k}.json`);
-const FEED_SLICES = ['remote', 'no-visa-restriction'].map((slug) => `feeds/${slug}.xml`);
+const categories = Object.keys(CATEGORY_TYPE).filter((id) => id !== 'other').map((id) => id.replaceAll('_', '-'));
+const FEED_SLICES = [...categories, 'remote', 'no-visa-restriction'].map((slug) => `feeds/${slug}.xml`);
 const FILES = ['jobs-index.json', 'jobs.json', 'jobs-extended.json', 'corpus-index.json', 'health.json', 'feed.xml', ...FEED_SLICES, ...SHARDS];
 const CONCURRENCY = 6;
 
@@ -51,4 +53,4 @@ async function main() {
   }
 }
 
-main();
+await main();

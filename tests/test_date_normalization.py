@@ -5,6 +5,8 @@ import os
 import sys
 from datetime import UTC, date, datetime, timedelta, timezone
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 from ngj.dates import (  # noqa: E402
@@ -263,3 +265,11 @@ def _fixed_datetime_class(fixed_now: datetime):
             return datetime.combine(date_obj, time_obj)
 
     return _FixedDateTime
+
+
+def test_missing_iso_dates_are_quiet_but_malformed_dates_warn(caplog: pytest.LogCaptureFixture) -> None:
+    for missing in (None, "", "  ", float("nan")):
+        assert get_iso_date(missing) == ""
+    assert not caplog.records
+    assert get_iso_date("bad-date") == ""
+    assert "could not parse ISO date 'bad-date'" in caplog.text

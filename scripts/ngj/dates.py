@@ -175,6 +175,10 @@ def format_utc_iso(dt_utc_naive: datetime) -> str:
 
 def get_iso_date(posted_at: Any) -> str:
     """ISO 8601 UTC date string (e.g. "2026-09-24T14:50:21Z"), or "" if unparseable."""
+    if posted_at is None or (isinstance(posted_at, str) and not posted_at.strip()):
+        return ""
+    if isinstance(posted_at, float) and math.isnan(posted_at):
+        return ""
     try:
         return format_utc_iso(parse_posted_at(posted_at))
     except Exception as exc:
