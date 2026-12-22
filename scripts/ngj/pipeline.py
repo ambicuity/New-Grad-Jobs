@@ -20,7 +20,7 @@ from ngj.dedup import deduplicate_jobs
 from ngj.enrich import enrich_jobs
 from ngj.filters import partition_jobs, passes_title_rules
 from ngj.log import annotate, configure_logging
-from ngj.models import KIND_UNEXPECTED, SourceResult
+from ngj.models import KIND_FORBIDDEN, KIND_NETWORK, KIND_TIMEOUT, KIND_UNEXPECTED, SourceResult
 from ngj.outputs.corpus import build_corpus_index, write_corpus_index
 from ngj.outputs.health import generate_health_json
 from ngj.outputs.jobs_json import generate_extended_json, generate_jobs_json, write_jobs_artifacts
@@ -313,6 +313,7 @@ def run(
     sync_readme: bool = True,
     previous: PreviousRun | None = None,
     allow_drop: bool = False,
+    recover_outage: bool = False,
 ) -> RunSummary:
     """Fetch, process and publish one scrape. Returns a :class:`RunSummary`.
 
@@ -362,7 +363,21 @@ def run(
     # Every unique posting, titles only, tier-tagged: the data foundation under the two tiers.
     corpus_json = build_corpus_index(unique_jobs, safe_jobs, safe_near)
     published_total = jobs_json['meta']['total_jobs']
-    _enforce_collapse_guard(check_partial_collapse(previous, published_total, raw_source_counts),
+    # Only the comparison changes. Health must still report the actual zero counts.
+    guard_counts = raw_source_counts.copy()
+    if recover_outage:
+        registry = source_registry(config)
+        for name in ("rippling", "icims"):
+            result = source_results.get(name)
+            if result is None or result.jobs or result.raw_count or not result.errors:
+                continue
+            spec = registry.get(name)
+            if not spec or {unit["name"] for unit in spec.units} != {error.company for error in result.errors}:
+                continue
+            if all(error.kind in {KIND_FORBIDDEN, KIND_NETWORK, KIND_TIMEOUT} for error in result.errors):
+                annotate("warning", f"Manual outage recovery: {name} unavailable, skipping its zero-count check")
+                del guard_counts[name]
+    _enforce_collapse_guard(check_partial_collapse(previous, published_total, guard_counts),
                             previous, allow_drop)
 
     errors = _publish(safe_jobs, jobs_json, source_results, start_time, config, settings,
@@ -404,6 +419,7 @@ def main(
 
     try:
         summary = run(config, settings, previous=previous,
+                      recover_outage=env.get("NGJ_RECOVER_OUTAGE") == "1",
                       allow_drop=(env.get(ALLOW_DROP_ENV) or "").strip() == "1")
     except PublishGuardError as exc:
         for problem in exc.problems:

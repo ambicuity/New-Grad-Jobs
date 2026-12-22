@@ -18,6 +18,7 @@ from ngj.outputs.previous import (
     parse_previous_run,
 )
 from ngj.settings import Settings
+from quality import run_integrity_checks
 
 NOW_ISO = datetime.now(UTC).isoformat()
 CONFIG = {
@@ -48,7 +49,7 @@ def settings(tmp_path):
 def _run(settings, results, **kw):
     plan = {name: (lambda r=r: r) for name, r in results.items()}
     with patch("ngj.pipeline.plan_sources", lambda c, s: plan):
-        return pipeline.run(CONFIG, settings, sync_readme=kw.pop("sync_readme", False), **kw)
+        return pipeline.run(kw.pop("config", CONFIG), settings, sync_readme=kw.pop("sync_readme", False), **kw)
 
 
 def _outputs(settings):
@@ -259,3 +260,39 @@ def test_load_previous_run_prefers_local_and_never_fetches_without_fetcher(tmp_p
     assert load_previous_run(tmp_path, "https://x/") == NO_PREVIOUS_RUN
     (tmp_path / "health.json").write_text(json.dumps({"total_jobs": 9}))
     assert load_previous_run(tmp_path, "https://x/", fetch=lambda url: pytest.fail("fetched")).total_jobs == 9
+
+
+def _outage_config(*companies: str) -> dict:
+    boards = [{"name": name, "url": f"https://{name}.example.com"} for name in companies]
+    return {**CONFIG, "apis": {**CONFIG["apis"], "rippling": {"companies": boards}, "icims": {"companies": boards}}}
+
+
+def test_manual_recovery_keeps_outages_visible(settings, capsys) -> None:
+    previous = PreviousRun(total_jobs=3, raw_source_counts={"rippling": 787, "icims": 9813})
+    results = {"greenhouse": _result(2),
+               "rippling": SourceResult.failure("A", "rippling", "forbidden", "blocked", 403),
+               "icims": SourceResult.failure("A", "icims", "network", "DNS")}
+    with pytest.raises(pipeline.PublishGuardError):
+        _run(settings, results, previous=previous)
+    with pytest.raises(pipeline.PublishGuardError):
+        _run(settings, results, previous=previous, recover_outage=True, config=_outage_config("A", "B"))
+    _run(settings, results, previous=previous, recover_outage=True, config=_outage_config("A"))
+    health = json.loads((settings.output_dir / "health.json").read_text())
+    assert health["status"] == "degraded"
+    assert set(health["zero_sources"]) == {"rippling", "icims"}
+    ok, report = run_integrity_checks(settings.output_dir)
+    assert ok, report["errors"]
+    assert "::warning::" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("name", "kind", "total"), [
+    ("lever", "timeout", 2), ("icims", "parse", 2), ("rippling", "forbidden", 4),
+    ("icims", None, 2),
+])
+def test_recovery_still_blocks_other_collapses(settings, name: str, kind: str | None, total: int) -> None:
+    previous = PreviousRun(total_jobs=total, raw_source_counts={name: 500})
+    failed = SourceResult.failure("A", name, kind, "error") if kind else SourceResult()
+    with pytest.raises(pipeline.PublishGuardError):
+        _run(settings, {"greenhouse": _result(2), name: failed}, previous=previous,
+             recover_outage=True, config=_outage_config("A"))
+    assert not _outputs(settings)

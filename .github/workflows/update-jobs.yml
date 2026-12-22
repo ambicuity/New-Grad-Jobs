@@ -19,6 +19,10 @@ on:
 
   workflow_dispatch:
     inputs:
+      recover_outage:
+        description: Allow missing Rippling or iCIMS jobs during a network outage or HTTP 403 block
+        type: boolean
+        default: false
       site_only:
         description: Rebuild the site with the current published data, without refreshing jobs
         type: boolean
@@ -101,6 +105,8 @@ jobs:
         # Writes site/public/{jobs.json,jobs-index.json,descriptions/,feed.xml,
         # health.json}, README.md and data/market-history.json. Fails the run
         # on write errors or a >40% collapse versus the live site.
+        env:
+          NGJ_RECOVER_OUTAGE: ${{ inputs.recover_outage && '1' || '0' }}
         run: python scripts/update_jobs.py
 
       - name: Verify published artifacts
