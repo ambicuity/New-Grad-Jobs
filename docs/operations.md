@@ -21,6 +21,16 @@ checks before building. Missing files or integrity errors stop deployment. This 
 the original freshness timestamp and skips README and history writes. It does not recover
 missing sources. Pushes, schedules and default dispatches still scrape with the guard enabled.
 
+When the guard blocks publication because every Rippling or iCIMS employer failed
+with HTTP 403, DNS, connection or timeout errors, review the run logs first.
+To publish fresh listings with reduced coverage for that run, use
+`gh workflow run update-jobs.yml --ref main -f recover_outage=true`.
+Both sources are still fetched. Only a source with no records and qualifying errors
+for every configured employer can skip its zero-count check. The total drop guard,
+other sources and integrity checks still apply. Check `health.json` for the new
+`last_run` and `zero_sources`. Subsequent runs compare against those published
+counts, so an unavailable source can remain at zero until it recovers.
+
 Runs queue rather than cancel (`concurrency: update-jobs`), so a scrape that is already
 running always gets to finish and deploy.
 

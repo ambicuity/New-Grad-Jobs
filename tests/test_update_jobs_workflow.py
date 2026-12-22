@@ -266,3 +266,12 @@ def test_site_only_rebuild_requires_explicit_dispatch_and_never_persists() -> No
     assert steps["Upload persistent state"]["if"] == "${{ !inputs.site_only }}"
     assert "!inputs.site_only" in jobs["persist"]["if"]
     assert jobs["deploy"]["if"] == "github.ref == 'refs/heads/main'"
+
+
+def test_outage_recovery_requires_manual_dispatch() -> None:
+    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    option = workflow[True]["workflow_dispatch"]["inputs"]["recover_outage"]
+    assert option["type"] == "boolean" and option["default"] is False
+    steps = workflow["jobs"]["scrape"]["steps"]
+    scraper = next(step for step in steps if step.get("name") == "Run job scraper")
+    assert scraper["env"]["NGJ_RECOVER_OUTAGE"] == "${{ inputs.recover_outage && '1' || '0' }}"
