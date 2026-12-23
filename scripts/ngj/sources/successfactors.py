@@ -43,7 +43,7 @@ from typing import Any
 
 from ngj import http as ngj_http
 from ngj.filters import passes_title_rules
-from ngj.locations import USA_STATE_CODES, is_valid_location
+from ngj.locations import TARGET_COUNTRIES, USA_STATE_CODES, is_valid_location
 from ngj.models import KIND_CONFIG, KIND_HTTP, SourceError, SourceResult
 from ngj.settings import DEFAULT_HTTP_TIMEOUT, Settings
 
@@ -69,7 +69,6 @@ _DESCRIPTION_RE = re.compile(r"""<span\b[^>]*class=["'](?:[^"']*\s)?jobdescripti
                              re.IGNORECASE)
 _SPAN_TAG_RE = re.compile(r"<(/?)span\b[^>]*?(/?)>", re.IGNORECASE)
 
-TARGET_COUNTRIES = {"US": "United States", "CA": "Canada", "IN": "India"}
 # ISO codes that are also US state codes: spelled out so they cannot read as a state.
 _FOREIGN_LOOKALIKES = {
     "AL": "Albania", "AR": "Argentina", "AZ": "Azerbaijan", "CO": "Colombia", "DE": "Germany", "GA": "Gabon",

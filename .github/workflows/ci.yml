@@ -4,6 +4,14 @@ name: CI
 # used as required status checks — do not rename them.
 
 on:
+  # A manual CI run also rehearses the release against published data.
+  # This workflow has no deploy or state-persistence steps.
+  workflow_dispatch:
+    inputs:
+      verify_providers:
+        description: Compare public employer responses in Rust and Python, including both iCIMS formats
+        type: boolean
+        default: false
   pull_request:
     branches: [main]
   push:
@@ -12,6 +20,8 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'site/**'
+      - 'rust/**'
+      - 'Makefile'
       - 'config.yml'
       - 'pyproject.toml'
       - 'requirements*.txt'
@@ -30,6 +40,51 @@ env:
   ACTIONLINT_SHA256: '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8'
 
 jobs:
+  rust:
+    name: rust
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 40 || 20 }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Set up Node for the reference renderer and hybrid browser tests
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+      - name: Prepare Rust toolchain
+        run: |
+          rustup component add clippy rustfmt rust-docs
+          rustup target add wasm32-unknown-unknown
+          cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - name: Test native code, Wasm search results and fixture pages
+        run: make rust-ci
+      - name: Install browser test dependencies
+        working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Check hybrid site on desktop and mobile
+        run: make rust-browser
+      - name: Set up Python for the release rehearsal
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Verify the hybrid release against published data without uploading it
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python -m pip install --require-hashes -r requirements.txt
+          node site/scripts/fetch-data.mjs
+          make rust-parity RUST_DATA=site/public VENV_PYTHON=python
+          make rust-release VENV_PYTHON=python RUST_DIST=site/dist
+      - name: Compare live public boards without publishing
+        if: github.event_name == 'workflow_dispatch' && inputs.verify_providers
+        run: make rust-providers VENV_PYTHON=python
+
   lint:
     name: lint
     runs-on: ubuntu-latest

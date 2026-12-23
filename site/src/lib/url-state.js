@@ -5,7 +5,7 @@
 import { EMPTY_FILTERS } from './filters.js';
 import { DEFAULT_SORT, SORT_KEYS } from './sort.js';
 import { RMT_ORDER, TIER_ORDER, TYPE_ORDER } from './taxonomy.js';
-import { COUNTRY_CODES } from './location.js';
+import { canonicalMetro, countryQueryCode } from './location.js';
 import { NEAR_MISS_REASONS } from './near-miss.js';
 import { EMPTY_EXPLORE, MAX_SIGNAL_LENGTH, MAX_SIGNAL_WORDS, POSTED_DAYS, TIER_KEYS, cleanWords } from './explore.js';
 import { CATEGORY_TYPE } from './taxonomy.js';
@@ -59,8 +59,11 @@ function readSet(params, name, isValid, max = Infinity) {
 }
 
 function readCountries(params, name) {
-  const codes = params.getAll(name).map((value) => value.toUpperCase());
-  return new Set(codes.map((code) => code === 'UK' ? 'GB' : code).filter(allowed(COUNTRY_CODES)));
+  return new Set(params.getAll(name).map(countryQueryCode).filter(Boolean));
+}
+
+function readMetros(params, name) {
+  return new Set(params.getAll(name).filter(shortString).slice(0, MAX_METROS).map(canonicalMetro));
 }
 
 function readSort(value) {
@@ -94,7 +97,7 @@ export function parseViewState(search, hash = '') {
       rmt: readSet(params, P.rmt, allowed(RMT_ORDER)),
       tier: readSet(params, P.tier, allowed(TIER_ORDER)),
       company: readSet(params, P.company, shortString, MAX_COMPANIES),
-      metro: readSet(params, P.metro, shortString, MAX_METROS),
+      metro: readMetros(params, P.metro),
       country: readCountries(params, P.country),
       include: readSet(params, P.include, allowed(NEAR_MISS_REASONS)),
       visa: Object.hasOwn(VISA_PARAM, visa) ? VISA_PARAM[visa] : null,
@@ -110,7 +113,7 @@ export function parseViewState(search, hash = '') {
       roles: readSet(params, P.xRole, (v) => Object.hasOwn(CATEGORY_TYPE, v)),
       sources: readSet(params, P.xSource, shortString, MAX_SOURCES),
       countries: readCountries(params, P.xCountry),
-      metros: readSet(params, P.xMetro, shortString, MAX_METROS),
+      metros: readMetros(params, P.xMetro),
       posted: POSTED_DAYS.includes(Number(params.get(P.xPosted))) ? Number(params.get(P.xPosted)) : null,
       q: (params.get(P.xQuery) || '').slice(0, MAX_QUERY),
     },

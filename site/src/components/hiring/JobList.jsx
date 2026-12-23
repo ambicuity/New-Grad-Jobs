@@ -26,6 +26,7 @@ export function JobList({
   selectedId, onSelect, onOpenMobile, saved, onToggleSave, applied = EMPTY_SET,
 }) {
   const scrollRef = useRef(null);
+  const getItemKey = useCallback(i => filtered[i].id, [filtered]);
   const setScrollRef = useCallback((node) => {
     scrollRef.current = node;
     if (listRef) listRef.current = node;
@@ -38,9 +39,12 @@ export function JobList({
     count: filtered.length,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => (isMobile ? CARD_ESTIMATE : ROW_HEIGHT),
-    getItemKey: (i) => filtered[i].id,
+    getItemKey,
     overscan: OVERSCAN,
   });
+
+  // Desktop rows have a fixed height. Discard measured card heights on rotation.
+  useEffect(() => { virtualizer.measure(); }, [isMobile, virtualizer]);
 
   const selectedIndex = useMemo(
     () => (isMobile ? -1 : filtered.findIndex((j) => j.id === selectedId)),

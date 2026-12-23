@@ -16,6 +16,7 @@ from typing import Any
 
 import yaml
 
+from ngj.locations import TARGET_COUNTRIES
 from ngj.util import coerce_positive_int
 
 logger = logging.getLogger(__name__)
@@ -58,7 +59,7 @@ DEFAULT_WORKABLE_MAX_WORKERS = 4
 DEFAULT_PAYLOCITY_MAX_WORKERS = 1
 # SuccessFactors careers sites are each on the employer's own host.
 DEFAULT_SUCCESSFACTORS_MAX_WORKERS = 6
-# iCIMS career sites are each on the employer's own host (three country queries each);
+# iCIMS career sites are each on the employer's own host (one query per country);
 # classic portals are each their own *.icims.com host (search pages, then job pages).
 DEFAULT_ICIMS_MAX_WORKERS = 6
 DEFAULT_GRAPHQL_MIN_WORKERS = 8
@@ -78,15 +79,15 @@ DEFAULT_WORKDAY_KEYWORD_WORKERS = 3
 # Per-company time budget: a slow tenant (RBC: ~7s per search page) keeps the
 # pages fetched so far instead of becoming the long pole of the whole run.
 DEFAULT_WORKDAY_MAX_SECONDS_PER_COMPANY = 45
-# Job-endpoint lookups per company for "N Locations" postings whose title can pass (#427).
+# Per-employer budget for location counts and unqualified office labels.
 DEFAULT_WORKDAY_MAX_LOCATION_LOOKUPS = 100
 
 # One SmartRecruiters query per target country; results are newest first, and
 # 1000 reach back about two months at AbbVie (~1.2k US postings).
-DEFAULT_SMARTRECRUITERS_COUNTRIES: tuple[str, ...] = ("us", "ca", "in")
+DEFAULT_SMARTRECRUITERS_COUNTRIES = tuple(code.lower() for code in TARGET_COUNTRIES)
 DEFAULT_SMARTRECRUITERS_MAX_JOBS_PER_COUNTRY = 1000
 # Oracle HCM's location search takes country names, not codes.
-DEFAULT_ORACLE_HCM_COUNTRIES: tuple[str, ...] = ("United States", "Canada", "India")
+DEFAULT_ORACLE_HCM_COUNTRIES = tuple(TARGET_COUNTRIES.values())
 DEFAULT_ORACLE_HCM_MAX_JOBS_PER_COUNTRY = 1000
 DEFAULT_ORACLE_HCM_TIMEOUT = 45
 # Wall-clock budget per company; paging stops (keeping what it has) once spent.
@@ -102,7 +103,7 @@ DEFAULT_SUCCESSFACTORS_MAX_JOBS_PER_COMPANY = 1000
 # Job-page requests per site, only for postings whose title and location can pass.
 DEFAULT_SUCCESSFACTORS_MAX_DETAILS_PER_COMPANY = 100
 # iCIMS career-site search takes country names; newest first, capped per country.
-DEFAULT_ICIMS_COUNTRIES: tuple[str, ...] = ("United States", "Canada", "India")
+DEFAULT_ICIMS_COUNTRIES = tuple(TARGET_COUNTRIES.values())
 DEFAULT_ICIMS_MAX_JOBS_PER_COUNTRY = 1000
 # Classic portals list 10-50 postings a page, newest first; the cap bounds pages.
 DEFAULT_ICIMS_MAX_JOBS_PER_PORTAL = 1000
@@ -161,6 +162,7 @@ class Settings:
     workday_max_jobs_per_company: int = DEFAULT_WORKDAY_MAX_JOBS_PER_COMPANY
     workday_timeout: int = DEFAULT_WORKDAY_TIMEOUT
     workday_max_workers: int = DEFAULT_WORKDAY_MAX_WORKERS
+    workday_serial_clusters: tuple[str, ...] = ()
     workday_search_keywords: tuple[str, ...] = ()
     workday_max_jobs_per_keyword: int = DEFAULT_WORKDAY_MAX_JOBS_PER_KEYWORD
     workday_max_seconds_per_company: int = DEFAULT_WORKDAY_MAX_SECONDS_PER_COMPANY
@@ -300,6 +302,7 @@ def build_settings(
             workday.get("timeout"), DEFAULT_WORKDAY_TIMEOUT, "apis.workday.timeout"),
         workday_max_workers=coerce_positive_int(
             workday.get("max_workers"), DEFAULT_WORKDAY_MAX_WORKERS, "apis.workday.max_workers"),
+        workday_serial_clusters=_string_tuple(workday.get("serial_clusters")),
         workday_search_keywords=_string_tuple(workday_search.get("title_keywords")),
         workday_max_jobs_per_keyword=coerce_positive_int(
             workday_search.get("max_jobs_per_keyword"), DEFAULT_WORKDAY_MAX_JOBS_PER_KEYWORD,

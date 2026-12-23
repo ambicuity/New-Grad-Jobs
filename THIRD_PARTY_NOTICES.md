@@ -14,6 +14,10 @@ These packages are bundled into the site that GitHub Pages serves. The build cop
 
 Versions are pinned in `site/package-lock.json`.
 
+## Local WebAssembly builds
+
+The hybrid and main-thread WebAssembly builds include Rust code in the browser. Cargo pins the dependency versions in `rust/Cargo.lock`. The builder reads the runtime dependencies for the WebAssembly target, appends their MIT and applicable Unicode notices to `third-party-licenses.txt`, and copies the Rust compiler's standard library copyright document to `rust-library-notices.txt`. Review any new licence expression in `site/scripts/wasm-notices.mjs` before distributing a build.
+
 ## Loaded from a third party, not redistributed
 
 | Component | Licence | Notes |

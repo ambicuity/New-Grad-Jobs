@@ -20,16 +20,6 @@ from ngj.dates import (  # noqa: E402
 FIXED_NOW_UTC = datetime(2026, 3, 4, 12, 0, 0, tzinfo=UTC)
 
 
-def test_is_recent_job_rejects_none_and_nan():
-    assert is_recent_job(None, 7) is False
-    assert is_recent_job(float('nan'), 7) is False
-
-
-def test_is_recent_job_empty_string_returns_false():
-    assert is_recent_job('', 7) is False
-
-
-
 def test_normalize_date_string_jobspy_human_readable_variants():
     now = FIXED_NOW_UTC.replace(tzinfo=None)
     assert normalize_date_string('Posted Today', FIXED_NOW_UTC) == now.strftime('%Y-%m-%d')

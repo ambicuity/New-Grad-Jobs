@@ -1,5 +1,5 @@
 // The near-miss tier. The scraper publishes jobs that fail exactly the soft
-// rules (internship/co-op, level III+, outside US/CA/IN, older than the
+// rules (internship/co-op, level III+, outside the target countries, older than the
 // curated window) in jobs-extended.json with the reasons attached
 // (scripts/ngj/filters.py NEAR_MISS_REASONS). The board loads that file only
 // when a WIDEN SCOPE toggle is on, and a near miss is shown only when every
@@ -17,7 +17,7 @@ export const NEAR_MISS_REASONS = Object.freeze([
 export const NEAR_MISS_INFO = Object.freeze({
   intern_or_coop: { label: 'internships & co-ops', tag: 'intern', why: 'an internship, co-op, student placement or summer program' },
   level_iii_plus: { label: 'level III+', tag: 'L3+', why: 'a level III or higher title' },
-  outside_target_countries: { label: 'outside US / CA / IN', tag: 'abroad', why: 'located outside the United States, Canada and India' },
+  outside_target_countries: { label: 'other countries', tag: 'abroad', why: 'located outside the United States, Canada, India, the United Kingdom and Australia' },
   older_than_max_age: { label: 'posted 60–120 days ago', tag: 'older', why: 'posted more than 60 days ago' },
 });
 
@@ -30,6 +30,7 @@ export const isNearMissReason = (value) => NEAR_MISS_REASONS.includes(value);
  */
 export function nearMissReasons(raw) {
   const list = raw && raw.near_miss && Array.isArray(raw.near_miss.reasons) ? raw.near_miss.reasons : [];
+  if (!list.length) return [];
   const set = new Set(list.filter(isNearMissReason));
   return NEAR_MISS_REASONS.filter((r) => set.has(r));
 }

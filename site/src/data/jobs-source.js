@@ -37,19 +37,26 @@ export function brotliStreamSupported(global = globalThis) {
  * the sibling: a missing or undecodable `.br` just means the plain file.
  * @returns {Promise<{data: any, encoding: 'br'|'gzip'}>}
  */
-export async function fetchJsonPreferBrotli(url, fetchImpl = fetch, brotli = brotliStreamSupported()) {
+export async function fetchJsonPreferBrotli(url, fetchImpl = fetch, brotli = brotliStreamSupported(), signal) {
+  const get = signal ? (path, options) => fetchImpl(path, { ...options, signal }) : fetchImpl;
   if (brotli) {
     try {
-      const r = await fetchImpl(`${url}${BROTLI_SUFFIX}`, { cache: 'no-cache' });
+      const r = await get(`${url}${BROTLI_SUFFIX}`, { cache: 'no-cache' });
+      // Fetch already decodes an HTTP Content-Encoding. Only raw .br files need a stream decoder.
+      if (r?.ok && /(?:^|,)\s*br\s*(?:,|$)/i.test(r.headers?.get('content-encoding'))) {
+        return { data: await r.json(), encoding: 'br' };
+      }
       if (r && r.ok && r.body && typeof r.body.pipeThrough === 'function') {
         const text = await new Response(r.body.pipeThrough(new DecompressionStream('brotli'))).text();
         return { data: JSON.parse(text), encoding: 'br' };
       }
     } catch (err) {
+      // Firefox can report a decoder failure as AbortError even when the caller did not cancel.
+      signal?.throwIfAborted();
       console.warn('[terminal] brotli payload unavailable, using the gzip json:', err);
     }
   }
-  return { data: await fetchJson(url, fetchImpl), encoding: 'gzip' };
+  return { data: await fetchJson(url, get), encoding: 'gzip' };
 }
 
 /**

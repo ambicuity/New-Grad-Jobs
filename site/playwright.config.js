@@ -4,6 +4,9 @@
 // e2e/support/test.js, so the suite is hermetic.
 import { defineConfig, devices } from '@playwright/test';
 
+// Match the default browser engine of the Rust preview in its test workers.
+if (process.env.NGJ_RUST_PREVIEW === '1') process.env.NGJ_RUST_WASM ??= 'hybrid';
+
 const isCI = !!process.env.CI;
 // NGJ_E2E_PORT lets parallel checkouts run the suite side by side.
 const PORT = Number(process.env.NGJ_E2E_PORT) || 4173;
@@ -43,7 +46,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build:fixtures && npm run preview -- --port ${PORT} --strictPort --host 127.0.0.1`,
+    command: process.env.NGJ_RUST_PREVIEW === '1'
+      ? `node scripts/build-rust.mjs --serve ${PORT}`
+      : `npm run build:fixtures && npm run preview -- --port ${PORT} --strictPort --host 127.0.0.1`,
     url: BASE_URL,
     // Never reuse: a server left on the port could be serving another build.
     reuseExistingServer: false,

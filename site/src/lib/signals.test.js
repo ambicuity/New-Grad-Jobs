@@ -29,6 +29,9 @@ describe('parity with ngj.filters (generated fixture)', () => {
   });
 
   it('is_title_excluded: alphanumeric edges, plural s, intern inflections', () => {
+    const manager = compileExclusions(['manager', 'senior']);
+    expect(isTitleExcluded('ASSOCIATE TECHNICAL PROGRAM MANAGER', manager)).toBe(false);
+    expect(isTitleExcluded('Senior Associate Project Manager', manager)).toBe(true);
     fixture.titles.forEach((title, ti) => {
       fixture.exclusions.forEach((word, ei) => {
         const got = isTitleExcluded(title, compileExclusions([word]));

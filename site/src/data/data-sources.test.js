@@ -118,6 +118,9 @@ describe('Brotli data siblings', () => {
     const loaded = await loadJobs(f, true);
     expect(loaded.encoding).toBe('br');
     expect(loaded.jobs[0].id).toBe('job_br1');
+    const decoded = vi.fn(async () => Response.json(payload, { headers: { 'Content-Encoding': 'br' } }));
+    expect(await fetchJsonPreferBrotli('./jobs-index.json', decoded, true)).toEqual({ data: payload, encoding: 'br' });
+    expect(decoded).toHaveBeenCalledTimes(1);
   });
 
   it('falls back to the gzip json when the sibling is missing, unsupported or corrupt', async () => {
@@ -131,6 +134,9 @@ describe('Brotli data siblings', () => {
       ? Promise.resolve({ ok: true, status: 200, body: new Response(Buffer.from('not brotli at all')).body })
       : ok(payload)));
     expect((await fetchJsonPreferBrotli('./jobs-index.json', corrupt, true)).encoding).toBe('gzip');
+    const interrupted = vi.fn().mockRejectedValueOnce(new DOMException('Decoder stopped', 'AbortError'))
+      .mockImplementation(() => ok(payload));
+    expect(await fetchJsonPreferBrotli('./jobs-index.json', interrupted, true)).toEqual({ data: payload, encoding: 'gzip' });
   });
 });
 
@@ -143,6 +149,25 @@ describe('loadCorpus', () => {
     expect(out.error).toBeNull();
     expect(out.encoding).toBe('gzip');
     expect(out.rows[0]).toMatchObject({ co: 'Acme', title: 'Rust Engineer', tier: 'out' });
+  });
+
+  it('yields during large downloads and abandons work when Explore closes', async () => {
+    const controller = new AbortController();
+    const pause = vi.fn(async () => { controller.abort(); });
+    const fetch = routeFetch({ 'corpus-index.json': () => ok({ rows: Array(20000).fill(payload.rows[0]) }) });
+    const out = await loadCorpus(fetch, false, { signal: controller.signal, pause });
+    expect(fetch).toHaveBeenCalledWith('./corpus-index.json', { cache: 'no-cache', signal: controller.signal });
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(out.rows).toEqual([]);
+    expect(out.error).toBeNull();
+    const closing = new AbortController();
+    const pending = vi.fn(async () => {
+      closing.abort();
+      throw closing.signal.reason;
+    });
+    const canceled = await loadCorpus(pending, true, { signal: closing.signal });
+    expect(canceled.error).toBeNull();
+    expect(pending).toHaveBeenCalledTimes(1);
   });
 
   it('never rejects: a missing file resolves with an error and no rows', async () => {

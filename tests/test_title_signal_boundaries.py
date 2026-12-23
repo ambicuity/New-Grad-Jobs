@@ -12,6 +12,7 @@ Examples are real titles taken from the published board (Sep 2026 audit).
 """
 
 import os
+from functools import cache
 from typing import Any
 
 import pytest
@@ -31,6 +32,7 @@ LEVEL_SIGNALS = ["I", "II", "L3", "L4", "E3", "E4"]
 POSTED_AT = "2026-08-12T12:00:00"
 
 
+@cache
 def _live_filtering() -> dict[str, Any]:
     root = os.path.join(os.path.dirname(__file__), '..')
     with open(os.path.join(root, 'config.yml'), encoding='utf-8') as f:
@@ -134,6 +136,15 @@ class TestStrongNewGradSignals:
 
     def test_default_used_when_config_missing(self):
         assert has_strong_new_grad_signal("New Grad Program", None) is True
+
+    def test_regional_hiring_terms_still_respect_title_gates(self):
+        assert _passes("Commercial Graduate Programme", "Bristol, United Kingdom")
+        assert _passes("National Graduate Scheme", "London, UK")
+        assert _passes("Business Operations - Freshers", "Bengaluru, India")
+        assert _passes("Fresher - Quality Analyst", "Chennai, India")
+        assert not _passes("Fresher Foods", "Mumbai, India")
+        assert not _passes("Graduate Programme Manager", "London, UK")
+        assert not _passes("Graduate Scheme Intern", "Sydney, Australia")
 
     @pytest.mark.parametrize("title", [
         "Technology Cohort 2027",

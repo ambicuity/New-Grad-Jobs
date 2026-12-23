@@ -115,11 +115,30 @@ test.describe('data compression', () => {
 
 test.describe('security policy and analytics', () => {
   test('the app ships a CSP meta and loads without violations', async ({ page }) => {
+    const wasm = [];
+    page.on('request', request => {
+      if (new URL(request.url()).pathname.endsWith('.wasm')) wasm.push(request.url());
+    });
     await openBoard(page);
 
     const csp = page.locator('meta[http-equiv="Content-Security-Policy"]');
     await expect(csp).toHaveAttribute('content', /script-src 'self' https:\/\/gc\.zgo\.at https:\/\/static\.cloudflareinsights\.com/);
     await expect(csp).toHaveAttribute('content', /object-src 'none'/);
+    if (process.env.NGJ_RUST_PREVIEW === '1' && process.env.NGJ_RUST_WASM === 'hybrid') {
+      expect(wasm).toHaveLength(0);
+      await page.getByRole('tab', { name: /^EXPLORE/ }).click();
+      await expect.poll(() => wasm.length).toBe(1);
+      await expect(page.locator('#explore-list')).toHaveAttribute('data-worker-ready', 'true');
+      await page.getByLabel('Search all postings').fill('rust');
+      await page.getByLabel('Search all postings').fill('mission autonomy');
+      await expect(page.locator('#explore-result-count')).toContainText('1 / 10 postings');
+      await expect(page.locator('#explore-list')).toHaveAttribute('data-engine', 'wasm');
+    }
+    if (process.env.NGJ_RUST_PREVIEW === '1' && process.env.NGJ_RUST_WASM === '1') {
+      const loaded = await page.evaluate(() => performance.getEntriesByType('resource')
+        .some((entry) => new URL(entry.name).pathname.endsWith('.wasm')));
+      expect(loaded, 'Rust preview must load the Wasm module').toBe(true);
+    }
     // Violations are collected by the shared fixture and fail the test on teardown.
   });
 
@@ -196,6 +215,18 @@ test.describe('policy pages, llms.txt and licences', () => {
     expect(text).toMatch(/\d open roles? as of /);
     const lic = await request.get('/third-party-licenses.txt');
     expect(lic.status()).toBe(200);
-    expect(await lic.text()).toMatch(/SIL OPEN FONT LICENSE/i);
+    const notices = await lic.text();
+    expect(notices).toMatch(/SIL OPEN FONT LICENSE/i);
+    const cname = await request.get('/CNAME');
+    expect((await cname.text()).trim()).toBe('jobs.riteshrana.engineer');
+    if (process.env.NGJ_RUST_PREVIEW === '1' && process.env.NGJ_RUST_WASM !== '0') {
+      expect(notices).toMatch(/wasm-bindgen \d+\.\d+\.\d+/);
+      expect(notices).toContain('UNICODE LICENSE');
+      expect(notices).not.toContain('reqwest ');
+      const standard = await request.get('/rust-library-notices.txt');
+      expect(await standard.text()).toContain('Rust Standard Library');
+    } else {
+      expect(notices).not.toContain('wasm-bindgen ');
+    }
   });
 });

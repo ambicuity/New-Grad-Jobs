@@ -70,7 +70,8 @@ def test_config_values_are_read(tmp_path):
     config = {
         "worker_pools": {"greenhouse_min_workers": 3, "orchestrator_workers": "4", "jobspy_workers": 2},
         "apis": {
-            "workday": {"enabled": True, "timeout": 17, "page_limit": 5, "max_jobs_per_company": 9, "max_workers": 3},
+            "workday": {"enabled": True, "timeout": 17, "page_limit": 5, "max_jobs_per_company": 9,
+                        "max_workers": 3, "serial_clusters": ["wd3"]},
             "google": {"enabled": True, "max_pages": 7},
             "graphql": {"enabled": True, "timeout": 11, "max_jobs_per_source": 13},
             "jobspy": {"enabled": True},
@@ -79,6 +80,7 @@ def test_config_values_are_read(tmp_path):
     settings = build_settings(config, env={}, repo_root=tmp_path)
     assert (settings.workday_timeout, settings.workday_page_limit) == (17, 5)
     assert (settings.workday_max_jobs_per_company, settings.workday_max_workers) == (9, 3)
+    assert settings.workday_serial_clusters == ("wd3",)
     assert settings.google_enabled and settings.google_max_pages == 7
     assert (settings.graphql_timeout, settings.graphql_max_jobs_per_source) == (11, 13)
     assert settings.greenhouse_min_workers == 3
@@ -89,7 +91,7 @@ def test_config_values_are_read(tmp_path):
 
 def test_smartrecruiters_knobs(tmp_path):
     defaults = build_settings(_config(), env={}, repo_root=tmp_path)
-    assert defaults.smartrecruiters_countries == ("us", "ca", "in")
+    assert defaults.smartrecruiters_countries == ("us", "ca", "in", "gb", "au")
     assert defaults.smartrecruiters_max_jobs_per_country == 1000
     assert defaults.smartrecruiters_max_workers == 4
     config = {"worker_pools": {"smartrecruiters_max_workers": 2},
@@ -102,7 +104,7 @@ def test_smartrecruiters_knobs(tmp_path):
 
 def test_oracle_hcm_knobs(tmp_path):
     defaults = build_settings(_config(), env={}, repo_root=tmp_path)
-    assert defaults.oracle_hcm_countries == ("United States", "Canada", "India")
+    assert defaults.oracle_hcm_countries == ("United States", "Canada", "India", "United Kingdom", "Australia")
     assert (defaults.oracle_hcm_max_jobs_per_country, defaults.oracle_hcm_timeout, defaults.oracle_hcm_max_workers) == (
         1000, 45, 4)
     assert defaults.oracle_hcm_max_seconds_per_company == 300
@@ -117,7 +119,7 @@ def test_oracle_hcm_knobs(tmp_path):
 def test_icims_knobs(tmp_path):
     defaults = build_settings(_config(), env={}, repo_root=tmp_path)
     assert defaults.icims_max_workers == 6 and defaults.icims_max_jobs_per_country == 1000
-    assert defaults.icims_countries == ("United States", "Canada", "India")
+    assert defaults.icims_countries == ("United States", "Canada", "India", "United Kingdom", "Australia")
     assert (defaults.icims_max_jobs_per_portal, defaults.icims_max_details_per_portal) == (1000, 100)
     config = {"worker_pools": {"icims_max_workers": 2},
               "apis": {"icims": {"countries": ["Canada"], "max_jobs_per_country": 200, "max_jobs_per_portal": 300,

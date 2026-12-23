@@ -43,10 +43,10 @@ from typing import Any
 
 from ngj import http as ngj_http
 from ngj.filters import passes_title_rules
-from ngj.locations import USA_STATE_CODES, is_valid_location
+from ngj.locations import TARGET_COUNTRIES, USA_STATE_CODES, is_valid_location
 from ngj.models import KIND_CONFIG, KIND_HTTP, SourceError, SourceResult
 from ngj.settings import DEFAULT_HTTP_TIMEOUT
-from ngj.sources.successfactors import TARGET_COUNTRIES, normalize_location
+from ngj.sources.successfactors import normalize_location
 
 logger = logging.getLogger(__name__)
 

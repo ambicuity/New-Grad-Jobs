@@ -77,6 +77,9 @@ test('the FILTERS drawer expands and reports active filters', async ({ page }) =
 
   await expectResults(page, FIXTURE.remoteJobs);
   await expect(drawer).toContainText('1 active');
+  await page.setViewportSize({ width: 320, height: 568 });
+  await expect.poll(() => page.getByTestId('job-list').evaluate(el => el.clientHeight)).toBeGreaterThanOrEqual(80);
+  await expect(drawer).toBeInViewport({ ratio: 1 });
 });
 
 test('the card star saves the job to localStorage', async ({ page }) => {
@@ -98,6 +101,9 @@ test('Explore retains country selections across drawer and dropdown changes', as
   await country.tap();
   const india = page.getByRole('button', { name: /^india \(/ });
   await india.tap();
+  await page.setViewportSize({ width: 320, height: 568 });
+  await expect.poll(() => page.locator('#explore-list').evaluate(el => el.clientHeight)).toBeGreaterThanOrEqual(46);
+  await expect(drawer).toBeInViewport({ ratio: 1 });
   await drawer.tap();
   await drawer.tap();
   await expect(country).toHaveAttribute('aria-expanded', 'false');

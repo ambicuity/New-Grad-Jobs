@@ -32,7 +32,8 @@
       -webkit-font-smoothing: antialiased; }
     body { overflow-x: auto; }
     * { box-sizing: border-box; }
-    #root { height: 100%; width: 100%; min-width: 1180px; }
+    /* Short landscape screens can scroll the page instead of collapsing the result list. */
+    #root { height: 100%; min-height: 540px; width: 100%; min-width: 1180px; }
     /* Mobile/tablet: drop the desktop 1180px canvas so the single-column reflow
        (driven by useIsMobile in the terminal views) fits the viewport with
        no sideways scroll. Breakpoint mirrors MOBILE_MAX_PX in

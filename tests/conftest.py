@@ -110,7 +110,7 @@ VALID_CANADA_LOCATIONS = [
 ]
 
 INVALID_LOCATIONS = [
-    'London, UK',
+    'Dublin, Ireland',
     'Berlin, Germany',
     'Tokyo, Japan',
     'Paris, France',

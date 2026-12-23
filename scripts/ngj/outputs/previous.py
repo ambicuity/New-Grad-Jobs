@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import logging
+from collections import Counter
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -39,6 +40,7 @@ class PreviousRun:
     total_jobs: int | None = None
     raw_source_counts: Mapping[str, int] = field(default_factory=dict)
     first_seen: Mapping[str, str] = field(default_factory=dict)
+    workday_counts: Mapping[str, int] = field(default_factory=dict)
 
     @property
     def available(self) -> bool:
@@ -50,6 +52,15 @@ NO_PREVIOUS_RUN = PreviousRun()
 
 def _int_or_none(value: Any) -> int | None:
     return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None
+
+
+def workday_counts(jobs: list[Any]) -> dict[str, int]:
+    """Count open curated roles per Workday employer in either public jobs file."""
+    return Counter(
+        job["company"] for job in jobs
+        if isinstance(job, dict) and job.get("source") == "Workday" and not job.get("is_closed")
+        and isinstance(job.get("company"), str) and job["company"]
+    )
 
 
 def parse_previous_run(jobs_payload: Any, health_payload: Any, origin: str) -> PreviousRun:
@@ -76,7 +87,8 @@ def parse_previous_run(jobs_payload: Any, health_payload: Any, origin: str) -> P
         if isinstance(job, dict) and isinstance(job.get("job_id"), str)
         and isinstance(job.get("first_seen"), str) and job["first_seen"]
     }
-    return PreviousRun(origin=origin, total_jobs=total, raw_source_counts=raw_source_counts, first_seen=first_seen)
+    return PreviousRun(origin=origin, total_jobs=total, raw_source_counts=raw_source_counts, first_seen=first_seen,
+                       workday_counts=workday_counts(jobs))
 
 
 def _read_json(path: Path) -> Any:

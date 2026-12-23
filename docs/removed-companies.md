@@ -5,6 +5,29 @@ contributors don't unknowingly re-add a dead endpoint. Each removal cites the
 source (`HTTP 404`, moved ATS, defunct) and the date. Additions that came out of a
 board audit are logged here too, so the reasoning survives.
 
+## 2026-12-23 — US, Australia, UK and India coverage
+
+Tested 143 public employer boards with the project’s title, location and
+deduplication rules. Added 99 boards that returned curated openings in the
+four countries. These comprise 64 Workday, 22 SmartRecruiters, six Ashby,
+four SuccessFactors, two Lever and one Greenhouse board. No existing boards
+were removed.
+
+Across the local runs, each addition contributed at least one curated job in
+a target country after deduplication. The runs used public feeds and excluded
+Indeed. The 18:46 UTC capture included 98 of the 99 additions in those countries.
+A later capture hit HTTP 429 on 56 Workday boards. Replaying it against the
+18:46 capture verified that the publication guard blocks that loss of coverage.
+
+## 2026-12-23 — Workday host corrections
+
+The former Advocate Aurora Health and University of Maryland boards returned
+HTTP 422. The [Advocate Health careers site](https://careers.advocatehealth.org/)
+and [University of Maryland hiring page](https://uhr.umd.edu/work_at_umd) link
+to their new Workday hosts on `wd115`. Both returned listings and curated
+matches during local verification. The employer names and site identifiers
+stay the same.
+
 ## 2026-12-19 — Greenhouse additions across the US, Canada and India
 
 Checked the public listings with `fetch_greenhouse_jobs` and `filter_jobs`.

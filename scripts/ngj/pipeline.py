@@ -31,6 +31,7 @@ from ngj.outputs.previous import (
     http_json_fetcher,
     load_local_previous_run,
     load_previous_run,
+    workday_counts,
 )
 from ngj.outputs.rss import generate_rss_feeds
 from ngj.registry import source_registry
@@ -144,6 +145,7 @@ def plan_sources(config: Mapping[str, Any], settings: Settings) -> dict[str, Sou
                 max_total_limit=settings.workday_max_jobs_per_company,
                 timeout=settings.workday_timeout,
                 max_workers=settings.workday_max_workers,
+                serial_clusters=settings.workday_serial_clusters,
                 search_keywords=settings.workday_search_keywords,
                 max_jobs_per_keyword=settings.workday_max_jobs_per_keyword,
                 max_seconds_per_company=settings.workday_max_seconds_per_company,
@@ -188,6 +190,9 @@ def check_partial_collapse(
     previous: PreviousRun,
     published_total: int,
     raw_source_counts: Mapping[str, int],
+    *,
+    workday: SourceResult | None = None,
+    published_jobs: list[dict[str, Any]] | None = None,
 ) -> list[str]:
     """Reasons this run looks like a partial collapse (empty list = safe to publish).
 
@@ -196,7 +201,9 @@ def check_partial_collapse(
       versus the previous run;
     * a source fetched this run returned 0 jobs after returning more than
       :data:`SOURCE_COLLAPSE_MIN_PREVIOUS` last time (sources not fetched this
-      run — disabled in config — are not compared).
+      run — disabled in config — are not compared);
+    * Workday employers reporting HTTP 429 lost more than the drop limit
+      across a previously substantial set of open listings.
     """
     problems: list[str] = []
     if published_total == 0:
@@ -212,6 +219,17 @@ def check_partial_collapse(
         before = previous.raw_source_counts.get(name, 0)
         if count == 0 and before > SOURCE_COLLAPSE_MIN_PREVIOUS:
             problems.append(f"source {name} returned 0 jobs (previous run: {before})")
+    # A large employer may lose most of a country's jobs while the whole
+    # provider still looks healthy. Compare only the same affected boards.
+    if workday is not None and published_jobs is not None:
+        limited = {e.company for e in workday.errors if e.source == "workday" and e.status == 429}
+        before = sum(previous.workday_counts.get(name, 0) for name in limited)
+        if before > SOURCE_COLLAPSE_MIN_PREVIOUS:
+            counts = workday_counts(published_jobs)
+            after = sum(counts.get(name, 0) for name in limited)
+            if after < before * (1 - MAX_TOTAL_DROP_RATIO):
+                problems.append(f"rate-limited Workday employers lost more than {MAX_TOTAL_DROP_RATIO:.0%} "
+                                f"of open jobs ({before} → {after})")
     return problems
 
 
@@ -377,8 +395,9 @@ def run(
             if all(error.kind in {KIND_FORBIDDEN, KIND_NETWORK, KIND_TIMEOUT} for error in result.errors):
                 annotate("warning", f"Manual outage recovery: {name} unavailable, skipping its zero-count check")
                 del guard_counts[name]
-    _enforce_collapse_guard(check_partial_collapse(previous, published_total, guard_counts),
-                            previous, allow_drop)
+    problems = check_partial_collapse(previous, published_total, guard_counts,
+                                      workday=source_results.get("workday"), published_jobs=jobs_json["jobs"])
+    _enforce_collapse_guard(problems, previous, allow_drop)
 
     errors = _publish(safe_jobs, jobs_json, source_results, start_time, config, settings,
                       url_blocked_count, sync_readme, extended_json=extended_json, near_misses=safe_near,

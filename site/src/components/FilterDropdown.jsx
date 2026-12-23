@@ -1,6 +1,6 @@
 import { Children, useId, useState } from 'react';
 import { BBG } from '../lib/theme.js';
-import { COUNTRY_FACET } from '../lib/location.js';
+import { COUNTRY_FACET, countryQueryCode, matchesMetro } from '../lib/location.js';
 import { Chip, ellipsis, sectionLabel, MIN_TARGET } from './ui.jsx';
 
 export function FilterDropdown({ title, selected, children }) {
@@ -53,8 +53,9 @@ export function CountryDropdown({ counts, selected, onToggle, onClear, showCount
   const available = COUNTRY_FACET.filter(([code]) => counts.has(code) || selected.has(code));
   const empty = COUNTRY_FACET.filter(([code]) => !counts.has(code) && !selected.has(code));
   const term = query.trim().toLowerCase();
-  const matches = [...available, ...empty].filter(([code, label]) =>
-    label.includes(term) || code.toLowerCase() === term || (code === 'GB' && term === 'uk'));
+  const exact = countryQueryCode(term);
+  const matches = [...available, ...empty].filter(([code, label]) => code === exact || label.includes(term));
+  if (exact) matches.sort(([a], [b]) => Number(b === exact) - Number(a === exact));
   const labels = available.filter(([code]) => selected.has(code)).map(([, label]) => label);
   return (
     <FilterDropdown title="COUNTRY" selected={labels}>
@@ -95,7 +96,7 @@ export function MetroDropdown({ counts, selected, onToggle, isMobile }) {
   const matching = [
     ...Array.from(selected, (label) => [label, totals.get(label) || 0]),
     ...counts.filter(([label]) => !selected.has(label)),
-  ].filter(([label]) => label.toLowerCase().includes(term));
+  ].filter(([label]) => matchesMetro(label, term));
   return (
     <CountedList title="LOCATION · metros" counts={matching.slice(0, limit)} selected={selected}
       onToggle={onToggle} isMobile={isMobile} noun="job"

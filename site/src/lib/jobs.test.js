@@ -184,10 +184,16 @@ describe('dedupeIds', () => {
 });
 
 describe('normalizeJobsPayload', () => {
-  it('maps jobs and returns meta', () => {
+  it('maps jobs with read-only location data shared within a single payload', () => {
     const out = normalizeJobsPayload({ meta: { generated_at: 'x' }, jobs: [RAW, RAW] }, NOW);
     expect(out.meta).toEqual({ generated_at: 'x' });
     expect(out.jobs.map((j) => j.id)).toEqual(['job_4e67aada0c997e69c1a7', 'job_4e67aada0c997e69c1a7#2']);
+    const [first, second] = out.jobs;
+    expect(first.metros).toBe(second.metros);
+    expect(first.countries).toBe(second.countries);
+    expect(() => { first.metros[0].label = 'changed'; }).toThrow(TypeError);
+    expect(() => first.countries.push('DE')).toThrow(TypeError);
+    expect(normalizeJobsPayload({ jobs: [RAW] }, NOW).jobs[0].metros).not.toBe(first.metros);
   });
 
   it('defaults meta to {}', () => {

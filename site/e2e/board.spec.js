@@ -203,7 +203,7 @@ test.describe('WIDEN SCOPE (near misses)', () => {
     await expect(page.getByRole('group', { name: 'WIDEN SCOPE' }).getByRole('button', { name: 'internships & co-ops (2)' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[role="option"][data-job-id="job_e001ffffffffffffffff"]')).toContainText('intern');
 
-    await chip(page, 'WIDEN SCOPE', 'outside US / CA / IN (1)').click();
+    await chip(page, 'WIDEN SCOPE', 'other countries (1)').click();
     await expectResults(page, FIXTURE.total + 2, FIXTURE.total + 3);
 
     await page.keyboard.press('Escape');
@@ -216,7 +216,7 @@ test.describe('WIDEN SCOPE (near misses)', () => {
     await openBoard(page);
     await page.getByRole('button', { name: 'Toggle WIDEN SCOPE' }).click();
     await chip(page, 'WIDEN SCOPE', 'internships & co-ops').click();
-    await chip(page, 'WIDEN SCOPE', 'outside US / CA / IN (1)').click();
+    await chip(page, 'WIDEN SCOPE', 'other countries (1)').click();
     const coop = 'job_e003ffffffffffffffff';
     await page.locator(`[role="option"][data-job-id="${coop}"]`).click();
     await expectSelected(page, coop);

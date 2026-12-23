@@ -7,11 +7,13 @@ Humans should read [CONTRIBUTING.md](CONTRIBUTING.md). Operators should read
 ## What this is
 
 New Grad Jobs is an automated board of entry-level jobs in every field (software, data,
-engineering, finance, marketing, sales, healthcare, …) in the US, Canada and India.
+engineering, finance, marketing, sales, healthcare, …) worldwide.
 A Python scraper pulls public ATS APIs (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday) plus JobSpy
 (Indeed) about every 30 minutes in GitHub Actions. It filters for new-grad roles and
 publishes static JSON/RSS. A Vite + React site at <https://jobs.riteshrana.engineer> is
 built from that data and deployed to GitHub Pages. There is no server and no database.
+The [Rust migration guide](docs/rust-migration.md) covers the native pipeline, the optional
+hybrid site build and checks against the default Python and JavaScript implementations.
 
 ## Repo map
 
@@ -26,7 +28,7 @@ scripts/ngj/               the scraper package
   http.py                  shared requests session, per-domain concurrency limits, 403 cooldown hooks
   sources/                 one adapter per source; each returns a SourceResult
   filters.py locations.py  inclusion gate: hard rules (exclusions, new-grad/track signals) and soft rules
-                           (intern/co-op, level III+, recency, US/CA/IN) whose failures become near misses
+                           (intern/co-op, level III+, recency, optional US/CA/IN/GB/AU) whose failures become near misses
   dedup.py                 same-posting (job_id) + cross-source dedup
   taxonomy.py enrich.py    CATEGORY_PATTERNS, company tiers, sponsorship/closed flags
   outputs/                 jobs_json, rss, health, market_history, previous (last published run)
@@ -36,6 +38,7 @@ scripts/quality.py         cross-artifact integrity checks (run by scripts/check
 scripts/url_safety.py      publish-time URL gate (public http(s) only)
 scripts/sync_readme_*.py   rewrite README COUNT markers / CATEGORY-LISTINGS / COMPANY-LISTINGS blocks
 tests/                     pytest; network blocked by tests/conftest.py
+rust/                      ngj CLI, native pipeline and SEO, Wasm filters and parity checks
 site/                      Vite + React 18 app (src/components, src/lib, src/hooks, src/data); tabs: hiring,
                            contributors, explore (every posting the run saw, viewer-defined signals over corpus-index.json)
 site/scripts/seo/          Vite plugin: CSP, /job/<job_id>/ pages with JobPosting JSON-LD, /jobs/… landing pages (landing.mjs),
@@ -45,7 +48,7 @@ site/scripts/seo/          Vite plugin: CSP, /job/<job_id>/ pages with JobPostin
 site/content/guides/       evergreen guides (Markdown with front matter: title, description, updated)
 site/content/legal/        policy pages (front matter: title, description, effective, updated); see docs/legal/README.md
 data/market-history.json   daily snapshots (committed by CI, 90-day retention)
-docs/                      architecture.md, operations.md, adr/, removed-companies.md
+docs/                      architecture.md, operations.md, rust-migration.md, removed-companies.md, legal/README.md
 ```
 
 ## Setup
@@ -63,6 +66,8 @@ make test                  # pytest; coverage floor 75% (pyproject.toml)
 make lint                  # ruff + pre-commit --all-files
 make format                # ruff --fix
 make typecheck             # mypy (CI job is non-blocking for now)
+make rust-ci               # native and Wasm checks with fixtures
+make rust-browser          # Playwright against the hybrid site
 .venv/bin/python scripts/validate_config.py          # after any config.yml edit
 NGJ_OUTPUT_DIR=/tmp/ngj make run                     # real scrape (network, minutes)
 .venv/bin/python scripts/check_integrity.py /tmp/ngj # validate that output

@@ -1,21 +1,8 @@
-#!/usr/bin/env python3
-"""
-Unit tests for the job categorization logic in scripts/update_jobs.py.
-
-These tests validate that jobs are correctly classified into categories
-like Software Engineering, Data ML, Quant Finance, etc., based on title keywords.
-"""
-
-import os
-import sys
+"""Title precedence, specialist categories, company tiers and sectors."""
 
 import pytest
 
-# Ensure the scripts directory is importable
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-
-from ngj.enrich import detect_sponsorship_flags  # noqa: E402
-from ngj.taxonomy import categorize_job, get_company_tier, is_engineering_network_title  # noqa: E402
+from ngj.taxonomy import categorize_job, get_company_tier, is_engineering_network_title
 
 
 class TestCategorizeJob:
@@ -25,13 +12,10 @@ class TestCategorizeJob:
         result = categorize_job("Software Engineer, New Grad")
         assert result["id"] == "software_engineering"
         assert result["name"] == "Software Engineering"
+        assert "emoji" in result
 
     def test_swe_abbreviation(self):
         result = categorize_job("SWE Intern - 2025")
-        assert result["id"] == "software_engineering"
-
-    def test_swe_abbreviation_2026(self):
-        result = categorize_job("SWE Intern - 2026")
         assert result["id"] == "software_engineering"
 
     def test_frontend_engineer(self):
@@ -41,10 +25,6 @@ class TestCategorizeJob:
 
     def test_backend_engineer(self):
         result = categorize_job("Backend Engineer (Python)")
-        assert result["id"] == "backend"
-
-    def test_backend_go_engineer(self):
-        result = categorize_job("Backend Engineer (Go)")
         assert result["id"] == "backend"
 
     def test_ios_engineer_is_mobile(self):
@@ -130,13 +110,6 @@ class TestCategorizeJob:
     def test_empty_title_returns_other(self):
         result = categorize_job("")
         assert result["id"] == "other"
-
-    def test_returns_required_keys(self):
-        """Every result must have id, name, and emoji keys."""
-        result = categorize_job("Software Engineer")
-        assert "id" in result
-        assert "name" in result
-        assert "emoji" in result
 
     def test_network_engineer(self) -> None:
         """Regression: plain 'Network Engineer' maps to infrastructure_sre."""
@@ -228,41 +201,17 @@ class TestEngineeringNetworkTitle:
     def test_nan_title_returns_false(self) -> None:
         assert not is_engineering_network_title(float("nan"))
 
-    def test_business_network_title_returns_false(self) -> None:
-        assert not is_engineering_network_title("Associate, Network Contracting")
-
-    def test_business_analyst_network_operations_returns_false(self) -> None:
-        assert not is_engineering_network_title("Business Analyst, Network Operations")
-
-    def test_manager_network_operations_returns_false(self) -> None:
-        assert not is_engineering_network_title("Manager, Network Operations")
-
     def test_manager_network_infrastructure_returns_false(self) -> None:
         assert not is_engineering_network_title("Manager, Network Infrastructure")
 
     def test_graduate_analyst_network_services_returns_false(self) -> None:
         assert not is_engineering_network_title("Graduate Analyst, Network Services")
 
-    def test_noc_analyst_returns_false(self) -> None:
-        assert not is_engineering_network_title("NOC Analyst")
-
-    def test_engineering_network_title_returns_true(self) -> None:
-        assert is_engineering_network_title("Network Engineer")
-
     def test_networking_engineer_returns_true(self) -> None:
         assert is_engineering_network_title("Networking Engineer")
 
-    def test_noc_engineer_returns_true(self) -> None:
-        assert is_engineering_network_title("NOC Engineer")
-
-    def test_network_operations_engineer_returns_true(self) -> None:
-        assert is_engineering_network_title("Network Operations Engineer")
-
     def test_network_services_engineer_returns_true(self) -> None:
         assert is_engineering_network_title("Network Services Engineer")
-
-    def test_software_engineer_networking_returns_true(self) -> None:
-        assert is_engineering_network_title("Software Engineer, Networking")
 
 
 class TestGetCompanyTier:
@@ -272,84 +221,31 @@ class TestGetCompanyTier:
         result = get_company_tier("Google")
         assert result["tier"] == "faang_plus"
         assert result["label"] == "FAANG+"
-
-    def test_faang_microsoft(self):
-        result = get_company_tier("Microsoft")
-        assert result["tier"] == "faang_plus"
+        assert result["emoji"] == "🔥"
 
     def test_unicorn_openai(self):
         result = get_company_tier("OpenAI")
         assert result["tier"] == "unicorn"
 
-    def test_unicorn_stripe(self):
+    def test_tier_and_sector_can_overlap(self) -> None:
         result = get_company_tier("Stripe")
-        assert result["tier"] == "faang_plus"  # Stripe is in FAANG_PLUS
+        assert result["tier"] == "faang_plus"
+        assert "finance" in result["sectors"]
 
     def test_unknown_company_returns_other(self):
         result = get_company_tier("NoNameTechStartup XYZ")
         assert result["tier"] == "other"
         assert result["label"] == ""
+        assert result["emoji"] == ""
+        assert result["sectors"] == []
 
     def test_defense_sector_flag(self):
         result = get_company_tier("Lockheed Martin")
         assert "defense" in result["sectors"]
 
-    def test_finance_sector_flag(self):
-        result = get_company_tier("Goldman Sachs")
-        assert "finance" in result["sectors"]
-
     def test_healthcare_sector_flag(self):
         result = get_company_tier("Medtronic")
         assert "healthcare" in result["sectors"]
-
-    def test_returns_sectors_list(self):
-        result = get_company_tier("Apple")
-        assert isinstance(result["sectors"], list)
-
-
-class TestDetectSponsorshipFlags:
-    """Tests for the detect_sponsorship_flags() function."""
-
-    def test_no_sponsorship_detected(self):
-        result = detect_sponsorship_flags(
-            "Engineer", "We do not sponsor visas. No sponsorship available."
-        )
-        assert result["no_sponsorship"] is True
-
-    def test_us_citizenship_required(self):
-        result = detect_sponsorship_flags(
-            "Engineer", "Requires security clearance and US citizenship."
-        )
-        assert result["us_citizenship_required"] is True
-
-    def test_both_flags_detected(self):
-        result = detect_sponsorship_flags(
-            "Software Engineer",
-            "U.S. citizens only. Cannot sponsor work authorization.",
-        )
-        assert result["no_sponsorship"] is True
-        assert result["us_citizenship_required"] is True
-
-    def test_no_flags_detected_when_clean(self):
-        result = detect_sponsorship_flags(
-            "Software Engineer", "Open to all candidates globally."
-        )
-        assert result["no_sponsorship"] is False
-        assert result["us_citizenship_required"] is False
-
-    def test_flag_in_title(self):
-        result = detect_sponsorship_flags("No sponsorship Software Engineer", "")
-        assert result["no_sponsorship"] is True
-
-    def test_empty_inputs(self):
-        result = detect_sponsorship_flags("", "")
-        assert result["no_sponsorship"] is False
-        assert result["us_citizenship_required"] is False
-
-    def test_empty_description_only(self) -> None:
-        result = detect_sponsorship_flags("Software Engineer", "")
-        assert result["no_sponsorship"] is False
-        assert result["us_citizenship_required"] is False
 
 
 def test_categorize_cybersecurity_engineer():
@@ -360,13 +256,6 @@ def test_categorize_cybersecurity_engineer():
 def test_categorize_infosec_analyst():
     result = categorize_job("Infosec Analyst")
     assert result["id"] == "security"
-
-
-def test_network_security_stays_infrastructure():
-    # Network-focused security remains infra (network title special-case runs
-    # before the security keyword match).
-    result = categorize_job("Network Security Engineer")
-    assert result["id"] == "infrastructure_sre"
 
 
 class TestCategorizeTitleFirst:

@@ -98,10 +98,11 @@ describe('renderSponsorPage', () => {
     expect(html).toContain('<svg');
   });
 
-  it('lists every tier with its price, the minimum term and the contact address', () => {
+  it('shows placements and contact terms without publishing prices', () => {
+    expect(html).not.toMatch(/<th>Price|\$\d|\/\s*mo(nth)?\b/i);
+    expect(html).toContain("<th>Tier</th><th>What you get</th>");
     for (const tier of SPONSOR_TIERS) {
       expect(html).toContain(tier.name);
-      expect(html).toContain(`$${tier.monthlyUsd}`);
     }
     expect(html).toContain('8-month minimum');
     expect(html).toContain(`mailto:${SPONSOR_CONTACT_EMAIL}`);

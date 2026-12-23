@@ -9,6 +9,33 @@ const count = (page) => page.locator('#explore-result-count');
 const detail = (page) => page.getByTestId('explore-detail');
 
 test.describe('explore', () => {
+  test('resizing between tablet and desktop keeps the selected job and readable columns', async ({ page }) => {
+    await page.goto('/?tab=explore');
+    await rows(page).nth(1).click();
+    const selected = await detail(page).locator('h2').innerText();
+    for (const [width, height] of [[768, 360], [1181, 720], [1280, 720], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      await expect.poll(() => list(page).evaluate(el => el.clientHeight)).toBeGreaterThanOrEqual(92);
+      await expect(detail(page).locator('h2')).toHaveText(selected);
+      if (width > 1180) {
+        const title = rows(page).first().locator('span[title]').nth(1);
+        await expect.poll(() => title.evaluate(el => el.clientWidth)).toBeGreaterThanOrEqual(100);
+      }
+      await expect.poll(() => list(page).evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    }
+  });
+
+  if (process.env.NGJ_RUST_PREVIEW === '1' && process.env.NGJ_RUST_WASM === 'hybrid') {
+    test('keeps filtering with JavaScript when the browser cannot start a worker', async ({ page }) => {
+      await page.addInitScript(() => { window.Worker = class { constructor() { throw new Error('Unavailable'); } }; });
+      await page.goto('/?tab=explore');
+      await expect(count(page)).toContainText('10 / 10');
+      await page.getByLabel('Search all postings').fill('anduril');
+      await expect(count(page)).toContainText('2 / 10');
+      await expect(list(page)).toHaveAttribute('data-engine', 'js');
+    });
+  }
+
   test('loads the corpus on demand and filters with include / exclude words, tiers and the query', async ({ page }) => {
     await page.goto('/?tab=explore');
     await expect(tab(page, 'EXPLORE')).toHaveAttribute('aria-selected', 'true');

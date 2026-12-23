@@ -1,31 +1,15 @@
-#!/usr/bin/env python3
-"""
-Unit tests for job enrichment functions in scripts/update_jobs.py.
+"""Sponsorship, closed postings, compensation and published job metadata."""
 
-Tests cover:
-- detect_sponsorship_flags(): visa/citizenship keyword detection
-- is_job_closed(): closed-job indicator detection
-- get_company_tier(): FAANG+/Unicorn/sector classification
-- enrich_jobs(): full enrichment pipeline
-- format_posted_date(): human-readable date display
-- get_iso_date(): ISO date string extraction
-"""
-
-import os
-import sys
 from datetime import UTC, datetime, timedelta
 from unittest.mock import patch
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
-
-from ngj.compensation import extract_compensation  # noqa: E402
-from ngj.dates import format_posted_date, get_iso_date  # noqa: E402
-from ngj.enrich import detect_sponsorship_flags, enrich_jobs, is_job_closed  # noqa: E402
-from ngj.sources.ashby import fetch_ashby_jobs  # noqa: E402
-from ngj.taxonomy import get_company_tier  # noqa: E402
-from ngj.text import clean_description  # noqa: E402
+from ngj.compensation import extract_compensation
+from ngj.dates import format_posted_date, get_iso_date
+from ngj.enrich import detect_sponsorship_flags, enrich_jobs, is_job_closed
+from ngj.sources.ashby import fetch_ashby_jobs
+from ngj.text import clean_description
 
 FIXED_NOW = datetime(2026, 3, 11, 12, 0, 0)
 
@@ -52,6 +36,7 @@ class TestDetectSponsorshipFlags:
     def test_no_sponsorship_detected_in_title(self):
         result = detect_sponsorship_flags("SWE - U.S. Citizens Only", "")
         assert result['no_sponsorship'] is True
+        assert result['us_citizenship_required'] is True
 
     def test_us_citizenship_required_security_clearance(self):
         result = detect_sponsorship_flags(
@@ -71,8 +56,8 @@ class TestDetectSponsorshipFlags:
         )
         assert result['no_sponsorship'] is True
 
-    def test_empty_description(self):
-        result = detect_sponsorship_flags("Software Engineer")
+    def test_empty_inputs(self) -> None:
+        result = detect_sponsorship_flags("")
         assert result['no_sponsorship'] is False
         assert result['us_citizenship_required'] is False
 
@@ -83,12 +68,6 @@ class TestDetectSponsorshipFlags:
         )
         assert result['no_sponsorship'] is True
         assert result['us_citizenship_required'] is True
-
-    def test_returns_dict_with_expected_keys(self):
-        result = detect_sponsorship_flags("Software Engineer", "Great benefits.")
-        assert 'no_sponsorship' in result
-        assert 'us_citizenship_required' in result
-
 
 # ---------------------------------------------------------------------------
 # is_job_closed
@@ -156,68 +135,6 @@ class TestIsJobClosed:
     ])
     def test_incidental_closed_in_title_is_open(self, title):
         assert is_job_closed(title, "") is False
-
-
-# ---------------------------------------------------------------------------
-# get_company_tier
-# ---------------------------------------------------------------------------
-
-class TestGetCompanyTier:
-    """Company tier and sector classification."""
-
-    def test_faang_plus_company(self):
-        result = get_company_tier("Google")
-        assert result['tier'] == 'faang_plus'
-        assert result['emoji'] == '🔥'
-
-    def test_unicorn_company(self):
-        # `get_company_tier` checks FAANG_PLUS before UNICORNS, so a company in
-        # both sets resolves to 'faang_plus'. Pick from UNICORNS \ FAANG_PLUS and
-        # sort to make the choice deterministic across Python hash seeds.
-        from ngj.taxonomy import FAANG_PLUS, UNICORNS
-        unicorn_only = sorted(UNICORNS - FAANG_PLUS)
-        if not unicorn_only:
-            pytest.skip("No unicorns outside FAANG_PLUS configured")
-        result = get_company_tier(unicorn_only[0])
-        assert result['tier'] == 'unicorn'
-
-    def test_unknown_company_returns_other(self):
-        result = get_company_tier("Obscure Startup XYZ")
-        assert result['tier'] == 'other'
-        assert result['emoji'] == ''
-
-    def test_finance_sector_detected(self):
-        # Sort for deterministic selection across Python hash seeds.
-        from ngj.taxonomy import FINANCE
-        finance_companies = sorted(FINANCE)
-        if not finance_companies:
-            pytest.skip("No FINANCE companies configured")
-        result = get_company_tier(finance_companies[0])
-        assert 'finance' in result['sectors']
-
-    def test_defense_sector_detected(self):
-        # Sort for deterministic selection across Python hash seeds.
-        from ngj.taxonomy import DEFENSE
-        defense_companies = sorted(DEFENSE)
-        if not defense_companies:
-            pytest.skip("No DEFENSE companies configured")
-        result = get_company_tier(defense_companies[0])
-        assert 'defense' in result['sectors']
-
-    def test_result_always_has_sectors_key(self):
-        result = get_company_tier("Nonexistent Corp")
-        assert 'sectors' in result
-        assert isinstance(result['sectors'], list)
-
-    def test_company_can_overlap_tier_and_sector(self):
-        """A FAANG+ company that's also in FINANCE should have both."""
-        from ngj.taxonomy import FAANG_PLUS, FINANCE
-        overlap = sorted(FAANG_PLUS & FINANCE)
-        if not overlap:
-            pytest.skip("No FAANG_PLUS ∩ FINANCE overlap configured")
-        result = get_company_tier(overlap[0])
-        assert result['tier'] == 'faang_plus'
-        assert 'finance' in result['sectors']
 
 
 # ---------------------------------------------------------------------------

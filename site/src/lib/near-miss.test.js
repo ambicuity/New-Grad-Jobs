@@ -41,7 +41,7 @@ describe('reasonCounts / nearMissNote', () => {
 
   it('explains a near miss in one sentence and says nothing for curated rows', () => {
     expect(nearMissNote({ nearMiss: ['level_iii_plus', 'outside_target_countries'] }))
-      .toBe('Not in the curated set: a level III or higher title; located outside the United States, Canada and India.');
+      .toBe('Not in the curated set: a level III or higher title; located outside the United States, Canada, India, the United Kingdom and Australia.');
     expect(nearMissNote({ nearMiss: [] })).toBe('');
   });
 });

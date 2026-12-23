@@ -71,7 +71,7 @@ class FakeTenant:
         return detail
 
 
-def _fetch(tenant, title_filter=TITLE_FILTER, **kwargs):
+def _fetch(tenant, title_filter=TITLE_FILTER, company=COMPANY, **kwargs):
     with (
         patch("ngj.http.limited_post", side_effect=tenant.post),
         patch("ngj.http.limited_get", side_effect=tenant.get),
@@ -79,7 +79,7 @@ def _fetch(tenant, title_filter=TITLE_FILTER, **kwargs):
         patch("ngj.http.get_session", return_value=MagicMock()),
         patch.object(ngj_http, "SOURCE_COOLDOWN", SourceCooldownTracker(threshold=5)),
     ):
-        return fetch_workday_jobs([COMPANY], title_filter=title_filter, **kwargs)
+        return fetch_workday_jobs([company], title_filter=title_filter, **kwargs)
 
 
 class TestLocationFromDetail:
@@ -119,7 +119,7 @@ class TestLookups:
         assert job["location"] == "Durham, United States of America; Remote United States"
         assert job["url"] == "https://acme.wd5.myworkdayjobs.com/Careers/job/1"
 
-    def test_a_foreign_only_posting_now_reads_as_foreign(self):
+    def test_a_posting_in_two_australian_cities_retains_both(self):
         tenant = FakeTenant([_item("/job/1")], {"/job/1": _resp(body=_info("Sydney", ("Melbourne, Australia",), "Australia"))})
         assert _fetch(tenant).jobs[0]["location"] == "Sydney, Australia; Melbourne, Australia"
 
@@ -128,6 +128,28 @@ class TestLookups:
         result = _fetch(tenant)
         assert tenant.gets == []
         assert [j["location"] for j in result.jobs] == ["Austin, TX", "2 Locations"]
+
+    def test_opted_in_board_fills_country_after_multi_location_jobs_within_the_same_budget(self):
+        items = [
+            _item("/job/1", locations="West Campus"),
+            _item("/job/2", locations="Austin, TX"),
+            _item("/job/3", locations="City Office"),
+            _item("/job/4", locations="Another Campus"),
+            _item("/job/5"),
+            _item("/job/6", locations="Over Budget"),
+        ]
+        tenant = FakeTenant(items, {
+            "/job/1": _resp(body=_info("West Campus", (), "Australia")),
+            "/job/3": _resp(status=404),
+            "/job/4": _resp(body=_info("", ("London",), "Australia")),
+            "/job/5": _resp(body=_info("Newcastle", ("Bristol",), "United Kingdom")),
+        })
+        result = _fetch(tenant, company={**COMPANY, "resolve_country": True}, max_location_lookups=4)
+        assert sorted(tenant.gets) == [f"{DETAIL_BASE}/job/{n}" for n in (1, 3, 4, 5)]
+        assert [j["location"] for j in result.jobs] == [
+            "West Campus, Australia", "Austin, TX", "City Office", "Another Campus", "Newcastle, United Kingdom; Bristol",
+            "Over Budget",
+        ]
 
     def test_without_a_title_filter_every_multi_location_posting_is_looked_up(self):
         tenant = FakeTenant([_item("/job/1", title="Senior Engineer")])
@@ -177,7 +199,7 @@ class TestLookups:
         assert tenant.gets == []
 
     @pytest.mark.parametrize("payload, in_scope", [
-        (_info("Melbourne", ("Sydney", "Remote Australia"), "Australia"), False),
+        (_info("Melbourne", ("Sydney", "Remote Australia"), "Australia"), True),
         (_info("Tokyo", ("Osaka",), "Japan"), False),
         (_info("SGP-Singapore-1 Raffles Quay", ("IND-Mumbai-One World Center",), "Singapore"), True),
         (_info("London", ("Remote United States",), "United Kingdom"), True),

@@ -145,7 +145,8 @@ class TestNormalizeLocation:
         ("San Juan, PR, US", "San Juan, PR, United States"),
         ("Schweinfurt, BY, DE, 97421", "Schweinfurt, Germany"),
         ("Casablanca, 06, MA, 20000", "Casablanca, Morocco"),
-        ("Perth, WA, AU, 6000", "Perth, AU"),
+        ("Perth, WA, AU, 6000", "Perth, WA, Australia"),
+        ("London, ENG, GB, EC1A 1BB", "London, ENG, United Kingdom"),
         ("Tokyo, JP", "Tokyo, JP"),
         ("Lexington, MA", "Lexington, MA"),
         # A US-state-looking code is a country only with a short region before it or a non-US
@@ -160,12 +161,14 @@ class TestNormalizeLocation:
         assert normalize_location(raw) == expected
 
     @pytest.mark.parametrize("raw", ["Schweinfurt, BY, DE, 97421", "Casablanca, 06, MA, 20000",
-                                     "Perth, WA, AU, 6000", "Panama City, 8, PA"])
+                                     "Panama City, 8, PA"])
     def test_foreign_codes_that_look_like_us_states_are_not_in_scope(self, raw):
         assert is_valid_location(raw) is True  # the bug this module exists to avoid
         assert is_valid_location(normalize_location(raw)) is False
 
-    @pytest.mark.parametrize("raw", ["Durham, NC, US, 27710", "Toronto, ON, CA", "PB, IN, 160059", "Lexington, MA"])
+    @pytest.mark.parametrize("raw", [
+        "Durham, NC, US, 27710", "Toronto, ON, CA", "PB, IN, 160059", "Lexington, MA", "Perth, WA, AU, 6000",
+    ])
     def test_target_locations_stay_in_scope(self, raw):
         assert is_valid_location(normalize_location(raw)) is True
 

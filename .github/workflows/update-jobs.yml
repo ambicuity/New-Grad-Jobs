@@ -27,6 +27,10 @@ on:
         description: Rebuild the site with the current published data, without refreshing jobs
         type: boolean
         default: false
+      hybrid_site:
+        description: Build and verify Rust pages and the Explore worker for this run only
+        type: boolean
+        default: false
 
   # Redeploy when scraper inputs or the site change. The bot's own commits
   # (README.md, data/) are outside these paths and are pushed with
@@ -54,7 +58,8 @@ jobs:
     runs-on: ubuntu-latest
     # Normal runs take a few minutes; the 360-min default would let a hung
     # fetch burn six runner-hours and block every queued run behind it.
-    timeout-minutes: 25
+    # Only a manual hybrid build needs time for the cold Rust toolchain.
+    timeout-minutes: ${{ inputs.hybrid_site && 45 || 25 }}
     permissions:
       contents: read
     outputs:
@@ -123,11 +128,22 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/fetch-reach.mjs
 
-      - name: Build site
+      - name: Install site dependencies
         working-directory: site
+        run: npm ci --no-audit --no-fund
+
+      - name: Build site
+        if: ${{ !inputs.hybrid_site }}
+        working-directory: site
+        run: npm run build
+
+      - name: Build and verify hybrid site
+        if: inputs.hybrid_site
         run: |
-          npm ci --no-audit --no-fund
-          npm run build
+          rustup component add rust-docs
+          rustup target add wasm32-unknown-unknown
+          cargo install wasm-bindgen-cli --version 0.2.130 --locked
+          make rust-release VENV_PYTHON=python RUST_DIST=site/dist
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
