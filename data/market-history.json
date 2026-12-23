@@ -1,10 +1,10 @@
 {
   "meta": {
-    "last_updated": "2026-12-22T23:45:38.283026+00:00",
-    "total_snapshots": 86,
+    "last_updated": "2026-12-23T11:05:31.100672+00:00",
+    "total_snapshots": 87,
     "date_range": {
       "start": "2026-09-24",
-      "end": "2026-12-22"
+      "end": "2026-12-23"
     }
   },
   "snapshots": [
@@ -7379,6 +7379,92 @@
       "unique_companies": 1122,
       "avg_jobs_per_company": 7.05,
       "timestamp": "2026-12-22T23:45:38.283026+00:00"
+    },
+    {
+      "date": "2026-12-23",
+      "total_jobs": 7931,
+      "categories": {
+        "accounting_finance": 423,
+        "customer_support": 216,
+        "human_resources": 138,
+        "legal": 81,
+        "engineering": 983,
+        "other": 635,
+        "sales": 569,
+        "marketing": 103,
+        "software_engineering": 1625,
+        "backend": 83,
+        "business_analyst": 358,
+        "data_ml": 258,
+        "security": 258,
+        "infrastructure_sre": 453,
+        "supply_chain": 258,
+        "management": 124,
+        "data_engineering": 219,
+        "mobile": 63,
+        "healthcare": 350,
+        "data_analyst": 37,
+        "quant_finance": 56,
+        "product_management": 22,
+        "frontend": 30,
+        "public_sector": 24,
+        "hardware": 205,
+        "education": 20,
+        "consulting": 197,
+        "project_management": 81,
+        "design": 60,
+        "arts_entertainment": 2
+      },
+      "tiers": {
+        "unicorn": 818,
+        "other": 6296,
+        "faang_plus": 817
+      },
+      "top_companies": [
+        {
+          "company": "Accenture",
+          "jobs": 399
+        },
+        {
+          "company": "Verizon",
+          "jobs": 210
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 196
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 179
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 158
+        },
+        {
+          "company": "AECOM",
+          "jobs": 134
+        },
+        {
+          "company": "BJAK",
+          "jobs": 122
+        },
+        {
+          "company": "Citi",
+          "jobs": 122
+        },
+        {
+          "company": "WSP",
+          "jobs": 121
+        },
+        {
+          "company": "Honeywell Aerospace",
+          "jobs": 119
+        }
+      ],
+      "unique_companies": 1096,
+      "avg_jobs_per_company": 7.24,
+      "timestamp": "2026-12-23T11:05:31.100672+00:00"
     }
   ]
 }
