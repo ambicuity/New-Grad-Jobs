@@ -12,6 +12,7 @@ rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
 (cd site && npm ci && npx playwright install chromium)
 cargo build --manifest-path rust/Cargo.toml --locked --release --bin ngj --examples
+rust/target/release/ngj --version
 rust/target/release/ngj plan
 make rust-ci
 make rust-browser

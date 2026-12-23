@@ -12,6 +12,7 @@ use std::{
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 const HELP: &str = "Usage: ngj [--root REPOSITORY] COMMAND
+  --version, -V                              Show the release version
   plan                                       Show the configured sources without fetching
   scrape --all | PROVIDER:COMPANY ...        Write a diagnostic snapshot to stdout
   stage NEW_DIR [PREVIOUS_DIR]               Replay a snapshot from stdin
@@ -46,6 +47,7 @@ fn main() -> Result<ExitCode> {
     };
     match (command.as_str(), args) {
         ("--help" | "-h", []) => println!("{HELP}"),
+        ("--version" | "-V", []) => println!("ngj {}", env!("CARGO_PKG_VERSION")),
         ("plan", []) => {
             let plan = ngj_core::scrape::plan(&config(root)?)?;
             serde_json::to_writer_pretty(io::stdout().lock(), &plan)?;
