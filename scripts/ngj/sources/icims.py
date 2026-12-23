@@ -34,7 +34,7 @@ from urllib.parse import urlencode
 from ngj import http as ngj_http
 from ngj.locations import country_queries
 from ngj.models import KIND_CONFIG, SourceError, SourceResult
-from ngj.settings import DEFAULT_HTTP_TIMEOUT, Settings
+from ngj.settings import DEFAULT_HTTP_TIMEOUT, DEFAULT_ICIMS_COUNTRIES, Settings
 from ngj.sources.icims_portal import fetch_icims_portal_jobs, portal_base
 
 SOURCE = "icims"
@@ -137,7 +137,7 @@ def fetch_icims_jobs(
     company_name: str,
     url: str,
     *,
-    countries: Sequence[str] = ("United States", "Canada", "India"),
+    countries: Sequence[str] = DEFAULT_ICIMS_COUNTRIES,
     max_jobs_per_country: int = 1000,
     worldwide: bool = False,
     timeout: int = DEFAULT_HTTP_TIMEOUT,

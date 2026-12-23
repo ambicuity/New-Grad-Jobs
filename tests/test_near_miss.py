@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The near-miss tier: postings that pass every hard rule but fail one or more
-soft rules (internship/co-op, level III+, outside US/CA/IN, older than the
+soft rules (internship/co-op, level III+, outside target countries, older than the
 curated window). They are published separately in jobs-extended.json with the
 reasons attached, so the site can offer opt-in toggles without ever mixing
 them into the curated set or its counts.

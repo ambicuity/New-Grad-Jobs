@@ -1,5 +1,4 @@
 import { BBG } from '../../lib/theme.js';
-import { SPONSOR_TIERS } from '../../data/sponsors.js';
 
 // A slowly moving strip of the website sponsors (README + Website tier), with
 // a "your logo here" slot that opens /sponsor/. The strip is the item list
@@ -10,7 +9,6 @@ import { SPONSOR_TIERS } from '../../data/sponsors.js';
 const SECONDS_PER_ITEM = 9;
 const SECONDS_PER_LOGO = 4; // logo-only items are short; keep the same calm pace across the screen
 const COPIES = 4; // two halves of two lists each: translating by -50% loops seamlessly
-const SITE_TIER = SPONSOR_TIERS.find((t) => t.id === 'readme-site');
 
 const MARQUEE_CSS = `
 @keyframes ngj-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -45,7 +43,7 @@ function SponsorItem({ sponsor, hidden, logoOnly }) {
   );
 }
 
-function CallToAction({ hidden, logoOnly }) {
+function CallToAction({ hidden }) {
   return (
     <a
       href="./sponsor/"
@@ -57,7 +55,7 @@ function CallToAction({ hidden, logoOnly }) {
         width: 20, height: 20, border: `1px dashed ${BBG.acc}`, display: 'inline-flex',
         alignItems: 'center', justifyContent: 'center', fontSize: 12,
       }}>+</span>
-      <span>YOUR LOGO HERE{SITE_TIER && !logoOnly ? ` · $${SITE_TIER.monthlyUsd}/MO` : ''} →</span>
+      <span>YOUR LOGO HERE →</span>
     </a>
   );
 }
@@ -66,7 +64,7 @@ function Copy({ sponsors, hidden, logoOnly }) {
   return (
     <div data-marquee-copy="" aria-hidden={hidden ? 'true' : undefined} style={{ display: 'flex', flexShrink: 0 }}>
       {sponsors.map((s) => <SponsorItem key={s.name} sponsor={s} hidden={hidden} logoOnly={logoOnly} />)}
-      <CallToAction hidden={hidden} logoOnly={logoOnly} />
+      <CallToAction hidden={hidden} />
     </div>
   );
 }

@@ -2,7 +2,7 @@
 // scripts/publish.py) to the row model the terminal views render.
 
 import { CATEGORY_TYPE, TIER_ORDER } from './taxonomy.js';
-import { ageString, parseTimestamp } from './time.js';
+import { ageFromTimestamp, parseTimestamp } from './time.js';
 import { safeHttpUrl } from './safe-url.js';
 import { locationFacets } from './location.js';
 import { nearMissReasons } from './near-miss.js';
@@ -116,19 +116,24 @@ function visaNoteOf(flags) {
  * @returns {Job}
  */
 export function mapJob(j, now = Date.now()) {
-  const raw = j || {};
+  return mapWithLocation(j || {}, now, locationFacets(j?.location));
+}
+
+function mapWithLocation(raw, now, { countries, metros }) {
   const tier = raw.company_tier && raw.company_tier.tier;
   const visaNote = visaNoteOf(raw.flags || {});
   const ts = parseTimestamp(raw.posted_at);
   // When the board first saw the role: what ?new=<hours> filters on.
   const firstSeen = parseTimestamp(raw.first_seen);
   const jobId = typeof raw.job_id === 'string' ? raw.job_id : '';
-  const { countries, metros } = locationFacets(raw.location);
-  const base = {
+  const co = raw.company || '—';
+  const role = raw.title || '—';
+  const loc = raw.location || '—';
+  return {
     id: jobId || (raw.id != null ? String(raw.id) : ''),
-    co: raw.company || '—',
-    role: raw.title || '—',
-    loc: raw.location || '—',
+    co,
+    role,
+    loc,
     metro: metros[0]?.label || '',
     metros,
     countries,
@@ -141,7 +146,7 @@ export function mapJob(j, now = Date.now()) {
     comp: compTuple(raw),
     compCur: compCurrency(raw),
     type: deriveType(raw),
-    posted: ageString(raw.posted_at, now),
+    posted: ageFromTimestamp(ts, now),
     postedTs: Number.isNaN(ts) ? 0 : ts,
     firstSeenTs: Number.isNaN(firstSeen) ? null : firstSeen,
     jobId,
@@ -150,8 +155,8 @@ export function mapJob(j, now = Date.now()) {
       : '',
     closed: raw.is_closed === true,
     nearMiss: nearMissReasons(raw),
+    hay: searchHaystack({ co, role, loc }),
   };
-  return { ...base, hay: searchHaystack(base) };
 }
 
 /**
@@ -180,5 +185,21 @@ export function normalizeJobsPayload(payload, now = Date.now()) {
     throw new Error('jobs payload has no "jobs" array');
   }
   const meta = payload.meta && typeof payload.meta === 'object' ? payload.meta : {};
-  return { jobs: dedupeIds(payload.jobs.map((j) => mapJob(j, now))), meta };
+  // Many postings share an office. Keep the lookup local to this download
+  // and protect each shared list and metro record against accidental edits.
+  const locations = new Map();
+  const options = { officeCache: new Map() };
+  const jobs = payload.jobs.map((job) => {
+    const key = job?.location;
+    let facets = locations.get(key);
+    if (!facets) {
+      facets = locationFacets(key, options);
+      facets.metros.forEach(Object.freeze);
+      Object.freeze(facets.metros);
+      Object.freeze(facets.countries);
+      locations.set(key, facets);
+    }
+    return mapWithLocation(job || {}, now, facets);
+  });
+  return { jobs: dedupeIds(jobs), meta };
 }

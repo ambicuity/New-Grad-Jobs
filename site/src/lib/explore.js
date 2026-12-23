@@ -37,14 +37,14 @@ export const POSTED_DAYS = Object.freeze(POSTED_WINDOWS.map((w) => w.days));
  */
 export const INCLUDE_CHIPS = Object.freeze([
   { id: 'newgrad', label: 'new grad', words: ['new grad', 'new graduate', 'university grad', 'college grad'] },
-  { id: 'entry', label: 'entry level', words: ['entry level', 'entry-level'] },
+  { id: 'entry', label: 'entry level', words: ['entry level', 'entry-level', 'fresher', 'freshers'] },
   { id: 'junior', label: 'junior', words: ['junior'] },
   { id: 'associate', label: 'associate', words: ['associate'] },
   { id: 'early', label: 'early career', words: ['early career', 'early-career'] },
   { id: 'level12', label: 'level I / II', words: ['i', 'ii', 'level 1', 'level 2'] },
   { id: 'l34', label: 'L3 / L4', words: ['l3', 'l4', 'e3', 'e4'] },
   { id: 'years', label: '2026 / 2027', words: ['2026', '2027'] },
-  { id: 'program', label: 'grad program', words: ['graduate program', 'rotational program', 'development program'] },
+  { id: 'program', label: 'grad program', words: ['graduate program', 'graduate programme', 'graduate scheme', 'rotational program', 'development program'] },
   { id: 'exp', label: '0–2 years', words: ['0-2 years', '0-1 years', '1-2 years'] },
 ]);
 export const EXCLUDE_CHIPS = Object.freeze([
@@ -124,11 +124,42 @@ export function toggleChipWords(words, chip) {
 /** Category id → short label for chips ("swe", "healthcare", …). */
 export const categoryLabel = (id) => TYPE_LABEL[CATEGORY_TYPE[id]] || id || 'other';
 
-/**
- * corpus-index.json → row objects. Malformed rows are dropped, never guessed.
- * @returns {{rows: object[], meta: object}}
- */
-export function parseCorpusPayload(payload) {
+// Most rows are never opened. Keep raw URLs private and validate on every
+// read, including CSV export. Only free-text JS searches need a haystack.
+class CorpusRow {
+  #url;
+  #hay;
+
+  constructor(i, co, title, location, src, posted, cat, tier, url, countries, metros) {
+    this.id = `c${i}`;
+    this.co = typeof co === 'string' ? co : '';
+    this.title = title;
+    this.loc = location;
+    this.src = typeof src === 'string' ? src : '';
+    this.posted = typeof posted === 'string' ? posted : '';
+    this.cat = typeof cat === 'string' && cat ? cat : 'other';
+    this.tier = TIER_BY_CODE.get(tier).key;
+    this.countries = countries;
+    this.metros = metros;
+    this.country = countries[0] || '';
+    this.#url = url;
+    // Spread copies and CSV exports must retain the same public fields.
+    Object.defineProperty(this, 'url', rowAccessors.url);
+    Object.defineProperty(this, 'hay', rowAccessors.hay);
+  }
+
+  static readUrl() { return safeHttpUrl(this.#url); }
+  static readHay() { return this.#hay ??= `${this.co} ${this.title} ${this.loc}`.toLowerCase(); }
+}
+
+const rowAccessors = {
+  url: { enumerable: true, get: CorpusRow.readUrl },
+  hay: { enumerable: true, get: CorpusRow.readHay },
+};
+
+// Keep one location cache and stable source offsets as the browser yields
+// between batches. Only a complete set of valid rows reaches the view.
+export function* corpusBatches(payload) {
   if (!payload || typeof payload !== 'object' || !Array.isArray(payload.rows)) {
     throw new Error('corpus payload has no "rows" array');
   }
@@ -138,30 +169,32 @@ export function parseCorpusPayload(payload) {
   }
   const rows = [];
   const locations = new Map();
-  payload.rows.forEach((r, i) => {
-    if (!Array.isArray(r) || r.length !== FIELDS.length) return;
+  const options = { officeCache: new Map() };
+  const batchSize = 8192;
+  for (let i = 0; i < payload.rows.length; i++) {
+    if (payload.rows.length > batchSize && i % batchSize === 0) yield;
+    const r = payload.rows[i];
+    if (!Array.isArray(r) || r.length !== FIELDS.length) continue;
     const [co, title, loc, src, posted, cat, tier, url] = r;
-    if (typeof title !== 'string' || !title || !TIER_BY_CODE.has(tier)) return;
+    if (typeof title !== 'string' || !title || !TIER_BY_CODE.has(tier)) continue;
     const location = typeof loc === 'string' ? loc : '';
-    if (!locations.has(location)) locations.set(location, locationFacets(location));
-    const { countries, metros } = locations.get(location);
-    const row = {
-      id: `c${i}`,
-      co: typeof co === 'string' ? co : '',
-      title,
-      loc: location,
-      src: typeof src === 'string' ? src : '',
-      posted: typeof posted === 'string' ? posted : '',
-      cat: typeof cat === 'string' && cat ? cat : 'other',
-      tier: TIER_BY_CODE.get(tier).key,
-      url: safeHttpUrl(url),
-      countries, metros,
-      country: countries[0] || '',
-    };
-    row.hay = `${row.co} ${row.title} ${row.loc}`.toLowerCase();
-    rows.push(row);
-  });
+    let facets = locations.get(location);
+    if (!facets) {
+      facets = locationFacets(location, options);
+      locations.set(location, facets);
+    }
+    const { countries, metros } = facets;
+    rows.push(new CorpusRow(i, co, title, location, src, posted, cat, tier, url, countries, metros));
+  }
   return { rows, meta };
+}
+
+/** Synchronous version for offline comparisons and small fixtures. */
+export function parseCorpusPayload(payload) {
+  const batches = corpusBatches(payload);
+  let step = batches.next();
+  while (!step.done) step = batches.next();
+  return step.value;
 }
 
 /** @returns {{include: string[], exclude: string[], tiers: Set<string>, roles: Set<string>, sources: Set<string>, countries: Set<string>, metros: Set<string>, posted: number|null, q: string}} */
@@ -171,7 +204,7 @@ export function EMPTY_EXPLORE() {
 
 const DAY_MS = 24 * 3600 * 1000;
 
-function postedCutoff(days, now) {
+export function postedCutoff(days, now) {
   if (!days) return null;
   const ref = now instanceof Date ? now.getTime() : Number(now) || Date.now();
   return new Date(ref - days * DAY_MS).toISOString().slice(0, 10);
@@ -189,17 +222,25 @@ export function filterCorpus(rows, spec = EMPTY_EXPLORE(), { ignore = new Set(),
   const s = { ...EMPTY_EXPLORE(), ...spec };
   const set = compileSignalSet({ include: cleanWords(s.include), exclude: cleanWords(s.exclude) });
   const terms = String(s.q || '').toLowerCase().split(/\s+/).filter(Boolean);
-  const on = (name, values) => !ignore.has(name) && values && values.size > 0;
+  // Resolve active facets once per query. A filter change can scan the
+  // whole corpus several times to update the other sidebar counts.
+  const active = name => !ignore.has(name) && s[name]?.size ? s[name] : null;
+  const tiers = active('tiers');
+  const roles = active('roles');
+  const sources = active('sources');
+  const countries = active('countries');
+  const metros = active('metros');
+  const words = !ignore.has('words') && (set.include || set.exclude);
   const cutoff = ignore.has('posted') ? null : postedCutoff(s.posted, now);
   return (rows || []).filter((r) => {
-    if (on('tiers', s.tiers) && !s.tiers.has(r.tier)) return false;
-    if (on('roles', s.roles) && !s.roles.has(r.cat)) return false;
-    if (on('sources', s.sources) && !s.sources.has(r.src)) return false;
-    if (on('countries', s.countries) && !(r.countries || [r.country]).some((code) => s.countries.has(code))) return false;
-    if (on('metros', s.metros) && !metroLabels(r, ignore.has('countries') ? null : s.countries).some((m) => s.metros.has(m))) return false;
+    if (tiers && !tiers.has(r.tier)) return false;
+    if (roles && !roles.has(r.cat)) return false;
+    if (sources && !sources.has(r.src)) return false;
+    if (countries && !(r.countries || [r.country]).some((code) => countries.has(code))) return false;
+    if (metros && !metroLabels(r, countries).some((m) => metros.has(m))) return false;
     if (cutoff && (!r.posted || r.posted < cutoff)) return false;
-    if (!ignore.has('words') && !set.test(r.title)) return false;
-    return terms.every((t) => r.hay.includes(t));
+    if (words && !set.test(r.title)) return false;
+    return !terms.length || terms.every((t) => r.hay.includes(t));
   });
 }
 
@@ -212,7 +253,11 @@ export function countBy(rows, key) {
       for (const code of k) m.set(code, (m.get(code) || 0) + 1);
     } else if (k) m.set(k, (m.get(k) || 0) + 1);
   }
-  return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+  return rankedCounts(m);
+}
+
+export function rankedCounts(counts) {
+  return [...counts].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
 }
 
 /** Counts for one facet, computed without that facet applied so its chips stay switchable. */
@@ -233,16 +278,20 @@ export function matchedWords(title, include) {
 
 export const tierInfo = (key) => TIER_BY_KEY.get(key) || TIER_BY_KEY.get('out');
 
-/** Newest first (undated last), then company and title; never mutates. */
+// Rows arrive grouped by tier, date and company. Skip collation inside a tie.
+const compareText = (a, b) => a === b ? 0 : a.localeCompare(b);
+
+/** Newest first (undated last), then company and title. Never mutates the input. */
 export function sortNewest(rows) {
-  return [...(rows || [])].sort((a, b) => (b.posted || '').localeCompare(a.posted || '') || a.co.localeCompare(b.co) || a.title.localeCompare(b.title));
+  return [...(rows || [])].sort((a, b) =>
+    compareText(b.posted || '', a.posted || '') || compareText(a.co, b.co) || compareText(a.title, b.title));
 }
 
 const CSV_HEADER = ['company', 'title', 'location', 'source', 'posted', 'category', 'tier', 'url'];
 const csvCell = (v) => {
   const s = String(v ?? '');
-  // Neutralise spreadsheet formula injection, then quote.
-  const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  // Some importers trim spaces before interpreting a formula.
+  const safe = /^\s*[=+\-@\t\r\n]/.test(s) ? `'${s}` : s;
   return `"${safe.replace(/"/g, '""')}"`;
 };
 

@@ -29,10 +29,14 @@ describe('parseCorpusPayload', () => {
     expect(rows[0]).toMatchObject({ id: 'c0', co: 'Acme', tier: 'curated', url: 'https://a.test/1', country: 'US', cat: 'software_engineering' });
     expect(rows[1].tier).toBe('near_miss');
     expect(rows[3].url).toBe('');
+    expect(toCsv(rows)).not.toContain('javascript:');
+    expect(JSON.stringify(rows)).not.toContain('javascript:');
     expect(rows[3].country).toBe('DE');
     expect(rows[4].country).toBe('CA');
     expect(rows[5].cat).toBe('other');
-    expect(rows[0].hay).toBe('acme software engineer, new grad austin, tx');
+    expect({ ...rows[0] }).toMatchObject({
+      url: 'https://a.test/1', hay: 'acme software engineer, new grad austin, tx',
+    });
   });
 
   it('rejects payloads without rows or with a different field list', () => {
@@ -87,9 +91,16 @@ describe('filterCorpus', () => {
   it('returns everything with an empty spec', () => {
     expect(filterCorpus(rows)).toHaveLength(6);
     expect(filterCorpus(rows, undefined)).toHaveLength(6);
+    const lazy = { tier: 'curated', get title() { throw Error('unneeded title scan'); } };
+    expect(filterCorpus([lazy], spec({ tiers: new Set(['curated']) }))[0]).toBe(lazy);
   });
 
   it('include words keep any match with scraper semantics; exclude words drop', () => {
+    const regional = ['Engineering Graduate Programme', 'Finance Graduate Scheme', 'Analyst (Fresher)', 'Developer – Freshers']
+      .map((title) => ({ ...rows[0], title }));
+    const chipWords = (id) => INCLUDE_CHIPS.find((chip) => chip.id === id).words;
+    expect(filterCorpus(regional, spec({ include: chipWords('program') }))).toEqual(regional.slice(0, 2));
+    expect(filterCorpus(regional, spec({ include: chipWords('entry') }))).toEqual(regional.slice(2));
     expect(titles(filterCorpus(rows, spec({ include: ['rust'] })))).toEqual(['Senior Rust Engineer', 'Rust Engineer']);
     expect(titles(filterCorpus(rows, spec({ include: ['rust'], exclude: ['senior'] })))).toEqual(['Rust Engineer']);
     expect(titles(filterCorpus(rows, spec({ include: ['engineer ii'] })))).toEqual(['Software Engineer II']);
@@ -132,6 +143,8 @@ describe('explainability and export', () => {
     expect(tierCounts(rows)).toEqual([['curated', 1], ['near_miss', 1], ['out', 4]]);
     expect(tierCounts([])).toEqual(TIER_KEYS.map((k) => [k, 0]));
     expect(sortNewest(rows).map((r) => r.posted)).toEqual(['2026-09-23', '2026-09-22', '2026-09-21', '2026-09-20', '2026-09-19', '']);
+    const tied = ['Zeta', 'Alpha', 'Alpha'].map((co, i) => ({ co, posted: '', title: ['A', 'Z', 'B'][i] }));
+    expect(sortNewest(Object.freeze(tied))).toEqual([tied[2], tied[1], tied[0]]);
   });
 
   it('toCsv quotes every cell and neutralises formula injection', () => {
@@ -139,6 +152,9 @@ describe('explainability and export', () => {
     const lines = csv.split('\r\n');
     expect(lines[0]).toBe('company,title,location,source,posted,category,tier,url');
     expect(lines[1]).toBe('"Acme","\'=SUM(A1) ""x""","Austin, TX","Greenhouse","2026-09-20","software_engineering","curated","https://a.test/1"');
+    for (const loc of [' -REMOTE, AU-', '  =2+2', '\u00a0+1', '\nAustin', '\tLondon', ' @office']) {
+      expect(toCsv([{ ...rows[0], loc }])).toContain(`"'${loc}"`);
+    }
     expect(toCsv([])).toBe('company,title,location,source,posted,category,tier,url\r\n');
   });
 

@@ -6,9 +6,10 @@
 import { useCallback, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { BBG, FONT_STACK } from '../../lib/theme.js';
 import {
-  clearNewWindow, EMPTY_FILTERS, filterByCompany, filterJobsExcept, filterJobsExceptCompany, toggleFacet, toggleVisa,
+  clearNewWindow, EMPTY_FILTERS, toggleFacet, toggleVisa,
 } from '../../lib/filters.js';
-import { clickJobSort, sortJobs } from '../../lib/sort.js';
+import { hiringResults } from '../../lib/hiring-results.js';
+import { clickJobSort } from '../../lib/sort.js';
 import { computeStats } from '../../lib/stats.js';
 import { safeHttpUrl } from '../../lib/safe-url.js';
 import { feedPathFor } from '../../lib/feeds.js';
@@ -31,7 +32,6 @@ import { Toast } from './Toast.jsx';
 // history.state marker on the entry pushed when a mobile detail opens, so
 // BACK can pop it (instead of stacking another entry).
 const DETAIL_STATE = { ngjDetail: true };
-const LOCATION_FACETS = new Set(['metro']);
 
 /**
  * @param {{
@@ -66,26 +66,15 @@ export function DashboardView({ jobs: curated, meta, view, updateView }) {
   // The headline strip always describes the curated set.
   const stats = useMemo(() => computeStats(curated, loadedAt), [curated, loadedAt]);
 
-  // Every facet except company — also feeds HIRING NOW so picking a company
-  // doesn't collapse the company list.
   // The ?new=<hours> window counts back from when the feed was generated, so a shared link shows
   // the same roles whenever it is opened within the feed's refresh interval.
   const feedNow = useMemo(() => {
     const t = Date.parse((meta && meta.generated_at) || '');
     return Number.isNaN(t) ? loadedAt : t;
   }, [meta, loadedAt]);
-  const preCompanyFiltered = useMemo(
-    () => filterJobsExceptCompany(jobs, { filters, q: deferredQ, saved, savedOnly, now: feedNow }),
-    [jobs, filters, deferredQ, saved, savedOnly, feedNow],
-  );
-  const filtered = useMemo(
-    () => sortJobs(filterByCompany(preCompanyFiltered, filters.company), sort.key, sort.dir),
-    [preCompanyFiltered, filters.company, sort],
-  );
-  // The LOCATION list is counted without the location facets so its rows stay switchable.
-  const preLocationFiltered = useMemo(
-    () => filterJobsExcept(jobs, { filters, q: deferredQ, saved, savedOnly, now: feedNow }, LOCATION_FACETS),
-    [jobs, filters, deferredQ, saved, savedOnly, feedNow],
+  const { filtered, preCompanyFiltered, preLocationFiltered } = useMemo(
+    () => hiringResults(jobs, { filters, q: deferredQ, saved, savedOnly, now: feedNow }, sort),
+    [jobs, filters, deferredQ, saved, savedOnly, feedNow, sort],
   );
   const savedCount = useMemo(() => jobs.reduce((n, j) => n + (saved.has(j.id) ? 1 : 0), 0), [jobs, saved]);
 
@@ -165,7 +154,7 @@ export function DashboardView({ jobs: curated, meta, view, updateView }) {
   return (
     <div style={{
       width: '100%', minWidth: isMobile ? 0 : 1180,
-      height: '100%', minHeight: isMobile ? 0 : 640, background: BBG.bg, color: BBG.ink,
+      height: '100%', minHeight: 0, background: BBG.bg, color: BBG.ink,
       fontFamily: FONT_STACK, fontSize: 12, lineHeight: 1.45,
       display: 'grid', gridTemplateRows: 'auto 1fr auto', overflow: 'hidden', position: 'relative',
       // minmax(0, 1fr): the column must not grow to fit the sponsor strip's long moving track.
@@ -176,7 +165,7 @@ export function DashboardView({ jobs: curated, meta, view, updateView }) {
       <div style={{
         display: isMobile ? 'flex' : 'grid',
         flexDirection: isMobile ? 'column' : undefined,
-        gridTemplateColumns: isMobile ? undefined : '210px 1fr 460px',
+        gridTemplateColumns: isMobile ? undefined : '210px minmax(0, 1fr) clamp(330px, 29vw, 460px)',
         minHeight: 0,
         overflow: 'hidden',
       }}>

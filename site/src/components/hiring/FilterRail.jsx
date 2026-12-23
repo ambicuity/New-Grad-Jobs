@@ -30,7 +30,9 @@ export function FilterRail({
         borderRight: isMobile ? 'none' : `1px solid ${BBG.rule2}`,
         borderBottom: isMobile ? `1px solid ${BBG.rule2}` : 'none',
         overflow: 'auto',
-        maxHeight: isMobile && open ? '50vh' : undefined,
+        // Size against the remaining panel after the stats, status bar and navigation.
+        maxHeight: isMobile && open ? '50%' : undefined,
+        scrollPaddingTop: isMobile ? 44 : undefined,
         flexShrink: 0,
       }}
     >

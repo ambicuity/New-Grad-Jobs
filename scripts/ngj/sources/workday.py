@@ -29,9 +29,9 @@ gives ``location`` (with its ``country``) and ``additionalLocations``; they
 replace the placeholder. Lookups are capped per company and respect the time
 budget, a few at a time (``keyword_workers``). A failed lookup keeps the posting as listed; a 403/429 also stops the
 company's remaining lookups (a 403 counts toward the tenant cooldown). Additional
-locations carry no country; next to a foreign primary they are read as written
-("Melbourne", "Remote Germany"). Across all 625 lookups of a full run, every
-such posting was foreign-only (#429), so none is kept as "N Locations".
+locations carry no country and are read as written. On boards that list only
+campuses, hospitals or city names, ``resolve_country: true`` uses the remaining
+lookup budget for those labels. A failed lookup leaves the original label intact.
 """
 
 from __future__ import annotations
@@ -209,7 +209,7 @@ def _post_page(
     return response
 
 
-def location_from_detail(payload: Any) -> str:
+def location_from_detail(payload: Any, *, require_country: bool = False) -> str:
     """``"<location>, <country>; <additional>; ..."`` from a job endpoint payload, or "" when it has none."""
     info = payload.get('jobPostingInfo') if isinstance(payload, dict) else None
     if not isinstance(info, dict):
@@ -217,6 +217,9 @@ def location_from_detail(payload: Any) -> str:
     primary = str(info.get('location') or '').strip()
     country = info.get('country')
     descriptor = str(country.get('descriptor') or '').strip() if isinstance(country, dict) else ''
+    # An additional office alone cannot establish the country of a listed campus.
+    if require_country and (not primary or not descriptor):
+        return ""
     last_part = primary.rsplit(',', 1)[-1].strip()
     names = {descriptor.lower(), *_COUNTRY_ALIASES.get(descriptor.lower(), ())}
     if primary and descriptor and last_part.lower() not in names and not _COUNTRY_CODE_RE.match(last_part):
@@ -227,7 +230,7 @@ def location_from_detail(payload: Any) -> str:
     return "; ".join(dict.fromkeys(place for place in (primary, *others) if place))
 
 
-def _lookup_location(tenant: _Tenant, url: str) -> tuple[str, bool]:
+def _lookup_location(tenant: _Tenant, url: str, *, require_country: bool) -> tuple[str, bool]:
     """(real locations or "" on any failure, whether the tenant is blocking us).
 
     A posting whose lookup fails keeps its listed text; no SourceError is
@@ -243,18 +246,10 @@ def _lookup_location(tenant: _Tenant, url: str) -> tuple[str, bool]:
         if not response.ok:
             logger.debug("  Workday location lookup for %s: HTTP %s", tenant.company_name, response.status_code)
             return "", False
-        return location_from_detail(response.json()), False
+        return location_from_detail(response.json(), require_country=require_country), False
     except (requests.exceptions.RequestException, ValueError) as exc:
         logger.debug("  Workday location lookup for %s failed: %s", tenant.company_name, exc)
         return "", False
-
-
-def _wants_lookup(path: str, job: dict[str, Any], title_filter: TitleFilter | None) -> bool:
-    return bool(
-        LOCATION_COUNT_RE.fullmatch(job['location'])
-        and _EXTERNAL_PATH_RE.fullmatch(path)
-        and (title_filter is None or title_filter(job['title']))
-    )
 
 
 def _resolve_locations(
@@ -263,28 +258,40 @@ def _resolve_locations(
     title_filter: TitleFilter | None,
     max_lookups: int,
     workers: int = 1,
+    *,
+    resolve_country: bool = False,
 ) -> list[dict[str, Any]]:
-    """Replace "N Locations" with the real locations for plausible postings (new dicts; input untouched).
+    """Resolve counts first, then unqualified labels on opted-in boards.
 
     Up to ``workers`` lookups run at once, like the keyword searches, so a
     company's lookups fit its time budget. A 403/429 stops the ones not started.
     """
     detail_base = tenant.api_url.removesuffix('/jobs')
-    wanted = [path for path, job in jobs if _wants_lookup(path, job, title_filter)]
-    blocked = threading.Event()
+    counts: list[tuple[str, bool]] = []
+    labels: list[tuple[str, bool]] = []
+    for path, job in jobs:
+        place = job['location'].strip()
+        multi = LOCATION_COUNT_RE.fullmatch(place)
+        if not multi and not (resolve_country and place and not any(c in place for c in ',;|')):
+            continue
+        if _EXTERNAL_PATH_RE.fullmatch(path) and (title_filter is None or title_filter(job['title'])):
+            (counts if multi else labels).append((path, not multi))
+    wanted = counts + labels
+    blocked = tenant.blocked
 
-    def lookup(path: str) -> tuple[str, str, bool]:
+    def lookup(request: tuple[str, bool]) -> tuple[str, str, bool]:
         """(path, location or "", whether a request was made)."""
+        path, require_country = request
         if blocked.is_set() or tenant.out_of_time() or ngj_http.SOURCE_COOLDOWN.is_tripped(tenant.api_url):
             return path, "", False
-        location, was_blocked = _lookup_location(tenant, f"{detail_base}{path}")
+        location, was_blocked = _lookup_location(tenant, f"{detail_base}{path}", require_country=require_country)
         if was_blocked:
             blocked.set()
         return path, location, True
 
     chosen = wanted[:max_lookups]
     if workers <= 1 or len(chosen) <= 1:
-        outcomes = [lookup(path) for path in chosen]
+        outcomes = [lookup(request) for request in chosen]
     else:
         with ThreadPoolExecutor(max_workers=min(workers, len(chosen))) as executor:
             outcomes = list(executor.map(lookup, chosen))
@@ -292,7 +299,7 @@ def _resolve_locations(
     requested = sum(made for _, _, made in outcomes)
     if requested:
         log = logger.warning if blocked.is_set() else logger.info
-        log("  📍 %s: %s of %s multi-location postings resolved; %s keep \"N Locations\"%s",
+        log("  📍 %s: %s of %s location lookups resolved; %s retain the listed location%s",
             tenant.company_name, len(found), requested, len(wanted) - len(found),
             " (lookups blocked)" if blocked.is_set() else "")
     return [{**job, 'location': found[path]} if path in found else job for path, job in jobs]
@@ -342,6 +349,8 @@ class _Tenant:
     timeout: int
     # time.monotonic() after which no new page is requested (None: no budget).
     deadline: float | None = None
+    # Sibling searches and later detail lookups share the same per-run stop flag.
+    blocked: threading.Event = field(default_factory=threading.Event, compare=False)
 
     def out_of_time(self) -> bool:
         return self.deadline is not None and time.monotonic() >= self.deadline
@@ -391,8 +400,8 @@ def _crawl_search(
     result = _QueryResult()
     offset = 0
     while result.raw_count < cap:
-        if ngj_http.SOURCE_COOLDOWN.is_tripped(tenant.api_url):
-            break  # a sibling query hit the 403 cooldown
+        if tenant.blocked.is_set() or ngj_http.SOURCE_COOLDOWN.is_tripped(tenant.api_url):
+            break
         if tenant.out_of_time():
             result.out_of_time = True
             break
@@ -409,6 +418,8 @@ def _crawl_search(
             break
         result.pages += 1
         if not response.ok:
+            if response.status_code == 429:
+                tenant.blocked.set()
             result.error = _page_error(tenant, response)
             break
 
@@ -420,7 +431,12 @@ def _crawl_search(
             break
         if not items:
             break
-        result.raw_count += len(items)
+        # Workday sometimes includes empty placeholders. They count towards
+        # the page size but must not mask a later listing with the same path.
+        page_size = len(items)
+        result.raw_count += page_size
+        items = [item for item in items if isinstance(item, dict)
+                 and isinstance(item.get("title"), str) and item["title"].strip()]
         for item in items:
             result.jobs.setdefault(_job_key(item), _to_job(tenant.company_name, tenant.site_url, item))
 
@@ -430,7 +446,7 @@ def _crawl_search(
             and not any(title_filter(item.get('title') or '') for item in items)
         ):
             break  # keyword results are relevance-ranked: later pages will not do better
-        if len(items) < tenant.page_limit:
+        if page_size < tenant.page_limit:
             break
         offset += tenant.page_limit
     return result
@@ -450,7 +466,7 @@ def _run_queries(
 
 
 def _fetch_workday_company(
-    company: dict[str, str],
+    company: dict[str, Any],
     page_limit: int,
     max_total_limit: int,
     max_retries: int,
@@ -509,8 +525,10 @@ def _fetch_workday_company(
         if len(listed) >= max_total_limit:
             logger.info("  ℹ️  %s: Reached safety limit of %s jobs. Truncating.", company_name, max_total_limit)
             listed = listed[:max_total_limit]
-        jobs = _resolve_locations(tenant, listed, location_title_filter or title_filter, max_location_lookups,
-                                  keyword_workers)
+        jobs = _resolve_locations(
+            tenant, listed, location_title_filter or title_filter, max_location_lookups, keyword_workers,
+            resolve_country=company.get("resolve_country") is True,
+        )
 
         if any(q.out_of_time for q in results):
             # Slow tenant: keep what the time budget allowed rather than hold up the run.
@@ -566,16 +584,18 @@ def build_title_prefilter(filtering: dict[str, Any] | None) -> TitleFilter | Non
     return passes
 
 
-def _workday_host_key(company: dict[str, str]) -> str:
-    """Group key for companies whose requests must not interleave (same host)."""
+def _workday_host_key(company: dict[str, Any], serial_clusters: Sequence[str] = ()) -> str:
+    """Share one worker per host, or across hosts in a rate-limited cluster."""
     try:
-        return urlparse(company.get('workday_url') or '').netloc.lower()
+        host = urlparse(company.get('workday_url') or '').netloc.lower()
     except (TypeError, ValueError):
         return ''
+    cluster = host.removesuffix('.myworkdayjobs.com').rsplit('.', 1)[-1]
+    return cluster if cluster in serial_clusters else host
 
 
 def fetch_workday_jobs(
-    companies: Sequence[dict[str, str]],
+    companies: Sequence[dict[str, Any]],
     page_limit: int | None = None,
     max_total_limit: int | None = None,
     max_retries: int = DEFAULT_POST_RETRIES,
@@ -588,12 +608,15 @@ def fetch_workday_jobs(
     max_seconds_per_company: float | None = None,
     max_location_lookups: int | None = None,
     location_title_filter: TitleFilter | None = None,
+    serial_clusters: Sequence[str] = (),
 ) -> SourceResult:
     """Fetch Workday companies in parallel.
 
     Companies are grouped by host and each host group runs in one worker, so
     tenants that share a host never interleave their requests on the shared
-    session's per-host cookies. Results are merged in config order. One
+    session's per-host cookies. A cluster in ``serial_clusters`` shares one
+    worker across all its hosts, keyword searches and detail requests.
+    Results are merged in config order. One
     company failing never affects the others.
 
     ``None`` arguments fall back to the module defaults; the pipeline always
@@ -614,16 +637,17 @@ def fetch_workday_jobs(
         max_location_lookups, DEFAULT_WORKDAY_MAX_LOCATION_LOOKUPS, "max_location_lookups")
     keywords = tuple(dict.fromkeys(k.strip() for k in search_keywords if isinstance(k, str) and k.strip()))
 
-    # host -> [(config index, company)], preserving config order within a host.
-    host_groups: dict[str, list[tuple[int, dict[str, str]]]] = {}
+    # Group scheduling never changes the order used for deduplication.
+    host_groups: dict[str, list[tuple[int, dict[str, Any]]]] = {}
     for index, company in enumerate(companies):
-        host_groups.setdefault(_workday_host_key(company), []).append((index, company))
+        host_groups.setdefault(_workday_host_key(company, serial_clusters), []).append((index, company))
 
-    def _fetch_group(group: list[tuple[int, dict[str, str]]]) -> list[tuple[int, SourceResult]]:
+    def _fetch_group(key: str, group: list[tuple[int, dict[str, Any]]]) -> list[tuple[int, SourceResult]]:
+        requests_at_once = 1 if key in serial_clusters else keyword_workers
         return [
             (index, _fetch_workday_company(
                 company, page_limit, max_total_limit, max_retries, timeout,
-                keywords, max_jobs_per_keyword, title_filter, keyword_workers, max_seconds_per_company,
+                keywords, max_jobs_per_keyword, title_filter, requests_at_once, max_seconds_per_company,
                 max_location_lookups, location_title_filter,
             ))
             for index, company in group
@@ -632,7 +656,7 @@ def fetch_workday_jobs(
     results: dict[int, SourceResult] = {}
     workers = max(1, min(max_workers, len(host_groups)))
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        futures = [executor.submit(_fetch_group, group) for group in host_groups.values()]
+        futures = [executor.submit(_fetch_group, key, group) for key, group in host_groups.items()]
         for future in as_completed(futures):
             # _fetch_workday_company catches its own errors, so result() only
             # raises on a programming error — surface it rather than hide it.

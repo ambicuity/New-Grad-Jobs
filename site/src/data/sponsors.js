@@ -9,14 +9,13 @@ export const SPONSOR_MIN_MONTHS = 8;
 export const SPONSOR_REQUEST_URL = 'https://github.com/ambicuity/New-Grad-Jobs/issues/new?template=sponsor_placement.yml';
 
 /**
- * @typedef {{ id: string, name: string, monthlyUsd: number, placements: readonly string[] }} SponsorTier
+ * @typedef {{ id: string, name: string, placements: readonly string[] }} SponsorTier
  * @type {readonly SponsorTier[]}
  */
 export const SPONSOR_TIERS = Object.freeze([
   Object.freeze({
     id: 'readme',
     name: 'README Sponsor',
-    monthlyUsd: 55,
     placements: Object.freeze([
       'Your banner or logo, a short description and your link in the sponsor section of the GitHub README',
       'Placed below the top sponsor',
@@ -25,7 +24,6 @@ export const SPONSOR_TIERS = Object.freeze([
   Object.freeze({
     id: 'readme-top',
     name: 'README Top Sponsor',
-    monthlyUsd: 75,
     placements: Object.freeze([
       'Your banner or logo, a short description and your link at the top of the README sponsor section',
     ]),
@@ -33,7 +31,6 @@ export const SPONSOR_TIERS = Object.freeze([
   Object.freeze({
     id: 'readme-site',
     name: 'README + Website Sponsor',
-    monthlyUsd: 150,
     placements: Object.freeze([
       'Everything in README Top Sponsor',
       'Your logo, name and a one-line tagline in the moving sponsor strip at the top of the job board, jobs.riteshrana.engineer',

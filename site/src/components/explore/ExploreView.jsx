@@ -8,10 +8,11 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { BBG } from '../../lib/theme.js';
 import {
-  EMPTY_EXPLORE, EXCLUDE_CHIPS, INCLUDE_CHIPS, POSTED_WINDOWS, PRESETS, TIERS, categoryLabel, chipIsOn, cleanWords, facetCounts,
-  filterCorpus, matchedWords, sortNewest, tierInfo, toCsv, toggleChipWords,
+  EMPTY_EXPLORE, EXCLUDE_CHIPS, INCLUDE_CHIPS, POSTED_WINDOWS, PRESETS, TIERS, categoryLabel, chipIsOn, cleanWords,
+  matchedWords, sortNewest, tierInfo, toCsv, toggleChipWords,
 } from '../../lib/explore.js';
-import { COUNTRY_FACET, metroLabels } from '../../lib/location.js';
+import { useExploreResults } from '../../hooks/useExploreResults.js';
+import { COUNTRY_FACET } from '../../lib/location.js';
 import { useCorpus } from '../../hooks/useCorpus.js';
 import { useIsMobile } from '../../hooks/useIsMobile.js';
 import { CountryDropdown, FilterChips, MetroDropdown } from '../FilterDropdown.jsx';
@@ -20,7 +21,7 @@ import { Chip, DrawerToggle, MIN_TARGET, Metric, ellipsis, sectionLabel } from '
 const ROW_HEIGHT = 46;
 const OVERSCAN = 10;
 export const EXPLORE_LIST_ID = 'explore-list';
-const GRID = '32px 130px 1fr 150px 90px 74px 56px';
+const GRID = '32px minmax(68px, 1fr) minmax(104px, 2fr) minmax(68px, 1fr) minmax(50px, .7fr) 74px 46px';
 const TIER_COLOR = { curated: BBG.acc, near_miss: BBG.acc2, out: BBG.dim };
 const MAX_ROLE_CHIPS = 30;
 const COUNTRY_LABEL = new Map(COUNTRY_FACET);
@@ -39,6 +40,8 @@ const activeCount = (x) => x.include.length + x.exclude.length + x.tiers.size + 
 // Phones: filters, then the list and the detail pane sharing the rest of the height 2:1. The detail
 // pane scrolls on its own; with an `auto` row it took every pixel and squeezed the list to nothing.
 const MOBILE_ROWS = 'auto minmax(0, 2fr) minmax(0, 1fr)';
+// Reserve room for the search header, a result row and counts even on short phones.
+const MOBILE_FILTER_ROWS = 'minmax(0, 42%) minmax(180px, 2fr) minmax(0, 1fr)';
 
 /** Word list editor: chips with a remove button and an input that adds on Enter. */
 function WordList({ id, label, words, onChange, placeholder }) {
@@ -103,7 +106,7 @@ function DetailPane({ row, include, isMobile }) {
   const hits = matchedWords(row.title, include);
   const section = { padding: '14px 16px', borderBottom: `1px solid ${BBG.rule2}` };
   return (
-    <section aria-labelledby="explore-detail-title" style={{ overflow: 'auto', minHeight: 0, borderLeft: isMobile ? 'none' : `1px solid ${BBG.rule2}` }} data-testid="explore-detail">
+    <section aria-labelledby="explore-detail-title" style={{ overflow: 'auto', minHeight: 0, overflowWrap: 'anywhere', borderLeft: isMobile ? 'none' : `1px solid ${BBG.rule2}` }} data-testid="explore-detail">
       <div style={section}>
         <div style={{ color: BBG.acc, fontSize: 11, letterSpacing: 0.7 }}>{row.co.toUpperCase()} · {categoryLabel(row.cat)} · <span style={{ color: TIER_COLOR[row.tier] }}>{tier.tag}</span></div>
         <h2 id="explore-detail-title" style={{ fontSize: 17, fontWeight: 600, margin: '4px 0 0', color: BBG.ink, lineHeight: 1.25 }}>{row.title}</h2>
@@ -139,7 +142,7 @@ function DetailPane({ row, include, isMobile }) {
 export function ExploreView({ view, updateView }) {
   const isMobile = useIsMobile();
   const corpus = useCorpus(true);
-  const explore = view.explore || EMPTY_EXPLORE();
+  const explore = useMemo(() => view.explore || EMPTY_EXPLORE(), [view.explore]);
   const [railOpen, setRailOpen] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
 
@@ -159,27 +162,18 @@ export function ExploreView({ view, updateView }) {
   const now = useMemo(() => Date.parse(corpus.meta.generated_at || '') || Date.now(), [corpus.meta.generated_at]);
   const deferred = useDeferredValue(explore);
   const sorted = useMemo(() => sortNewest(corpus.rows), [corpus.rows]);
-  const filtered = useMemo(() => filterCorpus(sorted, deferred, { now }), [sorted, deferred, now]);
-  const stale = deferred !== explore;
+  const { filtered, counts, pending, engine, ready: workerReady } = useExploreResults(sorted, deferred, now);
+  const stale = pending || deferred !== explore;
   const ready = corpus.status === 'ready';
 
-  // Facet counts computed without that facet, so every chip stays switchable.
-  const counts = useMemo(() => ({
-    tiers: new Map(facetCounts(sorted, deferred, 'tiers', (r) => r.tier, { now })),
-    roles: facetCounts(sorted, deferred, 'roles', (r) => r.cat, { now }).slice(0, MAX_ROLE_CHIPS),
-    sources: facetCounts(sorted, deferred, 'sources', (r) => r.src, { now }),
-    metros: facetCounts(sorted, deferred, 'metros', (r) => metroLabels(r, deferred.countries), { now }),
-    countries: new Map(facetCounts(sorted, deferred, 'countries', (r) => r.countries, { now })),
-  }), [sorted, deferred, now]);
-
-  const selected = useMemo(() => filtered.find((r) => r.id === selectedId) || filtered[0] || null, [filtered, selectedId]);
+  const selected = useMemo(() => (selectedId && filtered.find((r) => r.id === selectedId)) || filtered[0] || null, [filtered, selectedId]);
   const scrollRef = useRef(null);
+  // Fixed-height slots can reuse their measurements across searches. React keys still follow postings.
   // eslint-disable-next-line react-hooks/incompatible-library
   const virtualizer = useVirtualizer({
     count: filtered.length,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => ROW_HEIGHT,
-    getItemKey: (i) => filtered[i].id,
     overscan: OVERSCAN,
   });
   const selectedIndex = selected ? filtered.indexOf(selected) : -1;
@@ -193,7 +187,7 @@ export function ExploreView({ view, updateView }) {
       e.preventDefault();
       const next = Math.min(filtered.length - 1, Math.max(0, (selectedIndex < 0 ? 0 : selectedIndex) + step));
       setSelectedId(filtered[next].id);
-    } else if (e.key === 'Enter' && selected && selected.url) {
+    } else if (e.key === 'Enter' && !stale && selected && selected.url) {
       e.preventDefault();
       window.open(selected.url, '_blank', 'noopener,noreferrer');
     } else if (e.key === 'Escape') {
@@ -208,7 +202,7 @@ export function ExploreView({ view, updateView }) {
     : corpus.status === 'error' ? 'corpus unavailable' : 'loading corpus…';
 
   const rail = (
-    <div role="region" aria-label="Explore filters" style={{ borderRight: isMobile ? 'none' : `1px solid ${BBG.rule2}`, borderBottom: isMobile ? `1px solid ${BBG.rule2}` : 'none', overflow: 'auto', maxHeight: isMobile && railOpen ? '55vh' : undefined, flexShrink: 0 }}>
+    <div role="region" aria-label="Explore filters" style={{ borderRight: isMobile ? 'none' : `1px solid ${BBG.rule2}`, borderBottom: isMobile ? `1px solid ${BBG.rule2}` : 'none', overflow: 'auto', scrollPaddingTop: isMobile ? 44 : undefined, flexShrink: 0 }}>
       {isMobile && <DrawerToggle open={railOpen} onToggle={() => setRailOpen((o) => !o)} label="SIGNALS & FILTERS" activeCount={activeCount(explore)} />}
       {(!isMobile || railOpen) && (
         <>
@@ -245,7 +239,7 @@ export function ExploreView({ view, updateView }) {
             {counts.sources.map(([src, n]) => <Chip key={src} on={explore.sources.has(src)} onClick={() => toggleIn('sources', src)} label={`${src} (${n})`} />)}
           </FilterChips>
           <FilterChips title="ROLE">
-            {counts.roles.map(([cat, n]) => <Chip key={cat} on={explore.roles.has(cat)} onClick={() => toggleIn('roles', cat)} label={`${categoryLabel(cat)} (${n})`} />)}
+            {counts.roles.slice(0, MAX_ROLE_CHIPS).map(([cat, n]) => <Chip key={cat} on={explore.roles.has(cat)} onClick={() => toggleIn('roles', cat)} label={`${categoryLabel(cat)} (${n})`} />)}
           </FilterChips>
         </>
       )}
@@ -260,7 +254,7 @@ export function ExploreView({ view, updateView }) {
         {/* Only the native-Brotli path is known for sure; the plain file's transfer encoding is the edge's choice. */}
         {countLabel}{corpus.encoding === 'br' ? ' · br' : ''}
       </span>
-      <button type="button" onClick={() => downloadCsv(filtered, (corpus.meta.generated_at || new Date().toISOString()).slice(0, 10))} disabled={!ready || !filtered.length} aria-label={`Export ${filtered.length} postings as CSV`} style={{ ...btnStyle(false), opacity: ready && filtered.length ? 1 : 0.5 }}>
+      <button type="button" onClick={() => downloadCsv(filtered, (corpus.meta.generated_at || new Date().toISOString()).slice(0, 10))} disabled={stale || !ready || !filtered.length} aria-label={`Export ${filtered.length} postings as CSV`} style={{ ...btnStyle(false), opacity: ready && filtered.length ? 1 : 0.5 }}>
         ⤓ EXPORT CSV
       </button>
     </div>
@@ -277,6 +271,8 @@ export function ExploreView({ view, updateView }) {
       <div
         ref={scrollRef}
         id={EXPLORE_LIST_ID}
+        data-engine={engine}
+        data-worker-ready={workerReady || undefined}
         role="listbox"
         tabIndex={0}
         aria-label={`All postings, ${filtered.length} results`}
@@ -292,7 +288,7 @@ export function ExploreView({ view, updateView }) {
             const isSel = selected && r.id === selected.id;
             return (
               <div
-                key={vi.key}
+                key={r.id}
                 id={`explore-opt-${r.id}`}
                 role="option"
                 aria-selected={isSel}
@@ -339,7 +335,7 @@ export function ExploreView({ view, updateView }) {
   return (
     // minmax(0, 1fr): a grid `1fr` track cannot shrink below its content's min width, so the search
     // header + list columns would push the detail pane past the viewport at 1280px.
-    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : '260px minmax(0, 1fr) 420px', gridTemplateRows: isMobile ? MOBILE_ROWS : '1fr', minHeight: 0 }}>
+    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : 'clamp(212px, 18vw, 260px) minmax(0, 1fr) clamp(330px, 28vw, 420px)', gridTemplateRows: isMobile ? (railOpen ? MOBILE_FILTER_ROWS : MOBILE_ROWS) : '1fr', minHeight: 0 }}>
       {rail}
       {list}
       <DetailPane row={selected} include={explore.include} isMobile={isMobile} />

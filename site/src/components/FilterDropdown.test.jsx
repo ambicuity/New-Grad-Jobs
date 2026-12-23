@@ -29,6 +29,10 @@ it.each([false, true])('keeps zero-result countries searchable and clears only t
   const input = screen.getByRole('searchbox');
   fireEvent.change(input, { target: { value: 'KE' } });
   expect(screen.getByRole('button', { name: 'kenya (0)' })).toBeTruthy();
+  for (const [value, label] of [['USA', 'united states'], ['UK', 'united kingdom'], ['AUS', 'australia'], ['IND', 'india']]) {
+    fireEvent.change(input, { target: { value } });
+    expect(screen.getAllByRole('button', { pressed: false })[0].textContent).toBe(label + ' (0)');
+  }
   fireEvent.click(screen.getByRole('button', { name: 'All countries' }));
   expect(input.value).toBe('');
   expect(onClear).toHaveBeenCalledOnce();

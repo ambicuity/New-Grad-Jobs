@@ -2,7 +2,7 @@
 title: Privacy Policy
 description: What information NGJ (New Grad Jobs) and the services it relies on handle when you visit, why, for how long, and how to exercise your privacy rights. Includes Google AdSense on guide pages.
 effective: 2026-10-15
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 This policy explains what information is handled when you use NGJ (New Grad Jobs) at [jobs.riteshrana.engineer](https://jobs.riteshrana.engineer/), who handles it, and the choices you have. It describes what the site's code actually does. You can check every statement against the [source code](https://github.com/ambicuity/New-Grad-Jobs).
@@ -54,6 +54,8 @@ According to [GoatCounter's privacy policy](https://www.goatcounter.com/help/pri
 The job pages, guides, landing pages, policies and the about page do not load GoatCounter. The guides can load Google AdSense as described in section 3.5.
 
 ### 3.4 Storage in your browser
+
+In builds with background filtering enabled, opening Explore can load a worker script and a WebAssembly module from the same site. They process postings and filters in browser memory. The worker sends no search terms to a server and saves nothing to storage. The analytics services described above can still receive search terms in page addresses.
 
 NGJ uses your browser's `localStorage` for features you choose to use. The data never leaves your device.
 

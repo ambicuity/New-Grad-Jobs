@@ -1,0 +1,1358 @@
+{
+  "categories": [
+    {
+      "id": "security",
+      "name": "Security Engineering",
+      "emoji": "🔒",
+      "title_only": true,
+      "keywords": [
+        "security engineer",
+        "security analyst",
+        "application security",
+        "appsec",
+        "infosec",
+        "cybersecurity",
+        "cyber security",
+        "cloud security",
+        "product security",
+        "devsecops",
+        "penetration tester",
+        "security researcher"
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile Engineering",
+      "emoji": "📲",
+      "title_only": true,
+      "keywords": [
+        "mobile engineer",
+        "mobile developer",
+        "mobile software engineer",
+        "mobile application",
+        "ios engineer",
+        "ios developer",
+        "android engineer",
+        "android developer",
+        "react native",
+        "ios",
+        "android"
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend Engineering",
+      "emoji": "🧩",
+      "title_only": true,
+      "keywords": [
+        "frontend",
+        "front-end",
+        "front end",
+        "ui engineer",
+        "ui developer",
+        "web developer"
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Backend Engineering",
+      "emoji": "⚙️",
+      "title_only": true,
+      "keywords": [
+        "backend",
+        "back-end",
+        "back end",
+        "server-side",
+        "server side",
+        "api engineer"
+      ]
+    },
+    {
+      "id": "software_engineering",
+      "name": "Software Engineering",
+      "emoji": "💻",
+      "title_only": false,
+      "keywords": [
+        "software engineer",
+        "software developer",
+        "swe",
+        "full stack",
+        "fullstack",
+        "application developer",
+        "systems engineer",
+        "platform engineer",
+        "solutions engineer",
+        "integration engineer",
+        "developer advocate",
+        "devrel"
+      ]
+    },
+    {
+      "id": "data_ml",
+      "name": "Data Science & ML",
+      "emoji": "🤖",
+      "title_only": false,
+      "keywords": [
+        "data scientist",
+        "machine learning",
+        "ml engineer",
+        "ai engineer",
+        "deep learning",
+        "nlp",
+        "computer vision",
+        "research scientist",
+        "applied scientist",
+        "research engineer",
+        "ai research"
+      ]
+    },
+    {
+      "id": "data_engineering",
+      "name": "Data Engineering",
+      "emoji": "📊",
+      "title_only": false,
+      "keywords": [
+        "data engineer",
+        "analytics engineer",
+        "bi developer",
+        "etl",
+        "data platform",
+        "data infrastructure"
+      ]
+    },
+    {
+      "id": "infrastructure_sre",
+      "name": "Infrastructure & SRE",
+      "emoji": "🏗️",
+      "title_only": false,
+      "keywords": [
+        "sre",
+        "site reliability",
+        "devops",
+        "infrastructure",
+        "platform",
+        "cloud engineer",
+        "systems administrator",
+        "reliability engineer"
+      ]
+    },
+    {
+      "id": "product_management",
+      "name": "Product Management",
+      "emoji": "📱",
+      "title_only": false,
+      "keywords": [
+        "product manager",
+        "technical program manager",
+        "tpm",
+        "product owner",
+        "product lead",
+        "associate product manager"
+      ]
+    },
+    {
+      "id": "quant_finance",
+      "name": "Quantitative Finance",
+      "emoji": "📈",
+      "title_only": false,
+      "keywords": [
+        "quantitative",
+        "quant",
+        "trading",
+        "trader",
+        "strategist",
+        "quantitative analyst",
+        "quantitative developer",
+        "algo"
+      ]
+    },
+    {
+      "id": "hardware",
+      "name": "Hardware Engineering",
+      "emoji": "🔧",
+      "title_only": false,
+      "keywords": [
+        "hardware engineer",
+        "electrical engineer",
+        "electronics engineer",
+        "embedded",
+        "firmware",
+        "asic",
+        "fpga",
+        "chip",
+        "silicon",
+        "rf engineer",
+        "antenna",
+        "circuit",
+        "pcb",
+        "semiconductor"
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering and Development",
+      "emoji": "🛠️",
+      "title_only": true,
+      "keywords": [
+        "mechanical engineer",
+        "mechanical engineering",
+        "manufacturing engineer",
+        "manufacturing engineering",
+        "industrial engineer",
+        "industrial engineering",
+        "quality engineer",
+        "quality engineering",
+        "process engineer",
+        "process engineering",
+        "civil engineer",
+        "civil engineering",
+        "structural engineer",
+        "structural engineering",
+        "aerospace engineer",
+        "aerospace engineering",
+        "materials engineer",
+        "chemical engineer",
+        "chemical engineering",
+        "environmental engineer",
+        "controls engineer",
+        "automation engineer",
+        "test engineer",
+        "test engineering",
+        "design engineer",
+        "field engineer",
+        "project engineer",
+        "validation engineer",
+        "thermal engineer",
+        "propulsion",
+        "avionics",
+        "engineer in training",
+        "eit",
+        "geotechnical",
+        "hvac",
+        "plant engineer",
+        "nuclear engineer",
+        "biomedical engineer",
+        "optical engineer",
+        "robotics engineer",
+        "engineering technician",
+        "cad"
+      ]
+    },
+    {
+      "id": "project_management",
+      "name": "Project Management",
+      "emoji": "📝",
+      "title_only": true,
+      "keywords": [
+        "project manager",
+        "program manager",
+        "project coordinator",
+        "program coordinator",
+        "project analyst",
+        "program analyst",
+        "scrum master",
+        "pmo",
+        "project management",
+        "project specialist",
+        "delivery manager"
+      ]
+    },
+    {
+      "id": "data_analyst",
+      "name": "Data Analyst",
+      "emoji": "📈",
+      "title_only": true,
+      "keywords": [
+        "data analyst",
+        "data analytics",
+        "business intelligence",
+        "bi analyst",
+        "analytics analyst",
+        "reporting analyst",
+        "analytics associate",
+        "insights analyst",
+        "analytics specialist"
+      ]
+    },
+    {
+      "id": "business_analyst",
+      "name": "Business Analyst",
+      "emoji": "📊",
+      "title_only": true,
+      "keywords": [
+        "business analyst",
+        "business analytics",
+        "business systems analyst",
+        "functional analyst",
+        "operations analyst",
+        "strategy analyst",
+        "process analyst",
+        "business operations",
+        "operations research"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Creatives and Design",
+      "emoji": "🎨",
+      "title_only": true,
+      "keywords": [
+        "product designer",
+        "ux designer",
+        "ui designer",
+        "ux/ui",
+        "ui/ux",
+        "graphic designer",
+        "visual designer",
+        "ux researcher",
+        "user experience",
+        "motion designer",
+        "brand designer",
+        "creative",
+        "illustrator",
+        "copywriter",
+        "content designer",
+        "industrial designer",
+        "design associate",
+        "interaction designer",
+        "web designer"
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "emoji": "📢",
+      "title_only": true,
+      "keywords": [
+        "marketing",
+        "growth",
+        "seo",
+        "brand",
+        "communications",
+        "social media",
+        "public relations",
+        "demand generation",
+        "community associate",
+        "events coordinator",
+        "campaign",
+        "content strategist",
+        "content specialist",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "emoji": "🛒",
+      "title_only": true,
+      "keywords": [
+        "sales",
+        "account executive",
+        "business development",
+        "sdr",
+        "bdr",
+        "sales development",
+        "partnerships",
+        "revenue",
+        "inside sales",
+        "account associate",
+        "account coordinator",
+        "go-to-market",
+        "gtm"
+      ]
+    },
+    {
+      "id": "accounting_finance",
+      "name": "Accounting and Finance",
+      "emoji": "💰",
+      "title_only": true,
+      "keywords": [
+        "accountant",
+        "accounting",
+        "finance",
+        "financial analyst",
+        "financial",
+        "fp&a",
+        "audit",
+        "auditor",
+        "tax",
+        "treasury",
+        "investment banking",
+        "investment analyst",
+        "banking",
+        "wealth",
+        "credit analyst",
+        "risk analyst",
+        "actuarial",
+        "actuary",
+        "underwriter",
+        "underwriting",
+        "equity research",
+        "asset management",
+        "portfolio",
+        "billing",
+        "cpa",
+        "capital markets",
+        "private equity",
+        "corporate finance",
+        "bookkeeper",
+        "controller",
+        "financial planning"
+      ]
+    },
+    {
+      "id": "consulting",
+      "name": "Consulting",
+      "emoji": "💼",
+      "title_only": true,
+      "keywords": [
+        "consultant",
+        "consulting",
+        "advisory",
+        "advisor"
+      ]
+    },
+    {
+      "id": "human_resources",
+      "name": "Human Resources",
+      "emoji": "👥",
+      "title_only": true,
+      "keywords": [
+        "human resources",
+        "hr",
+        "recruiter",
+        "recruiting",
+        "recruitment",
+        "talent acquisition",
+        "people operations",
+        "people partner",
+        "talent",
+        "payroll",
+        "benefits",
+        "compensation analyst",
+        "learning and development",
+        "hrbp",
+        "people team",
+        "workforce"
+      ]
+    },
+    {
+      "id": "legal",
+      "name": "Legal and Compliance",
+      "emoji": "⚖️",
+      "title_only": true,
+      "keywords": [
+        "legal",
+        "paralegal",
+        "attorney",
+        "counsel",
+        "compliance",
+        "regulatory",
+        "contracts",
+        "privacy",
+        "law clerk",
+        "litigation"
+      ]
+    },
+    {
+      "id": "customer_support",
+      "name": "Customer Service and Support",
+      "emoji": "☎️",
+      "title_only": true,
+      "keywords": [
+        "customer service",
+        "customer support",
+        "customer success",
+        "support specialist",
+        "support engineer",
+        "technical support",
+        "help desk",
+        "service desk",
+        "desktop support",
+        "it support",
+        "support associate",
+        "customer experience",
+        "client services",
+        "client success",
+        "call center",
+        "implementation specialist",
+        "onboarding specialist",
+        "support analyst",
+        "customer care"
+      ]
+    },
+    {
+      "id": "supply_chain",
+      "name": "Supply Chain",
+      "emoji": "🚚",
+      "title_only": true,
+      "keywords": [
+        "supply chain",
+        "logistics",
+        "procurement",
+        "purchasing",
+        "sourcing",
+        "materials planner",
+        "planner",
+        "inventory",
+        "warehouse",
+        "buyer",
+        "demand planning",
+        "fulfillment",
+        "distribution",
+        "transportation",
+        "operations coordinator",
+        "fleet"
+      ]
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare",
+      "emoji": "🩺",
+      "title_only": true,
+      "keywords": [
+        "nurse",
+        "nursing",
+        "rn",
+        "registered nurse",
+        "nurse practitioner",
+        "physician",
+        "clinical",
+        "clinician",
+        "pharmacist",
+        "pharmacy",
+        "medical assistant",
+        "medical",
+        "dental",
+        "therapist",
+        "physical therapy",
+        "occupational therapy",
+        "radiology",
+        "radiologic technologist",
+        "lab technician",
+        "phlebotomist",
+        "health",
+        "healthcare",
+        "patient",
+        "caregiver",
+        "cna",
+        "lpn",
+        "medical technologist",
+        "sonographer",
+        "dietitian",
+        "veterinary",
+        "behavioral health",
+        "social worker",
+        "paramedic",
+        "emt",
+        "surgical"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education and Training",
+      "emoji": "🎓",
+      "title_only": true,
+      "keywords": [
+        "teacher",
+        "teaching",
+        "tutor",
+        "instructor",
+        "educator",
+        "education",
+        "curriculum",
+        "training specialist",
+        "trainer",
+        "academic",
+        "lecturer",
+        "teaching assistant",
+        "instructional designer",
+        "learning designer",
+        "admissions"
+      ]
+    },
+    {
+      "id": "public_sector",
+      "name": "Public Sector and Government",
+      "emoji": "🏛️",
+      "title_only": true,
+      "keywords": [
+        "government",
+        "public sector",
+        "policy analyst",
+        "policy",
+        "federal",
+        "civil service",
+        "public affairs",
+        "public administration",
+        "legislative",
+        "municipal",
+        "city of",
+        "foreign service",
+        "urban planner",
+        "public health",
+        "nonprofit",
+        "non-profit"
+      ]
+    },
+    {
+      "id": "arts_entertainment",
+      "name": "Arts and Entertainment",
+      "emoji": "🎭",
+      "title_only": true,
+      "keywords": [
+        "artist",
+        "animator",
+        "video editor",
+        "producer",
+        "production assistant",
+        "photographer",
+        "videographer",
+        "musician",
+        "game designer",
+        "level designer",
+        "technical artist",
+        "vfx",
+        "sound designer",
+        "audio",
+        "journalist",
+        "editor",
+        "writer",
+        "broadcast",
+        "media",
+        "entertainment",
+        "esports",
+        "gameplay"
+      ]
+    },
+    {
+      "id": "management",
+      "name": "Management and Executive",
+      "emoji": "🌟",
+      "title_only": true,
+      "keywords": [
+        "leadership development program",
+        "management trainee",
+        "management associate",
+        "rotational program",
+        "rotation program",
+        "general management",
+        "chief of staff",
+        "operations associate",
+        "business operations associate",
+        "management development program",
+        "future leaders",
+        "graduate scheme",
+        "executive assistant",
+        "leadership program"
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "emoji": "💼",
+      "title_only": false,
+      "keywords": []
+    }
+  ],
+  "fallback": [
+    [
+      "security",
+      [
+        "cyber",
+        "security"
+      ]
+    ],
+    [
+      "data_ml",
+      [
+        "ai",
+        "artificial intelligence",
+        "ml",
+        "data science"
+      ]
+    ],
+    [
+      "data_analyst",
+      [
+        "analytics"
+      ]
+    ],
+    [
+      "data_engineering",
+      [
+        "data"
+      ]
+    ],
+    [
+      "infrastructure_sre",
+      [
+        "cloud",
+        "sysadmin",
+        "system administrator"
+      ]
+    ],
+    [
+      "software_engineering",
+      [
+        "software",
+        "developer",
+        "programmer",
+        "computer science",
+        "computer scientist",
+        "sdet",
+        "qa",
+        "quality assurance",
+        "test automation"
+      ]
+    ],
+    [
+      "hardware",
+      [
+        "electrical",
+        "electronics",
+        "electronic",
+        "power electronics",
+        "photonics"
+      ]
+    ],
+    [
+      "engineering",
+      [
+        "mechanical",
+        "manufacturing",
+        "industrial",
+        "controls",
+        "automation",
+        "aerospace",
+        "structural",
+        "materials",
+        "gnc",
+        "guidance navigation",
+        "thermal",
+        "tooling",
+        "composites",
+        "power engineer",
+        "civil"
+      ]
+    ],
+    [
+      "accounting_finance",
+      [
+        "finance",
+        "accounting",
+        "investment"
+      ]
+    ],
+    [
+      "sales",
+      [
+        "sales"
+      ]
+    ],
+    [
+      "marketing",
+      [
+        "marketing"
+      ]
+    ],
+    [
+      "human_resources",
+      [
+        "hr"
+      ]
+    ],
+    [
+      "legal",
+      [
+        "legal"
+      ]
+    ],
+    [
+      "healthcare",
+      [
+        "health",
+        "medical"
+      ]
+    ],
+    [
+      "supply_chain",
+      [
+        "logistics"
+      ]
+    ],
+    [
+      "design",
+      [
+        "designer"
+      ]
+    ],
+    [
+      "education",
+      [
+        "education"
+      ]
+    ]
+  ],
+  "last": [
+    [
+      "engineering",
+      [
+        "engineer",
+        "engineering"
+      ]
+    ],
+    [
+      "accounting_finance",
+      [
+        "risk"
+      ]
+    ],
+    [
+      "human_resources",
+      [
+        "people"
+      ]
+    ],
+    [
+      "supply_chain",
+      [
+        "operations"
+      ]
+    ],
+    [
+      "design",
+      [
+        "design"
+      ]
+    ],
+    [
+      "management",
+      [
+        "leadership",
+        "management"
+      ]
+    ],
+    [
+      "business_analyst",
+      [
+        "analyst",
+        "strategy",
+        "business"
+      ]
+    ]
+  ],
+  "suffixes": [
+    "co",
+    "com",
+    "company",
+    "corp",
+    "corporation",
+    "group",
+    "holdings",
+    "inc",
+    "incorporated",
+    "industries",
+    "limited",
+    "llc",
+    "llp",
+    "lp",
+    "ltd",
+    "plc",
+    "technologies",
+    "technology"
+  ],
+  "faang": [
+    "adobe",
+    "airbnb",
+    "akamai",
+    "amazon",
+    "amd",
+    "americanexpress",
+    "amex",
+    "apple",
+    "autodesk",
+    "baesystems",
+    "bankofamerica",
+    "blocksquare",
+    "bloomberg",
+    "boeing",
+    "bytedance",
+    "cadencedesignsystems",
+    "capitalone",
+    "charlesschwab",
+    "cisco",
+    "citadel",
+    "collinsaerospace",
+    "deshaw",
+    "disney",
+    "dxc",
+    "ea",
+    "electronicarts",
+    "expedia",
+    "facebook",
+    "fidelity",
+    "generaldynamics",
+    "globalpayments",
+    "goldmansachs",
+    "google",
+    "hewlettpackard",
+    "hewlettpackardenterprise",
+    "hii",
+    "honeywell",
+    "hp",
+    "hpe",
+    "huntingtoningalls",
+    "ibm",
+    "intel",
+    "intuit",
+    "janestreet",
+    "jpmorgan",
+    "jpmorganchase",
+    "l3harris",
+    "lockheedmartin",
+    "lyft",
+    "mastercard",
+    "mcdonalds",
+    "meta",
+    "microchip",
+    "microsoft",
+    "morganstanley",
+    "netflix",
+    "nike",
+    "northropgrumman",
+    "nvidia",
+    "oracle",
+    "paypal",
+    "qualcomm",
+    "raytheon",
+    "rtx",
+    "salesforce",
+    "snap",
+    "statestreet",
+    "stripe",
+    "tdbank",
+    "tesla",
+    "tiktok",
+    "travelers",
+    "tripadvisor",
+    "truistbank",
+    "twosigma",
+    "uber",
+    "visa",
+    "waltdisney",
+    "wellsfargo",
+    "yahoo"
+  ],
+  "unicorns": [
+    "affirm",
+    "airtable",
+    "anduril",
+    "anthropic",
+    "appliedintuition",
+    "asana",
+    "atlassian",
+    "aurora",
+    "benchling",
+    "blueorigin",
+    "brex",
+    "canva",
+    "cerebras",
+    "cerebrassystems",
+    "checkout",
+    "chewy",
+    "chime",
+    "circle",
+    "cloudflare",
+    "coinbase",
+    "continue",
+    "coursera",
+    "cruise",
+    "crusoe",
+    "databricks",
+    "datadog",
+    "discord",
+    "doordash",
+    "dropbox",
+    "duolingo",
+    "elastic",
+    "etsy",
+    "fanatics",
+    "figma",
+    "finix",
+    "fireworksai",
+    "gitlab",
+    "glean",
+    "glide",
+    "grammarly",
+    "hashicorp",
+    "instacart",
+    "khanacademy",
+    "klarna",
+    "lucid",
+    "marqeta",
+    "meshy",
+    "mongodb",
+    "notion",
+    "nubank",
+    "nuro",
+    "okta",
+    "openai",
+    "palantir",
+    "patterndata",
+    "pinterest",
+    "plaid",
+    "planetscale",
+    "qumulo",
+    "reddit",
+    "relativityspace",
+    "replit",
+    "revolut",
+    "ripple",
+    "rivian",
+    "robinhood",
+    "roblox",
+    "rocketlab",
+    "rocketlabusa",
+    "samsara",
+    "scaleai",
+    "seatgeek",
+    "shieldai",
+    "sierra",
+    "sierraspace",
+    "sigmacomputing",
+    "slack",
+    "snap",
+    "snowflake",
+    "sofi",
+    "spacex",
+    "stubhub",
+    "suno",
+    "supabase",
+    "ticketmaster",
+    "trexquant",
+    "trmlabs",
+    "trueanomaly",
+    "twilio",
+    "twitch",
+    "underdogfantasy",
+    "unity",
+    "upstart",
+    "valon",
+    "vercel",
+    "verkada",
+    "waymo",
+    "weride",
+    "whatnot",
+    "whoop",
+    "zealthy",
+    "zip",
+    "zoom"
+  ],
+  "sectors": [
+    [
+      "defense",
+      [
+        "altamira",
+        "amentum",
+        "americansystems",
+        "anduril",
+        "baesystems",
+        "blueorigin",
+        "boeing",
+        "boozallen",
+        "boozallenhamilton",
+        "caci",
+        "collinsaerospace",
+        "generalatomics",
+        "generaldynamics",
+        "generaldynamicsinformation",
+        "generaldynamicsmissionsystems",
+        "hii",
+        "huntingtoningalls",
+        "kbr",
+        "l3harris",
+        "leidos",
+        "lockheedmartin",
+        "northropgrumman",
+        "peraton",
+        "raytheon",
+        "relativityspace",
+        "rocketlab",
+        "rocketlabusa",
+        "rtx",
+        "saic",
+        "shieldai",
+        "sierraspace",
+        "spacex",
+        "trexsolutions",
+        "trueanomaly",
+        "wyetech"
+      ]
+    ],
+    [
+      "finance",
+      [
+        "affirm",
+        "aflac",
+        "americanexpress",
+        "amex",
+        "apexfintechsolutions",
+        "bankofamerica",
+        "blackrock",
+        "blocksquare",
+        "bloomberg",
+        "brex",
+        "capitalone",
+        "charlesschwab",
+        "chime",
+        "circle",
+        "citadel",
+        "citadelsecurities",
+        "coinbase",
+        "deshaw",
+        "drw",
+        "fidelity",
+        "finix",
+        "globalpayments",
+        "gmfinancial",
+        "goldmansachs",
+        "janestreet",
+        "jpmorgan",
+        "jpmorganchase",
+        "marqeta",
+        "mastercard",
+        "morganstanley",
+        "nelnet",
+        "paypal",
+        "plaid",
+        "robinhood",
+        "sofi",
+        "square",
+        "statestreet",
+        "stripe",
+        "tdbank",
+        "travelers",
+        "trexquant",
+        "truistbank",
+        "twosigma",
+        "upstart",
+        "valon",
+        "visa",
+        "wellsfargo",
+        "wolverinetrading",
+        "zip"
+      ]
+    ],
+    [
+      "healthcare",
+      [
+        "anthem",
+        "bluecrossblueshield",
+        "bostonscientific",
+        "candidhealth",
+        "cerner",
+        "cigna",
+        "citizenhealth",
+        "cvshealth",
+        "epicsystems",
+        "flatironhealth",
+        "gehealthcare",
+        "healthfirst",
+        "humana",
+        "illumina",
+        "irhythm",
+        "johnsonandjohnson",
+        "medimpact",
+        "medtronic",
+        "moderna",
+        "multicarehealthsystem",
+        "oscarhealth",
+        "pfizer",
+        "philipshealthcare",
+        "siemenshealthineers",
+        "solacehealth",
+        "tempus",
+        "thermofisher",
+        "unitedhealth",
+        "veracyte"
+      ]
+    ],
+    [
+      "startup",
+      [
+        "cohere",
+        "continue",
+        "d3",
+        "eventual",
+        "fermat",
+        "fireworksai",
+        "glide",
+        "huggingface",
+        "lightfield",
+        "mechanize",
+        "meshy",
+        "mistral",
+        "modal",
+        "n1",
+        "netic",
+        "nexthopai",
+        "offdeal",
+        "perplexity",
+        "planetscale",
+        "promise",
+        "qumulo",
+        "railway",
+        "remi",
+        "replit",
+        "resend",
+        "runway",
+        "spruceid",
+        "suno",
+        "supabase",
+        "truebuilt",
+        "uareai",
+        "vercel",
+        "weightsandbiases",
+        "zealthy",
+        "zepto",
+        "zepz"
+      ]
+    ]
+  ],
+  "citizenship": [
+    "u.s. citizen",
+    "us citizen",
+    "american citizen",
+    "citizenship required",
+    "security clearance",
+    "clearance required",
+    "top secret",
+    "ts/sci"
+  ],
+  "no_sponsorship": [
+    "no sponsorship",
+    "not sponsor",
+    "cannot sponsor",
+    "will not sponsor",
+    "u.s. citizens only",
+    "us citizens only",
+    "citizens only",
+    "must be authorized",
+    "authorization required",
+    "no visa"
+  ],
+  "closed": "\\b(?:position\\s+(?:has\\s+(?:now\\s+)?been\\s+|is\\s+now\\s+)?filled|no\\s+longer\\s+accepting(?:\\s+applications)?|job\\s+(?:posting\\s+)?(?:has\\s+)?expired|(?:job\\s+)?posting\\s+has\\s+expired|this\\s+(?:job|position|posting|role|requisition)\\s+(?:is\\s+|has\\s+)(?:now\\s+)?(?:been\\s+)?closed)\\b",
+  "closed_title": "[\\[(]\\s*(?:closed|expired|filled)\\s*[\\])]|^\\s*(?:closed|expired)\\s*(?:[-–—:|]\\s|\\bposition\\b|$)|\\s[-–—:|]\\s*(?:closed|expired|filled)\\s*$|\\bposition\\s+(?:closed|filled)\\b",
+  "bounds": {
+    "USD": [
+      30000,
+      600000,
+      250000
+    ],
+    "CAD": [
+      30000,
+      600000,
+      250000
+    ],
+    "GBP": [
+      18000,
+      450000,
+      200000
+    ],
+    "EUR": [
+      18000,
+      450000,
+      200000
+    ],
+    "INR": [
+      300000,
+      15000000,
+      10000000
+    ]
+  },
+  "ranges": [
+    [
+      "(?:USD\\s*\\$|US\\$)\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:(?:USD\\s*\\$|US\\$)|\\$)?\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\b",
+      "USD"
+    ],
+    [
+      "(?:USD\\s*\\$|US\\$)\\s*(\\d{2,3})\\s*[Kk]\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:(?:USD\\s*\\$|US\\$)|\\$)?\\s*(\\d{2,3})\\s*[Kk]\\b",
+      "USD"
+    ],
+    [
+      "(?:C\\$|CA\\$|CAD\\s*\\$?)\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:(?:C\\$|CA\\$|CAD\\s*\\$?)|\\$)?\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\b",
+      "CAD"
+    ],
+    [
+      "(?:C\\$|CA\\$|CAD\\s*\\$?)\\s*(\\d{2,3})\\s*[Kk]\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:(?:C\\$|CA\\$|CAD\\s*\\$?)|\\$)?\\s*(\\d{2,3})\\s*[Kk]\\b",
+      "CAD"
+    ],
+    [
+      "(?<![A-Za-z])\\$\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:(?<![A-Za-z])\\$|\\$)?\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\b",
+      null
+    ],
+    [
+      "(?<![A-Za-z])\\$\\s*(\\d{2,3})\\s*[Kk]\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:(?<![A-Za-z])\\$|\\$)?\\s*(\\d{2,3})\\s*[Kk]\\b",
+      null
+    ],
+    [
+      "\\bUSD\\s*(\\d{2,3})[,]?(\\d{3})\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:USD)?\\s*(\\d{2,3})[,]?(\\d{3})\\b",
+      "USD"
+    ],
+    [
+      "\\bCAD\\s*(\\d{2,3})[,]?(\\d{3})\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:CAD)?\\s*(\\d{2,3})[,]?(\\d{3})\\b",
+      "CAD"
+    ],
+    [
+      "£\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:£|\\$)?\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\b",
+      "GBP"
+    ],
+    [
+      "£\\s*(\\d{2,3})\\s*[Kk]\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:£|\\$)?\\s*(\\d{2,3})\\s*[Kk]\\b",
+      "GBP"
+    ],
+    [
+      "\\bGBP\\s*(\\d{2,3})[,]?(\\d{3})\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:GBP)?\\s*(\\d{2,3})[,]?(\\d{3})\\b",
+      "GBP"
+    ],
+    [
+      "€\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:€|\\$)?\\s*(\\d{2,3})[,]?(\\d{3})(?:\\.\\d{2})?\\b",
+      "EUR"
+    ],
+    [
+      "€\\s*(\\d{2,3})\\s*[Kk]\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:€|\\$)?\\s*(\\d{2,3})\\s*[Kk]\\b",
+      "EUR"
+    ],
+    [
+      "\\bEUR\\s*(\\d{2,3})[,]?(\\d{3})\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:EUR)?\\s*(\\d{2,3})[,]?(\\d{3})\\b",
+      "EUR"
+    ]
+  ],
+  "single": [
+    [
+      "(?<![A-Za-z])\\$\\s*(\\d{2,3})[,]?(\\d{3})\\s*(?:per\\s+year|/\\s*year|annually|/\\s*yr|\\s+annual)\\b",
+      null
+    ],
+    [
+      "(?<![A-Za-z])\\$\\s*(\\d{2,3})\\s*[Kk]\\s*(?:per\\s+year|/\\s*year|annually|/\\s*yr|\\s+annual)\\b",
+      null
+    ],
+    [
+      "£\\s*(\\d{2,3})[,]?(\\d{3})\\s*(?:per\\s+year|/\\s*year|annually|/\\s*yr|\\s+annual)\\b",
+      "GBP"
+    ],
+    [
+      "€\\s*(\\d{2,3})[,.]?(\\d{3})\\s*(?:per\\s+year|/\\s*year|annually|/\\s*yr|\\s+annual)\\b",
+      "EUR"
+    ]
+  ],
+  "india": [
+    "(?:₹|\\bINR|\\bRs\\.?)\\s*(\\d{1,3}(?:,\\d{2,3})+|\\d{5,8})\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(?:(?:₹|\\bINR|\\bRs\\.?))?\\s*(\\d{1,3}(?:,\\d{2,3})+|\\d{5,8})",
+    "\\b(\\d{1,2}(?:\\.\\d{1,2})?)\\s*(?:-|–|—|to|and\\s+up\\s+to|through)\\s*(\\d{1,3}(?:\\.\\d{1,2})?)\\s*(?:LPA\\b|lakhs?(?:\\s+per\\s+annum)?\\b)"
+  ],
+  "blocked": "(series\\s+[A-Da-d](?:\\s+round)?|\\braised\\s+\\$[\\d.,]+\\s*[MmBbKk]?|valuation[^.]{0,60}|revenue\\s+of[^.]{0,40}|\\$\\d+(?:\\.\\d+)?\\s*(?:billion|trillion|million\\s+ARR|m\\s+ARR|b\\s+ARR)|fortune\\s+\\d+|market\\s+cap[^.]{0,40}|(?:nyse|nasdaq):\\s*\\w+)",
+  "canada": "\\bcanada\\b|\\bcanadian\\b|\\bontario\\b|\\bquebec\\b|\\bbritish columbia\\b|\\balberta\\b|\\bmanitoba\\b|\\bsaskatchewan\\b|\\bnova scotia\\b|\\bnew brunswick\\b|\\bnewfoundland\\b|\\btoronto\\b|\\bvancouver\\b|\\bmontr[eé]al\\b|\\bottawa\\b|\\bcalgary\\b|\\bedmonton\\b|\\bwinnipeg\\b|\\bwaterloo\\b|\\bkitchener\\b|\\bmississauga\\b|\\bmarkham\\b|\\bhalifax\\b|\\bburnaby\\b|,\\s*(?:ON|BC|QC|AB|MB|SK|NS|NB|NL|PE)\\b",
+  "us": "\\bunited states\\b|\\bu\\.?s\\.?a?\\b|\\bamerica\\b|,\\s*(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\\b|\\b(?:new york|san francisco|seattle|austin|boston|chicago|los angeles|atlanta|denver|dallas)\\b",
+  "other": "\\bindia\\b|\\bbengaluru\\b|\\bbangalore\\b|\\bhyderabad\\b|\\bpune\\b|\\bmumbai\\b|\\bdelhi\\b|\\bgurgaon\\b|\\bgurugram\\b|\\bnoida\\b|\\bchennai\\b|\\bunited kingdom\\b|\\buk\\b|\\bengland\\b|\\bscotland\\b|\\bireland\\b|\\blondon\\b(?!\\s*,\\s*on)|\\bgermany\\b|\\bfrance\\b|\\bnetherlands\\b|\\bspain\\b|\\bpoland\\b|\\bberlin\\b|\\bparis\\b|\\bamsterdam\\b|\\baustralia\\b|\\bsydney\\b|\\bmelbourne\\b|\\bsingapore\\b|\\bjapan\\b|\\btokyo\\b|\\bmexico\\b|\\bbrazil\\b|\\bisrael\\b|\\btel aviv\\b|\\bchina\\b|\\bhong kong\\b|\\bphilippines\\b|\\bnew zealand\\b"
+}

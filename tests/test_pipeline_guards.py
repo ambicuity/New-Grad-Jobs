@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 import pytest
 
 from ngj import pipeline
-from ngj.models import SourceResult
+from ngj.models import KIND_HTTP, SourceError, SourceResult
 from ngj.outputs.previous import (
     NO_PREVIOUS_RUN,
     PreviousRun,
@@ -100,6 +100,22 @@ def test_run_refuses_zero_jobs(settings):
     with pytest.raises(pipeline.PublishGuardError):
         _run(settings, {"greenhouse": _result(0)})
     assert _outputs(settings) == []
+
+
+def test_rate_limited_workday_boards_cannot_be_masked_by_other_hiring(settings):
+    def rows(n):
+        return tuple({**_job(i + 500, "East" if i < 80 else "West"), "source": "Workday"} for i in range(n))
+
+    previous = parse_previous_run({"jobs": list(rows(120))}, None, "last run")
+    limited = tuple(SourceError(name, "workday", KIND_HTTP, 429, "busy") for name in ("East", "West", "West"))
+    other = _result(100)
+    with pytest.raises(pipeline.PublishGuardError, match="Workday"):
+        _run(settings, {"workday": SourceResult(rows(71), limited, 71), "greenhouse": other}, previous=previous)
+    assert _outputs(settings) == []
+    assert not settings.history_path.exists()
+    # Exactly a 40% loss is allowed, even with repeated errors for one board.
+    assert _run(settings, {"workday": SourceResult(rows(72), limited, 72), "greenhouse": other},
+                previous=previous).published_jobs == 172
 
 
 def test_allow_drop_publishes_with_a_warning(settings, capsys):

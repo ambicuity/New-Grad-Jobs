@@ -71,7 +71,7 @@ DEFAULT_MAX_NEAR_MISSES = 4000
 # absent — "Software Engineer" alone must not bypass the track-signal
 # requirement. Move the cohort years forward as each hiring cycle opens.
 DEFAULT_STRONG_NEW_GRAD_SIGNALS: tuple[str, ...] = (
-    "new grad", "new graduate", "graduate program", "campus", "university grad",
+    "new grad", "new graduate", "graduate program", "graduate programme", "graduate scheme", "campus", "university grad",
     "university graduate", "college grad", "college graduate", "early career", "2025 start", "2026 start", "2027 start",
     "2025", "2026", "2027",
 )

@@ -14,12 +14,13 @@ export function useCorpus(enabled, load = loadCorpus) {
   useEffect(() => {
     if (!enabled || requested.current) return undefined;
     requested.current = true;
-    let cancelled = false;
-    load().then((r) => {
-      if (!cancelled) setResult({ rows: r.rows, meta: r.meta, status: r.error ? 'error' : 'ready', encoding: r.encoding, error: r.error });
+    const controller = new AbortController();
+    const { signal } = controller;
+    load(undefined, undefined, { signal }).then((r) => {
+      if (!signal.aborted) setResult({ rows: r.rows, meta: r.meta, status: r.error ? 'error' : 'ready', encoding: r.encoding, error: r.error });
     });
     return () => {
-      cancelled = true;
+      controller.abort();
       requested.current = false;
     };
   }, [enabled, load]);

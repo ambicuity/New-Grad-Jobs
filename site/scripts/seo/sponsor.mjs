@@ -18,13 +18,10 @@ export const SPONSOR_PAGE_CSS = JOB_PAGE_CSS + [
   '.lead{color:#cfcfcf;margin:0 0 4px}',
   '.chart{display:block;width:100%;height:120px;margin:10px 0 2px;border:1px solid #2a2a2a;background:#0a0a0a}',
   '.axis{display:flex;justify-content:space-between;font-size:11px;color:#8a8a8a;margin:0 0 10px}',
-  '.price{white-space:nowrap;color:#fff;font-weight:700}',
   'details{margin:8px 0 12px;font-size:12px}',
   'summary{cursor:pointer;color:#8a8a8a;min-height:24px}',
   '.sponsors a{font-weight:700}',
-  // Phones: each tier stacks, name and price on one line and what you get full width below,
-  // instead of a third of the screen that broke words mid-word.
-  '@media (max-width:600px){.tiers thead{display:none}.tiers tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid #2a2a2a;padding:4px 0}.tiers td{border-bottom:none}.tiers td:last-child{grid-column:1/-1;padding-top:0}.tiers td:first-child{font-weight:700;color:#fff}}',
+  '@media (max-width:600px){.tiers thead{display:none}.tiers tr{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid #2a2a2a;padding:4px 0}.tiers td{border-bottom:none}.tiers td:last-child{padding-top:0}.tiers td:first-child{font-weight:700;color:#fff}}',
 ].join('');
 
 const SPONSOR_PAGE_CSP = staticPageCsp(SPONSOR_PAGE_CSS);
@@ -82,11 +79,11 @@ ${source}`;
 
 function tiersSection() {
   const rows = SPONSOR_TIERS.map((t) => (
-    `<tr><td>${escapeHtml(t.name)}</td><td class="price">$${t.monthlyUsd} / month</td><td><ul>${t.placements.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul></td></tr>`
+    `<tr><td>${escapeHtml(t.name)}</td><td><ul>${t.placements.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul></td></tr>`
   ));
   return `<h2>TIERS</h2>
 <div class="list"><table class="tiers">
-<thead><tr><th>Tier</th><th>Price</th><th>What you get</th></tr></thead>
+<thead><tr><th>Tier</th><th>What you get</th></tr></thead>
 <tbody>
 ${rows.join('\n')}
 </tbody>
@@ -112,7 +109,7 @@ export function renderSponsorPage(facts, { siteUrl }) {
   const root = '../';
   const canonical = `${siteUrl}/${SPONSOR_PATH}`;
   const reachLine = facts.reach.avgDailyVisits ? ` It averages ${facts.reach.avgDailyVisits} visits a day.` : '';
-  const description = `Sponsor NGJ, a free, open-source board of new grad and entry-level jobs.${reachLine} README and website placements from $${SPONSOR_TIERS[0].monthlyUsd}/month.`;
+  const description = `Sponsor NGJ, a free, open-source board of new grad and entry-level jobs.${reachLine} Explore README and website sponsorship options.`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

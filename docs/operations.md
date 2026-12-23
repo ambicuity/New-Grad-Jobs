@@ -21,6 +21,31 @@ checks before building. Missing files or integrity errors stop deployment. This 
 the original freshness timestamp and skips README and history writes. It does not recover
 missing sources. Pushes, schedules and default dispatches still scrape with the guard enabled.
 
+### Rehearse or switch the site build
+
+Run **CI** manually on the candidate branch first. The Rust job downloads the
+published data, compares Rust with Python and JavaScript, and verifies a complete
+hybrid build. CI cannot deploy Pages or commit persistent state.
+
+For an additional live comparison on the runner, select `verify_providers` on
+the manual CI run. It samples public boards and compares both adapters on the
+same responses. An unavailable board fails the comparison. Leave this option
+off for an ordinary release rehearsal. The Indeed credential check is separate.
+
+The **Update New Grad Jobs** workflow accepts a separate `hybrid_site` checkbox. Leave it
+off for the standard Vite build. When checked, that run builds Rust static pages
+and a browser worker for Explore. It verifies the exact `site/dist` directory
+before uploading it. A failed verification stops the run. The scraper and the
+rules for persisting the README and history stay the same.
+
+For a site-only rollout on main, select both `site_only` and `hybrid_site`.
+Check the board, Explore, a job detail page and the live health timestamp.
+To roll back the frontend, run again with only `site_only` selected. Subsequent
+scheduled runs also use the standard build. See the [local checks](rust-migration.md)
+for the equivalent release command and the separate scraper migration.
+
+### Recover from a provider outage
+
 When the guard blocks publication because every Rippling or iCIMS employer failed
 with HTTP 403, DNS, connection or timeout errors, review the run logs first.
 To publish fresh listings with reduced coverage for that run, use
@@ -31,14 +56,16 @@ other sources and integrity checks still apply. Check `health.json` for the new
 `last_run` and `zero_sources`. Subsequent runs compare against those published
 counts, so an unavailable source can remain at zero until it recovers.
 
+### Workflow jobs
+
 Runs queue rather than cancel (`concurrency: update-jobs`), so a scrape that is already
 running always gets to finish and deploy.
 
-1. **`scrape` job** (25 min timeout, read-only token):
+1. **`scrape` job** (25 minutes, or 45 for a manual hybrid build, read-only token):
    1. `pip install --require-hashes -r requirements.txt`
    2. `python scripts/update_jobs.py` fetches every enabled source, dedupes, filters and
       enriches the jobs, then writes `site/public/{jobs.json, jobs-index.json, descriptions/,
-      jobs-extended.json, feed.xml, feeds/, health.json}`. It also updates `README.md` (COUNT markers and the
+      jobs-extended.json, corpus-index.json, feed.xml, feeds/, health.json}`. It also updates `README.md` (COUNT markers and the
       CATEGORY-LISTINGS / COMPANY-LISTINGS blocks only) and `data/market-history.json`.
    3. `python scripts/check_integrity.py` validates every artifact against the others. It
       checks the jobs.json contract, index/shard/feed/health consistency and URL safety.
@@ -104,12 +131,20 @@ skips `deploy` and `persist`. Use that to try a scraper change without publishin
 
 ### Scrape fails with "Partial-collapse guard"
 
-The scraper refuses to publish, and writes nothing, when either:
-- the published total falls more than **40%** below the previous run, or
-- a source that returned more than **100** jobs last time returns **0**.
+The scraper stops before writing files if any of these checks fails.
+
+- At least one curated job must remain.
+- The published total must stay within **40%** of the previous total or grow.
+- A source that returned more than **100** jobs last time must still return jobs if enabled.
+- When Workday search requests return HTTP 429, the scraper compares open curated
+  jobs from those employers with the same employers in the previous publication.
+  If they previously contributed more than **100** jobs combined, a drop above
+  **40%** blocks publication. Repeated failures count once per employer.
 
 The previous run is read from the output dir, else from the live `health.json` and
 `jobs-index.json`. While the guard trips, the site keeps serving the last good data.
+For a Workday rate limit, let the upstream service recover before retrying.
+The provider outage option cannot bypass this check.
 
 - **An upstream outage or block** (usually one source at 0): wait. The next runs publish
   on their own once the source recovers. Check `health.json` `sources` and the run log for

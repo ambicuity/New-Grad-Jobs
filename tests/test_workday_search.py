@@ -3,6 +3,7 @@
 import os
 import sys
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -61,7 +62,7 @@ def _fetch(tenant, **kwargs):
 
 def test_each_keyword_is_searched_and_results_are_deduplicated_by_external_path():
     tenant = FakeTenant({
-        "new grad": [_item("/job/1"), _item("/job/2")],
+        "new grad": [{}, _item("/job/1"), _item("/job/2"), _item("/job/3", "  ")],
         "junior": [_item("/job/2", "Junior Engineer"), _item("/job/3", "Junior Engineer")],
     })
     result = _fetch(tenant, search_keywords=["new grad", "junior"], title_filter=build_title_prefilter(FILTERING))
@@ -71,7 +72,8 @@ def test_each_keyword_is_searched_and_results_are_deduplicated_by_external_path(
         "https://acme.wd5.myworkdayjobs.com/Careers/job/2",
         "https://acme.wd5.myworkdayjobs.com/Careers/job/3",
     ]
-    assert result.raw_count == 4
+    assert result.jobs[-1]["title"] == "Junior Engineer"
+    assert result.raw_count == 6
     assert result.errors == ()
 
 
@@ -147,6 +149,21 @@ def test_one_failing_keyword_keeps_jobs_from_the_others():
         result = fetch_workday_jobs([COMPANY], search_keywords=["new grad", "junior"], max_retries=0)
     assert len(result.jobs) == 1
     assert [(e.kind, e.status) for e in result.errors] == [(KIND_HTTP, 400)]
+
+
+def test_rate_limit_keeps_partial_results_and_stops_pending_searches_and_lookups():
+    listed = {**_item("/job/1"), "locationsText": "2 Locations"}
+    replies = [_resp([listed]), _resp([], status=429)]
+    with (
+        patch("ngj.http.limited_get") as detail,
+        patch("ngj.sources.workday.ThreadPoolExecutor", wraps=ThreadPoolExecutor) as pool,
+    ):
+        result = _fetch(replies, search_keywords=["graduate", "junior", "associate"], serial_clusters=["wd5"])
+    # Only the outer worker. A serial cluster must not start a second pool for keyword searches.
+    pool.assert_called_once_with(max_workers=1)
+    detail.assert_not_called()
+    assert [job["location"] for job in result.jobs] == ["2 Locations"]
+    assert [error.status for error in result.errors] == [429]
 
 
 def test_request_timeout_in_one_keyword_keeps_the_company_jobs():

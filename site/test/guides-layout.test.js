@@ -9,7 +9,7 @@ import {
 } from '../scripts/seo/guides.mjs';
 import { parseFrontMatter, renderMarkdown } from '../scripts/seo/markdown.mjs';
 import { CF_BEACON_SRC } from '../scripts/seo/web-analytics.mjs';
-import { SITE_SPONSORS, SPONSOR_TIERS } from '../src/data/sponsors.js';
+import { SITE_SPONSORS } from '../src/data/sponsors.js';
 import { createHash } from 'node:crypto';
 import { GUIDE_BOOT, GUIDE_PAGE_CSS } from '../scripts/seo/guides-style.mjs';
 import { escapeHtml } from '../scripts/seo/text.mjs';
@@ -214,9 +214,8 @@ describe('guide page sponsors', () => {
       }
       expect(box).toContain('href="../../sponsor/"');
       expect(box).toContain('YOUR LOGO HERE');
+      expect(box).not.toMatch(/\$\d+\s*\/mo/i);
     }
-    const siteTier = SPONSOR_TIERS.find((t) => t.id === 'readme-site');
-    expect(side).toContain(`$${siteTier.monthlyUsd}/mo`);
   });
 
   it('keeps the side box when a guide is too short for "On this page"', () => {

@@ -17,6 +17,9 @@ it('downloads every published feed and description shard for a site rebuild', as
     }
     for (const hex of '0123456789abcdef') expect(files).toContain('/descriptions/' + hex + '.json');
     expect(new Set(files).size).toBe(files.length);
+    // Six root files, 16 shards, one feed per named category except Other
+    // and two additional feeds. No private scraper state should be copied.
+    expect(files).toHaveLength(6 + 16 + Object.keys(CATEGORY_TYPE).length - 1 + 2);
   } finally {
     vi.unstubAllGlobals();
     vi.doUnmock('node:fs/promises');

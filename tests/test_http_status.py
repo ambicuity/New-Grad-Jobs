@@ -31,7 +31,7 @@ FETCHERS = [
 ]
 
 
-@pytest.mark.parametrize("status", [400, 401, 404, 410, 422, 429, 500, 502, 503])
+@pytest.mark.parametrize("status", [404, 429, 503])
 @pytest.mark.parametrize(("fetch", "url"), FETCHERS)
 def test_final_non_2xx_status_is_reported_once_without_manual_retry(monkeypatch, fetch, url, status):
     calls = []

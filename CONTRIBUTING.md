@@ -61,8 +61,8 @@ config.yml ─▶ scripts/update_jobs.py (ngj package)
   (board counts and the company list are derived from `config.yml`).
 
 For more detail see [docs/architecture.md](docs/architecture.md). Operations and
-troubleshooting are in [docs/operations.md](docs/operations.md), and past design decisions
-in [docs/adr/](docs/adr/).
+troubleshooting are in [docs/operations.md](docs/operations.md). The Rust port is documented
+in [docs/rust-migration.md](docs/rust-migration.md).
 
 | Path | What it is |
 |---|---|

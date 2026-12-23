@@ -9,7 +9,7 @@ import { fmtComp, rowNumber } from '../../lib/format.js';
 import { NEAR_MISS_INFO } from '../../lib/near-miss.js';
 import { MIN_TARGET, ellipsis } from '../ui.jsx';
 
-export const JOB_GRID_COLUMNS = '32px 120px 1fr 150px 100px 64px 28px';
+export const JOB_GRID_COLUMNS = '32px minmax(68px, 1fr) minmax(104px, 2fr) minmax(68px, 1fr) 100px 64px 28px';
 /** Desktop rows are fixed-height so the virtualizer never has to measure them. */
 export const ROW_HEIGHT = 46;
 /** First guess for a mobile card before it is measured. */

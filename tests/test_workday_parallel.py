@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 import source_cooldown  # noqa: E402
 from ngj.settings import DEFAULT_WORKDAY_MAX_WORKERS  # noqa: E402
-from ngj.sources.workday import fetch_workday_jobs  # noqa: E402
+from ngj.sources.workday import _workday_host_key, fetch_workday_jobs  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
@@ -159,6 +159,9 @@ def test_companies_sharing_a_host_are_fetched_serially():
 
     assert in_flight["max_shared"] == 1
     assert [job["company"] for job in jobs] == ["Tenant A", "Tenant B", "Other"]
+    assert _workday_host_key(companies[0]) != _workday_host_key(companies[2])
+    assert _workday_host_key(companies[0], ("wd3",)) == _workday_host_key(companies[2], ("wd3",))
+    assert _workday_host_key(companies[0], ("wd30",)) != _workday_host_key(companies[2], ("wd30",))
 
 
 def test_cooldown_tripped_company_is_skipped():

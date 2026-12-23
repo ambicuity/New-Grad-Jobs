@@ -17,6 +17,7 @@ verified by hand at the time they are added and logged in
 import os
 import sys
 from collections import Counter
+from functools import cache
 from typing import Any
 from urllib.parse import urlparse
 
@@ -31,6 +32,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 
 # Per-source contract: which key holds the endpoint, and the prefix it must carry.
 SOURCE_CONTRACT = {
+    'workday': ('workday_url', 'https://'),
     'greenhouse': ('url', 'https://boards-api.greenhouse.io/v1/boards/'),
     'lever': ('url', 'https://api.lever.co/v0/postings/'),
     'ashby': ('url', 'https://api.ashbyhq.com/posting-api/job-board/'),
@@ -46,6 +48,7 @@ SOURCE_CONTRACT = {
 }
 
 
+@cache
 def _config() -> dict[str, Any]:
     with open(os.path.join(ROOT, 'config.yml'), encoding='utf-8') as f:
         return yaml.safe_load(f)
@@ -55,53 +58,28 @@ def _companies(source: str) -> list[dict[str, str]]:
     return _config()['apis'][source]['companies']
 
 
-def _endpoint(source: str, entry: dict[str, str]) -> str:
-    key = 'workday_url' if source == 'workday' else 'url'
-    return entry[key]
-
-
-ALL_SOURCES = ['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'oracle_hcm', 'rippling', 'ukg', 'adp', 'workable', 'paylocity', 'successfactors', 'icims', 'workday']
-
-
-@pytest.mark.parametrize('source', ALL_SOURCES)
-def test_every_company_has_name_and_endpoint(source: str) -> None:
+@pytest.mark.parametrize("source", sorted(SOURCE_CONTRACT))
+def test_company_contract(source: str) -> None:
+    """Names are unique within each ATS. Each board must match its adapter."""
+    key, prefix = SOURCE_CONTRACT[source]
+    names: set[str] = set()
     for entry in _companies(source):
-        assert entry.get('name', '').strip(), f"{source}: entry without a name: {entry}"
-        assert _endpoint(source, entry).strip(), f"{source}: {entry['name']} has no endpoint"
+        name = entry.get("name", "").strip().lower()
+        assert name and name not in names, (source, entry)
+        names.add(name)
+        url = entry.get(key, "")
+        assert url.startswith(prefix) and url[len(prefix):].strip("/").split("/")[0], (source, entry)
 
 
-@pytest.mark.parametrize('source', ALL_SOURCES)
-def test_no_duplicate_company_names_within_a_source(source: str) -> None:
-    """One board per employer per source — a repeat means a paste slipped in twice.
-
-    Cross-source repeats are legitimate (an employer can run both a Greenhouse
-    and an Ashby board), so this guard is deliberately scoped per source.
-    """
-    names = [e['name'].strip().lower() for e in _companies(source)]
-    duplicates = sorted(n for n, count in Counter(names).items() if count > 1)
-    assert not duplicates, f"{source}: duplicate company names: {duplicates}"
-
-
-def test_no_duplicate_endpoints_anywhere() -> None:
-    """The same board URL must not be scraped twice — it doubles the request cost."""
+def test_board_inventory() -> None:
     endpoints = [
-        _endpoint(source, entry).strip().lower()
-        for source in ALL_SOURCES
+        entry[key].strip().lower()
+        for source, (key, _) in SOURCE_CONTRACT.items()
         for entry in _companies(source)
     ]
-    duplicates = sorted(u for u, count in Counter(endpoints).items() if count > 1)
-    assert not duplicates, f"duplicate board endpoints: {duplicates}"
-
-
-@pytest.mark.parametrize('source', sorted(SOURCE_CONTRACT))
-def test_endpoints_match_their_source_prefix(source: str) -> None:
-    """A board filed under the wrong source is fetched by the wrong parser."""
-    _, prefix = SOURCE_CONTRACT[source]
-    for entry in _companies(source):
-        url = _endpoint(source, entry)
-        assert url.startswith(prefix), f"{source}: {entry['name']} -> {url}"
-        slug = url[len(prefix):].strip('/').split('/')[0]
-        assert slug, f"{source}: {entry['name']} has an empty board slug"
+    assert len(endpoints) >= _config()["filtering"]["min_expected_companies"]
+    duplicates = [url for url, count in Counter(endpoints).items() if count > 1]
+    assert not duplicates, duplicates
 
 
 def test_workday_entries_use_careers_urls_not_cxs_api_urls() -> None:
@@ -127,18 +105,3 @@ def test_workday_entries_use_careers_urls_not_cxs_api_urls() -> None:
         )
         api_url = build_workday_api_url(parsed.netloc, parsed.path)
         assert api_url.endswith('/jobs'), f"{entry['name']}: cannot derive an API URL from {url}"
-
-
-@pytest.mark.parametrize('source', ALL_SOURCES)
-def test_all_endpoints_are_https(source: str) -> None:
-    for entry in _companies(source):
-        url = _endpoint(source, entry)
-        assert url.startswith('https://'), f"{source}: {entry['name']} -> {url}"
-
-
-def test_configured_company_total_clears_the_expected_minimum() -> None:
-    """Guards against a bulk edit silently deleting a chunk of the board list."""
-    config = _config()
-    total = sum(len(config['apis'][source]['companies']) for source in ALL_SOURCES)
-    minimum = config['filtering']['min_expected_companies']
-    assert total >= minimum, f"only {total} configured boards, expected >= {minimum}"

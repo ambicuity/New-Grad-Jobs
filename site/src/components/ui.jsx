@@ -88,6 +88,7 @@ export function DrawerToggle({ open, onToggle, label, activeCount }) {
       onClick={onToggle}
       aria-expanded={open}
       style={{
+        position: 'sticky', top: 0, zIndex: 1,
         width: '100%', display: 'flex', alignItems: 'center', gap: 8,
         background: BBG.panel2, border: 'none', borderBottom: `1px solid ${BBG.rule2}`,
         color: BBG.ink, fontFamily: 'inherit', fontSize: 12, letterSpacing: 0.6,

@@ -154,4 +154,11 @@ it('accepts international country filters in both views', () => {
   const v = parseViewState('?country=GB&country=NZ&country=AU&xc=DE&xc=CN');
   expect([...v.filters.country]).toEqual(['GB', 'NZ', 'AU']);
   expect([...v.explore.countries]).toEqual(['DE', 'CN']);
+  const shared = parseViewState('?country=USA&country=U.K.&country=GBR&xc=aus&xc=IND&xc=invalid');
+  expect([...shared.filters.country]).toEqual(['US', 'GB']);
+  expect([...shared.explore.countries]).toEqual(['AU', 'IN']);
+  const aliases = parseViewState('?metro=Gurgaon,+India&metro=Gurugram,+India'
+    + '&xm=Bangalore,+India&xm=IND+KA+Bangalore,+India&xm=Belfast+United+Kingdom,+United+Kingdom');
+  expect([...aliases.filters.metro]).toEqual(['Gurugram, India']);
+  expect([...aliases.explore.metros]).toEqual(['Bengaluru, India', 'Belfast, United Kingdom']);
 });

@@ -195,6 +195,8 @@ def _check_entries(
         if not isinstance(url, str) or not url_pattern.match(url.strip()):
             report.errors.append(f"{where}.{url_key}: {url!r} does not look like {url_pattern.pattern}")
             continue
+        if url_key == "workday_url" and "resolve_country" in entry and not isinstance(entry["resolve_country"], bool):
+            report.errors.append(f"{where}.resolve_country: must be true or false")
         valid.append(entry)
     for label, key in (("name", "name"), (url_key, url_key)):
         counts = Counter(str(e[key]).strip().lower().rstrip("/") for e in valid)
@@ -249,6 +251,12 @@ def _check_apis(report: ConfigReport, apis: Any) -> None:
                                     ATS_URL_PATTERNS[name]):
             names_by_ats[str(entry["name"]).strip().lower()].add(name)
     workday = apis.get("workday")
+    if isinstance(workday, Mapping) and "serial_clusters" in workday:
+        clusters = workday["serial_clusters"]
+        if not isinstance(clusters, list) or not all(
+            isinstance(cluster, str) and re.fullmatch(r"wd[0-9]+", cluster) for cluster in clusters
+        ):
+            report.errors.append("apis.workday.serial_clusters: expected a list of cluster IDs such as wd3")
     if isinstance(workday, Mapping) and workday.get("companies") is not None:
         _check_entries(report, "apis.workday.companies", workday["companies"], "workday_url", WORKDAY_URL_PATTERN)
     graphql = apis.get("graphql")

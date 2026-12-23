@@ -268,6 +268,35 @@ def test_site_only_rebuild_requires_explicit_dispatch_and_never_persists() -> No
     assert jobs["deploy"]["if"] == "github.ref == 'refs/heads/main'"
 
 
+def test_hybrid_build_requires_opt_in_and_verifies_the_uploaded_directory() -> None:
+    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    option = workflow[True]["workflow_dispatch"]["inputs"]["hybrid_site"]
+    assert option["type"] == "boolean" and option["default"] is False
+    steps = {s["name"]: s for s in workflow["jobs"]["scrape"]["steps"]}
+    assert steps["Build site"]["if"] == "${{ !inputs.hybrid_site }}"
+    hybrid = steps["Build and verify hybrid site"]
+    assert hybrid["if"] == "inputs.hybrid_site"
+    assert not hybrid.get("continue-on-error")
+    pages = steps["Upload Pages artifact"]
+    assert "make rust-release" in hybrid["run"]
+    assert f'RUST_DIST={pages["with"]["path"]}' in hybrid["run"]
+    assert list(steps).index("Build and verify hybrid site") < list(steps).index("Upload Pages artifact")
+    assert "if" not in steps["Verify published artifacts"]
+    assert "if" not in steps["Install site dependencies"]
+
+
+def test_live_board_comparison_is_a_read_only_manual_ci_check() -> None:
+    ci = yaml.safe_load(WORKFLOW.with_name("ci.yml").read_text(encoding="utf-8"))
+    option = ci[True]["workflow_dispatch"]["inputs"]["verify_providers"]
+    assert option["type"] == "boolean" and option["default"] is False
+    job = ci["jobs"]["rust"]
+    assert job.get("permissions", ci["permissions"]) == {"contents": "read"}
+    step, = (s for s in job["steps"] if "make rust-providers" in s.get("run", ""))
+    assert step["if"] == "github.event_name == 'workflow_dispatch' && inputs.verify_providers"
+    assert not step.get("continue-on-error")
+    assert all("deploy-pages" not in s.get("uses", "") for s in job["steps"])
+
+
 def test_outage_recovery_requires_manual_dispatch() -> None:
     workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     option = workflow[True]["workflow_dispatch"]["inputs"]["recover_outage"]

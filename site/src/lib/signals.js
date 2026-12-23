@@ -96,7 +96,9 @@ const EXCLUSION_EXCEPTIONS = /\bassociate\s+(?:technical\s+)?(?:product|program|
 /** Whether `title` carries an exclusion word, honouring the APM/TPM exception. */
 export function isTitleExcluded(title, compiled) {
   if (typeof title !== 'string' || !title || !compiled) return false;
-  return matchesAny(title.replace(EXCLUSION_EXCEPTIONS, ' '), compiled);
+  // Most titles cannot contain the exception. Avoid running a global
+  // replacement for those rows on every exclusion change.
+  return compiled.test(/associate/iu.test(title) ? title.replace(EXCLUSION_EXCEPTIONS, ' ') : title);
 }
 
 /**

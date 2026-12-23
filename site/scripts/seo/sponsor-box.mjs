@@ -8,9 +8,8 @@
 // The box class is .guide-sponsors: ad-block lists hide the generic .sponsor-box.
 
 import { escapeHtml } from './text.mjs';
-import { SITE_SPONSORS, SPONSOR_TIERS } from '../../src/data/sponsors.js';
+import { SITE_SPONSORS } from '../../src/data/sponsors.js';
 
-const SITE_TIER = SPONSOR_TIERS.find((t) => t.id === 'readme-site');
 
 /** A sponsor logo path ("./assets/x.svg", relative to the site root) as seen from a page `root` levels down. */
 const logoSrc = (root, logo) => `${root}${logo.replace(/^\.\//, '')}`;
@@ -23,10 +22,9 @@ function sponsorItem(sponsor, root) {
 }
 
 function ctaItem(root) {
-  const price = SITE_TIER ? ` · $${SITE_TIER.monthlyUsd}/mo` : '';
   return `<li><a class="sponsor-cta" href="${root}sponsor/">`
     + '<span class="sponsor-plus" aria-hidden="true">+</span>'
-    + `<span><span class="sponsor-name">YOUR LOGO HERE</span><span class="sponsor-tag">Sponsor New Grad Jobs${price}</span></span>`
+    + `<span><span class="sponsor-name">YOUR LOGO HERE</span><span class="sponsor-tag">Sponsor New Grad Jobs</span></span>`
     + '</a></li>';
 }
 

@@ -27,8 +27,11 @@ export function parseTimestamp(value) {
  * @param {number} [now]
  */
 export function ageString(postedAt, now = Date.now()) {
-  if (!postedAt) return '—';
-  const t = parseTimestamp(postedAt);
+  return ageFromTimestamp(parseTimestamp(postedAt), now);
+}
+
+/** Format a timestamp that has already been parsed for sorting. */
+export function ageFromTimestamp(t, now) {
   if (Number.isNaN(t)) return '—';
   const ms = now - t;
   if (ms < 0) return 'now';

@@ -18,6 +18,7 @@ describe('SponsorMarquee', () => {
       expect(links[0].querySelector('img').getAttribute('src')).toBe(s.logo);
     }
     expect(within(region).getAllByRole('link', { name: /become a sponsor/i })).toHaveLength(1);
+    expect(region.textContent).not.toMatch(/\$\d+\s*\/mo/i);
   });
 
   it('hides the repeated copies that make the strip loop from screen readers and the tab order', () => {
