@@ -196,9 +196,13 @@ def compare_recording(payload: bytes) -> None:
                           if call["url"] == url and call["body"] == kwargs.get("json")), None)
             if index is None:
                 raise AssertionError(f"{source}: no recorded response for this request")
-            value = pending.pop(index)["value"]
+            call = pending.pop(index)
+        status = call.get("status", 200)
+        if status not in (200, 404, 410):
+            raise ValueError(f"{source}: unsupported recording status {status}")
+        value = call["value"]
         response = requests.Response()
-        response.status_code, response.url, response.encoding = 200, url, "utf-8"
+        response.status_code, response.url, response.encoding = status, url, "utf-8"
         response._content = (value if isinstance(value, str) else json.dumps(value)).encode()
         return response
 
