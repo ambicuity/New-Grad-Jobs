@@ -16,6 +16,8 @@ use std::{
 struct Call {
     url: String,
     body: Value,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    status: Option<u16>,
     value: Value,
 }
 
@@ -92,19 +94,31 @@ impl Calls {
     ) -> Result<Value, Failure> {
         let mut calls = self.0.lock().unwrap();
         if let Some(result) = live {
-            let value = result?;
+            // A posting can close between the list and detail requests. Both adapters
+            // need that response to drop it without treating the board as incomplete.
+            let status = match &result {
+                Ok(_) => None,
+                Err(Failure::Http(status @ (404 | 410))) => Some(*status),
+                Err(_) => return result,
+            };
             calls.push(Call {
                 url: url.to_owned(),
                 body: body.clone(),
-                value: value.clone(),
+                status,
+                value: result.as_ref().ok().cloned().unwrap_or(Value::Null),
             });
-            return Ok(value);
+            return result;
         }
         let index = calls
             .iter()
             .position(|c| c.url == url && c.body == *body)
             .ok_or(Failure::Configuration)?;
-        Ok(calls.remove(index).value)
+        let call = calls.remove(index);
+        match call.status {
+            None | Some(200) => Ok(call.value),
+            Some(status @ (404 | 410)) => Err(Failure::Http(status)),
+            Some(_) => Err(Failure::Configuration),
+        }
     }
 }
 
@@ -245,4 +259,33 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let jobs = board.parse(&data).map_err(|error| format!("{error:?}"))?;
     serde_json::to_writer(io::stdout().lock(), &jobs)?;
     Ok(())
+}
+
+#[test]
+fn replay_preserves_closed_postings_and_rejects_unrecorded_requests() {
+    let calls = Calls::default();
+    let url = "https://ats.rippling.com/api/v2/board/acme/jobs/abc";
+    let body = Value::Null;
+    for status in [404, 410] {
+        let gone = Err(Failure::Http(status));
+        assert_eq!(calls.exchange(url, &body, Some(gone.clone())), gone);
+        let serialized = serde_json::to_vec(&*calls.0.lock().unwrap()).unwrap();
+        let replay = Calls(Arc::new(Mutex::new(
+            serde_json::from_slice(&serialized).unwrap(),
+        )));
+        assert_eq!(replay.exchange(url, &body, None), gone);
+        assert_eq!(
+            replay.exchange(url, &body, None),
+            Err(Failure::Configuration)
+        );
+        assert_eq!(calls.exchange(url, &body, None), gone);
+    }
+    assert_eq!(
+        calls.exchange(url, &body, Some(Err(Failure::Http(403)))),
+        Err(Failure::Http(403))
+    );
+    assert_eq!(
+        calls.exchange(url, &body, None),
+        Err(Failure::Configuration)
+    );
 }

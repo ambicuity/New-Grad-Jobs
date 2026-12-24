@@ -5,6 +5,24 @@ contributors don't unknowingly re-add a dead endpoint. Each removal cites the
 source (`HTTP 404`, moved ATS, defunct) and the date. Additions that came out of a
 board audit are logged here too, so the reasoning survives.
 
+## 2026-12-23 — Greenhouse, Ashby and Lever
+
+A local trial checked 258 candidate public boards. The employer APIs and
+application pages yielded 513 screened postings across 129 additional boards
+in the US, Australia, the UK and India. These openings did not match the
+published 18:06 UTC snapshot by posting ID, canonical URL or cross-source
+company, title and location. The total describes this trial only.
+
+Each addition had at least one curated posting in a target country with a
+matching title on its application page. The roster adds 62 Greenhouse
+boards, 47 Ashby boards and 20 Lever boards. The [Open ATS Feed](https://github.com/veresk06/open-ats-feed)
+directory supplied leads. Job data came directly from employer feeds.
+
+[Cribl](https://cribl.io/careers/) moved from Greenhouse (`cribl`, HTTP 404)
+to [Ashby](https://jobs.ashbyhq.com/cribl) under the same slug. The new
+board returned 65 postings and no curated matches during the check. No other
+existing employer endpoints changed.
+
 ## 2026-12-23 — US, Australia, UK and India coverage
 
 Tested 143 public employer boards with the project’s title, location and
