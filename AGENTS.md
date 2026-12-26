@@ -196,7 +196,8 @@ After `make run`, restore the two files that a local scrape rewrites:
    they are required status checks.
 7. **Do not** edit `CHANGELOG.md` (the maintainer writes it), add secrets, loosen workflow
    `permissions`, or add a server, database or external scheduler. The one exception is the
-   hand-started host fallback (`scripts/host_fallback.sh`), which must stay off any schedule.
+   host fallback (`scripts/host_fallback.sh`). Start it by hand, or from the maintainer's weekday
+   check under the limits in [docs/operations.md](docs/operations.md). Add no other schedule for it.
 
 ## Deploy
 

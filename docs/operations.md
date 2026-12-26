@@ -59,8 +59,8 @@ counts, so an unavailable source can remain at zero until it recovers.
 ### Build on your own host when Actions is down
 
 `scripts/host_fallback.sh` runs the scrape, integrity checks and site build in Docker on a
-host you can reach over SSH. Start it by hand. It has no schedule and is not registered as a
-GitHub runner, so pull requests cannot run code on that host.
+host you can reach over SSH. It is normally started by hand. The host is not registered as a
+GitHub runner, so pull requests cannot run code on it.
 
 ```bash
 export NGJ_FALLBACK_HOST=<ssh host>
@@ -77,6 +77,12 @@ scripts/host_fallback.sh status
 - **Result:** `~/ngj-fallback/current` points at the newest good build. A failed run leaves it alone.
 - **Guards still apply.** This does not help when Actions works but the scrape is refused.
   `--recover-outage` has the same meaning as the workflow input.
+- **Automatic start:** the maintainer's posting runner, which lives outside this repo, may also start
+  a full run on the host. The approved limits are: one check each weekday at 17:00 IST, only when the
+  live `health.json` is too old, and never while an `update-jobs.yml` run is in progress. It calls
+  `host_fallback.sh __host <run-id> full 0` with `origin/main` unpacked in
+  `~/ngj-fallback/runs/<run-id>/src`, so keep that call and layout stable. Run ids start with a UTC
+  timestamp. A run refused by the lock exits non-zero with status `refused`.
 - **Where it shows up:** a read-only web container on the maintainer's host serves `current` at
   <https://backup-jobs.riteshrana.engineer> through a Cloudflare Tunnel, marked `noindex`. A good
   run replaces what visitors see there; responses may be cached for 5 minutes.
