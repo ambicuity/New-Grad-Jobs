@@ -9,11 +9,15 @@ CO = [{"name": "A", "url": "https://x"}]
 
 
 def test_live_config_enables_all_active_sources():
-    registry = source_registry(load_config(Path(__file__).resolve().parents[1] / "config.yml"))
-    boards = ("greenhouse", "lever", "ashby", "smartrecruiters", "oracle_hcm", "rippling", "ukg", "adp", "workable",
-              "paylocity", "successfactors", "icims")
+    config = load_config(Path(__file__).resolve().parents[1] / "config.yml")
+    registry = source_registry(config)
+    boards = ("greenhouse", "lever", "ashby", "smartrecruiters", "oracle_hcm", "ukg", "adp", "workable",
+              "paylocity", "successfactors")
     assert list(registry) == [*boards, "google", "jobspy", "workday"]
     assert configured_company_apis(registry) == sum(registry[name].unit_count for name in (*boards, "workday"))
+    # Paused since 2026-12-26 with their boards kept, so each comes back by dropping `enabled: false`.
+    for name in ("rippling", "icims"):
+        assert config["apis"][name]["enabled"] is False and config["apis"][name]["companies"]
 
 
 def test_icims_is_a_board_source_enabled_by_default():

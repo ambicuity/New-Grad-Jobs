@@ -35,7 +35,7 @@ Use a private temporary directory. A snapshot contains employer data and diagnos
 ```sh
 work=$(mktemp -d)
 rust/target/release/ngj scrape lever:Palantir greenhouse:Affirm ashby:OpenAI \
-  smartrecruiters:Afficiency workable:Credence rippling:Reserv > "$work/run.json" &&
+  smartrecruiters:Afficiency workable:Credence > "$work/run.json" &&
 rust/target/release/ngj stage "$work/first" < "$work/run.json" &&
 rust/target/release/ngj verify "$work/first" &&
 .venv/bin/python scripts/check_integrity.py "$work/first"
@@ -60,13 +60,12 @@ The HTTP client uses pooled connections, a host allowlist, retries and cooldowns
 
 ### Verify public providers
 
-After building the examples, run `make rust-providers` to sample each public provider and both iCIMS formats. Each selection makes one live pass using the Rust HTTP client. Both adapters then replay the same responses in memory. The comparison checks raw counts, deduplicated IDs, every normalized field and row order. Missing responses, unused requests, empty boards and provider errors fail the command. It continues through the remaining selections so one outage cannot hide another. No export is published.
+After building the examples, run `make rust-providers` to sample each enabled public provider. Rippling and iCIMS are paused in `config.yml`; enable a source there before selecting its boards. Each selection makes one live pass using the Rust HTTP client. Both adapters then replay the same responses in memory. The comparison checks raw counts, deduplicated IDs, every normalized field and row order. Missing responses, unused requests, empty boards and provider errors fail the command. It continues through the remaining selections so one outage cannot hide another. No export is published.
 
 To check only the affected boards, select one employer by its exact configured name. Quote names with spaces and use `'google:*'` for the configured Google searches. The live comparison excludes credentialed sources.
 
 ```sh
 PYTHONPATH=scripts .venv/bin/python rust/reference.py --live 'workday:Adobe' 'lever:Palantir'
-PYTHONPATH=scripts .venv/bin/python rust/reference.py --live 'icims:AMD' 'icims:Berkley'
 ```
 
 To compare existing recordings without network access, put their directory in `recordings`.

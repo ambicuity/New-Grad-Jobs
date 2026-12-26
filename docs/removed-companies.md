@@ -5,6 +5,20 @@ contributors don't unknowingly re-add a dead endpoint. Each removal cites the
 source (`HTTP 404`, moved ATS, defunct) and the date. Additions that came out of a
 board audit are logged here too, so the reasoning survives.
 
+## 2026-12-26 — Rippling and iCIMS paused
+
+Both sources returned no postings, so `config.yml` sets `enabled: false` for each. Their
+boards stay in the file. No employer was removed.
+
+- **Rippling (16 boards):** `ats.rippling.com` answers board requests with a Cloudflare bot
+  challenge (HTTP 403) on every network tried. `api.rippling.com` serves similar data without
+  a key, but no official Rippling page found says it is for public use. Get Rippling's
+  permission, or find that page, before switching to it.
+- **iCIMS (34 sites):** iCIMS took its products offline on 2026-12-17 over a possible security
+  incident. The classic portals point to a host with no address, and the career sites checked do
+  not connect. Turn the source back on once they answer. Check First Citizens Bank
+  first: `jobs.firstcitizens.com` now redirects to a general careers page.
+
 ## 2026-12-23 — Greenhouse, Ashby and Lever
 
 A local trial checked 258 candidate public boards. The employer APIs and

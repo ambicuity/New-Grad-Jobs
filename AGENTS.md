@@ -14,6 +14,7 @@ publishes static JSON/RSS. A Vite + React site at <https://jobs.riteshrana.engin
 built from that data and deployed to GitHub Pages. There is no server and no database.
 The [Rust migration guide](docs/rust-migration.md) covers the native pipeline, the optional
 hybrid site build and checks against the default Python and JavaScript implementations.
+Rippling and iCIMS are paused in `config.yml` (`enabled: false`); see `docs/removed-companies.md`.
 
 ## Repo map
 

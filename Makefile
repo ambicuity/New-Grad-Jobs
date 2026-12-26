@@ -80,9 +80,9 @@ rust-providers: ## Compare selected live public responses in both languages with
 	cd rust && cargo build --locked --release --example board
 	PYTHONPATH=scripts $(VENV_PYTHON) rust/reference.py --live \
 		lever:Palantir greenhouse:Affirm ashby:OpenAI smartrecruiters:Afficiency \
-		workable:Credence rippling:Reserv adp:Arcarithm 'paylocity:Concept Solutions' \
+		workable:Credence adp:Arcarithm 'paylocity:Concept Solutions' \
 		'ukg:Aeroflow Health' workday:Adobe 'oracle_hcm:American Express' 'google:*' \
-		'successfactors:Advanced Energy' icims:AMD icims:Berkley
+		'successfactors:Advanced Energy'
 
 rust-web: ## Run the browser bindings against the JavaScript reference
 	cd rust && cargo build --locked --release --lib --target wasm32-unknown-unknown
