@@ -56,6 +56,30 @@ other sources and integrity checks still apply. Check `health.json` for the new
 `last_run` and `zero_sources`. Subsequent runs compare against those published
 counts, so an unavailable source can remain at zero until it recovers.
 
+### Build on your own host when Actions is down
+
+`scripts/host_fallback.sh` runs the scrape, integrity checks and site build in Docker on a
+host you can reach over SSH. Start it by hand. It has no schedule and is not registered as a
+GitHub runner, so pull requests cannot run code on that host.
+
+```bash
+export NGJ_FALLBACK_HOST=<ssh host>
+scripts/host_fallback.sh start               # full scrape and build
+scripts/host_fallback.sh start --site-only   # rebuild from the published data
+scripts/host_fallback.sh status
+```
+
+- **Host needs:** Docker, `flock`, about 1.5 GB of free memory and a user allowed to run Docker.
+- **What it runs:** the latest `origin/main` your clone could fetch, without secrets, so visitor
+  numbers on `/sponsor/` show as not reported. The runner script itself is copied from your checkout.
+- **Limits:** one run at a time, 1 CPU, 1.5 GB of memory and 35 minutes per step, on its own Docker
+  network. That network does not block the host's own open ports, so firewall those if it matters.
+- **Result:** `~/ngj-fallback/current` points at the newest good build. A failed run leaves it alone.
+- **Guards still apply.** This does not help when Actions works but the scrape is refused.
+  `--recover-outage` has the same meaning as the workflow input.
+- **It does not publish.** GitHub Pages only deploys through Actions, so visitors see the build
+  only if a web server on the host serves it and DNS points there. README and history are not updated.
+
 ### Workflow jobs
 
 Runs queue rather than cancel (`concurrency: update-jobs`), so a scrape that is already
