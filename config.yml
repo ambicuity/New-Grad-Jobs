@@ -2032,6 +2032,9 @@ apis:
         url: "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch"
 
   rippling:
+    # Paused 2026-12-26: ats.rippling.com answers with a bot challenge (HTTP 403).
+    # See docs/removed-companies.md before turning it back on.
+    enabled: false
     # Rippling ATS public board API (no key). The list has no posting date, so
     # postings whose title can pass the filter also get their detail (date,
     # description, pay). Every board below was probed live on 2026-10-14 and
@@ -2274,6 +2277,9 @@ apis:
         url: "https://careers.ey.com"
 
   icims:
+    # Paused 2026-12-26: iCIMS is offline and its hosts have no address.
+    # Remove this line once the portals answer again (docs/removed-companies.md).
+    enabled: false
     countries: ["United States", "Canada", "India", "United Kingdom", "New Zealand", "Australia", "Germany", "China"]
     # iCIMS career sites on the employer's own host (no key; the adapter reads
     # the site's /api/jobs search once per country, newest first). Each site's

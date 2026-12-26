@@ -674,13 +674,13 @@ This repository automatically scrapes new graduate job opportunities from variou
 - **Lever**: <!-- COUNT:boards_lever -->81<!-- /COUNT --> active boards (Palantir, Spotify, Layup Parts, …) — most legacy Lever boards have migrated to other ATSes; see [`docs/removed-companies.md`](docs/removed-companies.md).
 - **SmartRecruiters**: <!-- COUNT:boards_smartrecruiters -->80<!-- /COUNT --> configured companies (AbbVie, Bosch, ServiceNow, Western Digital, LinkedIn, …), queried worldwide with supplemental country searches.
 - **Oracle HCM**: <!-- COUNT:boards_oracle_hcm -->46<!-- /COUNT --> configured careers sites (Texas Instruments, American Express, Uber, Nokia, Mayo Clinic, …), queried worldwide with supplemental country searches.
-- **Rippling**: <!-- COUNT:boards_rippling -->16<!-- /COUNT --> configured boards (Rippling, Webull, Lyte, Eridu, …); postings that can pass the filter get their date, description and pay from the detail endpoint.
+- **Rippling**: <!-- COUNT:boards_rippling -->0<!-- /COUNT --> active boards. Paused since 2026-12-26 because Rippling now blocks automated requests; see [`docs/removed-companies.md`](docs/removed-companies.md).
 - **UKG Pro Recruiting**: <!-- COUNT:boards_ukg -->22<!-- /COUNT --> configured job boards (AFL, Gray Media, Brown and Caldwell, Scripps Research, Toshiba America, …), searched newest first.
 - **ADP Workforce Now**: <!-- COUNT:boards_adp -->4<!-- /COUNT --> configured career centers (Moran Environmental Recovery, Arcarithm, nou Systems).
 - **Workable**: <!-- COUNT:boards_workable -->6<!-- /COUNT --> configured direct employers (Credence, TP-Link Systems, Zifo, …); recruiters posting for unnamed clients are not included.
 - **Paylocity**: <!-- COUNT:boards_paylocity -->11<!-- /COUNT --> configured direct employers (Interclypse, Concept Solutions, Trean, …), read from each public board page.
 - **SuccessFactors**: <!-- COUNT:boards_successfactors -->37<!-- /COUNT --> configured careers sites (Duke University, Boston Scientific, Leonardo DRS, …), read from each SAP SuccessFactors Career Site Builder search page.
-- **iCIMS**: <!-- COUNT:boards_icims -->34<!-- /COUNT --> configured career sites and portals (AMD, PepsiCo, RoviSys, Kimley-Horn, …), read from each career site's public job search API or each classic portal's search pages.
+- **iCIMS**: <!-- COUNT:boards_icims -->0<!-- /COUNT --> active career sites and portals. Paused since 2026-12-26 while iCIMS is offline; see [`docs/removed-companies.md`](docs/removed-companies.md).
 - **Google Careers**: worldwide early-career search results from Google’s public careers site.
 - **JobSpy**: aggregation layer over Indeed (LinkedIn is disabled because of rate limits), searched in every Indeed market supported by the pinned JobSpy version.
 - **Community Submissions**: User-submitted jobs via GitHub Issues.
@@ -738,7 +738,7 @@ The site itself loads two lighter artifacts generated alongside it:
 ### Companies Monitored
 
 <details>
-<summary>Click to expand the configured list (<!-- COUNT:boards_total -->1247<!-- /COUNT --> boards)</summary>
+<summary>Click to expand the configured list (<!-- COUNT:boards_total -->1197<!-- /COUNT --> boards)</summary>
 
 <!-- COMPANY-LISTINGS:START - auto-generated from config.yml by scripts/sync_readme_companies.py; do not edit by hand -->
 
@@ -754,7 +754,7 @@ The site itself loads two lighter artifacts generated alongside it:
 
 **Oracle HCM (46)**: American Express, Arcadis, BDO USA, Berkshire Hathaway Energy, Caesars Entertainment, Citco, CORE Foodservice, CSX, Dallas County, Diebold Nixdorf, Emerson, Estes, First Solar, Ford, GCI, GM Financial, Goldman Sachs, Hearst, Honeywell, Honeywell Aerospace, Howmet Aerospace, International Paper, JPMorgan Chase, Legrand, Mayo Clinic, Mount Sinai Health System, Mouser Electronics, Nevada National Security Sites, Nokia, Northeastern Nevada Regional Hospital, Oceaneering, Oracle, Providence, Sherwin-Williams, Southern Company, Texas Instruments, Trail King, Tulane University, Uber, UC San Francisco, University of Tennessee, Verisk, Vertiv, VITAS Healthcare, Wesco, WSP
 
-**Rippling (16)**: Albers Aerospace, Bamboo Health, Cintal, Concept Plus, Decision Technologies, Eridu, Flourish and Thrive Labs, Kreate, Lyte, Reserv, Rippling, Sight Machine, Swoop, ThreatDown, Veracity Insurance, Webull
+**Rippling (0)**: —
 
 **UKG (22)**: Aeroflow Health, AFL, Alliance Technical Group, Alpha Omega, Amada, ARA, arrivia, Brown and Caldwell, Cleveland Guardians, Community Health Center of Snohomish County, Gen II, Gray Media, HOPCo, Hotwire Communications, John Knox Village, Milliman, Modern Woodmen of America, PowerSecure, Rocky Brands, RubinBrown LLP, Scripps Research, Toshiba America
 
@@ -766,7 +766,7 @@ The site itself loads two lighter artifacts generated alongside it:
 
 **SuccessFactors (37)**: Advanced Energy, ANDRITZ, ANZ, AVL, Bank of Canada, Boston Scientific, Bunge, BWX Technologies, Capgemini, Compass Group USA, Deloitte Australia, Doosan, Duke University, EY, FlightSafety International, Hatch, Hubbell, IDEMIA, J.R. Simplot, JetBlue, Lear, Leonardo DRS, Lincoln Electric, MAPFRE, MIT Lincoln Laboratory, NetJets, NextEra Energy, Oak Ridge National Laboratory, Phillips 66, Schaeffler, State of Florida, State of Illinois, Supermicro, Swiss Re, Teradyne, University of Toronto, Westinghouse
 
-**iCIMS (34)**: Abacus Technology, AMD, Berkley, Beyond New Horizons, Bowhead (UIC), Cotiviti, Daifuku, Emory University, Everwatch, Exponent, First Citizens Bank, General Dynamics Mission Systems, General Dynamics Ordnance and Tactical Systems, ISYS Technologies, Kimley-Horn, Markon, Medpace, Mercury Insurance, New York University, Noblis, PeopleTec, PepsiCo, Peraton, Persistent Systems, PowerSchool, RoviSys, RoviSys Building Technologies, SimVentions, Snap-on, Soft Tech Consulting, Steampunk, Stifel, TekSynap, The Tatitlek Corporation
+**iCIMS (0)**: —
 
 <!-- COMPANY-LISTINGS:END -->
 
