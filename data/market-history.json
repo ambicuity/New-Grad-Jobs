@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-26T22:27:35.113532+00:00",
+    "last_updated": "2026-12-26T23:42:51.974001+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-09-27",
@@ -7228,43 +7228,43 @@
     },
     {
       "date": "2026-12-26",
-      "total_jobs": 7963,
+      "total_jobs": 7716,
       "categories": {
-        "accounting_finance": 364,
-        "customer_support": 175,
-        "human_resources": 114,
-        "legal": 79,
-        "engineering": 1054,
-        "other": 628,
-        "sales": 611,
-        "marketing": 112,
-        "backend": 89,
-        "software_engineering": 1579,
-        "business_analyst": 399,
-        "data_ml": 275,
-        "security": 244,
-        "infrastructure_sre": 505,
-        "supply_chain": 191,
-        "management": 110,
-        "data_engineering": 231,
+        "accounting_finance": 405,
+        "customer_support": 166,
+        "human_resources": 113,
+        "legal": 82,
+        "engineering": 982,
+        "other": 697,
+        "sales": 597,
+        "marketing": 94,
+        "backend": 81,
+        "software_engineering": 1466,
+        "business_analyst": 372,
+        "data_ml": 261,
+        "security": 233,
+        "infrastructure_sre": 448,
+        "supply_chain": 189,
+        "management": 109,
+        "data_engineering": 213,
         "mobile": 62,
-        "healthcare": 469,
-        "data_analyst": 31,
-        "quant_finance": 45,
-        "product_management": 24,
-        "frontend": 24,
-        "public_sector": 21,
-        "hardware": 199,
-        "education": 19,
-        "consulting": 158,
-        "project_management": 84,
-        "design": 65,
-        "arts_entertainment": 2
+        "healthcare": 415,
+        "data_analyst": 34,
+        "design": 62,
+        "product_management": 29,
+        "frontend": 20,
+        "public_sector": 20,
+        "hardware": 207,
+        "education": 30,
+        "consulting": 191,
+        "quant_finance": 48,
+        "project_management": 86,
+        "arts_entertainment": 4
       },
       "tiers": {
-        "unicorn": 800,
-        "other": 6622,
-        "faang_plus": 541
+        "unicorn": 744,
+        "other": 6396,
+        "faang_plus": 576
       },
       "top_companies": [
         {
@@ -7273,7 +7273,7 @@
         },
         {
           "company": "SpaceX",
-          "jobs": 194
+          "jobs": 193
         },
         {
           "company": "Goldman Sachs",
@@ -7296,21 +7296,21 @@
           "jobs": 116
         },
         {
+          "company": "Amentum",
+          "jobs": 113
+        },
+        {
           "company": "State of Florida",
           "jobs": 107
         },
         {
           "company": "Sopra Steria",
           "jobs": 104
-        },
-        {
-          "company": "Mount Sinai Health System",
-          "jobs": 99
         }
       ],
-      "unique_companies": 1151,
-      "avg_jobs_per_company": 6.92,
-      "timestamp": "2026-12-26T22:27:35.113532+00:00"
+      "unique_companies": 1050,
+      "avg_jobs_per_company": 7.35,
+      "timestamp": "2026-12-26T23:42:51.974001+00:00"
     }
   ]
 }
