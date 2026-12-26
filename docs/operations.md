@@ -77,8 +77,11 @@ scripts/host_fallback.sh status
 - **Result:** `~/ngj-fallback/current` points at the newest good build. A failed run leaves it alone.
 - **Guards still apply.** This does not help when Actions works but the scrape is refused.
   `--recover-outage` has the same meaning as the workflow input.
-- **It does not publish.** GitHub Pages only deploys through Actions, so visitors see the build
-  only if a web server on the host serves it and DNS points there. README and history are not updated.
+- **Where it shows up:** a read-only web container on the maintainer's host serves `current` at
+  <https://backup-jobs.riteshrana.engineer> through a Cloudflare Tunnel, marked `noindex`. A good
+  run replaces what visitors see there; responses may be cached for 5 minutes.
+- **The main site is separate.** `jobs.riteshrana.engineer` stays on GitHub Pages, which only
+  deploys through Actions. A fallback run does not change it, the README or the history.
 
 ### Workflow jobs
 
