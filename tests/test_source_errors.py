@@ -38,7 +38,6 @@ def _response(status, payload=None):
 def _workday(companies, post):
     with (
         patch("ngj.http.limited_post", side_effect=post),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
         patch("ngj.http.get_session", return_value=MagicMock()),
         patch.object(ngj_http, "SOURCE_COOLDOWN", SourceCooldownTracker(threshold=5)),
     ):

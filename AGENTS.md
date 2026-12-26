@@ -103,7 +103,8 @@ After `make run`, restore the two files that a local scrape rewrites:
   when a WIDEN SCOPE toggle is on and shows a row only when every reason is toggled on. Counts
   on the board, landing pages, feeds and README are always the curated set.
 - **Collapse guard:** refuses to publish if the total drops more than 40% versus the
-  previous run, or if a source that had more than 100 jobs returns 0. Override with
+  previous run, if a source that had more than 100 jobs returns 0, or if Workday is rate
+  limited (HTTP 429) and loses more than 90% of its open jobs. Override with
   `NGJ_ALLOW_DROP=1`.
 - **Site data flow:** the scraper writes to `site/public/`. `vite build` copies it into
   `dist/` and generates SEO pages from it. The browser loads `jobs-index.json`, and fetches

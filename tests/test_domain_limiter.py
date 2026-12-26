@@ -171,7 +171,6 @@ def test_limiter_integrates_with_workday_post_path(monkeypatch):
         return _WorkdayResponse({"jobPostings": []})
 
     monkeypatch.setattr("ngj.http.limited_post", fake_limited_post)
-    monkeypatch.setattr("ngj.sources.workday.get_workday_csrf_token", lambda host, session, timeout=None: "")
 
     jobs = fetch_workday_jobs(
         [

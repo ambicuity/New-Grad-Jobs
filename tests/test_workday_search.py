@@ -54,7 +54,6 @@ class FakeTenant:
 def _fetch(tenant, **kwargs):
     with (
         patch("ngj.http.limited_post", side_effect=tenant),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
         patch("ngj.http.get_session", return_value=MagicMock()),
     ):
         return fetch_workday_jobs([COMPANY], **kwargs)
@@ -126,7 +125,6 @@ def test_http_422_is_reported_as_config_error():
     body = {"errorCode": "HTTP_422", "httpStatus": 422, "message": ""}
     with (
         patch("ngj.http.limited_post", return_value=_resp([], status=422, body=body)),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
         patch("ngj.http.get_session", return_value=MagicMock()),
     ):
         result = fetch_workday_jobs([COMPANY])
@@ -143,7 +141,6 @@ def test_one_failing_keyword_keeps_jobs_from_the_others():
 
     with (
         patch("ngj.http.limited_post", side_effect=post),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
         patch("ngj.http.get_session", return_value=MagicMock()),
     ):
         result = fetch_workday_jobs([COMPANY], search_keywords=["new grad", "junior"], max_retries=0)
@@ -166,6 +163,44 @@ def test_rate_limit_keeps_partial_results_and_stops_pending_searches_and_lookups
     assert [error.status for error in result.errors] == [429]
 
 
+def test_a_blocked_employer_costs_one_request():
+    """The first search goes alone, with no careers-page request before it, so a 429 stops the rest."""
+    import time
+
+    session = MagicMock()
+
+    def limited(*args, **kwargs):
+        time.sleep(0.05)  # long enough for sibling searches to start if they were sent together
+        return _resp([], status=429)
+
+    with (
+        patch("ngj.http.limited_post", side_effect=limited) as post,
+        patch("ngj.http.get_session", return_value=session),
+    ):
+        result = fetch_workday_jobs(
+            [COMPANY], search_keywords=["graduate", "junior", "associate", "campus"], keyword_workers=3)
+    assert post.call_count == 1
+    session.get.assert_not_called()
+    assert [error.status for error in result.errors] == [429]
+
+
+def test_other_searches_start_after_the_first_page_not_the_whole_first_search():
+    sibling_started = threading.Event()
+
+    def post(url, json=None, **kwargs):
+        if json["searchText"] == "junior":
+            sibling_started.set()
+            return _resp([])
+        if json["offset"]:
+            assert sibling_started.wait(5), "page 2 of the first search ran before any sibling started"
+            return _resp([])
+        return _resp([_item(f"/job/{i}") for i in range(20)])
+
+    result = _fetch(post, search_keywords=["new grad", "junior"], keyword_workers=2)
+    assert len(result.jobs) == 20
+    assert result.errors == ()
+
+
 def test_request_timeout_in_one_keyword_keeps_the_company_jobs():
     import requests
 
@@ -176,7 +211,6 @@ def test_request_timeout_in_one_keyword_keeps_the_company_jobs():
 
     with (
         patch("ngj.http.limited_post", side_effect=post),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
         patch("ngj.http.get_session", return_value=MagicMock()),
     ):
         result = fetch_workday_jobs([COMPANY], search_keywords=["new grad", "junior"])
@@ -207,7 +241,6 @@ def test_server_error_page_is_retried_once_then_succeeds():
     responses = iter([_resp([], status=502, body={}), _resp([_item("/job/1")])])
     with (
         patch("ngj.http.limited_post", side_effect=lambda *a, **k: next(responses)) as post,
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
         patch("ngj.http.get_session", return_value=MagicMock()),
     ):
         result = fetch_workday_jobs([COMPANY])

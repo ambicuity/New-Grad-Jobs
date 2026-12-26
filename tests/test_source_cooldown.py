@@ -28,7 +28,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 from ngj import http as ngj_http  # noqa: E402 — module whose globals the adapters look up
 from ngj.http import DOMAIN_LIMITER  # noqa: E402
 from ngj.models import KIND_COOLDOWN, KIND_FORBIDDEN  # noqa: E402
-from ngj.sources import workday as workday_mod  # noqa: E402
 from ngj.sources.greenhouse import fetch_greenhouse_jobs  # noqa: E402
 from ngj.sources.lever import fetch_lever_jobs  # noqa: E402
 from ngj.sources.workday import fetch_workday_jobs  # noqa: E402
@@ -691,7 +690,6 @@ class TestWorkdayCooldownIntegration:
     def test_success_path_unaffected(self, monkeypatch):
         tracker = _fresh_tracker(threshold=5)
         monkeypatch.setattr(ngj_http, "SOURCE_COOLDOWN", tracker)
-        monkeypatch.setattr(workday_mod, "get_workday_csrf_token", lambda host, session, timeout=None: "token")
 
         def fake_post(url, **kw):
             payload = kw.get("json", {})
@@ -705,7 +703,6 @@ class TestWorkdayCooldownIntegration:
         """A single 403 from Workday must not trigger a retry — call_count must be 1."""
         tracker = _fresh_tracker(threshold=5)
         monkeypatch.setattr(ngj_http, "SOURCE_COOLDOWN", tracker)
-        monkeypatch.setattr(workday_mod, "get_workday_csrf_token", lambda host, session, timeout=None: "token")
 
         call_count = 0
 
@@ -723,7 +720,6 @@ class TestWorkdayCooldownIntegration:
     def test_403_records_count(self, monkeypatch):
         tracker = _fresh_tracker(threshold=5)
         monkeypatch.setattr(ngj_http, "SOURCE_COOLDOWN", tracker)
-        monkeypatch.setattr(workday_mod, "get_workday_csrf_token", lambda host, session, timeout=None: "token")
         monkeypatch.setattr(ngj_http, "limited_post", lambda url, **kw: _make_response(403))
 
         fetch_workday_jobs([self._company()])
@@ -734,7 +730,6 @@ class TestWorkdayCooldownIntegration:
     def test_403_logs_warning(self, monkeypatch, caplog):
         tracker = _fresh_tracker(threshold=5)
         monkeypatch.setattr(ngj_http, "SOURCE_COOLDOWN", tracker)
-        monkeypatch.setattr(workday_mod, "get_workday_csrf_token", lambda host, session, timeout=None: "token")
         monkeypatch.setattr(ngj_http, "limited_post", lambda url, **kw: _make_response(403))
 
         fetch_workday_jobs([self._company()])
@@ -747,7 +742,6 @@ class TestWorkdayCooldownIntegration:
         # Trip on the Workday domain key
         tracker.record_403(WORKDAY_URL)
         monkeypatch.setattr(ngj_http, "SOURCE_COOLDOWN", tracker)
-        monkeypatch.setattr(workday_mod, "get_workday_csrf_token", lambda host, session, timeout=None: "token")
 
         call_count = 0
 
@@ -766,7 +760,6 @@ class TestWorkdayCooldownIntegration:
         threshold = 3
         tracker = SourceCooldownTracker(threshold=threshold, provider_threshold=100)
         monkeypatch.setattr(ngj_http, "SOURCE_COOLDOWN", tracker)
-        monkeypatch.setattr(workday_mod, "get_workday_csrf_token", lambda host, session, timeout=None: "tok")
         monkeypatch.setattr(ngj_http, "limited_post", lambda url, **kw: _make_response(403))
 
         companies = [
@@ -780,7 +773,6 @@ class TestWorkdayCooldownIntegration:
     def test_provider_breaker_trips_after_provider_threshold(self, monkeypatch, caplog):
         tracker = SourceCooldownTracker(threshold=3, provider_threshold=4)
         monkeypatch.setattr(ngj_http, "SOURCE_COOLDOWN", tracker)
-        monkeypatch.setattr(workday_mod, "get_workday_csrf_token", lambda host, session, timeout=None: "tok")
         monkeypatch.setattr(ngj_http, "limited_post", lambda url, **kw: _make_response(403))
 
         companies = [
@@ -798,7 +790,6 @@ class TestWorkdayCooldownIntegration:
     def test_non_403_error_does_not_record(self, monkeypatch):
         tracker = _fresh_tracker(threshold=3)
         monkeypatch.setattr(ngj_http, "SOURCE_COOLDOWN", tracker)
-        monkeypatch.setattr(workday_mod, "get_workday_csrf_token", lambda host, session, timeout=None: "tok")
         monkeypatch.setattr(ngj_http, "limited_post", lambda url, **kw: _make_response(500))
 
         for _ in range(5):

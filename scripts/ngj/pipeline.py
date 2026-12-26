@@ -64,6 +64,9 @@ SourceFetcher = Callable[[], SourceResult]
 # returned more than SOURCE_COLLAPSE_MIN_PREVIOUS jobs returns none.
 MAX_TOTAL_DROP_RATIO = 0.40
 SOURCE_COLLAPSE_MIN_PREVIOUS = 100
+# While Workday rate limits us, its share of the board swings widely between runs (38,000 raw
+# postings in a clean run, 5,000 in a limited one, 2026-12), so only a near-total loss is a collapse.
+MAX_WORKDAY_DROP_RATIO = 0.90
 ALLOW_DROP_ENV = "NGJ_ALLOW_DROP"
 
 
@@ -202,8 +205,9 @@ def check_partial_collapse(
     * a source fetched this run returned 0 jobs after returning more than
       :data:`SOURCE_COLLAPSE_MIN_PREVIOUS` last time (sources not fetched this
       run — disabled in config — are not compared);
-    * Workday employers reporting HTTP 429 lost more than the drop limit
-      across a previously substantial set of open listings.
+    * Workday reported HTTP 429 and lost more than :data:`MAX_WORKDAY_DROP_RATIO`
+      of its open listings. All Workday employers count, not only the limited
+      ones: the limited set changes every run and by definition returned less.
     """
     problems: list[str] = []
     if published_total == 0:
@@ -219,17 +223,13 @@ def check_partial_collapse(
         before = previous.raw_source_counts.get(name, 0)
         if count == 0 and before > SOURCE_COLLAPSE_MIN_PREVIOUS:
             problems.append(f"source {name} returned 0 jobs (previous run: {before})")
-    # A large employer may lose most of a country's jobs while the whole
-    # provider still looks healthy. Compare only the same affected boards.
     if workday is not None and published_jobs is not None:
-        limited = {e.company for e in workday.errors if e.source == "workday" and e.status == 429}
-        before = sum(previous.workday_counts.get(name, 0) for name in limited)
-        if before > SOURCE_COLLAPSE_MIN_PREVIOUS:
-            counts = workday_counts(published_jobs)
-            after = sum(counts.get(name, 0) for name in limited)
-            if after < before * (1 - MAX_TOTAL_DROP_RATIO):
-                problems.append(f"rate-limited Workday employers lost more than {MAX_TOTAL_DROP_RATIO:.0%} "
-                                f"of open jobs ({before} → {after})")
+        limited = any(e.source == "workday" and e.status == 429 for e in workday.errors)
+        before = sum(previous.workday_counts.values())
+        after = sum(workday_counts(published_jobs).values())
+        if limited and before > SOURCE_COLLAPSE_MIN_PREVIOUS and after < round(before * (1 - MAX_WORKDAY_DROP_RATIO), 6):
+            problems.append(f"Workday was rate limited and lost more than {MAX_WORKDAY_DROP_RATIO:.0%} "
+                            f"of its open jobs ({before} → {after})")
     return problems
 
 

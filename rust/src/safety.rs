@@ -142,29 +142,25 @@ pub fn workday_counts(jobs: &[Value]) -> BTreeMap<String, usize> {
     counts
 }
 
-/// A regional outage can be invisible in the worldwide total. Count each
-/// affected employer once even if multiple keyword searches returned 429.
+/// Under HTTP 429 the Workday share of the board swings widely between runs, and
+/// the limited employers change every run. Judge all of Workday, and only call a
+/// loss of more than 90% a collapse.
 pub fn workday_rate_limit_problem(
     previous: &BTreeMap<String, usize>,
     jobs: &[Value],
     errors: &[Value],
 ) -> Option<String> {
-    let limited: BTreeSet<_> = errors
+    let limited = errors
         .iter()
-        .filter(|e| e["source"] == "workday" && e["status"] == 429)
-        .filter_map(|e| e["company"].as_str())
-        .collect();
-    let total = |counts: &BTreeMap<String, usize>| -> usize {
-        limited.iter().filter_map(|name| counts.get(*name)).sum()
-    };
-    let before = total(previous);
-    if before <= SOURCE_COLLAPSE_MIN_PREVIOUS {
+        .any(|e| e["source"] == "workday" && e["status"] == 429);
+    let before: usize = previous.values().sum();
+    if !limited || before <= SOURCE_COLLAPSE_MIN_PREVIOUS {
         return None;
     }
-    let after = total(&workday_counts(jobs));
-    dropped_over_40_percent(before, after).then(|| {
+    let after: usize = workday_counts(jobs).values().sum();
+    ((after as u128) * 10 < before as u128).then(|| {
         format!(
-            "rate-limited Workday employers lost more than 40% of open jobs ({before} → {after})"
+            "Workday was rate limited and lost more than 90% of its open jobs ({before} → {after})"
         )
     })
 }

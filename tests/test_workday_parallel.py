@@ -75,7 +75,6 @@ def test_one_company_failing_does_not_drop_the_others(caplog):
 
     with (
         patch("ngj.http.limited_post", side_effect=_router(behaviour)),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
         _no_cooldown(),
     ):
         jobs = list(fetch_workday_jobs(companies, max_workers=2).jobs)
@@ -99,7 +98,6 @@ def test_companies_are_fetched_concurrently():
 
     with (
         patch("ngj.http.limited_post", side_effect=_router(behaviour)),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
         _no_cooldown(),
     ):
         jobs = list(fetch_workday_jobs(companies, max_workers=2).jobs)
@@ -120,7 +118,6 @@ def test_results_keep_config_order_regardless_of_completion_order():
 
     with (
         patch("ngj.http.limited_post", side_effect=_router(behaviour)),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
         _no_cooldown(),
     ):
         jobs = list(fetch_workday_jobs(companies, max_workers=2).jobs)
@@ -129,8 +126,8 @@ def test_results_keep_config_order_regardless_of_completion_order():
 
 
 def test_companies_sharing_a_host_are_fetched_serially():
-    # Workday CSRF cookies are per host on the shared session, so two tenants
-    # on one host must not interleave their token GET + POST.
+    # Workday cookies are per host on the shared session, so two tenants
+    # on one host must not interleave their POST.
     host = "shared.wd3.myworkdayjobs.com"
     companies = [
         _company("Tenant A", host, "A_Careers"),
@@ -152,7 +149,6 @@ def test_companies_sharing_a_host_are_fetched_serially():
 
     with (
         patch("ngj.http.limited_post", side_effect=_router(behaviour)),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
         _no_cooldown(),
     ):
         jobs = list(fetch_workday_jobs(companies, max_workers=4).jobs)
@@ -168,7 +164,6 @@ def test_cooldown_tripped_company_is_skipped():
     companies = [_company("Skipped", "skipped.wd1.myworkdayjobs.com")]
     with (
         patch("ngj.http.limited_post") as mock_post,
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
         patch.object(source_cooldown.SOURCE_COOLDOWN, "tripped_key", return_value="skipped.wd1.myworkdayjobs.com"),
     ):
         jobs = list(fetch_workday_jobs(companies, max_workers=2).jobs)
@@ -181,7 +176,6 @@ def test_invalid_max_workers_falls_back_to_default(caplog):
     companies = [_company("Solo", "solo.wd1.myworkdayjobs.com")]
     with (
         patch("ngj.http.limited_post", side_effect=_router(lambda host: _response(_items("solo", 1)))),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
         _no_cooldown(),
     ):
         jobs = list(fetch_workday_jobs(companies, max_workers=0).jobs)

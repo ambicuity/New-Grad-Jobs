@@ -209,7 +209,6 @@ def compare_recording(payload: bytes) -> None:
     with (
         patch.object(requests.Session, "send", side_effect=AssertionError("Network disabled for replay")),
         # Record only public job data. Session bootstrap and cookies are never replayed.
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
         patch.object(http, "limited_get", replay),
         patch.object(http, "limited_post", replay),
     ):
