@@ -9,6 +9,8 @@ import os
 import sys
 from datetime import UTC, datetime, timedelta
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 from contracts import JOBS_SCHEMA_VERSION, compute_job_id, validate_jobs_json_contract  # noqa: E402
@@ -523,10 +525,36 @@ class TestFirstSeenCarryForward:
 
     def test_new_job_after_bootstrap_is_first_seen_now(self):
         previous = {compute_job_id(self._job(1)): '2026-08-01T00:00:00Z'}
-        result = generate_jobs_json([self._job(1), self._job(2)], previous_first_seen=previous, now=self.NOW)
+        result = generate_jobs_json([self._job(1), self._job(2, posted='2026-09-23')], previous_first_seen=previous,
+                                    now=self.NOW)
         by_url = {j['url']: j['first_seen'] for j in result['jobs']}
         assert by_url['https://a.com/1'] == '2026-08-01T00:00:00Z'
         assert by_url['https://a.com/2'].startswith('2026-09-24T12:00:00')
+
+    def test_old_posting_missing_from_the_previous_run_is_not_new(self):
+        """A job that dropped out of one bad scrape, or sits on a newly added board, keeps its real age."""
+        previous = {compute_job_id(self._job(1)): '2026-08-01T00:00:00Z'}
+        result = generate_jobs_json([self._job(2, posted='2026-09-10')], previous_first_seen=previous, now=self.NOW)
+        assert result['jobs'][0]['first_seen'] == '2026-09-10T00:00:00Z'
+
+    def test_wrongly_new_stamp_from_an_earlier_run_is_corrected(self):
+        job = self._job(1, posted='2026-09-10')
+        result = generate_jobs_json([job], previous_first_seen={compute_job_id(job): '2026-09-22T06:00:00Z'},
+                                    now=self.NOW)
+        assert result['jobs'][0]['first_seen'] == '2026-09-10T00:00:00Z'
+
+    @pytest.mark.parametrize('posted, expected', [
+        ('2026-09-22T12:00:00Z', '2026-09-24T12:00:00Z'),  # exactly 48 h: still counts as new
+        ('2026-09-22T11:59:00Z', '2026-09-22T11:59:00Z'),
+        ('2026-09-30T00:00:00Z', '2026-09-24T12:00:00Z'),  # a future date never moves first_seen forward
+        (None, '2026-09-24T12:00:00Z'),
+    ])
+    def test_new_job_boundary(self, posted, expected):
+        assert resolve_first_seen('job_x', {'posted_at': posted}, {'job_y': 'then'}, '2026-09-24T12:00:00Z') == expected
+
+    def test_malformed_previous_value_does_not_stop_the_run(self):
+        job = {'posted_at': '2026-09-10'}
+        assert resolve_first_seen('job_x', job, {'job_x': 'then'}, '2026-09-24T12:00:00Z') == 'then'
 
     def test_resolve_first_seen_prefers_carried_value(self):
         assert resolve_first_seen('job_x', {}, {'job_x': 'then'}, 'now') == 'then'

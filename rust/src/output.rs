@@ -6,7 +6,7 @@ use crate::{
     identity::job_id,
     safety::safe_job,
 };
-use chrono::{DateTime, SecondsFormat, Utc};
+use chrono::{DateTime, SecondsFormat, TimeDelta, Utc};
 use serde_json::{Value, json};
 use std::{
     cmp::Reverse,
@@ -27,6 +27,8 @@ fn iso(t: DateTime<Utc>) -> String {
     t.to_rfc3339_opts(precision, true)
 }
 
+/// The previous run lacks every job a failed source dropped and all jobs of a new
+/// board, so a posting over 48 hours older than its first sighting keeps its own date.
 fn first_seen<'a>(
     previous: &'a HashMap<String, String>,
     id: &str,
@@ -36,10 +38,17 @@ fn first_seen<'a>(
     if previous.is_empty() && !posted.is_empty() {
         return posted;
     }
-    previous
+    let seen = previous
         .get(id)
         .filter(|s| !s.is_empty())
-        .map_or(now, String::as_str)
+        .map_or(now, String::as_str);
+    match (
+        DateTime::parse_from_rfc3339(seen),
+        DateTime::parse_from_rfc3339(posted),
+    ) {
+        (Ok(first), Ok(date)) if first - date > TimeDelta::hours(48) => posted,
+        _ => seen,
+    }
 }
 
 pub fn generate(
