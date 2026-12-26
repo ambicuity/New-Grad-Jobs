@@ -62,7 +62,6 @@ from ngj.models import (
     SourceResult,
 )
 from ngj.settings import (
-    DEFAULT_HTTP_TIMEOUT,
     DEFAULT_WORKDAY_KEYWORD_WORKERS,
     DEFAULT_WORKDAY_MAX_JOBS_PER_COMPANY,
     DEFAULT_WORKDAY_MAX_JOBS_PER_KEYWORD,
@@ -147,33 +146,6 @@ def build_workday_api_url(host: str, site_path: str) -> str:
 
     site_id = path_parts[-1]
     return f"https://{clean_host}/wday/cxs/{tenant}/{site_id}/jobs"
-
-
-def get_workday_csrf_token(
-    careers_url: str,
-    session: requests.Session,
-    timeout: int = DEFAULT_HTTP_TIMEOUT,
-) -> str:
-    """Best-effort ``X-Calypso-CSRF-Token`` from the tenant's careers-site page.
-
-    The token is issued by the careers *site* page (``https://<host>/<site>``),
-    never by the bare host root, which always answers 406. The CXS jobs API
-    currently answers without it; it is echoed when available so a tenant
-    that starts enforcing it keeps working. Returns "" on any failure.
-    """
-    url = careers_url if careers_url.startswith(('http://', 'https://')) else f"https://{careers_url}/"
-    try:
-        resp = session.get(
-            url, timeout=timeout, allow_redirects=True,
-            headers={'User-Agent': _BROWSER_USER_AGENT, 'Accept': 'text/html,application/xhtml+xml'},
-        )
-        token = resp.headers.get("X-Calypso-CSRF-Token", "")
-        if not token:
-            token = resp.cookies.get("CALYPSO_CSRF_TOKEN", "") or ""
-        return token
-    except Exception as exc:
-        logger.warning("  ⚠️  Could not acquire Workday CSRF token for %s: %s", url, exc)
-        return ""
 
 
 def _extract_error_body(response: requests.Response) -> str:
@@ -395,8 +367,12 @@ def _crawl_search(
     search_text: str,
     cap: int,
     title_filter: TitleFilter | None,
+    first_page: threading.Event | None = None,
 ) -> _QueryResult:
-    """Page one searchText query until it runs out, hits ``cap`` postings, or stops being relevant."""
+    """Page one searchText query until it runs out, hits ``cap`` postings, or stops being relevant.
+
+    ``first_page`` is set once the first page has been accepted; a failed page leaves it to the caller.
+    """
     result = _QueryResult()
     offset = 0
     while result.raw_count < cap:
@@ -422,6 +398,8 @@ def _crawl_search(
                 tenant.blocked.set()
             result.error = _page_error(tenant, response)
             break
+        if first_page is not None:
+            first_page.set()
 
         try:
             items = (response.json() or {}).get('jobPostings') or []
@@ -461,8 +439,22 @@ def _run_queries(
     """Run the queries (a few at a time for one tenant); results keep query order."""
     if len(queries) == 1 or workers <= 1:
         return [_crawl_search(tenant, text, cap, title_filter) for text, cap in queries]
+    # The first page goes alone: when Workday is rate limiting, the employer costs one request, not
+    # one per worker. The waiting queries then return at once (tenant.blocked).
+    first_page = threading.Event()
+
+    def crawl(index: int) -> _QueryResult:
+        text, cap = queries[index]
+        if index:
+            first_page.wait()
+            return _crawl_search(tenant, text, cap, title_filter)
+        try:
+            return _crawl_search(tenant, text, cap, title_filter, first_page)
+        finally:
+            first_page.set()  # also when it ended without a page, so no worker waits forever
+
     with ThreadPoolExecutor(max_workers=min(workers, len(queries))) as executor:
-        return list(executor.map(lambda q: _crawl_search(tenant, q[0], q[1], title_filter), queries))
+        return list(executor.map(crawl, range(len(queries))))
 
 
 def _fetch_workday_company(
@@ -504,9 +496,6 @@ def _fetch_workday_company(
             'Accept': 'application/json',
             'User-Agent': _BROWSER_USER_AGENT,
         }
-        csrf_token = get_workday_csrf_token(workday_url, ngj_http.get_session(), timeout=timeout)
-        if csrf_token:
-            headers['X-Calypso-CSRF-Token'] = csrf_token
         deadline = time.monotonic() + max_seconds if max_seconds else None
         site_url = f"https://{host}{parsed.path.rstrip('/')}"
         tenant = _Tenant(company_name, site_url, api_url, headers, page_limit, max_retries, timeout, deadline)

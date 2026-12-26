@@ -220,21 +220,19 @@ def _settings(tmp_path, **overrides):
     return Settings(repo_root=tmp_path, output_dir=tmp_path / "out", history_path=tmp_path / "h.json", **overrides)
 
 
-def test_workday_timeout_from_config_reaches_post_and_csrf_calls(tmp_path):
+def test_workday_timeout_from_config_reaches_post_calls(tmp_path):
     config = _config(workday={"enabled": True, "timeout": 17, "page_limit": 7, "companies": [WORKDAY_COMPANY]})
     settings = build_settings(config, env={}, repo_root=tmp_path)
     plan = pipeline.plan_sources(config, settings)
 
     with (
         patch("ngj.http.limited_post", return_value=_empty_page()) as post,
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok") as csrf,
         patch("ngj.http.get_session", return_value=MagicMock()),
     ):
         plan["workday"]()
 
     assert post.call_args.kwargs["timeout"] == 17
     assert post.call_args.kwargs["json"]["limit"] == 7
-    assert csrf.call_args.kwargs["timeout"] == 17
 
 
 def test_workday_max_jobs_per_company_from_settings_is_enforced(tmp_path):
@@ -251,7 +249,6 @@ def test_workday_max_jobs_per_company_from_settings_is_enforced(tmp_path):
 
     with (
         patch("ngj.http.limited_post", side_effect=page),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
         patch("ngj.http.get_session", return_value=MagicMock()),
     ):
         result = pipeline.plan_sources(config, settings)["workday"]()

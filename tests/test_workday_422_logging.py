@@ -76,7 +76,6 @@ class TestWorkday422LoggingWithJsonBody:
 
         with (
             patch("ngj.http.limited_post", return_value=mock_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company()])
@@ -92,7 +91,6 @@ class TestWorkday422LoggingWithJsonBody:
 
         with (
             patch("ngj.http.limited_post", return_value=mock_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company()])
@@ -107,7 +105,6 @@ class TestWorkday422LoggingWithJsonBody:
 
         with (
             patch("ngj.http.limited_post", return_value=mock_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company()])
@@ -126,7 +123,6 @@ class TestWorkday422LoggingWithJsonBody:
 
         with (
             patch("ngj.http.limited_post", return_value=mock_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company(name="Główny Bank 💼")])
@@ -150,7 +146,6 @@ class TestWorkday422LoggingWithTextFallback:
 
         with (
             patch("ngj.http.limited_post", return_value=mock_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company()])
@@ -165,7 +160,6 @@ class TestWorkday422LoggingWithTextFallback:
 
         with (
             patch("ngj.http.limited_post", return_value=mock_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company()])
@@ -180,7 +174,6 @@ class TestWorkday422LoggingWithTextFallback:
 
         with (
             patch("ngj.http.limited_post", return_value=mock_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company()])
@@ -204,7 +197,6 @@ class TestWorkdayNon422ErrorLogging:
 
         with (
             patch("ngj.http.limited_post", return_value=mock_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company()])
@@ -219,7 +211,6 @@ class TestWorkdayNon422ErrorLogging:
 
         with (
             patch("ngj.http.limited_post", return_value=mock_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company()])
@@ -265,7 +256,6 @@ class TestWorkday200SuccessPathUnchanged:
 
         with (
             patch("ngj.http.limited_post", side_effect=fake_limited_post),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             jobs = list(fetch_workday_jobs([_make_company()]).jobs)
@@ -279,7 +269,6 @@ class TestWorkday200SuccessPathUnchanged:
 
         with (
             patch("ngj.http.limited_post", return_value=ok_response),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
             patch("ngj.http.get_session", return_value=MagicMock()),
         ):
             fetch_workday_jobs([_make_company()])

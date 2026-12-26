@@ -39,7 +39,7 @@ fn public_rows_have_stable_order_dates_and_no_private_fields() {
     let now = "2026-12-22T01:02:03.456789Z".parse().unwrap();
     let older = json!({"source":"Lever","url":"https://example.com/1","posted_at":"2026-12-18","description_html":"<b>full</b>","description":"snippet"});
     let mut newer =
-        json!({"source":"Lever","url":"https://example.com/2","posted_at":"2026-12-20"});
+        json!({"source":"Lever","url":"https://example.com/2","posted_at":"2026-12-21"});
     let id = job_id(&older);
     let first = generate(
         std::slice::from_ref(&older),
@@ -50,6 +50,18 @@ fn public_rows_have_stable_order_dates_and_no_private_fields() {
     .unwrap();
     assert_eq!(first.data["jobs"][0]["first_seen"], "2026-12-18T00:00:00Z");
     assert_eq!(first.descriptions[&id], "full");
+    // A row the previous run did not have keeps its real age when it was posted over 48 hours ago,
+    // and an earlier run's wrongly new stamp is corrected.
+    for seen in [
+        [("job_other".to_owned(), "2026-12-01T00:00:00Z".to_owned())].into(),
+        [(id.clone(), "2026-12-21T00:00:00Z".to_owned())].into(),
+    ] {
+        let returned = generate(std::slice::from_ref(&older), now, &seen, false).unwrap();
+        assert_eq!(
+            returned.data["jobs"][0]["first_seen"],
+            "2026-12-18T00:00:00Z"
+        );
+    }
     let previous = [(id, "2026-12-19T00:00:00Z".to_owned())].into();
     let result = generate(
         &[older.clone(), newer.clone(), older],

@@ -57,7 +57,7 @@ V marks a fact verified from code, configuration or the live site. I marks a rea
 ### 6. Job sources
 
 - V: 14 sources are enabled (live `health.json`). Adapters are in `scripts/ngj/sources/`, and boards are listed in `config.yml`. Google and GraphQL are disabled.
-- V: the scraper's user agent is `NewGradJobs-Aggregator/3.0` (`scripts/ngj/http.py`), except Workday (`_BROWSER_USER_AGENT`, a Chrome string, plus the careers page's CSRF token) and JobSpy. Requests have per-domain limits, retries and a 403 cooldown. The scraper does not check `robots.txt`.
+- V: the scraper's user agent is `NewGradJobs-Aggregator/3.0` (`scripts/ngj/http.py`), except Workday (`_BROWSER_USER_AGENT`, a Chrome string) and JobSpy. Requests have per-domain limits, retries and a 403 cooldown. The scraper does not check `robots.txt`.
 - V: Indeed is read through JobSpy (`apis.jobspy` in `config.yml`). LinkedIn is disabled.
 - Review: Workday requests use a browser user agent rather than the NGJ one. Consider an identifying user agent if Workday tenants accept it.
 - Review: Indeed's terms restrict automated access. Scraping job systems' public endpoints may conflict with their terms of service. Check each source's terms and decide whether to keep JobSpy.

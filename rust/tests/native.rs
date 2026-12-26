@@ -324,11 +324,15 @@ fn collapse_guard_checks_only_fetched_sources_and_strict_thresholds() {
         {"source":"lever","company":"Other","status":429}
     ]);
     let errors = limited.as_array().unwrap();
-    let mut rows = vec![json!({"company":"East","source":"Workday"}); 72];
+    // 1,120 roles before: exactly a 90% loss is allowed, wherever the remaining roles are.
+    let mut rows = vec![json!({"company":"Other","source":"Workday"}); 112];
     assert!(workday_rate_limit_problem(&before, &rows, errors).is_none());
     rows[0]["source"] = json!("Greenhouse");
     assert!(workday_rate_limit_problem(&before, &rows, errors).is_some());
-    assert!(workday_rate_limit_problem(&before, &[], &errors[..1]).is_none());
+    // Without a Workday 429 this check does not apply.
+    assert!(workday_rate_limit_problem(&before, &[], &errors[3..]).is_none());
+    let small = [("East".into(), 100)].into();
+    assert!(workday_rate_limit_problem(&small, &[], errors).is_none());
 }
 
 #[test]

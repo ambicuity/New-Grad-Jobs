@@ -96,14 +96,16 @@ After `make run`, restore the two files that a local scrape rewrites:
   `health.json` summarizes them per source (status, failure ratio, failed companies).
 - **Identity:** `job_id = "job_" + sha256(source + canonical URL)[:20]`. Tracking params
   are stripped, and there is a company/title/location fallback when a job has no URL.
-  `id == job_id`. `first_seen` carries forward from the previous published run.
+  `id == job_id`. `first_seen` carries forward from the previous published run,
+  but never sits more than 48 hours after `posted_at` (a job that returns after a bad scrape is not new).
 - **Near-miss tier:** `partition_jobs` splits postings into the curated set (jobs.json) and
   near misses that fail only soft rules (`jobs-extended.json`, capped by
   `filtering.max_near_misses`, each with `near_miss.reasons`). The site fetches that file only
   when a WIDEN SCOPE toggle is on and shows a row only when every reason is toggled on. Counts
   on the board, landing pages, feeds and README are always the curated set.
 - **Collapse guard:** refuses to publish if the total drops more than 40% versus the
-  previous run, or if a source that had more than 100 jobs returns 0. Override with
+  previous run, if a source that had more than 100 jobs returns 0, or if Workday is rate
+  limited (HTTP 429) and loses more than 90% of its open jobs. Override with
   `NGJ_ALLOW_DROP=1`.
 - **Site data flow:** the scraper writes to `site/public/`. `vite build` copies it into
   `dist/` and generates SEO pages from it. The browser loads `jobs-index.json`, and fetches

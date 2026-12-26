@@ -75,7 +75,6 @@ def _fetch(tenant, title_filter=TITLE_FILTER, company=COMPANY, **kwargs):
     with (
         patch("ngj.http.limited_post", side_effect=tenant.post),
         patch("ngj.http.limited_get", side_effect=tenant.get),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
         patch("ngj.http.get_session", return_value=MagicMock()),
         patch.object(ngj_http, "SOURCE_COOLDOWN", SourceCooldownTracker(threshold=5)),
     ):
@@ -185,7 +184,6 @@ class TestLookups:
         with (
             patch("ngj.http.limited_post", side_effect=tenant.post),
             patch("ngj.http.limited_get", side_effect=tenant.get),
-            patch("ngj.sources.workday.get_workday_csrf_token", return_value=""),
             patch("ngj.http.get_session", return_value=MagicMock()),
             patch.object(ngj_http, "SOURCE_COOLDOWN", tracker),
         ):

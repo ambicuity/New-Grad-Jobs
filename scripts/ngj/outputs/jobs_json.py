@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Mapping, Sequence
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +20,10 @@ logger = logging.getLogger(__name__)
 
 # Full "About the role" text kept for the lazily loaded description shards.
 FULL_DESCRIPTION_CHARS = 50000
+
+# A posting this much older than the run that found it is not new to applicants. The slack covers
+# date-only posting dates and a day of missed scrapes.
+NEW_POSTING_MAX_AGE = timedelta(hours=48)
 
 
 def unique_jobs_by_id(jobs: Sequence[dict[str, Any]]) -> list[tuple[str, dict[str, Any]]]:
@@ -65,20 +69,32 @@ def resolve_first_seen(
     previous_first_seen: Mapping[str, str],
     now_iso: str,
 ) -> str:
-    """When this job first appeared on the board.
+    """When this job became new to the board's readers.
 
-    Carried forward from the previous run when known. A job the previous run
-    did not have is new (``now``) — except when there is no previous
-    first-seen data at all (first run, or previous artifacts unavailable),
-    where "now" would stamp every job as brand new, so the employer's
-    ``posted_at`` (else ``now``) is used instead.
+    Carried forward from the previous run when known, else ``now``. The
+    employer's ``posted_at`` replaces a value more than
+    :data:`NEW_POSTING_MAX_AGE` later than it: the previous run lacks every job
+    a rate-limited or failed source dropped, and all jobs of a newly added
+    board, so "not in the previous run" alone marked weeks-old postings as new.
+    With no previous data at all (first run), ``posted_at`` is used directly.
     """
-    carried = previous_first_seen.get(job_id)
-    if carried:
-        return carried
-    if previous_first_seen:
-        return now_iso
-    return get_iso_date(job.get('posted_at')) or now_iso
+    posted = get_iso_date(job.get('posted_at'))
+    if not previous_first_seen:
+        return posted or now_iso
+    seen = previous_first_seen.get(job_id) or now_iso
+    seen_at, posted_at = _parse_iso(seen), _parse_iso(posted)
+    if posted and seen_at and posted_at and seen_at - posted_at > NEW_POSTING_MAX_AGE:
+        return posted
+    return seen
+
+
+def _parse_iso(value: str | None) -> datetime | None:
+    """Aware datetime, or None for a missing or malformed value (previous artifacts are external input)."""
+    try:
+        parsed = datetime.fromisoformat(value or '')
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
 
 
 def _public_job(job_id: str, job: dict[str, Any], first_seen: str) -> dict[str, Any]:

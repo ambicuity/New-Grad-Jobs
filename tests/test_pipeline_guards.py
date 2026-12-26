@@ -102,20 +102,44 @@ def test_run_refuses_zero_jobs(settings):
     assert _outputs(settings) == []
 
 
-def test_rate_limited_workday_boards_cannot_be_masked_by_other_hiring(settings):
-    def rows(n):
-        return tuple({**_job(i + 500, "East" if i < 80 else "West"), "source": "Workday"} for i in range(n))
+def _workday_rows(n, company="East"):
+    return tuple({**_job(i + 500, company), "source": "Workday"} for i in range(n))
 
-    previous = parse_previous_run({"jobs": list(rows(120))}, None, "last run")
+
+def test_collapse_of_workday_under_rate_limits_cannot_be_masked_by_other_hiring(settings):
+    previous = parse_previous_run({"jobs": list(_workday_rows(120))}, None, "last run")
     limited = tuple(SourceError(name, "workday", KIND_HTTP, 429, "busy") for name in ("East", "West", "West"))
-    other = _result(100)
+    other = _result(150)
     with pytest.raises(pipeline.PublishGuardError, match="Workday"):
-        _run(settings, {"workday": SourceResult(rows(71), limited, 71), "greenhouse": other}, previous=previous)
+        _run(settings, {"workday": SourceResult(_workday_rows(11), limited, 11), "greenhouse": other}, previous=previous)
     assert _outputs(settings) == []
     assert not settings.history_path.exists()
-    # Exactly a 40% loss is allowed, even with repeated errors for one board.
-    assert _run(settings, {"workday": SourceResult(rows(72), limited, 72), "greenhouse": other},
-                previous=previous).published_jobs == 172
+    # Exactly a 90% loss is allowed.
+    assert _run(settings, {"workday": SourceResult(_workday_rows(12), limited, 12), "greenhouse": other},
+                previous=previous).published_jobs == 162
+
+
+def test_workday_check_needs_a_rate_limit_and_a_substantial_baseline():
+    limited = SourceResult((), (SourceError("East", "workday", KIND_HTTP, 429, "busy"),), 0)
+    broken = SourceResult((), (SourceError("East", "workday", KIND_HTTP, 500, "down"),), 0)
+
+    def problems(before, workday):
+        previous = PreviousRun(origin="x", workday_counts={"East": before})
+        return pipeline.check_partial_collapse(previous, 50, {}, workday=workday, published_jobs=[])
+
+    assert len(problems(101, limited)) == 1
+    assert problems(100, limited) == []
+    assert problems(101, broken) == []
+
+
+def test_rotating_rate_limits_do_not_block_a_healthy_board(settings):
+    # 2026-12-23..26: each run a different set of employers was limited. Judged alone they always
+    # look collapsed, which froze the board for three days while Workday as a whole was steady.
+    previous = parse_previous_run(
+        {"jobs": [*_workday_rows(120), *({**row, "company": "West"} for row in _workday_rows(120))]}, None, "last run")
+    limited = (SourceError("East", "workday", KIND_HTTP, 429, "busy"),)
+    summary = _run(settings, {"workday": SourceResult(_workday_rows(160, "West"), limited, 160)}, previous=previous)
+    assert summary.published_jobs == 160
 
 
 def test_allow_drop_publishes_with_a_warning(settings, capsys):

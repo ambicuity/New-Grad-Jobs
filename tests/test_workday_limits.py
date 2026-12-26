@@ -67,7 +67,6 @@ def test_fetch_workday_jobs_honors_max_total_limit_exactly(caplog):
 
     with (
         patch("ngj.http.limited_post", side_effect=[first_page, second_page]) as mock_post,
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
         patch("ngj.http.get_session", return_value=MagicMock()),
     ):
         jobs = list(fetch_workday_jobs([_make_company()], page_limit=20, max_total_limit=25).jobs)
@@ -87,7 +86,6 @@ def test_fetch_workday_jobs_uses_default_page_limit_when_override_invalid(caplog
 
     with (
         patch("ngj.http.limited_post", side_effect=fake_limited_post),
-        patch("ngj.sources.workday.get_workday_csrf_token", return_value="tok"),
         patch("ngj.http.get_session", return_value=MagicMock()),
     ):
         fetch_workday_jobs([_make_company()], page_limit=0, max_total_limit=5)

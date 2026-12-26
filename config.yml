@@ -3411,12 +3411,14 @@ apis:
     # ngj.sources.workday). Avoid one-letter keywords such as "I": Workday
     # full-text search matches them in almost every posting.
     search_filters:
+      # The first search runs alone, and is all a rate-limited employer gets. "entry level" finds
+      # the most qualifying roles per request (25 employers sampled 2026-12-26).
       title_keywords:
+        - "entry level"
         - "new grad"
         - "graduate"
         - "university"
         - "early career"
-        - "entry level"
         - "junior"
         - "associate"
         - "campus"

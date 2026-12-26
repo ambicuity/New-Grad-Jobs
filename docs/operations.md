@@ -136,10 +136,11 @@ The scraper stops before writing files if any of these checks fails.
 - At least one curated job must remain.
 - The published total must stay within **40%** of the previous total or grow.
 - A source that returned more than **100** jobs last time must still return jobs if enabled.
-- When Workday search requests return HTTP 429, the scraper compares open curated
-  jobs from those employers with the same employers in the previous publication.
-  If they previously contributed more than **100** jobs combined, a drop above
-  **40%** blocks publication. Repeated failures count once per employer.
+- When Workday returns HTTP 429 and previously contributed more than **100** open curated
+  jobs, it must keep at least **10%** of them. The limit is loose on purpose: Workday rate
+  limits `wd1`, `wd3` and `wd5` together, a different set of employers is refused each run,
+  and its share of the board swings widely (2026-12: 38,000 raw postings in a clean run,
+  5,000 in a limited one). The 40% limit on the published total still applies.
 
 The previous run is read from the output dir, else from the live `health.json` and
 `jobs-index.json`. While the guard trips, the site keeps serving the last good data.
@@ -177,8 +178,8 @@ the deploy key is still a bypass actor on the `main` ruleset (see Repository set
 - `http` 404 on an ATS board: the company moved ATS or renamed its board. Fix or remove the
   entry in `config.yml` and record it in [removed-companies.md](removed-companies.md).
 - **Workday:** a cohort of enterprise tenants rejects the CXS jobs API with `HTTP 422` /
-  `400` and an empty message. They do so even with the `CALYPSO_CSRF_TOKEN` retry and a
-  primed `PLAY_SESSION` cookie. Behaviour varies by cluster (`wd1`/`wd5`/`wd10`), and
+  `400` and an empty message. They did so even with a careers-page token (no longer requested)
+  and a primed `PLAY_SESSION` cookie. Behaviour varies by cluster (`wd1`/`wd5`/`wd10`), and
   there is no fix short of a real browser session. Treat these as known failures, visible
   per company in `health.json`.
 
