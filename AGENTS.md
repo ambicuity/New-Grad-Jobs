@@ -194,7 +194,8 @@ After `make run`, restore the two files that a local scrape rewrites:
    `test (3.11)`, `test (3.13)`, `site` (eslint, vitest, build, Playwright e2e + axe) and pre-commit. Do not rename these jobs:
    they are required status checks.
 7. **Do not** edit `CHANGELOG.md` (the maintainer writes it), add secrets, loosen workflow
-   `permissions`, or add a server, database or external scheduler.
+   `permissions`, or add a server, database or external scheduler. The one exception is the
+   hand-started host fallback (`scripts/host_fallback.sh`), which must stay off any schedule.
 
 ## Deploy
 
