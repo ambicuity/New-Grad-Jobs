@@ -2734,6 +2734,10 @@ apis:
     # across employers, so limit it to one request at a time including details.
     max_workers: 8
     serial_clusters: ["wd3"]
+    # Employers refused with HTTP 429 are asked once more, slowly, for at most
+    # this long after the first pass (0 turns it off). 300 is the most that
+    # fits the scrape job's 25-minute limit on a slow run.
+    retry_seconds: 300
     companies:
       - name: "Adobe"
         workday_url: "https://adobe.wd5.myworkdayjobs.com/external_experienced"

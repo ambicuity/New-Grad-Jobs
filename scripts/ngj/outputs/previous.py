@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from ngj.carryover import previous_workday_jobs
+from ngj.carryover import previous_answers, previous_workday_jobs
 
 logger = logging.getLogger(__name__)
 
@@ -45,6 +45,7 @@ class PreviousRun:
     first_seen: Mapping[str, str] = field(default_factory=dict)
     workday_counts: Mapping[str, int] = field(default_factory=dict)
     workday_jobs: tuple[Mapping[str, Any], ...] = ()
+    workday_answered: Mapping[str, str] = field(default_factory=dict)
 
     @property
     def available(self) -> bool:
@@ -95,7 +96,8 @@ def parse_previous_run(jobs_payload: Any, health_payload: Any, origin: str) -> P
     generated_at = meta.get("generated_at") if isinstance(meta, dict) else None
     return PreviousRun(origin=origin, total_jobs=total, raw_source_counts=raw_source_counts, first_seen=first_seen,
                        workday_counts=workday_counts(jobs),
-                       workday_jobs=previous_workday_jobs(jobs, generated_at))
+                       workday_jobs=previous_workday_jobs(jobs, generated_at),
+                       workday_answered=previous_answers(health))
 
 
 def _read_json(path: Path) -> Any:

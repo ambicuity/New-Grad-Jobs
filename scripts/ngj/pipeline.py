@@ -17,7 +17,7 @@ from functools import partial
 from pathlib import Path
 from typing import Any
 
-from ngj.carryover import keep_last_known
+from ngj.carryover import employer_report, keep_last_known, longest_waiting_first
 from ngj.dedup import deduplicate_jobs
 from ngj.enrich import enrich_jobs
 from ngj.filters import partition_jobs, passes_title_rules
@@ -155,6 +155,7 @@ def plan_sources(config: Mapping[str, Any], settings: Settings) -> dict[str, Sou
                 max_jobs_per_keyword=settings.workday_max_jobs_per_keyword,
                 max_seconds_per_company=settings.workday_max_seconds_per_company,
                 max_location_lookups=settings.workday_max_location_lookups,
+                retry_seconds=settings.workday_retry_seconds,
                 title_filter=build_title_prefilter(config.get('filtering') or config.get('filters')),
                 # "N Locations" lookups only for titles that can be curated (the full title rules).
                 location_title_filter=_title_rules(config.get('filtering') or config.get('filters') or {}),
@@ -164,6 +165,20 @@ def plan_sources(config: Mapping[str, Any], settings: Settings) -> dict[str, Sou
         raise ValueError(f"no fetcher for source {name!r}")
 
     return {name: fetcher(name, list(spec.units)) for name, spec in source_registry(config).items()}
+
+
+def _workday_companies(config: Mapping[str, Any]) -> list[dict[str, Any]]:
+    return ((config.get("apis") or {}).get("workday") or {}).get("companies") or []
+
+
+def _with_waiting_workday_first(config: Mapping[str, Any], answered: Mapping[str, str]) -> dict[str, Any]:
+    """Copy of ``config`` whose Workday employers are asked longest-waiting first."""
+    companies = _workday_companies(config)
+    if not companies or not answered:
+        return dict(config)
+    apis = config["apis"]
+    workday = {**apis["workday"], "companies": longest_waiting_first(companies, answered)}
+    return {**config, "apis": {**apis, "workday": workday}}
 
 
 def fetch_all_sources(plan: Mapping[str, SourceFetcher], max_workers: int) -> dict[str, SourceResult]:
@@ -299,6 +314,7 @@ def _publish(
     extended_json: dict[str, Any] | None = None,
     near_misses: Sequence[dict[str, Any]] = (),
     corpus_json: dict[str, Any] | None = None,
+    workday_employers: Mapping[str, Any] | None = None,
 ) -> list[str]:
     """Write every artifact; return the failures (each artifact is attempted regardless)."""
     errors = _save_history(safe_jobs, settings)
@@ -317,6 +333,7 @@ def _publish(
     health = generate_health_json(
         safe_jobs, source_results, start_time, config, settings.output_dir, url_blocked_count=url_blocked_count,
         near_misses=near_misses, corpus_total=corpus_json['meta']['total'] if corpus_json else None,
+        workday_employers=workday_employers,
     )
     if health is None:
         errors.append("health.json write failed")
@@ -348,14 +365,20 @@ def run(
         previous = load_local_previous_run(settings.output_dir)
 
     logger.info("\n📡 Phase 1: Fetching jobs from all sources in parallel...")
-    source_results = fetch_all_sources(plan_sources(config, settings), settings.orchestrator_workers)
+    plan = plan_sources(_with_waiting_workday_first(config, previous.workday_answered), settings)
+    source_results = fetch_all_sources(plan, settings.orchestrator_workers)
     all_jobs: list[dict[str, Any]] = [job for result in source_results.values() for job in result.jobs]
     raw_source_counts = {name: len(result.jobs) for name, result in source_results.items()}
     logger.info("\n📊 Total jobs fetched: %s", len(all_jobs))
 
     logger.info("\n🔄 Phase 2: Deduplicating jobs...")
-    kept_jobs = keep_last_known(source_results.get("workday", SourceResult()), previous.workday_jobs,
-                                now=datetime.now(UTC))
+    fetched_at = datetime.now(UTC)
+    workday_result = source_results.get("workday", SourceResult())
+    kept_jobs = keep_last_known(workday_result, previous.workday_jobs, now=fetched_at)
+    workday_employers = employer_report(
+        [company["name"] for company in _workday_companies(config) if company.get("name")],
+        workday_result, kept_jobs, previous.workday_answered, now=fetched_at,
+    ) if "workday" in source_results else None
     if kept_jobs:
         logger.info("   Kept %s last known jobs of %s rate-limited Workday employers",
                     len(kept_jobs), len({job["company"] for job in kept_jobs}))
@@ -409,7 +432,7 @@ def run(
 
     errors = _publish(safe_jobs, jobs_json, source_results, start_time, config, settings,
                       url_blocked_count, sync_readme, extended_json=extended_json, near_misses=safe_near,
-                      corpus_json=corpus_json)
+                      corpus_json=corpus_json, workday_employers=workday_employers)
     return RunSummary(
         total_fetched=len(all_jobs),
         published_jobs=published_total,

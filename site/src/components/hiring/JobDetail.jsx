@@ -22,6 +22,7 @@ const VISA_DETAIL = {
   'no-sponsorship': 'posting says no visa sponsorship',
 };
 
+const utcMinute = (ts) => `${new Date(ts).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 const postedDate = (ts) => (ts > 0 ? new Date(ts).toISOString().slice(0, 10) : 'date unknown');
 
 /** Header toggle buttons (SAVE / APPLIED / LINK): filled when on, outlined when off. */
@@ -99,6 +100,11 @@ export function JobDetail({ job, jobs, saved, onSave, applied = false, onApplied
         </div>
         {job.nearMiss.length > 0 && (
           <div role="note" style={{ color: BBG.acc2, fontSize: 11.5, marginTop: 6 }}>{nearMissNote(job)}</div>
+        )}
+        {job.lastCheckedTs != null && (
+          <div role="note" style={{ color: BBG.acc2, fontSize: 11.5, marginTop: 6 }}>
+            {`Last seen on the employer’s board ${utcMinute(job.lastCheckedTs)}. Its job system has refused our requests since, so this role may have closed.`}
+          </div>
         )}
       </div>
 
