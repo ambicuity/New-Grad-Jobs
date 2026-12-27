@@ -49,9 +49,9 @@ answers in full replaces them.
 
 Employers refused in the first pass are asked once more after every employer has
 had a turn: one request at a time per cluster, a pause between employers, for at
-most `apis.workday.retry_seconds`. `health.json` `workday_employers` counts who
-answered and whose jobs were kept, and records when each employer last answered
-in full. The next run asks the longest-waiting employers first. The Rust pipeline
+most `apis.workday.retry_seconds`. `health.json` `workday_employers` counts the
+employers that answered and that had jobs kept, and records when each last
+answered in full. A retry cut short by its time budget is not a full answer. The next run asks the longest-waiting employers first. The Rust pipeline
 does none of this yet.
 
 ## Snapshot contract

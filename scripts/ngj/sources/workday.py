@@ -528,7 +528,8 @@ def _fetch_workday_company(
             resolve_country=company.get("resolve_country") is True,
         )
 
-        if any(q.out_of_time for q in results):
+        cut_short = any(q.out_of_time for q in results)
+        if cut_short:
             # Slow tenant: keep what the time budget allowed rather than hold up the run.
             logger.info("  ⏱️  %s: %ss Workday time budget used up; keeping %s jobs",
                         company_name, max_seconds, len(jobs))
@@ -540,7 +541,7 @@ def _fetch_workday_company(
                 "  ✓ Found %s jobs from %s (%s pages, %s queries)",
                 len(jobs), company_name, sum(q.pages for q in results), len(queries),
             )
-        return SourceResult(jobs=tuple(jobs), raw_count=raw_count, errors=errors)
+        return SourceResult(jobs=tuple(jobs), raw_count=raw_count, errors=errors, cut_short=cut_short)
 
     except Exception as exc:
         logger.error("  ❌ Error processing %s: %s", company_name, exc)
@@ -604,7 +605,7 @@ def _is_rate_limited(result: SourceResult) -> bool:
 
 def _merge_retry(first: SourceResult, retry: SourceResult) -> SourceResult:
     """The retry when it answered in full, else everything both attempts returned, still marked rate limited."""
-    if retry.ok:
+    if retry.ok and not retry.cut_short:
         return retry
     returned = {job['url'] for job in retry.jobs}
     jobs = (*retry.jobs, *(job for job in first.jobs if job['url'] not in returned))
@@ -614,7 +615,7 @@ def _merge_retry(first: SourceResult, retry: SourceResult) -> SourceResult:
 def _retry_rate_limited(
     companies: Sequence[dict[str, Any]],
     results: dict[int, SourceResult],
-    fetch: Callable[[dict[str, Any], int], SourceResult],
+    fetch: Callable[[dict[str, Any], int, float], SourceResult],
     retry_seconds: float,
     max_workers: int,
 ) -> dict[int, SourceResult]:
@@ -631,9 +632,10 @@ def _retry_rate_limited(
         retried: dict[int, SourceResult] = {}
         for index in indexes:
             time.sleep(RETRY_PAUSE_SECONDS)
-            if time.monotonic() >= deadline:
+            time_left = deadline - time.monotonic()
+            if time_left <= 0:
                 break
-            retried[index] = _merge_retry(results[index], fetch(companies[index], 1))
+            retried[index] = _merge_retry(results[index], fetch(companies[index], 1, time_left))
         return retried
 
     retried: dict[int, SourceResult] = {}
@@ -695,10 +697,13 @@ def fetch_workday_jobs(
     for index, company in enumerate(companies):
         host_groups.setdefault(_workday_host_key(company, serial_clusters), []).append((index, company))
 
-    def _fetch_company(company: dict[str, Any], requests_at_once: int) -> SourceResult:
+    def _fetch_company(
+        company: dict[str, Any], requests_at_once: int, time_left: float | None = None,
+    ) -> SourceResult:
+        budgets = [seconds for seconds in (max_seconds_per_company, time_left) if seconds]
         return _fetch_workday_company(
             company, page_limit, max_total_limit, max_retries, timeout,
-            keywords, max_jobs_per_keyword, title_filter, requests_at_once, max_seconds_per_company,
+            keywords, max_jobs_per_keyword, title_filter, requests_at_once, min(budgets, default=None),
             max_location_lookups, location_title_filter,
         )
 

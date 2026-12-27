@@ -136,6 +136,35 @@ def test_retries_send_one_request_at_a_time_to_a_cluster():
     assert most[0] == 1
 
 
+def _fetch_on_slow_clock(replies, seconds_per_request, **kwargs):
+    """Fetch one employer with a clock that only requests and pauses move forward."""
+    clock = [1000.0]
+    tenant = Workday(East=replies)
+
+    def post(url, **kw):
+        clock[0] += seconds_per_request
+        return tenant(url, **kw)
+
+    def sleep(seconds):
+        clock[0] += seconds
+
+    with patch.object(time, "sleep", sleep), patch.object(time, "monotonic", lambda: clock[0]):
+        result = _fetch(post, [_company("East")], search_keywords=("a", "b", "c", "d"), keyword_workers=1, **kwargs)
+    return result, clock[0] - 1000.0
+
+
+def test_retry_cut_short_by_its_time_budget_is_not_a_full_answer():
+    # Counted as one, the employer's last known jobs would leave the board (ngj.carryover).
+    result, _ = _fetch_on_slow_clock([_page(1), _refused(), _page(2)], 20, max_seconds_per_company=45)
+    assert sorted(_paths(result)) == ["1", "2"]
+    assert [error.status for error in result.errors] == [429]
+
+
+def test_the_last_retry_does_not_run_past_the_retry_time():
+    _, elapsed = _fetch_on_slow_clock([_refused(), _page(1)], 10, max_seconds_per_company=1000, retry_seconds=25)
+    assert elapsed <= 10 + 25 + 10  # first pass, retry time, the request in progress
+
+
 def test_retry_setting_defaults_to_off(tmp_path):
     assert build_settings({}, env={}, repo_root=tmp_path).workday_retry_seconds == 0
     config = {"apis": {"workday": {"retry_seconds": 120}}}
@@ -168,6 +197,13 @@ def test_report_counts_answered_kept_and_long_silent_employers():
         "answered": 1, "rate_limited": 3, "with_kept_jobs": 1, "kept_jobs": 2, "no_answer_72h": 2,
         "last_answered": {"Fine": NOW.isoformat(), "Kept": recent, "Silent": old},
     }
+
+
+def test_a_crashed_source_counts_no_employer_as_answered():
+    earlier = (NOW - timedelta(hours=5)).isoformat()
+    crashed = SourceResult.failure("workday", "workday", "unexpected", "boom")
+    report = employer_report(["East", "West"], crashed, [], {"East": earlier}, now=NOW)
+    assert (report["answered"], report["last_answered"]) == (0, {"East": earlier})
 
 
 @pytest.mark.parametrize("payload", [None, [], {"workday_employers": 3}, {"workday_employers": {"last_answered": []}}])

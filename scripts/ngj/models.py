@@ -47,11 +47,14 @@ class SourceResult:
 
     ``raw_count`` is the number of postings the upstream API returned before
     any adapter-side dropping (e.g. JobSpy rows without an http URL).
+    ``cut_short`` marks one company's result that a time budget ended early;
+    it is not an error and :meth:`merge` drops it.
     """
 
     jobs: tuple[dict[str, Any], ...] = ()
     errors: tuple[SourceError, ...] = ()
     raw_count: int = 0
+    cut_short: bool = False
 
     @property
     def ok(self) -> bool:

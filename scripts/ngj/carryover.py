@@ -22,6 +22,7 @@ from ngj.models import SourceResult
 # Longer keeps more closed roles on the board; shorter loses more open ones.
 MAX_KEEP_AGE = timedelta(hours=72)
 
+_SOURCE = "workday"
 _HTTP_TOO_MANY_REQUESTS = 429
 _REQUIRED_TEXT = ("company", "title", "url", "posted_at")
 # What the adapter returns; the rest (category, flags, ...) is computed again by this run's rules.
@@ -87,6 +88,8 @@ def employer_report(
     """health.json ``workday_employers``: how current each configured employer's jobs are."""
     configured = list(dict.fromkeys(names))
     failed = {error.company for error in workday.errors}
+    if _SOURCE in failed:  # the whole source crashed: nobody answered
+        failed.update(configured)
     limited = {error.company for error in workday.errors if error.status == _HTTP_TOO_MANY_REQUESTS}
     last_answered = {
         name: now.isoformat() if name not in failed else previously_answered[name]
@@ -95,6 +98,7 @@ def employer_report(
     return {
         "answered": sum(1 for name in configured if name not in failed),
         "rate_limited": len(limited),
+        # Kept before this run's dedup and filters, so a few may not be published.
         "with_kept_jobs": len({job["company"] for job in kept_jobs}),
         "kept_jobs": len(kept_jobs),
         # Rate limited with no full answer on record in the last 72 hours: nothing is left to keep.
