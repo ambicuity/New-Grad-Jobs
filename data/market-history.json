@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-27T04:21:41.767844+00:00",
+    "last_updated": "2026-12-27T10:13:19.160148+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-09-28",
@@ -7228,43 +7228,43 @@
     },
     {
       "date": "2026-12-27",
-      "total_jobs": 9259,
+      "total_jobs": 9379,
       "categories": {
-        "accounting_finance": 479,
-        "customer_support": 200,
-        "human_resources": 134,
-        "legal": 92,
-        "engineering": 1332,
-        "other": 808,
-        "sales": 662,
-        "marketing": 137,
+        "accounting_finance": 492,
+        "customer_support": 199,
+        "human_resources": 127,
+        "legal": 91,
+        "engineering": 1334,
+        "other": 803,
+        "sales": 726,
+        "marketing": 141,
         "backend": 89,
-        "software_engineering": 1723,
+        "software_engineering": 1731,
         "business_analyst": 427,
-        "data_ml": 292,
-        "security": 268,
-        "infrastructure_sre": 529,
+        "data_ml": 305,
+        "security": 270,
+        "infrastructure_sre": 546,
         "supply_chain": 240,
-        "management": 140,
+        "management": 138,
         "data_engineering": 248,
-        "mobile": 66,
-        "healthcare": 569,
-        "data_analyst": 36,
-        "quant_finance": 59,
-        "product_management": 24,
+        "mobile": 67,
+        "healthcare": 568,
+        "data_analyst": 37,
+        "quant_finance": 61,
+        "product_management": 25,
         "frontend": 26,
         "public_sector": 23,
         "hardware": 247,
-        "education": 28,
-        "consulting": 197,
+        "education": 29,
+        "consulting": 203,
         "project_management": 107,
-        "design": 73,
+        "design": 75,
         "arts_entertainment": 4
       },
       "tiers": {
-        "unicorn": 804,
-        "other": 7644,
-        "faang_plus": 811
+        "unicorn": 803,
+        "other": 7710,
+        "faang_plus": 866
       },
       "top_companies": [
         {
@@ -7277,7 +7277,7 @@
         },
         {
           "company": "Goldman Sachs",
-          "jobs": 176
+          "jobs": 177
         },
         {
           "company": "JPMorgan Chase",
@@ -7301,16 +7301,16 @@
         },
         {
           "company": "State of Florida",
-          "jobs": 107
+          "jobs": 106
         },
         {
           "company": "Sopra Steria",
           "jobs": 104
         }
       ],
-      "unique_companies": 1235,
-      "avg_jobs_per_company": 7.5,
-      "timestamp": "2026-12-27T04:21:41.767844+00:00"
+      "unique_companies": 1236,
+      "avg_jobs_per_company": 7.59,
+      "timestamp": "2026-12-27T10:13:19.160148+00:00"
     }
   ]
 }
