@@ -10,7 +10,7 @@ fn template(site: &str, snapshot: &str, policies: &str, guides: &str, browse: &s
 
 NGJ is a discovery service, not an employer or recruiter. It has no accounts and no server: everything is a static file on GitHub Pages, regenerated on every run. Listings can change or close between runs, so check `meta.generated_at` in jobs.json and send people to the employer's own posting (the `url` field) to confirm details and apply.
 
-For data, prefer the files below to crawling the HTML pages: jobs.json holds every open listing in one request. Each job has `job_id` (stable: "job_" + 20 hex characters, also used in `/job/<job_id>/` page URLs), `title`, `company`, `location`, `url` (the employer's posting), `posted_at` and `first_seen` (ISO 8601 UTC), `source` (the careers system it came from), `category` (`{{id, name}}`), `company_tier`, `flags` (`no_sponsorship`, `us_citizenship_required`), `comp` (salary only when the posting states it, else null), `is_closed` and `description` (a plain-text excerpt of at most 3,000 characters, empty for some sources such as Workday; the full cleaned description, up to 50,000 characters, is in descriptions/<0-f>.json keyed by job_id).
+For data, prefer the files below to crawling the HTML pages: jobs.json holds every open listing in one request. Each job has `job_id` (stable: "job_" + 20 hex characters, also used in `/job/<job_id>/` page URLs), `title`, `company`, `location`, `url` (the employer's posting), `posted_at` and `first_seen` (ISO 8601 UTC), `last_checked` (only on a Workday job kept from an earlier run while its employer is rate limited: when it was last seen, at most 72 hours ago), `source` (the careers system it came from), `category` (`{{id, name}}`), `company_tier`, `flags` (`no_sponsorship`, `us_citizenship_required`), `comp` (salary only when the posting states it, else null), `is_closed` and `description` (a plain-text excerpt of at most 3,000 characters, empty for some sources such as Workday; the full cleaned description, up to 50,000 characters, is in descriptions/<0-f>.json keyed by job_id).
 
 Visa labels are literal: "no restriction stated" means the posting states no sponsorship or citizenship restriction, not that the role sponsors visas. NGJ never estimates salaries or counts.
 
@@ -32,7 +32,7 @@ Licensing: NGJ's code, guides and documentation are MIT licensed. Job titles, de
 ## Optional
 
 - [jobs-extended.json]({site}/jobs-extended.json): near misses: postings that fail only soft rules (internship or co-op, level III+, 60 to 120 days old); never counted
-- [corpus-index.json]({site}/corpus-index.json): every unique posting the latest run saw, before filtering (large)
+- [corpus-index.json]({site}/corpus-index.json): every unique posting in the latest data, before filtering (large)
 - [Interactive board]({site}/): the JavaScript job board; filters are kept in the URL query string
 - [Source repository](https://github.com/ambicuity/New-Grad-Jobs): MIT-licensed scraper and site; README documents the jobs.json schema
 - [config.yml](https://github.com/ambicuity/New-Grad-Jobs/blob/main/config.yml): every configured employer board and the filter signals

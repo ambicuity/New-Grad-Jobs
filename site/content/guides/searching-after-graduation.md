@@ -1,7 +1,7 @@
 ---
 title: Searching for a job after you have graduated
 description: How to keep momentum after graduation, explain a gap honestly, target immediate-start roles and check whether you still fit "new grad" postings.
-updated: 2026-10-15
+updated: 2026-12-26
 published: 2026-10-15
 section: Job search strategy
 order: 3
@@ -55,7 +55,7 @@ The board's curated list has fixed rules, and one of its soft rules, the 60-day 
 - **posted 60–120 days ago** shows still-listed postings older than the curated 60-day window. Some of these will be closed or filled; open the employer's page to check before you apply. [Expired jobs](../expired-jobs/) explains the closed flag.
 - **level III+** and the other toggles are less likely to fit, but a near miss appears only when you turn on every reason it failed.
 
-These rows are tagged with the reason and never counted in the board's numbers. If you think the rules miss whole kinds of titles, the EXPLORE tab lets you search every posting the last run saw with your own words. [Finding hidden new grad roles](../finding-hidden-new-grad-roles/) and [How NGJ classifies jobs](../how-ngj-classifies-jobs/) explain both.
+These rows are tagged with the reason and never counted in the board's numbers. If you think the rules miss whole kinds of titles, the EXPLORE tab lets you search every posting in the latest data with your own words. [Finding hidden new grad roles](../finding-hidden-new-grad-roles/) and [How NGJ classifies jobs](../how-ngj-classifies-jobs/) explain both.
 
 ## Check whether you still fit "new grad" postings
 

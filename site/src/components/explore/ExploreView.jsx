@@ -207,7 +207,7 @@ export function ExploreView({ view, updateView }) {
       {(!isMobile || railOpen) && (
         <>
           <div style={{ padding: '10px 14px', borderBottom: `1px solid ${BBG.rule}`, color: BBG.dim, fontSize: 11, lineHeight: 1.6 }}>
-            Every posting the scraper saw this run, before the new-grad rules. Words use the same matcher as config.yml, so a result is explainable.
+            Every posting in the latest data, before the new-grad rules. Words use the same matcher as config.yml, so a result is explainable.
           </div>
           <FilterChips title="SIGNALS · include">
             {INCLUDE_CHIPS.map((c) => <Chip key={c.id} on={chipIsOn(explore.include, c)} onClick={() => setInclude(toggleChipWords(explore.include, c))} label={c.label} />)}

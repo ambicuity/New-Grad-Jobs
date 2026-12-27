@@ -141,7 +141,7 @@ fn about(
 <dt>run duration</dt><dd>{duration}</dd>
 <dt>links blocked by the URL gate</dt><dd>{blocked}</dd>
 <dt>near misses published</dt><dd>{near}</dd>
-<dt>unique postings seen (EXPLORE)</dt><dd>{corpus}</dd>
+<dt>unique postings in EXPLORE</dt><dd>{corpus}</dd>
 </dl>
 <p class="dim">Near misses are postings that pass every hard rule but fail a soft one (internship or co-op, level III+, 60–120 days old). They live in a separate file the board loads only when you widen the scope, and they are never counted above.</p>
 

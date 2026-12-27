@@ -1,7 +1,7 @@
 ---
 title: Expired and closed jobs
 description: How the board notices a job has closed, why some closed jobs linger for a run, and what the closed marker means.
-updated: 2026-11-30
+updated: 2026-12-26
 published: 2026-09-25
 section: NGJ data
 order: 4
@@ -14,7 +14,7 @@ A job board is only as useful as its closed jobs are rare. This board handles cl
 
 ## Disappearance
 
-The main mechanism is the simplest one. Every run refetches every board, and a posting that is no longer returned by its source is no longer on the board. With runs about every 30 minutes, a job that an employer takes down is gone from here within an hour in the normal case.
+The main mechanism is the simplest one. Every run asks every board for its postings, and when a board answers, a posting it no longer returns is no longer listed here. With runs about every 30 minutes, a job that an employer takes down is gone from here within an hour in the normal case. The exception is a Workday employer whose system is refusing requests, described below.
 
 ## Closed markers
 
@@ -28,7 +28,11 @@ Independently of either mechanism, a posting with a known date older than 60 day
 
 ## When a source is down
 
-The run records source failures and checks the resulting drop before publishing. It refuses publication when the overall count falls by more than 40%, or a source that previously had more than 100 jobs returns none. Smaller losses can still be published: failed-company jobs are not automatically carried forward. Disappearance therefore does not by itself prove closure. [How job data is collected](../how-job-data-is-collected/) explains the guards.
+The run records source failures and checks the resulting drop before publishing. It refuses publication when the overall count falls by more than 40%, or a source that previously had more than 100 jobs returns none. Smaller losses can still be published.
+
+Workday often limits how many requests it accepts. When it refuses an employer for that reason, the jobs last read from that employer stay on the board for up to 72 hours after they were last seen, so a job that closed in that time can still be listed. In [jobs.json](../../jobs.json) such a job has a `last_checked` time. As soon as the employer's board answers in full, its current list replaces the kept one.
+
+After any other failure, that employer's jobs are not carried forward. Disappearance therefore does not by itself prove closure. [How job data is collected](../how-job-data-is-collected/) explains the guards.
 
 ## What you can do
 

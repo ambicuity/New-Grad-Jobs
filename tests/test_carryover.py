@@ -89,6 +89,10 @@ def test_only_open_workday_rows_with_a_known_check_time_are_kept():
     assert keep_last_known(_limited(), undated.workday_jobs, now=NOW) == []
 
 
+def test_a_malformed_location_is_dropped_not_published():
+    assert [job["location"] for job in _kept([_row(1, location=["x"])], _limited())] == [""]
+
+
 def test_a_check_time_in_the_future_is_not_trusted():
     assert _kept([_row(1)], _limited(), checked=NOW + timedelta(hours=1)) == []
 

@@ -2,7 +2,7 @@
 title: Data Sources
 description: Where every NGJ (New Grad Jobs) listing comes from, how and how often it is collected, what is stored and published, and how employers can correct or remove their listings.
 effective: 2026-10-15
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 This page lists every place NGJ (New Grad Jobs) collects job postings from, and explains how they are collected, stored and published. The [about page](../about/) shows live figures for the latest run: how many postings each source returned, how many boards are configured and which ones failed. The full list of employers and their board addresses is in [config.yml](https://github.com/ambicuity/New-Grad-Jobs/blob/main/config.yml).
@@ -44,7 +44,7 @@ NGJ has no database. Each run writes static files, which GitHub Pages serves:
 
 - [jobs.json](../jobs.json): every open listing, with a [documented schema](https://github.com/ambicuity/New-Grad-Jobs#jobsjson-schema). The board itself loads `jobs-index.json` (the same data without descriptions) and fetches descriptions from `descriptions/<shard>.json` when you open a job;
 - `jobs-extended.json`: "near misses" that pass every hard rule but fail a soft one, shown only when you widen the scope;
-- `corpus-index.json`: every unique posting the run saw, used by the EXPLORE tab;
+- `corpus-index.json`: every unique posting the run saw, plus Workday jobs kept from an earlier run, used by the EXPLORE tab;
 - [feed.xml](../feed.xml) and per-category RSS feeds in `feeds/`;
 - [health.json](../health.json): the run's own telemetry;
 - static pages for each job, landing pages, the [sitemap](../sitemap.xml) and [llms.txt](../llms.txt).

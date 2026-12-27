@@ -37,7 +37,7 @@ def previous_workday_jobs(rows: Iterable[Any], generated_at: Any) -> tuple[dict[
         checked = row.get("last_checked") or generated_at
         if _parse_time(checked) is None or not all(isinstance(row.get(f), str) and row[f] for f in _REQUIRED_TEXT):
             continue
-        jobs.append({**{f: row.get(f) or "" for f in _KEPT_FIELDS}, "last_checked": checked})
+        jobs.append({**{f: _text(row.get(f)) for f in _KEPT_FIELDS}, "last_checked": checked})
     return tuple(jobs)
 
 
@@ -59,6 +59,10 @@ def keep_last_known(
 def _is_fresh_enough(last_checked: Any, now: datetime) -> bool:
     checked = _parse_time(last_checked)
     return checked is not None and timedelta(0) <= now - checked <= MAX_KEEP_AGE
+
+
+def _text(value: Any) -> str:
+    return value if isinstance(value, str) else ""
 
 
 def _parse_time(value: Any) -> datetime | None:
