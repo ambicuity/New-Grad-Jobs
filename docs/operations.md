@@ -78,7 +78,7 @@ scripts/host_fallback.sh status
 - **Guards still apply.** This does not help when Actions works but the scrape is refused.
   `--recover-outage` has the same meaning as the workflow input.
 - **Automatic start:** the maintainer's posting runner, which lives outside this repo, may also start
-  a full run on the host. The approved limits are: one check each weekday at 17:00 IST, only when the
+  a full run on the host. The approved limits are: one check a day at 17:00 IST, only when the
   live `health.json` is too old, and never while an `update-jobs.yml` run is in progress. It calls
   `host_fallback.sh __host <run-id> full 0` with `origin/main` unpacked in
   `~/ngj-fallback/runs/<run-id>/src`, so keep that call and layout stable. Run ids start with a UTC
