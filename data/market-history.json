@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-27T02:58:18.956042+00:00",
+    "last_updated": "2026-12-27T03:39:27.194162+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-09-28",
@@ -7228,43 +7228,43 @@
     },
     {
       "date": "2026-12-27",
-      "total_jobs": 7938,
+      "total_jobs": 8257,
       "categories": {
-        "accounting_finance": 363,
-        "customer_support": 174,
-        "human_resources": 111,
-        "legal": 80,
-        "engineering": 1039,
-        "other": 610,
-        "sales": 610,
-        "marketing": 111,
+        "accounting_finance": 400,
+        "customer_support": 178,
+        "human_resources": 117,
+        "legal": 84,
+        "engineering": 1083,
+        "other": 658,
+        "sales": 623,
+        "marketing": 117,
         "backend": 89,
-        "software_engineering": 1578,
-        "business_analyst": 393,
-        "data_ml": 271,
-        "security": 246,
-        "infrastructure_sre": 516,
-        "supply_chain": 191,
-        "management": 107,
-        "data_engineering": 233,
-        "mobile": 62,
-        "healthcare": 471,
-        "data_analyst": 34,
-        "quant_finance": 52,
-        "product_management": 25,
+        "software_engineering": 1631,
+        "business_analyst": 408,
+        "data_ml": 278,
+        "security": 253,
+        "infrastructure_sre": 521,
+        "supply_chain": 203,
+        "management": 118,
+        "data_engineering": 243,
+        "mobile": 63,
+        "healthcare": 475,
+        "data_analyst": 33,
+        "quant_finance": 60,
+        "product_management": 24,
         "frontend": 24,
-        "public_sector": 21,
-        "hardware": 204,
-        "education": 18,
-        "consulting": 155,
-        "project_management": 84,
-        "design": 64,
+        "public_sector": 23,
+        "hardware": 215,
+        "education": 19,
+        "consulting": 165,
+        "project_management": 82,
+        "design": 68,
         "arts_entertainment": 2
       },
       "tiers": {
         "unicorn": 804,
-        "other": 6595,
-        "faang_plus": 539
+        "other": 6755,
+        "faang_plus": 698
       },
       "top_companies": [
         {
@@ -7278,6 +7278,10 @@
         {
           "company": "Goldman Sachs",
           "jobs": 176
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 151
         },
         {
           "company": "BJAK",
@@ -7302,15 +7306,11 @@
         {
           "company": "Sopra Steria",
           "jobs": 104
-        },
-        {
-          "company": "Mount Sinai Health System",
-          "jobs": 98
         }
       ],
-      "unique_companies": 1158,
-      "avg_jobs_per_company": 6.85,
-      "timestamp": "2026-12-27T02:58:18.956042+00:00"
+      "unique_companies": 1175,
+      "avg_jobs_per_company": 7.03,
+      "timestamp": "2026-12-27T03:39:27.194162+00:00"
     }
   ]
 }
