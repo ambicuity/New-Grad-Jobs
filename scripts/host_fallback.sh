@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Scrape, check and build the site on your own Docker host when GitHub Actions is down.
-# Started by hand over SSH, or by the maintainer's weekday check. See docs/operations.md.
+# Started by hand over SSH, or by the maintainer's daily check. See docs/operations.md.
 #
 #   NGJ_FALLBACK_HOST=<ssh host> scripts/host_fallback.sh start [--site-only] [--recover-outage]
 #   NGJ_FALLBACK_HOST=<ssh host> scripts/host_fallback.sh status
