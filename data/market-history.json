@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-27T17:05:12.367736+00:00",
+    "last_updated": "2026-12-27T21:33:22.883145+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-09-28",
@@ -7228,43 +7228,43 @@
     },
     {
       "date": "2026-12-27",
-      "total_jobs": 9689,
+      "total_jobs": 10115,
       "categories": {
-        "accounting_finance": 473,
-        "customer_support": 203,
-        "human_resources": 131,
+        "accounting_finance": 484,
+        "customer_support": 208,
+        "human_resources": 139,
         "legal": 87,
-        "engineering": 1445,
-        "other": 813,
-        "sales": 744,
-        "marketing": 143,
-        "backend": 89,
-        "software_engineering": 1779,
-        "business_analyst": 442,
-        "data_ml": 313,
-        "security": 275,
-        "infrastructure_sre": 545,
-        "supply_chain": 236,
-        "management": 146,
-        "data_engineering": 240,
+        "engineering": 1556,
+        "other": 874,
+        "sales": 776,
+        "marketing": 136,
+        "backend": 91,
+        "software_engineering": 1855,
+        "business_analyst": 443,
+        "data_ml": 321,
+        "security": 287,
+        "infrastructure_sre": 561,
+        "supply_chain": 255,
+        "management": 147,
+        "data_engineering": 243,
         "mobile": 68,
-        "healthcare": 662,
-        "data_analyst": 35,
-        "quant_finance": 56,
-        "product_management": 25,
+        "healthcare": 707,
+        "data_analyst": 38,
+        "quant_finance": 55,
+        "product_management": 28,
         "frontend": 25,
         "public_sector": 22,
-        "hardware": 257,
-        "education": 40,
-        "consulting": 203,
-        "project_management": 112,
-        "design": 76,
+        "hardware": 272,
+        "education": 37,
+        "consulting": 206,
+        "project_management": 111,
+        "design": 79,
         "arts_entertainment": 4
       },
       "tiers": {
-        "unicorn": 800,
-        "other": 8109,
-        "faang_plus": 780
+        "unicorn": 797,
+        "other": 8385,
+        "faang_plus": 933
       },
       "top_companies": [
         {
@@ -7281,6 +7281,10 @@
         },
         {
           "company": "BJAK",
+          "jobs": 122
+        },
+        {
+          "company": "Boeing",
           "jobs": 122
         },
         {
@@ -7302,15 +7306,11 @@
         {
           "company": "State of Florida",
           "jobs": 106
-        },
-        {
-          "company": "Sopra Steria",
-          "jobs": 104
         }
       ],
-      "unique_companies": 1301,
-      "avg_jobs_per_company": 7.45,
-      "timestamp": "2026-12-27T17:05:12.367736+00:00"
+      "unique_companies": 1287,
+      "avg_jobs_per_company": 7.86,
+      "timestamp": "2026-12-27T21:33:22.883145+00:00"
     }
   ]
 }
