@@ -173,7 +173,8 @@ The scraper stops before writing files if any of these checks fails.
   jobs, it must keep at least **10%** of them. The limit is loose on purpose: Workday rate
   limits `wd1`, `wd3` and `wd5` together, a different set of employers is refused each run,
   and its share of the board swings widely (2026-12: 38,000 raw postings in a clean run,
-  5,000 in a limited one). The 40% limit on the published total still applies.
+  5,000 in a limited one). The 40% limit on the published total still applies. Jobs kept
+  from an earlier run (`last_checked`, up to 72 hours) count as published here.
 
 The previous run is read from the output dir, else from the live `health.json` and
 `jobs-index.json`. While the guard trips, the site keeps serving the last good data.

@@ -1,12 +1,13 @@
 """What the previously published run looked like.
 
-Read once at the start of a run and used for two things:
+Read once at the start of a run and used for three things:
 
 * the partial-collapse guard (ngj.pipeline) compares this run's counts with
   the previous ``health.json`` (``total_jobs``, ``raw_source_counts``);
 * ``first_seen`` carry-forward (ngj.outputs.jobs_json) keeps each job's
   first-seen timestamp stable across runs so the RSS feed can order by
-  discovery time.
+  discovery time;
+* jobs of rate-limited Workday employers are kept for a while (ngj.carryover).
 
 The previous artifacts come from the output dir when a local run left them
 there, otherwise (CI starts from a clean checkout) from the live site. Remote
@@ -24,6 +25,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from ngj.carryover import previous_workday_jobs
+
 logger = logging.getLogger(__name__)
 
 # fetch(url) -> parsed JSON (raise on any failure).
@@ -34,13 +37,14 @@ REMOTE_TIMEOUT_SECONDS = 20
 
 @dataclass(frozen=True)
 class PreviousRun:
-    """Counts and first-seen stamps of the last published run (all optional)."""
+    """Counts, first-seen stamps and Workday jobs of the last published run (all optional)."""
 
     origin: str = "none"
     total_jobs: int | None = None
     raw_source_counts: Mapping[str, int] = field(default_factory=dict)
     first_seen: Mapping[str, str] = field(default_factory=dict)
     workday_counts: Mapping[str, int] = field(default_factory=dict)
+    workday_jobs: tuple[Mapping[str, Any], ...] = ()
 
     @property
     def available(self) -> bool:
@@ -87,8 +91,11 @@ def parse_previous_run(jobs_payload: Any, health_payload: Any, origin: str) -> P
         if isinstance(job, dict) and isinstance(job.get("job_id"), str)
         and isinstance(job.get("first_seen"), str) and job["first_seen"]
     }
+    meta = jobs_doc.get("meta")
+    generated_at = meta.get("generated_at") if isinstance(meta, dict) else None
     return PreviousRun(origin=origin, total_jobs=total, raw_source_counts=raw_source_counts, first_seen=first_seen,
-                       workday_counts=workday_counts(jobs))
+                       workday_counts=workday_counts(jobs),
+                       workday_jobs=previous_workday_jobs(jobs, generated_at))
 
 
 def _read_json(path: Path) -> Any:

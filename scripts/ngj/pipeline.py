@@ -12,10 +12,12 @@ import time
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 from typing import Any
 
+from ngj.carryover import keep_last_known
 from ngj.dedup import deduplicate_jobs
 from ngj.enrich import enrich_jobs
 from ngj.filters import partition_jobs, passes_title_rules
@@ -352,7 +354,13 @@ def run(
     logger.info("\n📊 Total jobs fetched: %s", len(all_jobs))
 
     logger.info("\n🔄 Phase 2: Deduplicating jobs...")
-    unique_jobs = deduplicate_jobs(all_jobs)
+    kept_jobs = keep_last_known(source_results.get("workday", SourceResult()), previous.workday_jobs,
+                                now=datetime.now(UTC))
+    if kept_jobs:
+        logger.info("   Kept %s last known jobs of %s rate-limited Workday employers",
+                    len(kept_jobs), len({job["company"] for job in kept_jobs}))
+    # Kept jobs go last, so a copy fetched this run wins.
+    unique_jobs = deduplicate_jobs([*all_jobs, *kept_jobs])
     logger.info("   Jobs after deduplication: %s", len(unique_jobs))
 
     logger.info("\n⚙️ Phase 3: Filtering and enriching jobs...")

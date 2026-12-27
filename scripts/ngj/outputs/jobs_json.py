@@ -115,6 +115,8 @@ def _public_job(job_id: str, job: dict[str, Any], first_seen: str) -> dict[str, 
         'is_closed': job.get('is_closed', False),
         'comp': job.get('comp'),
         'description': job.get('description', ''),
+        # Only on jobs kept from an earlier run (ngj.carryover); absent means this run saw the job.
+        **({'last_checked': job['last_checked']} if job.get('last_checked') else {}),
     }
 
 
