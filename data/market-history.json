@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-27T04:06:03.962599+00:00",
+    "last_updated": "2026-12-27T04:21:41.767844+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-09-28",
@@ -7228,43 +7228,43 @@
     },
     {
       "date": "2026-12-27",
-      "total_jobs": 8591,
+      "total_jobs": 9259,
       "categories": {
-        "accounting_finance": 437,
-        "customer_support": 182,
-        "human_resources": 120,
-        "legal": 86,
-        "engineering": 1166,
-        "other": 713,
-        "sales": 629,
-        "marketing": 127,
+        "accounting_finance": 479,
+        "customer_support": 200,
+        "human_resources": 134,
+        "legal": 92,
+        "engineering": 1332,
+        "other": 808,
+        "sales": 662,
+        "marketing": 137,
         "backend": 89,
-        "software_engineering": 1644,
-        "business_analyst": 414,
-        "data_ml": 284,
-        "security": 259,
-        "infrastructure_sre": 532,
-        "supply_chain": 215,
-        "management": 125,
-        "data_engineering": 247,
-        "mobile": 62,
-        "healthcare": 507,
-        "data_analyst": 34,
-        "quant_finance": 60,
-        "product_management": 25,
-        "frontend": 24,
+        "software_engineering": 1723,
+        "business_analyst": 427,
+        "data_ml": 292,
+        "security": 268,
+        "infrastructure_sre": 529,
+        "supply_chain": 240,
+        "management": 140,
+        "data_engineering": 248,
+        "mobile": 66,
+        "healthcare": 569,
+        "data_analyst": 36,
+        "quant_finance": 59,
+        "product_management": 24,
+        "frontend": 26,
         "public_sector": 23,
-        "hardware": 233,
-        "education": 18,
-        "consulting": 173,
-        "project_management": 90,
-        "design": 71,
-        "arts_entertainment": 2
+        "hardware": 247,
+        "education": 28,
+        "consulting": 197,
+        "project_management": 107,
+        "design": 73,
+        "arts_entertainment": 4
       },
       "tiers": {
         "unicorn": 804,
-        "other": 7044,
-        "faang_plus": 743
+        "other": 7644,
+        "faang_plus": 811
       },
       "top_companies": [
         {
@@ -7308,9 +7308,9 @@
           "jobs": 104
         }
       ],
-      "unique_companies": 1200,
-      "avg_jobs_per_company": 7.16,
-      "timestamp": "2026-12-27T04:06:03.962599+00:00"
+      "unique_companies": 1235,
+      "avg_jobs_per_company": 7.5,
+      "timestamp": "2026-12-27T04:21:41.767844+00:00"
     }
   ]
 }
