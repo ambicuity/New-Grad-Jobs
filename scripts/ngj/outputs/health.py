@@ -134,7 +134,7 @@ def build_health(
         **compute_display_metrics(jobs, raw_source_counts, config),
         'near_miss_jobs': len(near_misses),
         'near_miss_reasons': _near_miss_reason_counts(near_misses),
-        # Unique postings seen this run (corpus-index.json), before any rule.
+        # Unique postings in corpus-index.json, before any rule (Workday jobs kept by ngj.carryover included).
         'corpus_jobs': corpus_total,
     }
 

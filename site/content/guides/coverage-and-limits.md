@@ -1,7 +1,7 @@
 ---
 title: Coverage and limits: what the board misses
 description: What NGJ reads and what it leaves out, by employer, job system, country, title, role type and age, and where to look for the rest.
-updated: 2026-12-19
+updated: 2026-12-26
 published: 2026-11-30
 section: NGJ data
 order: 8
@@ -61,7 +61,7 @@ A posting dated more than 60 days ago leaves the curated list. Between 60 and 12
 
 ## Timing and failures
 
-The scraper is scheduled to run at 7 and 37 minutes past each hour. A role posted or closed between two runs shows up, or disappears, on a later run. A single employer's board can also fail while the rest of the run succeeds, and then that employer's jobs are missing until a later run reads the board again. The [about page](../../about/) lists each source's status and any failed boards for the latest run, read from [health.json](../../health.json).
+The scraper is scheduled to run at 7 and 37 minutes past each hour. A role posted or closed between two runs shows up, or disappears, on a later run. A single employer's board can also fail while the rest of the run succeeds, and then that employer's jobs are missing until a later run reads the board again. Workday employers that refuse a run for sending too many requests are the exception: their last known jobs stay for up to 72 hours. [Expired and closed jobs](../expired-jobs/) explains this. The [about page](../../about/) lists each source's status and any failed boards for the latest run, read from [health.json](../../health.json).
 
 ## Other limits, covered elsewhere
 

@@ -7,6 +7,7 @@ import sys
 from unittest.mock import MagicMock, patch
 
 import pytest
+import requests
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
@@ -92,3 +93,18 @@ def test_fetch_workday_jobs_uses_default_page_limit_when_override_invalid(caplog
 
     assert captured_payloads[0]["limit"] == DEFAULT_WORKDAY_PAGE_LIMIT
     assert "Invalid page_limit=0" in caplog.text
+
+
+@pytest.mark.parametrize("keyword_workers", [1, 3])
+def test_rate_limit_is_reported_even_when_an_earlier_search_failed_differently(keyword_workers):
+    # Last known jobs are kept on a 429 only (ngj.carryover), so it must not hide behind a timeout.
+    def post(*args, **kwargs):
+        if kwargs["json"]["searchText"] == "new grad":
+            raise requests.exceptions.ReadTimeout("slow")
+        return MagicMock(ok=False, status_code=429, text="busy", headers={})
+
+    with patch("ngj.http.limited_post", side_effect=post), patch("ngj.http.get_session", return_value=MagicMock()):
+        result = fetch_workday_jobs([_make_company()], search_keywords=("new grad", "junior"),
+                                    keyword_workers=keyword_workers)
+
+    assert [(error.company, error.status) for error in result.errors] == [("Goldman Sachs", 429)]

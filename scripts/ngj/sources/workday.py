@@ -524,7 +524,8 @@ def _fetch_workday_company(
             logger.info("  ⏱️  %s: %ss Workday time budget used up; keeping %s jobs",
                         company_name, max_seconds, len(jobs))
         raw_count = sum(q.raw_count for q in results)
-        errors = tuple(q.error for q in results if q.error is not None)[:1]
+        # One error per employer. A rate limit goes first: ngj.carryover and the collapse guard act on it.
+        errors = tuple(sorted((q.error for q in results if q.error is not None), key=lambda e: e.status != 429)[:1])
         if not errors:
             logger.info(
                 "  ✓ Found %s jobs from %s (%s pages, %s queries)",

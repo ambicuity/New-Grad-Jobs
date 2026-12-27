@@ -41,6 +41,12 @@ time across employers, keyword searches and detail lookups. The order in
 searches and detail requests for that employer while preserving the jobs
 already returned.
 
+The Python pipeline (`scripts/ngj/carryover.py`) also keeps a rate-limited
+employer's curated jobs from the last published run for up to 72 hours after they were
+last seen. Kept jobs carry `last_checked`, pass through the same filters and are
+not part of `raw_source_counts`. Only HTTP 429 keeps jobs. An employer that
+answers in full replaces them. The Rust pipeline does not do this yet.
+
 ## Snapshot contract
 
 | Output | Consumer |

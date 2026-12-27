@@ -28,6 +28,7 @@ scripts/ngj/               the scraper package
   registry.py              which sources are enabled (shared by pipeline, health.json, validate_config)
   http.py                  shared requests session, per-domain concurrency limits, 403 cooldown hooks
   sources/                 one adapter per source; each returns a SourceResult
+  carryover.py             keeps a rate-limited (429) Workday employer's last known jobs for up to 72 h (`last_checked`)
   filters.py locations.py  inclusion gate: hard rules (exclusions, new-grad/track signals) and soft rules
                            (intern/co-op, level III+, recency, optional US/CA/IN/GB/AU) whose failures become near misses
   dedup.py                 same-posting (job_id) + cross-source dedup
