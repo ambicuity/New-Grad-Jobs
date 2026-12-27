@@ -203,6 +203,8 @@ def test_icims_takes_a_career_site_or_a_classic_portal_root():
      "apis.workday.page_limit"),
     (lambda c: c["apis"].update(workday={"max_location_lookups": 0, "companies": []}),
      "apis.workday.max_location_lookups"),
+    (lambda c: c["apis"].update(workday={"retry_seconds": 601, "companies": []}),
+     "apis.workday.retry_seconds"),
     (lambda c: c["apis"].update(workday={"serial_clusters": ["w.d3"], "companies": []}),
      "apis.workday.serial_clusters"),
     (lambda c: c["apis"].update(workday={"companies": [

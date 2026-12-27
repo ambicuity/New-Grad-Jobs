@@ -179,7 +179,10 @@ The scraper stops before writing files if any of these checks fails.
 
 The previous run is read from the output dir, else from the live `health.json` and
 `jobs-index.json`. While the guard trips, the site keeps serving the last good data.
-For a Workday rate limit, let the upstream service recover before retrying.
+For a Workday rate limit, let the upstream service recover before retrying. The scraper
+already asks refused employers once more, slowly, for up to `apis.workday.retry_seconds`
+(`0` in `config.yml` turns that off). `health.json` `workday_employers` shows how many
+answered, whose jobs were kept, and who has not answered in 72 hours.
 The provider outage option cannot bypass this check.
 
 - **An upstream outage or block** (usually one source at 0): wait. The next runs publish

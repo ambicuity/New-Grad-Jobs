@@ -442,3 +442,20 @@ describe('new-roles window (?new=<hours>)', () => {
     expect(params().get('utm_source')).toBe('newsletter');
   });
 });
+
+describe('jobs kept while an employer is rate limited (last_checked)', () => {
+  const withKept = (last_checked) => ({
+    ...normalizeJobsPayload({ ...rawJobs, jobs: rawJobs.jobs.map((j) => ({ ...j, ...(last_checked ? { last_checked } : {}) })) }),
+    error: null,
+  });
+
+  it('says when the role was last seen and that it may have closed', () => {
+    renderApp(withKept('2026-12-27T02:57:56.240431+00:00'));
+    expect(screen.getByText(/Last seen on the employer’s board 2026-12-27 02:57 UTC/).textContent).toMatch(/may have closed/);
+  });
+
+  it('says nothing about roles the latest run read', () => {
+    renderApp(withKept(null));
+    expect(screen.queryByText(/Last seen on the employer/)).toBeNull();
+  });
+});

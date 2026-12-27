@@ -5,11 +5,14 @@ this, every job of a refused employer left the board until a later run got
 through. A kept job carries ``last_checked``, the time a run last saw it on the
 employer's board, and leaves :data:`MAX_KEEP_AGE` after that. An employer that
 answers in full always replaces its kept jobs, so closed roles go at once.
+
+health.json ``workday_employers`` records when each employer last answered in
+full; the next run asks the ones that have waited longest first.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -54,6 +57,50 @@ def keep_last_known(
         if job["company"] in limited and _is_fresh_enough(job["last_checked"], now)
         and compute_job_id(dict(job)) not in returned
     ]
+
+
+def previous_answers(health: Any) -> dict[str, str]:
+    """Employer → when it last answered in full, from a published health.json (unreadable entries dropped)."""
+    report = health.get("workday_employers") if isinstance(health, dict) else None
+    answered = report.get("last_answered") if isinstance(report, dict) else None
+    if not isinstance(answered, dict):
+        return {}
+    return {name: at for name, at in answered.items() if _parse_time(at) is not None}
+
+
+def longest_waiting_first(
+    companies: Sequence[dict[str, Any]], answered: Mapping[str, str],
+) -> list[dict[str, Any]]:
+    """Companies by last full answer, oldest first; one with no known answer has waited longest."""
+    never = datetime.min.replace(tzinfo=UTC)
+    return sorted(companies, key=lambda company: _parse_time(answered.get(company.get("name") or "")) or never)
+
+
+def employer_report(
+    names: Iterable[str],
+    workday: SourceResult,
+    kept_jobs: Sequence[Mapping[str, Any]],
+    previously_answered: Mapping[str, str],
+    *,
+    now: datetime,
+) -> dict[str, Any]:
+    """health.json ``workday_employers``: how current each configured employer's jobs are."""
+    configured = list(dict.fromkeys(names))
+    failed = {error.company for error in workday.errors}
+    limited = {error.company for error in workday.errors if error.status == _HTTP_TOO_MANY_REQUESTS}
+    last_answered = {
+        name: now.isoformat() if name not in failed else previously_answered[name]
+        for name in configured if name not in failed or name in previously_answered
+    }
+    return {
+        "answered": sum(1 for name in configured if name not in failed),
+        "rate_limited": len(limited),
+        "with_kept_jobs": len({job["company"] for job in kept_jobs}),
+        "kept_jobs": len(kept_jobs),
+        # Rate limited with no full answer on record in the last 72 hours: nothing is left to keep.
+        "no_answer_72h": sum(1 for name in limited if not _is_fresh_enough(last_answered.get(name), now)),
+        "last_answered": last_answered,
+    }
 
 
 def _is_fresh_enough(last_checked: Any, now: datetime) -> bool:

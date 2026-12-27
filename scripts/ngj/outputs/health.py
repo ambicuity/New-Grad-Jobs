@@ -92,6 +92,7 @@ def build_health(
     now: datetime | None = None,
     near_misses: Sequence[dict[str, Any]] = (),
     corpus_total: int | None = None,
+    workday_employers: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build the health payload. ``near_misses`` are the jobs-extended.json entries (counted, not judged).
 
@@ -136,6 +137,8 @@ def build_health(
         'near_miss_reasons': _near_miss_reason_counts(near_misses),
         # Unique postings in corpus-index.json, before any rule (Workday jobs kept by ngj.carryover included).
         'corpus_jobs': corpus_total,
+        # Which Workday employers answered this run, and when each last did (ngj.carryover).
+        **({'workday_employers': dict(workday_employers)} if workday_employers else {}),
     }
 
 
@@ -182,6 +185,7 @@ def generate_health_json(
     url_blocked_count: int = 0,
     near_misses: Sequence[dict[str, Any]] = (),
     corpus_total: int | None = None,
+    workday_employers: Mapping[str, Any] | None = None,
 ) -> dict[str, Any] | None:
     """Write ``output_dir/health.json``; returns the payload, or None if the write failed.
 
@@ -190,7 +194,7 @@ def generate_health_json(
     unsafe links start appearing upstream.
     """
     health = build_health(jobs, source_results, start_time, config, url_blocked_count, near_misses=near_misses,
-                          corpus_total=corpus_total)
+                          corpus_total=corpus_total, workday_employers=workday_employers)
     health_path = Path(output_dir) / "health.json"
     try:
         health_path.parent.mkdir(parents=True, exist_ok=True)

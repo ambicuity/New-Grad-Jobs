@@ -45,7 +45,14 @@ The Python pipeline (`scripts/ngj/carryover.py`) also keeps a rate-limited
 employer's curated jobs from the last published run for up to 72 hours after they were
 last seen. Kept jobs carry `last_checked`, pass through the same filters and are
 not part of `raw_source_counts`. Only HTTP 429 keeps jobs. An employer that
-answers in full replaces them. The Rust pipeline does not do this yet.
+answers in full replaces them.
+
+Employers refused in the first pass are asked once more after every employer has
+had a turn: one request at a time per cluster, a pause between employers, for at
+most `apis.workday.retry_seconds`. `health.json` `workday_employers` counts who
+answered and whose jobs were kept, and records when each employer last answered
+in full. The next run asks the longest-waiting employers first. The Rust pipeline
+does none of this yet.
 
 ## Snapshot contract
 

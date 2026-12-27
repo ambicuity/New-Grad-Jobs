@@ -167,6 +167,7 @@ class Settings:
     workday_max_jobs_per_keyword: int = DEFAULT_WORKDAY_MAX_JOBS_PER_KEYWORD
     workday_max_seconds_per_company: int = DEFAULT_WORKDAY_MAX_SECONDS_PER_COMPANY
     workday_max_location_lookups: int = DEFAULT_WORKDAY_MAX_LOCATION_LOOKUPS
+    workday_retry_seconds: int = 0  # second pass over rate-limited employers; 0 = off
 
     worldwide: bool = False
     smartrecruiters_countries: tuple[str, ...] = DEFAULT_SMARTRECRUITERS_COUNTRIES
@@ -307,6 +308,9 @@ def build_settings(
         workday_max_jobs_per_keyword=coerce_positive_int(
             workday_search.get("max_jobs_per_keyword"), DEFAULT_WORKDAY_MAX_JOBS_PER_KEYWORD,
             "apis.workday.search_filters.max_jobs_per_keyword"),
+        workday_retry_seconds=(  # 0 is valid here: it turns the second pass off
+            coerce_positive_int(workday.get("retry_seconds"), 0, "apis.workday.retry_seconds")
+            if workday.get("retry_seconds") != 0 else 0),
         workday_max_seconds_per_company=coerce_positive_int(
             workday.get("max_seconds_per_company"), DEFAULT_WORKDAY_MAX_SECONDS_PER_COMPANY,
             "apis.workday.max_seconds_per_company"),

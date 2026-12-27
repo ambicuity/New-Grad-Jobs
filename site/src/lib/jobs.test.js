@@ -101,6 +101,7 @@ describe('mapJob', () => {
       posted: '1h',
       postedTs: Date.UTC(2026, 8, 24, 14, 50, 21),
       firstSeenTs: null,
+      lastCheckedTs: null,
       jobId: 'job_4e67aada0c997e69c1a7',
       desc: '',
       closed: false,
@@ -202,6 +203,14 @@ describe('normalizeJobsPayload', () => {
 
   it.each([null, {}, { jobs: 'nope' }, 'text'])('throws on a payload without a jobs array: %j', (p) => {
     expect(() => normalizeJobsPayload(p, NOW)).toThrow(/no "jobs" array/);
+  });
+});
+
+describe('mapJob lastCheckedTs', () => {
+  it('reads last_checked as epoch ms, null when absent or invalid', () => {
+    expect(mapJob({ last_checked: '2026-12-27T02:57:56Z' }).lastCheckedTs).toBe(Date.parse('2026-12-27T02:57:56Z'));
+    expect(mapJob({}).lastCheckedTs).toBeNull();
+    expect(mapJob({ last_checked: 'nope' }).lastCheckedTs).toBeNull();
   });
 });
 

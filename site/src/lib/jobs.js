@@ -125,6 +125,8 @@ function mapWithLocation(raw, now, { countries, metros }) {
   const ts = parseTimestamp(raw.posted_at);
   // When the board first saw the role: what ?new=<hours> filters on.
   const firstSeen = parseTimestamp(raw.first_seen);
+  // Only on jobs kept from an earlier run: when the employer's board was last read.
+  const lastChecked = parseTimestamp(raw.last_checked);
   const jobId = typeof raw.job_id === 'string' ? raw.job_id : '';
   const co = raw.company || '—';
   const role = raw.title || '—';
@@ -149,6 +151,7 @@ function mapWithLocation(raw, now, { countries, metros }) {
     posted: ageFromTimestamp(ts, now),
     postedTs: Number.isNaN(ts) ? 0 : ts,
     firstSeenTs: Number.isNaN(firstSeen) ? null : firstSeen,
+    lastCheckedTs: Number.isNaN(lastChecked) ? null : lastChecked,
     jobId,
     desc: (typeof raw.description === 'string' && raw.description.length > MIN_REAL_DESCRIPTION)
       ? raw.description

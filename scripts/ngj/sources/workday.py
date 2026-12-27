@@ -19,6 +19,13 @@ not exist on that ``wdN`` data centre (it is not a CSRF problem: the CXS API
 answers without a token). It is reported as a config error so the entry gets
 fixed rather than retried.
 
+Rate limits
+-----------
+Workday refuses (HTTP 429) most employers of a cluster at once, and lets some
+through again as a run goes on. An employer refused in the first pass is asked
+once more after all of them had their turn: one request at a time per cluster,
+with a pause between employers, for at most ``retry_seconds`` (0: no retry).
+
 Locations
 ---------
 The listing reports a posting with several locations as ``"2 Locations"``,
@@ -98,6 +105,8 @@ _PATH_LOCATION_RE = re.compile(r"(?:^|/)job/([^/]+)/[^/]", re.IGNORECASE)
 # Workday writes " - " inside a path segment as "---" ("IL---Chicago" is "IL - Chicago").
 _PATH_SEPARATOR = "---"
 _BLOCKED_STATUSES = frozenset({403, 429})
+# Wait before each employer of the second pass, per cluster.
+RETRY_PAUSE_SECONDS = 2.0
 _COUNTRY_CODE_RE = re.compile(r"^[A-Z]{2,3}$")
 # Other ways a primary location already names Workday's country descriptor.
 _COUNTRY_ALIASES = {"united states of america": ("united states", "usa", "u.s.", "u.s.a.")}
@@ -580,8 +589,61 @@ def _workday_host_key(company: dict[str, Any], serial_clusters: Sequence[str] = 
         host = urlparse(company.get('workday_url') or '').netloc.lower()
     except (TypeError, ValueError):
         return ''
-    cluster = host.removesuffix('.myworkdayjobs.com').rsplit('.', 1)[-1]
+    cluster = _cluster(host)
     return cluster if cluster in serial_clusters else host
+
+
+def _cluster(host: str) -> str:
+    """``wd5`` of ``acme.wd5.myworkdayjobs.com``."""
+    return host.removesuffix('.myworkdayjobs.com').rsplit('.', 1)[-1]
+
+
+def _is_rate_limited(result: SourceResult) -> bool:
+    return any(error.status == 429 for error in result.errors)
+
+
+def _merge_retry(first: SourceResult, retry: SourceResult) -> SourceResult:
+    """The retry when it answered in full, else everything both attempts returned, still marked rate limited."""
+    if retry.ok:
+        return retry
+    returned = {job['url'] for job in retry.jobs}
+    jobs = (*retry.jobs, *(job for job in first.jobs if job['url'] not in returned))
+    return SourceResult(jobs=jobs, errors=first.errors, raw_count=max(first.raw_count, retry.raw_count))
+
+
+def _retry_rate_limited(
+    companies: Sequence[dict[str, Any]],
+    results: dict[int, SourceResult],
+    fetch: Callable[[dict[str, Any], int], SourceResult],
+    retry_seconds: float,
+    max_workers: int,
+) -> dict[int, SourceResult]:
+    """New results for the refused employers, asked once more in the given order (see module docstring)."""
+    clusters: dict[str, list[int]] = {}
+    for index in sorted(results):
+        if _is_rate_limited(results[index]):
+            clusters.setdefault(_cluster(_workday_host_key(companies[index])), []).append(index)
+    if not clusters:
+        return {}
+    deadline = time.monotonic() + retry_seconds
+
+    def retry_cluster(indexes: list[int]) -> dict[int, SourceResult]:
+        retried: dict[int, SourceResult] = {}
+        for index in indexes:
+            time.sleep(RETRY_PAUSE_SECONDS)
+            if time.monotonic() >= deadline:
+                break
+            retried[index] = _merge_retry(results[index], fetch(companies[index], 1))
+        return retried
+
+    retried: dict[int, SourceResult] = {}
+    with ThreadPoolExecutor(max_workers=min(max_workers, len(clusters))) as executor:
+        for part in executor.map(retry_cluster, clusters.values()):
+            retried.update(part)
+    logger.info("  🔁 Workday retry: %s employers rate limited, %s asked again, %s answered",
+                sum(len(indexes) for indexes in clusters.values()), len(retried),
+                sum(1 for result in retried.values() if result.ok))
+    return retried
 
 
 def fetch_workday_jobs(
@@ -599,6 +661,7 @@ def fetch_workday_jobs(
     max_location_lookups: int | None = None,
     location_title_filter: TitleFilter | None = None,
     serial_clusters: Sequence[str] = (),
+    retry_seconds: float = 0,
 ) -> SourceResult:
     """Fetch Workday companies in parallel.
 
@@ -632,16 +695,16 @@ def fetch_workday_jobs(
     for index, company in enumerate(companies):
         host_groups.setdefault(_workday_host_key(company, serial_clusters), []).append((index, company))
 
+    def _fetch_company(company: dict[str, Any], requests_at_once: int) -> SourceResult:
+        return _fetch_workday_company(
+            company, page_limit, max_total_limit, max_retries, timeout,
+            keywords, max_jobs_per_keyword, title_filter, requests_at_once, max_seconds_per_company,
+            max_location_lookups, location_title_filter,
+        )
+
     def _fetch_group(key: str, group: list[tuple[int, dict[str, Any]]]) -> list[tuple[int, SourceResult]]:
         requests_at_once = 1 if key in serial_clusters else keyword_workers
-        return [
-            (index, _fetch_workday_company(
-                company, page_limit, max_total_limit, max_retries, timeout,
-                keywords, max_jobs_per_keyword, title_filter, requests_at_once, max_seconds_per_company,
-                max_location_lookups, location_title_filter,
-            ))
-            for index, company in group
-        ]
+        return [(index, _fetch_company(company, requests_at_once)) for index, company in group]
 
     results: dict[int, SourceResult] = {}
     workers = max(1, min(max_workers, len(host_groups)))
@@ -653,4 +716,6 @@ def fetch_workday_jobs(
             for index, result in future.result():
                 results[index] = result
 
+    if retry_seconds > 0:
+        results = {**results, **_retry_rate_limited(companies, results, _fetch_company, retry_seconds, max_workers)}
     return SourceResult.merge(results[index] for index in sorted(results))
