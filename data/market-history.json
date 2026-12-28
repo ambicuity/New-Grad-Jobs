@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-28T07:01:50.449434+00:00",
+    "last_updated": "2026-12-28T08:59:29.051942+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-09-29",
@@ -7228,43 +7228,43 @@
     },
     {
       "date": "2026-12-28",
-      "total_jobs": 10287,
+      "total_jobs": 10332,
       "categories": {
-        "accounting_finance": 524,
-        "customer_support": 209,
-        "human_resources": 135,
-        "legal": 91,
-        "engineering": 1560,
-        "other": 901,
-        "sales": 804,
+        "accounting_finance": 513,
+        "customer_support": 213,
+        "human_resources": 136,
+        "legal": 94,
+        "engineering": 1559,
+        "other": 889,
+        "sales": 813,
         "marketing": 144,
         "backend": 90,
-        "software_engineering": 1842,
-        "business_analyst": 462,
-        "data_ml": 329,
-        "security": 290,
-        "infrastructure_sre": 544,
-        "supply_chain": 265,
-        "management": 153,
-        "data_engineering": 241,
+        "software_engineering": 1856,
+        "business_analyst": 458,
+        "data_ml": 331,
+        "security": 291,
+        "infrastructure_sre": 563,
+        "supply_chain": 269,
+        "management": 152,
+        "data_engineering": 245,
         "mobile": 68,
-        "healthcare": 741,
-        "data_analyst": 36,
+        "healthcare": 749,
+        "data_analyst": 37,
         "quant_finance": 62,
-        "product_management": 26,
-        "frontend": 26,
+        "product_management": 27,
+        "frontend": 25,
         "public_sector": 23,
-        "hardware": 273,
+        "hardware": 277,
         "education": 37,
-        "consulting": 218,
-        "project_management": 111,
-        "design": 78,
+        "consulting": 217,
+        "project_management": 109,
+        "design": 81,
         "arts_entertainment": 4
       },
       "tiers": {
         "unicorn": 774,
-        "other": 8425,
-        "faang_plus": 1088
+        "other": 8471,
+        "faang_plus": 1087
       },
       "top_companies": [
         {
@@ -7281,7 +7281,7 @@
         },
         {
           "company": "JPMorgan Chase",
-          "jobs": 153
+          "jobs": 154
         },
         {
           "company": "BJAK",
@@ -7296,21 +7296,21 @@
           "jobs": 121
         },
         {
-          "company": "Honeywell Aerospace",
+          "company": "WSP",
           "jobs": 114
         },
         {
-          "company": "WSP",
-          "jobs": 113
+          "company": "Honeywell Aerospace",
+          "jobs": 114
         },
         {
           "company": "Applied Materials",
           "jobs": 107
         }
       ],
-      "unique_companies": 1301,
-      "avg_jobs_per_company": 7.91,
-      "timestamp": "2026-12-28T07:01:50.449434+00:00"
+      "unique_companies": 1311,
+      "avg_jobs_per_company": 7.88,
+      "timestamp": "2026-12-28T08:59:29.051942+00:00"
     }
   ]
 }
