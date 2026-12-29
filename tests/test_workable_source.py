@@ -92,6 +92,17 @@ class TestMapping:
         }
         assert calls == [URL]
 
+    def test_remote_posting_keeps_one_identity_across_five_countries(self) -> None:
+        countries = ["United States", "Spain", "Brazil", "Argentina", "Egypt"]
+        rows = [_row("472CF47F60", "Backend Engineer, New Grad", city="", state="", country=country,
+                     telecommuting=True) for country in countries]
+        get, _ = _serve(_account(rows))
+        job, = _fetch(get).jobs
+        assert job["location"].split("; ") == [f"Remote, {country}" for country in countries]
+        reordered, _ = _serve(_account(rows[::-1]))
+        again, = _fetch(reordered).jobs
+        assert compute_job_id(job) == compute_job_id(again)
+
     def test_one_row_per_location_is_merged_into_one_posting(self):
         rows = [_row("A1"), _row("B2"), _row("A1", city="Dayton", state="Ohio"), _row("A1")]
         get, _ = _serve(_account(rows))
