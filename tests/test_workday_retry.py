@@ -9,8 +9,9 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from ngj import pipeline
-from ngj.carryover import employer_report, longest_waiting_first, previous_answers
+from ngj.carryover import employer_report, keep_last_known, longest_waiting_first, previous_answers
 from ngj.models import KIND_HTTP, SourceError, SourceResult
+from ngj.outputs.jobs_json import generate_jobs_json
 from ngj.outputs.previous import parse_previous_run
 from ngj.settings import Settings, build_settings
 from ngj.sources.workday import RETRY_PAUSE_SECONDS, fetch_workday_jobs
@@ -91,6 +92,30 @@ def test_failed_retry_keeps_the_jobs_already_returned_and_the_rate_limit_error()
     result = _fetch(tenant, [_company("East")], search_keywords=("a", "b"), keyword_workers=1)
     assert _paths(result) == ["1"]
     assert [error.status for error in result.errors] == [429]
+
+
+def test_partial_retry_then_recovery_does_not_mark_a_returning_job_as_new() -> None:
+    def fetch(*responses: MagicMock) -> SourceResult:
+        return _fetch(Workday(East=responses), [_company("East")], search_keywords=("a", "b"), keyword_workers=1)
+
+    def publish(result: SourceResult, previous: dict | None, now: datetime) -> dict:
+        prior = parse_previous_run(previous, None, "fixture")
+        kept = keep_last_known(result, prior.workday_jobs, now=now)
+        fresh = [{**job, "posted_at": NOW.isoformat()} for job in result.jobs]
+        return generate_jobs_json([*fresh, *kept], previous_first_seen=prior.first_seen, now=now)
+
+    initial = publish(fetch(_page("A"), _page("B")), None, NOW)
+    partial = publish(fetch(_page("A"), _refused(), _refused(404)), initial, NOW + timedelta(hours=1))
+    a, b = sorted(partial["jobs"], key=lambda job: job["url"])
+    assert a["url"].endswith("/A") and "last_checked" not in a
+    assert b["url"].endswith("/B") and b["last_checked"] == initial["meta"]["generated_at"]
+
+    recovered = publish(fetch(_page("A"), _page("B")), partial, NOW + timedelta(hours=2))
+    assert all("last_checked" not in job for job in recovered["jobs"])
+    for run in (partial, recovered):
+        assert {job["job_id"]: job["first_seen"] for job in run["jobs"]} == {
+            job["job_id"]: job["first_seen"] for job in initial["jobs"]
+        }
 
 
 def test_retries_pause_before_each_employer_and_stop_when_the_time_is_used_up():

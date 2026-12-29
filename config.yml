@@ -447,6 +447,8 @@ apis:
         url: "https://boards-api.greenhouse.io/v1/boards/roblox/jobs"
       - name: "Salesloft"
         url: "https://boards-api.greenhouse.io/v1/boards/salesloft/jobs"
+      - name: "SambaNova Systems"
+        url: "https://boards-api.greenhouse.io/v1/boards/sambanovasystems/jobs"
       - name: "Samsara"
         url: "https://boards-api.greenhouse.io/v1/boards/samsara/jobs"
       - name: "Scale AI"
@@ -2144,11 +2146,13 @@ apis:
 
   workable:
     # Workable public account widgets (no key). One request per account; rows
-    # repeated per location are merged per posting. Every account below was
+    # repeated per location are merged per posting. The original accounts were
     # probed live on 2026-10-14 and returned postings (#404). Direct employers
     # only: recruiters posting for unnamed clients are left out (see
     # docs/removed-companies.md).
     companies:
+      - name: "Bask Health"
+        url: "https://apply.workable.com/api/v1/widget/accounts/bask-health-1"
       - name: "Credence"
         url: "https://apply.workable.com/api/v1/widget/accounts/credence"
       - name: "Delaware Nation Industries"
