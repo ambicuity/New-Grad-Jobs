@@ -200,6 +200,41 @@ Keep data logic in `site/src/lib/` as pure functions with tests next to them.
 A company must have a public, unauthenticated ATS endpoint. Sites that need a login are out
 of scope.
 
+### Find Greenhouse boards missing from the config
+
+One way to find an employer to check is to compare the first 100 postings in
+the free daily US feed from The [Jobs API](https://thejobsapi.com/) with the
+Greenhouse tokens already in `config.yml`. This optional check needs no key.
+Run it from the repository root in the Python environment from setup.
+
+```bash
+python - <<'PY'
+import json
+import re
+from pathlib import Path
+from urllib.request import urlopen
+
+import yaml
+
+config = yaml.safe_load(Path("config.yml").read_text(encoding="utf-8"))
+boards = config["apis"]["greenhouse"]["companies"]
+seen = {entry["url"].split("/boards/")[1].split("/")[0].lower() for entry in boards}
+with urlopen("https://api.thejobsapi.com/v1/demo/jobs?limit=100", timeout=15) as response:
+    for job in json.load(response)["jobs"]:
+        token = job.get("board") or ""
+        if job.get("source") != "greenhouse" or not re.fullmatch(r"[A-Za-z0-9_-]+", token):
+            continue
+        if token.lower() not in seen:
+            seen.add(token.lower())
+            print(f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs")
+PY
+```
+
+These are leads only. Confirm the employer on its own careers page, check
+`docs/removed-companies.md`, and read a recent entry-level posting before
+proposing a board. A level I title can still require years of experience.
+The command makes one feed request and leaves the scraper and config untouched.
+
 ## 5. Adding a source or a category
 
 **A new ATS source** (open an issue first):
