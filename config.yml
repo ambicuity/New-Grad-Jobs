@@ -1084,6 +1084,8 @@ apis:
         url: "https://boards-api.greenhouse.io/v1/boards/scoutmotors/jobs"
       - name: "SharkNinja"
         url: "https://boards-api.greenhouse.io/v1/boards/sharkninjaoperatingllc/jobs"
+      - name: "SiTime Corporation"
+        url: "https://boards-api.greenhouse.io/v1/boards/sitimecorporation/jobs"
       - name: "Soho House"
         url: "https://boards-api.greenhouse.io/v1/boards/sohohouseco/jobs"
       - name: "Sony Interactive Entertainment"
