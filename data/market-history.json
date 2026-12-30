@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-30T07:17:34.904066+00:00",
+    "last_updated": "2026-12-30T11:10:41.437133+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-10-01",
@@ -7228,43 +7228,43 @@
     },
     {
       "date": "2026-12-30",
-      "total_jobs": 10497,
+      "total_jobs": 10512,
       "categories": {
-        "accounting_finance": 544,
-        "customer_support": 238,
-        "human_resources": 147,
-        "legal": 94,
-        "engineering": 1566,
-        "other": 920,
-        "sales": 844,
-        "marketing": 137,
-        "backend": 92,
-        "software_engineering": 1889,
-        "business_analyst": 439,
-        "data_ml": 338,
-        "security": 292,
-        "infrastructure_sre": 520,
-        "supply_chain": 254,
-        "management": 179,
-        "data_engineering": 241,
+        "accounting_finance": 552,
+        "customer_support": 239,
+        "human_resources": 143,
+        "legal": 96,
+        "engineering": 1572,
+        "other": 915,
+        "sales": 797,
+        "marketing": 132,
+        "backend": 93,
+        "software_engineering": 1912,
+        "business_analyst": 442,
+        "data_ml": 339,
+        "security": 296,
+        "infrastructure_sre": 541,
+        "supply_chain": 251,
+        "management": 177,
+        "data_engineering": 243,
         "mobile": 66,
-        "healthcare": 801,
-        "data_analyst": 38,
-        "quant_finance": 68,
+        "healthcare": 794,
+        "data_analyst": 40,
+        "quant_finance": 67,
         "product_management": 33,
-        "frontend": 31,
+        "frontend": 32,
         "public_sector": 21,
-        "hardware": 272,
-        "education": 40,
-        "consulting": 218,
-        "project_management": 99,
+        "hardware": 280,
+        "education": 38,
+        "consulting": 225,
+        "project_management": 100,
         "design": 74,
         "arts_entertainment": 2
       },
       "tiers": {
         "unicorn": 773,
-        "other": 8605,
-        "faang_plus": 1119
+        "other": 8597,
+        "faang_plus": 1142
       },
       "top_companies": [
         {
@@ -7293,7 +7293,7 @@
         },
         {
           "company": "AECOM",
-          "jobs": 119
+          "jobs": 118
         },
         {
           "company": "Sherwin-Williams",
@@ -7308,9 +7308,9 @@
           "jobs": 108
         }
       ],
-      "unique_companies": 1237,
-      "avg_jobs_per_company": 8.49,
-      "timestamp": "2026-12-30T07:17:34.904066+00:00"
+      "unique_companies": 1220,
+      "avg_jobs_per_company": 8.62,
+      "timestamp": "2026-12-30T11:10:41.437133+00:00"
     }
   ]
 }
