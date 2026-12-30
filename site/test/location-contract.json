@@ -1,0 +1,12 @@
+[
+  { "text": "Austin, TX", "country": "US", "region": "TX" },
+  { "text": "Seattle, Washington", "country": "US", "region": "WA" },
+  { "text": "Toronto, Ontario", "country": "CA", "region": "ON" },
+  { "text": "Montréal, QC", "country": "CA", "region": "QC" },
+  { "text": "Bengaluru, Karnataka", "country": "IN" },
+  { "text": "London, UK", "country": "GB" },
+  { "text": "Sydney, Australia", "country": "AU" },
+  { "text": "Remote - USA", "country": "US", "remote": true },
+  { "text": "Remote, Canada", "country": "CA", "remote": true },
+  { "text": "Remote", "country": null, "remote": true }
+]
