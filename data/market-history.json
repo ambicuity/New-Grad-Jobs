@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-31T11:10:35.939026+00:00",
+    "last_updated": "2026-12-31T17:59:39.713437+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-10-02",
@@ -7229,48 +7229,48 @@
     },
     {
       "date": "2026-12-31",
-      "total_jobs": 10374,
+      "total_jobs": 10325,
       "categories": {
-        "accounting_finance": 577,
-        "customer_support": 248,
+        "accounting_finance": 567,
+        "customer_support": 247,
         "human_resources": 145,
-        "legal": 93,
-        "engineering": 1553,
-        "other": 901,
-        "sales": 782,
-        "marketing": 132,
+        "legal": 90,
+        "engineering": 1516,
+        "other": 869,
+        "sales": 785,
+        "marketing": 130,
         "backend": 92,
-        "software_engineering": 1876,
-        "business_analyst": 427,
-        "data_ml": 326,
-        "security": 290,
-        "infrastructure_sre": 515,
-        "supply_chain": 252,
-        "management": 181,
-        "data_engineering": 239,
+        "software_engineering": 1885,
+        "business_analyst": 425,
+        "data_ml": 323,
+        "security": 289,
+        "infrastructure_sre": 547,
+        "supply_chain": 254,
+        "management": 182,
+        "data_engineering": 240,
         "mobile": 69,
-        "healthcare": 788,
-        "data_analyst": 45,
-        "quant_finance": 58,
-        "product_management": 32,
+        "healthcare": 790,
+        "data_analyst": 44,
+        "quant_finance": 62,
+        "product_management": 31,
         "frontend": 31,
-        "public_sector": 21,
-        "hardware": 259,
-        "education": 35,
+        "public_sector": 19,
+        "hardware": 258,
+        "education": 30,
         "consulting": 225,
         "project_management": 105,
-        "design": 75,
+        "design": 73,
         "arts_entertainment": 2
       },
       "tiers": {
-        "unicorn": 764,
-        "other": 8563,
-        "faang_plus": 1047
+        "unicorn": 763,
+        "other": 8520,
+        "faang_plus": 1042
       },
       "top_companies": [
         {
           "company": "Verizon",
-          "jobs": 206
+          "jobs": 210
         },
         {
           "company": "SpaceX",
@@ -7282,7 +7282,7 @@
         },
         {
           "company": "JPMorgan Chase",
-          "jobs": 145
+          "jobs": 143
         },
         {
           "company": "BJAK",
@@ -7294,24 +7294,24 @@
         },
         {
           "company": "AECOM",
-          "jobs": 115
+          "jobs": 116
         },
         {
           "company": "WSP",
           "jobs": 112
         },
         {
-          "company": "Applied Materials",
+          "company": "Mount Sinai Health System",
           "jobs": 108
         },
         {
-          "company": "Mount Sinai Health System",
-          "jobs": 107
+          "company": "Honeywell Aerospace",
+          "jobs": 108
         }
       ],
-      "unique_companies": 1181,
-      "avg_jobs_per_company": 8.78,
-      "timestamp": "2026-12-31T11:10:35.939026+00:00"
+      "unique_companies": 1178,
+      "avg_jobs_per_company": 8.76,
+      "timestamp": "2026-12-31T17:59:39.713437+00:00"
     }
   ]
 }
