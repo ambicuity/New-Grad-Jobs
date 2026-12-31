@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-31T02:37:53.970876+00:00",
+    "last_updated": "2026-12-31T09:42:57.566079+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-10-02",
@@ -7229,43 +7229,43 @@
     },
     {
       "date": "2026-12-31",
-      "total_jobs": 10349,
+      "total_jobs": 10266,
       "categories": {
-        "accounting_finance": 535,
-        "customer_support": 247,
-        "human_resources": 142,
-        "legal": 96,
-        "engineering": 1547,
-        "other": 895,
-        "sales": 778,
-        "marketing": 137,
+        "accounting_finance": 528,
+        "customer_support": 245,
+        "human_resources": 146,
+        "legal": 94,
+        "engineering": 1537,
+        "other": 877,
+        "sales": 769,
+        "marketing": 128,
         "backend": 92,
-        "software_engineering": 1876,
-        "business_analyst": 427,
-        "data_ml": 323,
+        "software_engineering": 1871,
+        "business_analyst": 426,
+        "data_ml": 322,
         "security": 290,
-        "infrastructure_sre": 526,
-        "supply_chain": 250,
-        "management": 182,
-        "data_engineering": 238,
+        "infrastructure_sre": 530,
+        "supply_chain": 252,
+        "management": 181,
+        "data_engineering": 235,
         "mobile": 69,
-        "healthcare": 809,
-        "data_analyst": 44,
-        "quant_finance": 61,
-        "product_management": 34,
+        "healthcare": 788,
+        "data_analyst": 43,
+        "quant_finance": 63,
+        "product_management": 32,
         "frontend": 31,
-        "public_sector": 20,
-        "hardware": 268,
-        "education": 36,
+        "public_sector": 21,
+        "hardware": 263,
+        "education": 35,
         "consulting": 220,
-        "project_management": 104,
-        "design": 70,
+        "project_management": 103,
+        "design": 73,
         "arts_entertainment": 2
       },
       "tiers": {
         "unicorn": 764,
-        "other": 8595,
-        "faang_plus": 990
+        "other": 8517,
+        "faang_plus": 985
       },
       "top_companies": [
         {
@@ -7298,7 +7298,7 @@
         },
         {
           "company": "WSP",
-          "jobs": 113
+          "jobs": 112
         },
         {
           "company": "Applied Materials",
@@ -7309,9 +7309,9 @@
           "jobs": 107
         }
       ],
-      "unique_companies": 1190,
-      "avg_jobs_per_company": 8.7,
-      "timestamp": "2026-12-31T02:37:53.970876+00:00"
+      "unique_companies": 1170,
+      "avg_jobs_per_company": 8.77,
+      "timestamp": "2026-12-31T09:42:57.566079+00:00"
     }
   ]
 }
