@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2026-12-31T09:58:31.221778+00:00",
+    "last_updated": "2026-12-31T11:10:35.939026+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-10-02",
@@ -7229,43 +7229,43 @@
     },
     {
       "date": "2026-12-31",
-      "total_jobs": 10341,
+      "total_jobs": 10374,
       "categories": {
-        "accounting_finance": 567,
+        "accounting_finance": 577,
         "customer_support": 248,
-        "human_resources": 144,
-        "legal": 95,
-        "engineering": 1533,
-        "other": 868,
-        "sales": 775,
-        "marketing": 127,
+        "human_resources": 145,
+        "legal": 93,
+        "engineering": 1553,
+        "other": 901,
+        "sales": 782,
+        "marketing": 132,
         "backend": 92,
-        "software_engineering": 1878,
-        "business_analyst": 429,
+        "software_engineering": 1876,
+        "business_analyst": 427,
         "data_ml": 326,
         "security": 290,
-        "infrastructure_sre": 554,
-        "supply_chain": 250,
-        "management": 179,
+        "infrastructure_sre": 515,
+        "supply_chain": 252,
+        "management": 181,
         "data_engineering": 239,
         "mobile": 69,
-        "healthcare": 787,
-        "data_analyst": 43,
-        "quant_finance": 63,
+        "healthcare": 788,
+        "data_analyst": 45,
+        "quant_finance": 58,
         "product_management": 32,
         "frontend": 31,
         "public_sector": 21,
-        "hardware": 261,
+        "hardware": 259,
         "education": 35,
-        "consulting": 226,
-        "project_management": 103,
-        "design": 74,
+        "consulting": 225,
+        "project_management": 105,
+        "design": 75,
         "arts_entertainment": 2
       },
       "tiers": {
         "unicorn": 764,
-        "other": 8528,
-        "faang_plus": 1049
+        "other": 8563,
+        "faang_plus": 1047
       },
       "top_companies": [
         {
@@ -7282,7 +7282,7 @@
         },
         {
           "company": "JPMorgan Chase",
-          "jobs": 144
+          "jobs": 145
         },
         {
           "company": "BJAK",
@@ -7309,9 +7309,9 @@
           "jobs": 107
         }
       ],
-      "unique_companies": 1176,
-      "avg_jobs_per_company": 8.79,
-      "timestamp": "2026-12-31T09:58:31.221778+00:00"
+      "unique_companies": 1181,
+      "avg_jobs_per_company": 8.78,
+      "timestamp": "2026-12-31T11:10:35.939026+00:00"
     }
   ]
 }
