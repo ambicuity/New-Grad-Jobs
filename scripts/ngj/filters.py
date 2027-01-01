@@ -73,7 +73,7 @@ DEFAULT_MAX_NEAR_MISSES = 4000
 DEFAULT_STRONG_NEW_GRAD_SIGNALS: tuple[str, ...] = (
     "new grad", "new graduate", "graduate program", "graduate programme", "graduate scheme", "campus", "university grad",
     "university graduate", "college grad", "college graduate", "early career", "2025 start", "2026 start", "2027 start",
-    "2025", "2026", "2027",
+    "2028 start", "2025", "2026", "2027",
 )
 
 # Used when config.yml has no filtering.level_signals: entry-level markers

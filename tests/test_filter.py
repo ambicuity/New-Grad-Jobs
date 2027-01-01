@@ -151,7 +151,7 @@ class TestGraduateCohortSignals:
     def test_config_lists_current_cohort_years(self) -> None:
         """The config must carry the in-flight cohort years, not just past ones."""
         signals = self._live_config()['filtering']['new_grad_signals']
-        for expected in ("2026 start", "2027 start", "2027"):
+        for expected in ("2026 start", "2027 start", "2027", "2028 start", "2028"):
             assert expected in signals, f"'{expected}' missing from new_grad_signals"
 
     def test_config_lists_bare_graduate_signal(self) -> None:
@@ -169,6 +169,25 @@ class TestGraduateCohortSignals:
         jobs = [self._job("Platform Engineer Graduate")]
         result = filter_jobs(jobs, self._live_config())
         assert len(result) == 1
+
+    @pytest.mark.parametrize("title", [
+        "2028 | APEJ | Sydney | Corporate Advisory, Classic Group | New Analyst",
+        "2028 New Graduate_Aizu_Equipment Engineer",
+        "Technology Cohort - 2028 Start",
+    ])
+    def test_cohort_year_2028_title_passes(self, title: str) -> None:
+        assert len(filter_jobs([self._job(title)], self._live_config())) == 1
+
+    @pytest.mark.parametrize("title", [
+        "Küchenhilfe (w/m/div.) - befristet bis 31.12.2028",
+        "Sachbearbeiter (w/m/div.) Auftragsbearbeitung - Befristet bis 04/2028",
+    ])
+    def test_contract_end_year_2028_is_not_a_cohort(self, title: str) -> None:
+        """A bare 2028 is often a fixed-term end date, so it needs a role word as well."""
+        assert filter_jobs([self._job(title)], self._live_config()) == []
+
+    def test_2028_intern_title_stays_out(self) -> None:
+        assert filter_jobs([self._job("Assurance Intern - Winter 2028")], self._live_config()) == []
 
     def test_cohort_year_2027_title_passes(self) -> None:
         """'2027' alone is a strong signal, so no track signal is required."""

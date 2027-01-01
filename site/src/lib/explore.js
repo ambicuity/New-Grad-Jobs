@@ -43,7 +43,7 @@ export const INCLUDE_CHIPS = Object.freeze([
   { id: 'early', label: 'early career', words: ['early career', 'early-career'] },
   { id: 'level12', label: 'level I / II', words: ['i', 'ii', 'level 1', 'level 2'] },
   { id: 'l34', label: 'L3 / L4', words: ['l3', 'l4', 'e3', 'e4'] },
-  { id: 'years', label: '2026 / 2027', words: ['2026', '2027'] },
+  { id: 'years', label: '2026–2028', words: ['2026', '2027', '2028'] },
   { id: 'program', label: 'grad program', words: ['graduate program', 'graduate programme', 'graduate scheme', 'rotational program', 'development program'] },
   { id: 'exp', label: '0–2 years', words: ['0-2 years', '0-1 years', '1-2 years'] },
 ]);
