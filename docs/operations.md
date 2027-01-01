@@ -10,7 +10,7 @@ workflow that deploys the site.
 
 | Trigger | When |
 |---|---|
-| `schedule` | `7,37 * * * *`: every 30 minutes, offset from :00/:30 because GitHub delays or drops scheduled runs at the top of the hour |
+| `schedule` | `7,37 * * * *`: every 30 minutes, offset from :00/:30 because GitHub delays or drops scheduled runs at the top of the hour. GitHub still skips most of them: from 2026-12-29 to 2027-01-01 successful runs were 4.2 hours apart at the median and 7.8 at most, so the site says "several times a day" |
 | `workflow_dispatch` | By hand (Actions tab, or `gh workflow run update-jobs.yml --ref main`) |
 | `push` to `main` | When `scripts/**`, `config.yml`, `requirements.txt`, `site/**` or the workflow itself changes |
 
@@ -170,8 +170,8 @@ The scraper stops before writing files if any of these checks fails.
 - The published total must stay within **40%** of the previous total or grow.
 - A source that returned more than **100** jobs last time must still return jobs if enabled.
 - When Workday returns HTTP 429 and previously contributed more than **100** open curated
-  jobs, it must keep at least **10%** of them. The limit is loose on purpose: Workday rate
-  limits `wd1`, `wd3` and `wd5` together, a different set of employers is refused each run,
+  jobs, it must keep at least **10%** of them. The limit is loose on purpose: Workday
+  refuses `wd1`, `wd3` and `wd5` together, a different set of employers is refused each run,
   and its share of the board swings widely (2026-12: 38,000 raw postings in a clean run,
   5,000 in a limited one). The 40% limit on the published total still applies. Jobs kept
   from an earlier run (`last_checked`, up to 72 hours) count as published here. They do not
@@ -179,9 +179,12 @@ The scraper stops before writing files if any of these checks fails.
 
 The previous run is read from the output dir, else from the live `health.json` and
 `jobs-index.json`. While the guard trips, the site keeps serving the last good data.
-For a Workday rate limit, let the upstream service recover before retrying. The scraper
+The Workday 429 is a Cloudflare bot check (response header `cf-mitigated: challenge`), not a
+limit on our request rate: it usually starts with the first request of a run. Do not try to
+pass it with proxies or browser emulation. Wait, or ask Workday or the employer for access.
+In 11 of the 12 runs checked on 2027-01-01, no refused employer answered the second pass. The scraper
 already asks refused employers once more, slowly, for up to `apis.workday.retry_seconds`
-(`0` in `config.yml` turns that off). `health.json` `workday_employers` counts the employers
+(`0` in `config.yml` turns that off), and leaves a cluster alone after 10 refusals in a row. `health.json` `workday_employers` counts the employers
 that answered, were rate limited, had jobs kept, or were rate limited with no full answer in
 72 hours. `last_answered` has the time of each employer's last full answer.
 The provider outage option cannot bypass this check.

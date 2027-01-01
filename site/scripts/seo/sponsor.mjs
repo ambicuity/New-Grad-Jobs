@@ -133,7 +133,7 @@ export function renderSponsorPage(facts, { siteUrl }) {
 <main>
 <nav class="crumb" aria-label="Breadcrumb"><a class="brand" href="${root}" aria-label="NGJ, New Grad Jobs, home">NGJ</a> › sponsor</nav>
 <h1>Sponsor New Grad Jobs</h1>
-<p class="lead">NGJ is a free, open-source board of new grad and entry-level jobs in every field, refreshed about every 30 minutes from employers' own career sites. It is built for students and recent graduates, and sponsors keep it free for them.</p>
+<p class="lead">NGJ is a free, open-source board of new grad and entry-level jobs in every field, refreshed several times a day from employers' own career sites. It is built for students and recent graduates, and sponsors keep it free for them.</p>
 <div class="actions">
 <a class="btn primary" href="${SPONSOR_MEMBERSHIP_URL}" rel="noopener noreferrer">Become a sponsor</a>
 <a class="btn ghost" href="mailto:${SPONSOR_CONTACT_EMAIL}?subject=${encodeURIComponent('Sponsoring New Grad Jobs')}">Email ${SPONSOR_CONTACT_EMAIL}</a>

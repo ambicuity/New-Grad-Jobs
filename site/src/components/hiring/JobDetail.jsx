@@ -230,7 +230,7 @@ export function DetailEmpty({ hasJobs }) {
       <div style={{ color: BBG.acc, fontSize: 11, letterSpacing: 0.7, marginBottom: 6 }}>DETAIL</div>
       {hasJobs
         ? <div>No job selected. Clear filters with <span style={{ color: BBG.ink }}>Esc</span> or pick a row.</div>
-        : <div>No open roles in the feed right now. The scraper runs about every 30 minutes.</div>}
+        : <div>No open roles in the feed right now. The scraper runs several times a day.</div>}
     </div>
   );
 }

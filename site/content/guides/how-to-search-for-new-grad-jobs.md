@@ -1,7 +1,7 @@
 ---
 title: How to search for new grad jobs
 description: A repeatable weekly routine built on this board's filters, landing pages, feeds and the EXPLORE tab.
-updated: 2026-09-30
+updated: 2027-01-01
 published: 2026-09-25
 section: Getting started
 order: 3
@@ -47,4 +47,4 @@ Open your saved list and apply to the ones that survive a second read. Use effor
 
 ## What not to do
 
-Do not refresh the board every hour. It updates about every 30 minutes and the feed will tell you when something new arrives. Spend the time on applications instead.
+Do not refresh the board every hour. It updates several times a day and the feed will tell you when something new arrives. Spend the time on applications instead.

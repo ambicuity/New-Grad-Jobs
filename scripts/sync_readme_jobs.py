@@ -3,7 +3,7 @@
 
 The README's "Browse by Category" listings used to be a frozen, hand-maintained
 snapshot that rotted (dead links, missing new roles) while the site refreshed
-about every 30 minutes. This module keeps them live: it rewrites *only* the block
+several times a day. This module keeps them live: it rewrites *only* the block
 between::
 
     <!-- CATEGORY-LISTINGS:START ... -->
@@ -223,7 +223,7 @@ def render_category_listings(data: dict[str, Any], now: datetime | None = None) 
         START_MARKER,
         "",
         f"> **Live listings** — the {TOP_N} most recently posted roles per "
-        f"category, refreshed about every 30 minutes. Browse and filter all "
+        f"category, refreshed several times a day. Browse and filter all "
         f"**{total:,}** live roles on the **[live job board]({LIVE_BOARD_URL})**.",
         "",
     ]

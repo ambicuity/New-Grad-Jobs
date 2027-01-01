@@ -139,7 +139,7 @@ fn listings(
     }
     counts.insert("total".into(), jobs.len());
     let mut out = format!(
-        "> **Live listings** — the {LIMIT} most recently posted roles per category, refreshed about every 30 minutes. Browse and filter all **{}** live roles on the **[live job board]({SITE})**.\n\n",
+        "> **Live listings** — the {LIMIT} most recently posted roles per category, refreshed several times a day. Browse and filter all **{}** live roles on the **[live job board]({SITE})**.\n\n",
         number(jobs.len())
     );
     let mut groups = HashMap::<&str, Vec<&Value>>::new();

@@ -5,6 +5,17 @@ contributors don't unknowingly re-add a dead endpoint. Each removal cites the
 source (`HTTP 404`, moved ATS, defunct) and the date. Additions that came out of a
 board audit are logged here too, so the reasoning survives.
 
+## 2027-01-01 — five dead boards removed, SiTime added
+
+Each board below answered HTTP 404, and so did likely names for the employer on Greenhouse,
+Ashby and Lever. No replacement board that the scraper can read was found.
+
+- **Greenhouse:** Abnormal Security, Coursera, xAI
+- **Ashby:** Cursor, Deel
+
+Added **SiTime Corporation** (Greenhouse `sitimecorporation`, 224 postings), suggested by
+`codeser` in #316 and #518.
+
 ## 2026-12-26 — Rippling and iCIMS paused
 
 Both sources returned no postings, so `config.yml` sets `enabled: false` for each. Their

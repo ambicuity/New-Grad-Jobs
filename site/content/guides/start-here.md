@@ -29,7 +29,7 @@ If nothing below fits, jump straight to the [full 2027 playbook](../job-search-p
 
 ## Graduating in 0–3 months
 
-Check current employer and campus deadlines, and prepare while applying. Recruitment varies by country, field and program; a missed autumn cycle does not close every route. See [The 2026 job market](../new-grad-job-market-2026/) for dated evidence.
+Check current employer and campus deadlines, and prepare while applying. Recruitment varies by country, field and program; a missed autumn cycle does not close every route. See [The 2027 job market](../new-grad-job-market-2027/) for dated evidence.
 
 1. [How to search for new-grad jobs](../how-to-search-for-new-grad-jobs/) — read what counts and where to look.
 2. [Build a target-company list](../build-a-target-company-list/) — a manageable list you can broaden and refresh.

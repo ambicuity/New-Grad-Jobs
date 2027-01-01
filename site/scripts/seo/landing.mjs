@@ -87,7 +87,7 @@ function describePage(kind, name, entries, generatedAt) {
   }[kind];
   const at = kind === 'company' ? '' : ` at ${companies} ${companies === 1 ? 'company' : 'companies'}`;
   const remoteNote = kind === 'remote' || remote === 0 ? '' : `, ${remote} remote`;
-  return `${n} ${what}${at}${remoteNote}. Direct from company career sites, refreshed every 30 minutes.${when}`;
+  return `${n} ${what}${at}${remoteNote}. Direct from company career sites, refreshed several times a day.${when}`;
 }
 
 const TITLES = {
@@ -382,7 +382,7 @@ export function renderLandingHub(hub, { siteUrl, generatedAt = null, totalJobs, 
   const root = rootFrom(hub.path);
   const canonical = landingPageUrl(siteUrl, hub.path);
   const title = `Browse New Grad Jobs by Role, Company and City (${totalJobs} open) · NGJ`;
-  const description = `${totalJobs} new grad and entry-level roles, grouped by role, company, city and work setup. Every count is live from company career-site APIs, refreshed about every 30 minutes.${generatedAt ? ` Updated ${formatDate(generatedAt)}.` : ''}`;
+  const description = `${totalJobs} new grad and entry-level roles, grouped by role, company, city and work setup. Every count is live from company career-site APIs, refreshed several times a day.${generatedAt ? ` Updated ${formatDate(generatedAt)}.` : ''}`;
   const sections = HUB_SECTIONS.map(([key, label]) => {
     const pages = hub.pages.filter((p) => sectionOf(p) === key);
     if (!pages.length) return '';

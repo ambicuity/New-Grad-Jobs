@@ -80,7 +80,7 @@ fn about(
     let facts = &health.facts;
     let apis = money(&facts["configured_company_apis"]);
     let description = format!(
-        "How NGJ works: {total} open new grad roles pulled straight from {} career-site APIs and Indeed, filtered by rule, refreshed about every 30 minutes, with every number published as data.",
+        "How NGJ works: {total} open new grad roles pulled straight from {} career-site APIs and Indeed, filtered by rule, refreshed several times a day, with every number published as data.",
         apis.as_deref().unwrap_or("company")
     );
     let configured = apis.unwrap_or_else(|| MISSING.into());
@@ -128,7 +128,7 @@ fn about(
 <main>
 <nav class="crumb" aria-label="Breadcrumb"><a class="brand" href="../" aria-label="NGJ, New Grad Jobs, home">NGJ</a> › about</nav>
 <h1>How this board works</h1>
-<p>NGJ is a fully automated board of new grad and entry-level jobs in every field. A scraper in GitHub Actions pulls postings straight from company career-site APIs (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday) and Indeed about every 30 minutes, keeps only the roles that pass the rules below, and publishes the result as static files. There is no server, no database and no account.</p>
+<p>NGJ is a fully automated board of new grad and entry-level jobs in every field. A scraper in GitHub Actions pulls postings straight from company career-site APIs (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday) and Indeed several times a day, keeps only the roles that pass the rules below, and publishes the result as static files. There is no server, no database and no account.</p>
 
 <h2>THIS RUN</h2>
 <dl>

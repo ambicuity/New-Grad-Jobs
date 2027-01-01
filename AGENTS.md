@@ -9,7 +9,7 @@ Humans should read [CONTRIBUTING.md](CONTRIBUTING.md). Operators should read
 New Grad Jobs is an automated board of entry-level jobs in every field (software, data,
 engineering, finance, marketing, sales, healthcare, …) worldwide.
 A Python scraper pulls public ATS APIs (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday) plus JobSpy
-(Indeed) about every 30 minutes in GitHub Actions. It filters for new-grad roles and
+(Indeed) several times a day in GitHub Actions. It filters for new-grad roles and
 publishes static JSON/RSS. A Vite + React site at <https://jobs.riteshrana.engineer> is
 built from that data and deployed to GitHub Pages. There is no server and no database.
 The [Rust migration guide](docs/rust-migration.md) covers the native pipeline, the optional

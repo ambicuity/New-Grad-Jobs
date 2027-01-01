@@ -1,7 +1,7 @@
 ---
 title: How job data is collected
 description: Where every posting on this board comes from, how often the scraper runs, and what happens when a source fails.
-updated: 2026-11-30
+updated: 2027-01-01
 published: 2026-09-25
 section: NGJ data
 order: 1
@@ -26,7 +26,7 @@ A list of company boards, several hundred of them across every field, is kept in
 
 ## Schedule
 
-A GitHub Actions workflow runs the scraper about every 30 minutes, around the clock. Each run fetches every configured board, deduplicates the result ([Duplicate jobs](../duplicate-jobs/)), applies the rules ([How NGJ classifies jobs](../how-ngj-classifies-jobs/)), and publishes static files that the site is built from. A separate watchdog re-runs the scrape if the published data is more than three hours old. There is no server and no database; the whole board is files on a content delivery network.
+A GitHub Actions workflow runs the scraper several times a day, around the clock. It is scheduled every half hour, but GitHub skips many scheduled runs, so they are usually a few hours apart. Each run fetches every configured board, deduplicates the result ([Duplicate jobs](../duplicate-jobs/)), applies the rules ([How NGJ classifies jobs](../how-ngj-classifies-jobs/)), and publishes static files that the site is built from. A separate watchdog re-runs the scrape if the published data is more than three hours old. There is no server and no database; the whole board is files on a content delivery network.
 
 ## When a source fails
 
