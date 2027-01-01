@@ -261,6 +261,10 @@ filtering:
     - "fixed-term"
     - "contract to hire"
     - "contract-to-hire"
+    - "ftc"  # fixed-term contract
+    - "defined term"
+    - "befristet"
+    - "substitute"
     - "month contract"
     - "months contract"
     # "Associate" is a new-grad signal, but these are senior legal and
@@ -270,7 +274,7 @@ filtering:
     - "assistant dean"
     - "associate professor"
 
-  # Internships, co-ops, student placements and banking summer programs.
+  # Internships, co-ops, student placements, summer programs and apprenticeships.
   # Never in the curated board; published as a "near miss" (reason
   # intern_or_coop) in jobs-extended.json so the site can offer an opt-in
   # toggle. Defaults live in DEFAULT_INTERNSHIP_SIGNALS in scripts/ngj/filters.py.
@@ -284,6 +288,54 @@ filtering:
     - "student"
     - "summer analyst"
     - "summer associate"
+    - "summer credit analyst"
+    - "summer energy associate"
+    - "summer nurse extern"
+    - "summer job"
+    - "2027 summer"  # "2027 Summer Capital Markets"; a "Summer 2027" start date stays
+    - "2028 summer"
+    - "4-16 months"
+    - "sophomore"
+    - "spring insight"
+    - "industrial placement"
+    - "placement year"
+    - "placement program"
+    - "placement programme"
+    # The same in French, German, Dutch, Spanish, Portuguese and Italian. "stage"
+    # alone is an English word, so only the forms employers use are listed.
+    - "stagiaire"
+    - "stage -"
+    - "stage d'été"
+    - "stage d’été"
+    - "stage de fin"
+    - "stage mars"
+    - "stage assistant"
+    - "stage communicatie"
+    - "alternance"
+    - "praktikum"
+    - "praktikant"
+    - "praktikantin"
+    - "werkstudent"
+    - "werkstudentin"
+    - "estágio"
+    - "estagiário"
+    - "estagiária"
+    - "practicante"
+    - "becario"
+    - "becaria"
+    - "tirocinio"
+    - "stagista"
+    # Apprenticeships and work-study degrees are for people without a degree
+    # (owner decision, 2027-01-01).
+    - "apprentice"
+    - "apprenticeship"
+    - "apprenti"
+    - "apprentie"
+    - "ausbildung"
+    - "auszubildende"
+    - "auszubildender"
+    - "duales studium"
+    - "dual study"
 
   # Near-miss tier (jobs-extended.json): postings that pass every hard rule
   # but fail a soft one — internship/co-op, level III+, outside the regional scope, or

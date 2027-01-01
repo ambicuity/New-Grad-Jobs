@@ -31,7 +31,7 @@ Titles are the first filter both you and this board apply, so it pays to know th
 
 ## Internships by another name
 
-Co-ops, "student" placements and banking "summer analyst" and "summer associate" programs are internships. They are useful, but they are not new grad jobs, and this board leaves them out.
+Co-ops, "student" placements and banking "summer analyst" and "summer associate" programs are internships. So are a French "stage" and a German "Praktikum". Apprenticeships, including a German "Ausbildung", train people on the job, usually before a degree. They are useful, but they are not new grad jobs, and this board leaves them out of the main list.
 
 ## What the description adds
 

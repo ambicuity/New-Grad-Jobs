@@ -15,7 +15,7 @@ export const NEAR_MISS_REASONS = Object.freeze([
 
 /** Chip label, short row tag and a one-line explanation per reason. */
 export const NEAR_MISS_INFO = Object.freeze({
-  intern_or_coop: { label: 'internships & co-ops', tag: 'intern', why: 'an internship, co-op, student placement or summer program' },
+  intern_or_coop: { label: 'internships & co-ops', tag: 'intern', why: 'an internship, co-op, student placement, summer program or apprenticeship' },
   level_iii_plus: { label: 'level III+', tag: 'L3+', why: 'a level III or higher title' },
   outside_target_countries: { label: 'other countries', tag: 'abroad', why: 'located outside the United States, Canada, India, the United Kingdom and Australia' },
   older_than_max_age: { label: 'posted 60–120 days ago', tag: 'older', why: 'posted more than 60 days ago' },

@@ -284,6 +284,48 @@ class TestExclusionSignalWordBoundaries:
         assert curated == []
         assert [j["near_miss"]["reasons"] for j in near] == [["intern_or_coop"]]
 
+    @pytest.mark.parametrize("title", [
+        "Stagiaire - Génie mécanique - Été 2027",
+        "Stage - Data Engineer - Services Publics - Nantes",
+        "Stage d’été 2027 pour nouveaux diplômés",
+        "Praktikum Corporate Tax Zürich (Graduate)",
+        "Programa Desenvolve 2026 - Estágio em Gestão de Projetos",
+        "2028 Global Investment Banking Sophomore Analyst Program - Latin America Advisory",
+        "Global Markets Public Sector Banking Summer Credit Analyst Program -2028",
+        "PJT 2027 Spring Insight Programme (London)",
+        "2027 Industrial Placement - Consulting (People & Change) - Belfast",
+        "12-Month Placement Programme, Audit - Bristol (July 2027)",
+        "2027 Wealth Management, Summer Product Design (4-16 Months)",
+        "Ausbildung Mechatroniker/in (d/m/w) 2027",
+        "Duales Studium (DHBW) - Informatik (d/m/w) 2027",
+        "Apprentice – Associate Data Scientist (AI & Data)",
+        "2027 Operations Analyst Degree Apprenticeship Programme London",
+    ])
+    def test_student_programs_and_apprenticeships_are_near_misses(self, title):
+        curated, near = partition_jobs([_make_job(title=title)], _shipped())
+        assert curated == []
+        assert [j["near_miss"]["reasons"] for j in near] == [["intern_or_coop"]]
+
+    @pytest.mark.parametrize("title", [
+        "Data Scientist, New Grad (12-month FTC)",
+        "Junior Analyst Qualitätskontrolle (all genders) – befristet auf 2 Jahre",
+        "Quality Engineer II - Post-Market Trending - 18 Month Defined Term",
+        "2026-2027 Substitute Teacher",
+    ])
+    def test_fixed_term_and_substitute_titles_are_out(self, title):
+        assert partition_jobs([_make_job(title=title)], _shipped()) == ([], [])
+
+    @pytest.mark.parametrize("title", [
+        "Junior Software Engineer, Early Stage Products",
+        "Tax Associate, State and Local Tax - Summer 2027 (Pittsburgh)",
+        "New Grad Engineer I: Rail & Transit – Summer 2027",
+        "Operations & Finance Leadership Program (Summer 2027 Start)",
+        "Nurse Extern II - ICU - May 2027 Grads",
+        "Junior Data Analyst - unbefristet",
+    ])
+    def test_similar_full_time_titles_stay_on_the_board(self, title):
+        assert len(filter_jobs([_make_job(title=title)], _shipped())) == 1
+
     def test_filter_jobs_keeps_internal_tools_new_grad(self):
         jobs = [_make_job(title="Software Engineer, Internal Tools - New Grad")]
         assert len(filter_jobs(jobs, _default_config())) == 1
