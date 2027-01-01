@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2027-01-01T16:56:33.766166+00:00",
+    "last_updated": "2027-01-01T19:02:57.522266+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-10-03",
@@ -7229,43 +7229,43 @@
     },
     {
       "date": "2027-01-01",
-      "total_jobs": 10903,
+      "total_jobs": 10929,
       "categories": {
-        "accounting_finance": 612,
-        "customer_support": 248,
-        "human_resources": 179,
-        "legal": 103,
-        "engineering": 1517,
-        "other": 982,
+        "accounting_finance": 608,
+        "customer_support": 251,
+        "human_resources": 175,
+        "legal": 101,
+        "engineering": 1532,
+        "other": 975,
         "sales": 759,
-        "marketing": 136,
-        "backend": 92,
-        "software_engineering": 2118,
+        "marketing": 135,
+        "backend": 90,
+        "software_engineering": 2107,
         "business_analyst": 441,
-        "data_ml": 361,
-        "security": 335,
-        "infrastructure_sre": 590,
-        "supply_chain": 274,
+        "data_ml": 357,
+        "security": 336,
+        "infrastructure_sre": 598,
+        "supply_chain": 279,
         "management": 185,
-        "data_engineering": 256,
-        "mobile": 68,
-        "healthcare": 739,
+        "data_engineering": 255,
+        "mobile": 69,
+        "healthcare": 769,
         "data_analyst": 36,
-        "quant_finance": 62,
+        "quant_finance": 61,
         "product_management": 29,
         "frontend": 42,
         "public_sector": 19,
-        "hardware": 256,
+        "hardware": 258,
         "education": 28,
-        "consulting": 252,
+        "consulting": 251,
         "project_management": 105,
-        "design": 77,
+        "design": 76,
         "arts_entertainment": 2
       },
       "tiers": {
-        "unicorn": 760,
-        "other": 8895,
-        "faang_plus": 1248
+        "unicorn": 757,
+        "other": 8926,
+        "faang_plus": 1246
       },
       "top_companies": [
         {
@@ -7301,17 +7301,17 @@
           "jobs": 118
         },
         {
-          "company": "AECOM",
+          "company": "PwC",
           "jobs": 116
         },
         {
-          "company": "PwC",
-          "jobs": 116
+          "company": "AECOM",
+          "jobs": 115
         }
       ],
-      "unique_companies": 1193,
-      "avg_jobs_per_company": 9.14,
-      "timestamp": "2027-01-01T16:56:33.766166+00:00"
+      "unique_companies": 1174,
+      "avg_jobs_per_company": 9.31,
+      "timestamp": "2027-01-01T19:02:57.522266+00:00"
     }
   ]
 }
