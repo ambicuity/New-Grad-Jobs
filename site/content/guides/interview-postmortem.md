@@ -1,7 +1,7 @@
 ---
 title: How to learn from every interview
 description: A copyable postmortem template for after every interview, plus the connection to your wider funnel and what to do with what you learn.
-updated: 2026-09-30
+updated: 2027-01-01
 published: 2026-09-30
 section: Interviews
 order: 10
@@ -99,7 +99,7 @@ The conversion rate between each stage tells you where the work should go. A 2% 
 - Whether the recruiter went on leave
 - Whether the format was a bad match for you
 
-These are real reasons a search is hard in 2026, and they are not under your control. Do not mistake them for things to fix. See [The market is part of the equation](../ai-assisted-interviews/) in the AI-assisted interviews guide for the wider framing.
+These are real reasons a search is hard, and they are not under your control. Do not mistake them for things to fix. See [The market is part of the equation](../ai-assisted-interviews/) in the AI-assisted interviews guide for the wider framing.
 
 ## What you can learn from a rejection
 

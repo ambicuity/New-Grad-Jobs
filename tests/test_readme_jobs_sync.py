@@ -4,6 +4,7 @@
 import os
 import sys
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 
@@ -53,7 +54,7 @@ def test_block_has_markers_and_headings():
     # Plain heading (no emoji / no suffix) so the anchor matches the nav.
     assert "## Software Engineering\n" in block
     assert "💻" not in block  # no emoji in the generated block
-    assert "[Back to top](#2026-new-grad-positions)" in block
+    assert "[Back to top](#2027-new-grad-positions)" in block
     assert "| Company | Role | Location | Posted | Apply |" in block
 
 
@@ -298,3 +299,13 @@ def test_zero_count_and_missing_categories_keep_their_section():
     assert "Hardware Engineering" in headings  # absent from meta entirely
     assert len(headings) == len(PRESENTATION_ORDER)
     assert block.count("_No open roles right now — check the [live board]") == len(PRESENTATION_ORDER) - 1
+
+
+def test_back_to_top_links_match_the_readme_title():
+    # The title carries the hiring year, so the Python and Rust renderers must move with it.
+    repo = Path(__file__).resolve().parents[1]
+    title = (repo / "README.md").read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+    link = f"[Back to top](#{title.lower().replace(' ', '-')})"
+
+    assert link in (repo / "scripts" / "sync_readme_jobs.py").read_text(encoding="utf-8")
+    assert link in (repo / "rust" / "src" / "readme.rs").read_text(encoding="utf-8")
