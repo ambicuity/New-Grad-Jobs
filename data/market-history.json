@@ -1,99 +1,13 @@
 {
   "meta": {
-    "last_updated": "2026-12-31T23:36:35.112741+00:00",
+    "last_updated": "2027-01-01T04:08:12.290915+00:00",
     "total_snapshots": 85,
     "date_range": {
-      "start": "2026-10-02",
-      "end": "2026-12-31"
+      "start": "2026-10-03",
+      "end": "2027-01-01"
     }
   },
   "snapshots": [
-    {
-      "date": "2026-10-02",
-      "total_jobs": 2839,
-      "categories": {
-        "security": 100,
-        "software_engineering": 1051,
-        "data_ml": 137,
-        "quant_finance": 14,
-        "business_analyst": 74,
-        "frontend": 14,
-        "backend": 19,
-        "design": 21,
-        "other": 76,
-        "mobile": 19,
-        "accounting_finance": 149,
-        "hardware": 67,
-        "engineering": 283,
-        "sales": 120,
-        "infrastructure_sre": 185,
-        "supply_chain": 103,
-        "management": 48,
-        "data_engineering": 40,
-        "legal": 36,
-        "customer_support": 77,
-        "data_analyst": 11,
-        "human_resources": 58,
-        "marketing": 22,
-        "consulting": 38,
-        "product_management": 5,
-        "healthcare": 47,
-        "project_management": 11,
-        "public_sector": 1,
-        "education": 11,
-        "arts_entertainment": 2
-      },
-      "tiers": {
-        "other": 1673,
-        "unicorn": 633,
-        "faang_plus": 533
-      },
-      "top_companies": [
-        {
-          "company": "Accenture",
-          "jobs": 368
-        },
-        {
-          "company": "SpaceX",
-          "jobs": 146
-        },
-        {
-          "company": "Anduril Industries",
-          "jobs": 113
-        },
-        {
-          "company": "Leidos",
-          "jobs": 99
-        },
-        {
-          "company": "Northrop Grumman",
-          "jobs": 88
-        },
-        {
-          "company": "Raytheon",
-          "jobs": 84
-        },
-        {
-          "company": "Boeing",
-          "jobs": 82
-        },
-        {
-          "company": "CACI",
-          "jobs": 70
-        },
-        {
-          "company": "General Dynamics",
-          "jobs": 69
-        },
-        {
-          "company": "Booz Allen Hamilton",
-          "jobs": 67
-        }
-      ],
-      "unique_companies": 449,
-      "avg_jobs_per_company": 6.32,
-      "timestamp": "2026-10-02T22:09:03.392144+00:00"
-    },
     {
       "date": "2026-10-03",
       "total_jobs": 2954,
@@ -7312,6 +7226,92 @@
       "unique_companies": 1183,
       "avg_jobs_per_company": 9.41,
       "timestamp": "2026-12-31T23:36:35.112741+00:00"
+    },
+    {
+      "date": "2027-01-01",
+      "total_jobs": 11077,
+      "categories": {
+        "accounting_finance": 625,
+        "customer_support": 259,
+        "human_resources": 181,
+        "legal": 100,
+        "engineering": 1579,
+        "other": 975,
+        "sales": 755,
+        "marketing": 136,
+        "backend": 92,
+        "software_engineering": 2138,
+        "business_analyst": 446,
+        "data_ml": 361,
+        "security": 338,
+        "infrastructure_sre": 609,
+        "supply_chain": 283,
+        "management": 191,
+        "data_engineering": 258,
+        "mobile": 68,
+        "healthcare": 758,
+        "data_analyst": 39,
+        "quant_finance": 66,
+        "product_management": 30,
+        "frontend": 42,
+        "public_sector": 19,
+        "hardware": 260,
+        "education": 32,
+        "consulting": 255,
+        "project_management": 103,
+        "design": 77,
+        "arts_entertainment": 2
+      },
+      "tiers": {
+        "unicorn": 763,
+        "other": 9060,
+        "faang_plus": 1254
+      },
+      "top_companies": [
+        {
+          "company": "Accenture",
+          "jobs": 239
+        },
+        {
+          "company": "Verizon",
+          "jobs": 210
+        },
+        {
+          "company": "SpaceX",
+          "jobs": 193
+        },
+        {
+          "company": "Goldman Sachs",
+          "jobs": 165
+        },
+        {
+          "company": "JPMorgan Chase",
+          "jobs": 142
+        },
+        {
+          "company": "Leidos",
+          "jobs": 126
+        },
+        {
+          "company": "BJAK",
+          "jobs": 122
+        },
+        {
+          "company": "Sherwin-Williams",
+          "jobs": 118
+        },
+        {
+          "company": "AECOM",
+          "jobs": 116
+        },
+        {
+          "company": "PwC",
+          "jobs": 116
+        }
+      ],
+      "unique_companies": 1182,
+      "avg_jobs_per_company": 9.37,
+      "timestamp": "2027-01-01T04:08:12.290915+00:00"
     }
   ]
 }
