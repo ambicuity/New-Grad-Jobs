@@ -35,7 +35,7 @@ FEEDS_DIRNAME = "feeds"
 FEED_TITLE = "New Grad Jobs"
 FEED_DESCRIPTION = (
     "New grad and entry-level jobs in every field, pulled straight from company career sites "
-    "and refreshed about every 30 minutes."
+    "and refreshed several times a day."
 )
 _HYBRID_RE = re.compile(r'\bhybrid\b', re.IGNORECASE)
 _REMOTE_RE = re.compile(r'\bremote\b', re.IGNORECASE)
@@ -135,13 +135,13 @@ def feed_variants(jobs: Sequence[dict[str, Any]]) -> list[FeedVariant]:
         variants.append(FeedVariant(
             slug=feed_slug(category_id),
             title=f"{FEED_TITLE} · {name}",
-            description=f"New grad and entry-level {name} roles, refreshed about every 30 minutes.",
+            description=f"New grad and entry-level {name} roles, refreshed several times a day.",
             jobs=tuple(job for job in jobs if _category_id(job) == category_id),
         ))
     variants.append(FeedVariant(
         slug='remote',
         title=f"{FEED_TITLE} · Remote",
-        description="Remote new grad and entry-level roles, refreshed about every 30 minutes.",
+        description="Remote new grad and entry-level roles, refreshed several times a day.",
         jobs=tuple(job for job in jobs if is_remote_job(job)),
     ))
     variants.append(FeedVariant(
@@ -149,7 +149,7 @@ def feed_variants(jobs: Sequence[dict[str, Any]]) -> list[FeedVariant]:
         title=f"{FEED_TITLE} · No visa restriction stated",
         description=(
             "New grad roles whose posting states neither a visa-sponsorship exclusion nor a citizenship "
-            "requirement, refreshed about every 30 minutes."
+            "requirement, refreshed several times a day."
         ),
         jobs=tuple(job for job in jobs if is_visa_unrestricted(job)),
     ))

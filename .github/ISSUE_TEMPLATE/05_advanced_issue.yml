@@ -54,7 +54,7 @@ body:
         > - Requires **deep understanding of the scraper architecture** (not just a single function)
         > - May touch **shared utilities** used across multiple API sources (e.g. `compute_job_id`, `normalize_date_string`)
         > - May involve **non-trivial refactors**, thread-safety changes, or behavior extensions
-        > - Has **medium to high risk** if implemented incorrectly — could break the 30-minute job refresh
+        > - Has **medium to high risk** if implemented incorrectly — could break the scheduled job refresh
         > - Requires careful consideration of **backward compatibility** with `jobs.json` schema
         > - Requires updating **tests, CI, and documentation together**
         >

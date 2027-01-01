@@ -77,7 +77,7 @@ Desktop.ini
 # ============================================================
 # Project-specific: Never accidentally commit these
 # ============================================================
-# README.md is rewritten by the scraper (COUNT markers + CATEGORY-LISTINGS) every ~30 minutes
+# README.md is rewritten by the scraper (COUNT markers + CATEGORY-LISTINGS) on every run
 # README.md  <-- intentionally NOT ignored (tracked by git)
 
 # Local test scripts

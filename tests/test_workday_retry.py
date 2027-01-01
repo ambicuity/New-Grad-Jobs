@@ -14,7 +14,7 @@ from ngj.models import KIND_HTTP, SourceError, SourceResult
 from ngj.outputs.jobs_json import generate_jobs_json
 from ngj.outputs.previous import parse_previous_run
 from ngj.settings import Settings, build_settings
-from ngj.sources.workday import RETRY_PAUSE_SECONDS, fetch_workday_jobs
+from ngj.sources.workday import MAX_REFUSED_IN_A_ROW, RETRY_PAUSE_SECONDS, fetch_workday_jobs
 
 NOW = datetime(2026, 12, 27, 12, tzinfo=UTC)
 
@@ -134,6 +134,31 @@ def test_retries_pause_before_each_employer_and_stop_when_the_time_is_used_up():
     assert pauses == [RETRY_PAUSE_SECONDS] * 3
     assert tenant.calls[4:] == ["a1", "a2"]
     assert len(result.errors) == 4
+
+
+def test_a_cluster_that_keeps_refusing_is_left_alone():
+    names = [f"A{i}" for i in range(MAX_REFUSED_IN_A_ROW + 5)]
+    tenant = Workday(**{name: [_refused()] for name in names})
+    result = _fetch(tenant, [_company(name) for name in names])
+    assert len(tenant.calls) == len(names) + MAX_REFUSED_IN_A_ROW
+    assert len(result.errors) == len(names)
+
+
+def test_an_answer_restarts_the_count_of_refusals():
+    names = [f"A{i}" for i in range(MAX_REFUSED_IN_A_ROW + 5)]
+    answers = {name: [_refused()] for name in names}
+    answers["A5"] = [_refused(), _page(1)]
+    tenant = Workday(**answers)
+    _fetch(tenant, [_company(name) for name in names])
+    assert len(tenant.calls) == len(names) * 2
+
+
+def test_a_cloudflare_bot_check_is_named_in_the_error():
+    refused = _refused()
+    refused.headers = {"cf-mitigated": "challenge"}
+    result = _fetch(Workday(East=[refused]), [_company("East")])
+    assert [error.status for error in result.errors] == [429]
+    assert "bot check" in result.errors[0].message
 
 
 def test_retries_send_one_request_at_a_time_to_a_cluster():

@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Scraper is scheduled every 30 min; 3 h tolerates normal cron delay.
+  # Scheduled every 30 min, but GitHub skips many runs: gaps of a few hours are common.
   STALE_AFTER_MINUTES: '180'
   ISSUE_LABEL: scraper-stale
   HEALTH_URL: https://jobs.riteshrana.engineer/health.json

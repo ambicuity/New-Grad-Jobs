@@ -90,7 +90,7 @@ pub fn render(jobs: &[Value], now: DateTime<Utc>, site: &str) -> BTreeMap<String
     add(
         "feed.xml",
         "New Grad Jobs",
-        "New grad and entry-level jobs in every field, pulled straight from company career sites and refreshed about every 30 minutes.",
+        "New grad and entry-level jobs in every field, pulled straight from company career sites and refreshed several times a day.",
         &|_| true,
     );
     for category in TABLE["categories"].as_array().unwrap() {
@@ -102,14 +102,14 @@ pub fn render(jobs: &[Value], now: DateTime<Utc>, site: &str) -> BTreeMap<String
         add(
             &format!("feeds/{}.xml", id.replace('_', "-")),
             &format!("New Grad Jobs · {name}"),
-            &format!("New grad and entry-level {name} roles, refreshed about every 30 minutes."),
+            &format!("New grad and entry-level {name} roles, refreshed several times a day."),
             &|j| j["category"]["id"] == id,
         );
     }
     add(
         "feeds/remote.xml",
         "New Grad Jobs · Remote",
-        "Remote new grad and entry-level roles, refreshed about every 30 minutes.",
+        "Remote new grad and entry-level roles, refreshed several times a day.",
         &|j| {
             let label = format!("{} {}", text(&j["location"]), text(&j["title"]));
             !HYBRID.is_match(&label) && REMOTE.is_match(&label)
@@ -118,7 +118,7 @@ pub fn render(jobs: &[Value], now: DateTime<Utc>, site: &str) -> BTreeMap<String
     add(
         "feeds/no-visa-restriction.xml",
         "New Grad Jobs · No visa restriction stated",
-        "New grad roles whose posting states neither a visa-sponsorship exclusion nor a citizenship requirement, refreshed about every 30 minutes.",
+        "New grad roles whose posting states neither a visa-sponsorship exclusion nor a citizenship requirement, refreshed several times a day.",
         &|j| {
             j["flags"]["no_sponsorship"] == false && j["flags"]["us_citizenship_required"] == false
         },

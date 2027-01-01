@@ -52,7 +52,7 @@ body::before { content: ''; position: absolute; inset: 24px; border: 2px solid #
 .cursor { display: inline-block; width: 16px; height: 30px; background: #ff9d3d; vertical-align: -5px; margin-left: 6px; }
 .url { position: absolute; right: 72px; bottom: 60px; font-size: 24px; color: #62a3ff; }
 </style></head><body>
-<div class="bar"><span class="live">LIVE</span><span>· updated every ~30 min</span></div>
+<div class="bar"><span class="live">LIVE</span><span>· updated several times a day</span></div>
 <div class="mark">NGJ</div>
 <div class="name">New Grad Jobs</div>
 <div class="tag">new grad &amp; entry-level roles in every field <span class="dim">straight from company career APIs</span></div>

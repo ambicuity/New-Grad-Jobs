@@ -52,7 +52,7 @@ config.yml ─▶ scripts/update_jobs.py (ngj package)
                     └─▶ vite build (site/) ─▶ GitHub Pages: https://jobs.riteshrana.engineer
 ```
 
-- `.github/workflows/update-jobs.yml` runs this about **every 30 minutes**. It scrapes,
+- `.github/workflows/update-jobs.yml` runs this **several times a day**. It scrapes,
   checks artifact integrity, builds the site and deploys it with `deploy-pages`.
 - Generated data is **not committed**. The only files CI commits back are `README.md`
   (job counts and per-category tables) and `data/market-history.json`.

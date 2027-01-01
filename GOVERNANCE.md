@@ -8,7 +8,7 @@ The project is currently led and maintained by **@ambicuity** (Ritesh Rana).
 
 The BDFL is responsible for:
 - Defining the strategic direction and roadmap of the project.
-- Ensuring the architectural integrity and reliability of the scraper, which refreshes the board about every 30 minutes.
+- Ensuring the architectural integrity and reliability of the scraper, which refreshes the board several times a day.
 - Reviewing and approving major architectural changes or new feature additions.
 - Establishing and enforcing code quality, testing, and security standards.
 - Managing community interactions and enforcing the Code of Conduct.

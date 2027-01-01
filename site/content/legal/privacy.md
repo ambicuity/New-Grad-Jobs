@@ -2,7 +2,7 @@
 title: Privacy Policy
 description: What information NGJ (New Grad Jobs) and the services it relies on handle when you visit, why, for how long, and how to exercise your privacy rights. Includes Google AdSense on guide pages.
 effective: 2026-10-15
-updated: 2026-12-23
+updated: 2027-01-01
 ---
 
 This policy explains what information is handled when you use NGJ (New Grad Jobs) at [jobs.riteshrana.engineer](https://jobs.riteshrana.engineer/), who handles it, and the choices you have. It describes what the site's code actually does. You can check every statement against the [source code](https://github.com/ambicuity/New-Grad-Jobs).
@@ -124,7 +124,7 @@ Cloudflare handles requests in the data centre nearest you, which may be in anot
 - **Cloudflare and GitHub Pages request data**: kept by Cloudflare and GitHub according to their policies.
 - **Advertising** — Google and its partners set their own retention periods. See [Google’s retention policy](https://policies.google.com/technologies/retention).
 - **Email**: kept only as long as needed to handle your message, and to keep a record of any legal request and how it was handled.
-- **Job data**: each published file is replaced on every run (about every 30 minutes). The repository's `README.md` job tables are committed after each run, so earlier listings remain visible in the public git history. Daily aggregate market snapshots (counts only, no listing text) are kept for 90 days.
+- **Job data**: each published file is replaced on every run (several times a day). The repository's `README.md` job tables are committed after each run, so earlier listings remain visible in the public git history. Daily aggregate market snapshots (counts only, no listing text) are kept for 90 days.
 
 ## 8. Your rights and choices
 

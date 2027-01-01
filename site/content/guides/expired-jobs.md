@@ -1,7 +1,7 @@
 ---
 title: Expired and closed jobs
 description: How the board notices a job has closed, why some closed jobs linger for a run, and what the closed marker means.
-updated: 2026-12-26
+updated: 2027-01-01
 published: 2026-09-25
 section: NGJ data
 order: 4
@@ -14,7 +14,7 @@ A job board is only as useful as its closed jobs are rare. This board handles cl
 
 ## Disappearance
 
-The main mechanism is the simplest one. Every run asks every board for its postings, and when a board answers, a posting it no longer returns is no longer listed here. With runs about every 30 minutes, a job that an employer takes down is gone from here within an hour in the normal case. The exception is a Workday employer whose system is refusing requests, described below.
+The main mechanism is the simplest one. Every run asks every board for its postings, and when a board answers, a posting it no longer returns is no longer listed here. Runs finish several times a day, usually a few hours apart, so a job that an employer takes down is normally gone from here within hours. The exception is a Workday employer whose system is refusing requests, described below.
 
 ## Closed markers
 

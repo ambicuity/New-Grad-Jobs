@@ -209,7 +209,7 @@ fn intro(page: &Page, what: &str, generated: Stamp) -> (String, String) {
     if page.kind != Remote && remote_count > 0 {
         description.push_str(&format!(", {remote_count} remote"));
     }
-    description.push_str(". Direct from company career sites, refreshed every 30 minutes.");
+    description.push_str(". Direct from company career sites, refreshed several times a day.");
     if let Some(d) = generated {
         description.push_str(&format!(" Updated {}.", d.date_naive()));
     }
@@ -302,7 +302,7 @@ pub(super) fn hub(pages: &[Page], site: &str, generated: Stamp, total: usize) ->
     let root = "../";
     let title = format!("Browse New Grad Jobs by Role, Company and City ({total} open) · NGJ");
     let mut description = format!(
-        "{total} new grad and entry-level roles, grouped by role, company, city and work setup. Every count is live from company career-site APIs, refreshed about every 30 minutes."
+        "{total} new grad and entry-level roles, grouped by role, company, city and work setup. Every count is live from company career-site APIs, refreshed several times a day."
     );
     if let Some(d) = generated {
         description.push_str(&format!(" Updated {}.", d.date_naive()));

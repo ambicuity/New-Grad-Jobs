@@ -3,7 +3,7 @@
 // The scraper is scheduled every 30 min, but GitHub Actions cron is best-
 // effort: scheduled runs can land late under load, and a run that overlaps an
 // in-flight one waits in the workflow's concurrency queue. Effective cadence
-// is 30-60 min, with occasional multi-hour gaps.
+// is a few hours (median gap 4.2 h, longest 7.8 h, 2026-12-29 to 2027-01-01).
 //
 // The chip is meant to warn that the pipeline is genuinely broken, not flap
 // on normal cron jitter. 24 h gives a full day of tolerance for queue

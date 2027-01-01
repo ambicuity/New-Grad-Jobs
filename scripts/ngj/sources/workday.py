@@ -19,12 +19,16 @@ not exist on that ``wdN`` data centre (it is not a CSRF problem: the CXS API
 answers without a token). It is reported as a config error so the entry gets
 fixed rather than retried.
 
-Rate limits
------------
-Workday refuses (HTTP 429) most employers of a cluster at once, and lets some
-through again as a run goes on. An employer refused in the first pass is asked
+Refusals (HTTP 429)
+-------------------
+Workday refuses most employers of a cluster at once, often from the first
+request of a run. The response is a Cloudflare bot check (``cf-mitigated:
+challenge``), not a limit on our request rate, so slowing down does not lift
+it. We do not try to pass it. An employer refused in the first pass is asked
 once more after all of them had their turn: one request at a time per cluster,
-with a pause between employers, for at most ``retry_seconds`` (0: no retry).
+with a pause between employers, for at most ``retry_seconds`` (0: no retry). A
+cluster that refuses ``MAX_REFUSED_IN_A_ROW`` employers in a row is left alone
+until the next run.
 
 Locations
 ---------
@@ -107,6 +111,8 @@ _PATH_SEPARATOR = "---"
 _BLOCKED_STATUSES = frozenset({403, 429})
 # Wait before each employer of the second pass, per cluster.
 RETRY_PAUSE_SECONDS = 2.0
+# The second pass gives up on a cluster after this many refusals in a row.
+MAX_REFUSED_IN_A_ROW = 10
 _COUNTRY_CODE_RE = re.compile(r"^[A-Z]{2,3}$")
 # Other ways a primary location already names Workday's country descriptor.
 _COUNTRY_ALIASES = {"united states of america": ("united states", "usa", "u.s.", "u.s.a.")}
@@ -361,6 +367,8 @@ def _page_error(tenant: _Tenant, response: requests.Response) -> SourceError:
             tenant.company_name, SOURCE, KIND_CONFIG, 422,
             f"HTTP 422: tenant/site not found on this Workday host — check workday_url ({error_body[:120]})",
         )
+    if response.headers.get("cf-mitigated") == "challenge":
+        error_body = "Cloudflare bot check, not a request-rate limit"
     return SourceError(
         tenant.company_name, SOURCE, KIND_HTTP, response.status_code,
         f"HTTP {response.status_code}: {error_body[:200]}",
@@ -630,19 +638,24 @@ def _retry_rate_limited(
 
     def retry_cluster(indexes: list[int]) -> dict[int, SourceResult]:
         retried: dict[int, SourceResult] = {}
+        refused_in_a_row = 0
         for index in indexes:
+            if refused_in_a_row == MAX_REFUSED_IN_A_ROW:
+                break
             time.sleep(RETRY_PAUSE_SECONDS)
             time_left = deadline - time.monotonic()
             if time_left <= 0:
                 break
-            retried[index] = _merge_retry(results[index], fetch(companies[index], 1, time_left))
+            answer = fetch(companies[index], 1, time_left)
+            refused_in_a_row = refused_in_a_row + 1 if _is_rate_limited(answer) else 0
+            retried[index] = _merge_retry(results[index], answer)
         return retried
 
     retried: dict[int, SourceResult] = {}
     with ThreadPoolExecutor(max_workers=min(max_workers, len(clusters))) as executor:
         for part in executor.map(retry_cluster, clusters.values()):
             retried.update(part)
-    logger.info("  🔁 Workday retry: %s employers rate limited, %s asked again, %s answered",
+    logger.info("  🔁 Workday retry: %s employers refused (HTTP 429), %s asked again, %s answered",
                 sum(len(indexes) for indexes in clusters.values()), len(retried),
                 sum(1 for result in retried.values() if result.ok))
     return retried

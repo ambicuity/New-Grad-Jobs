@@ -1,7 +1,7 @@
 ---
 title: Job freshness
 description: What "posted", "first seen" and the LIVE stamp mean, how new roles are marked, and how to tell whether the board itself is current.
-updated: 2026-09-30
+updated: 2027-01-01
 published: 2026-09-25
 section: NGJ data
 order: 5
@@ -22,7 +22,7 @@ Separately, the board carries forward a first-seen timestamp for each stable job
 
 ## The LIVE stamp
 
-The word in the top bar reports the board's own currency. It reads LIVE when the last completed scrape finished within the last 24 hours, STALE when it is older, and OFFLINE when the health file could not be loaded. Hover over it for the exact age. Runs happen about every 30 minutes, so LIVE normally means less than an hour old. The [about page](../../about/) shows when the data was generated.
+The word in the top bar reports the board's own currency. It reads LIVE when the last completed scrape finished within the last 24 hours, STALE when it is older, and OFFLINE when the health file could not be loaded. Hover over it for the exact age. Runs finish several times a day, usually a few hours apart, so LIVE normally means a few hours old. The [about page](../../about/) shows when the data was generated.
 
 ## Why the board can be a little behind
 

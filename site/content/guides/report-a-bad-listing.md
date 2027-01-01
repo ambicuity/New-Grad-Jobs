@@ -1,7 +1,7 @@
 ---
 title: How to report a bad listing
 description: How to report a listing that is closed, miscategorised, not entry-level, duplicated, broken or suspicious, and how to suggest a missing company.
-updated: 2026-12-26
+updated: 2027-01-01
 published: 2026-11-30
 section: NGJ data
 order: 9
@@ -15,7 +15,7 @@ Every listing on NGJ is copied by a program from an employer's posting, in the e
 ## Before you report
 
 1. **Open the original posting** with the APPLY link. It is the employer's own page, or the Indeed page for a row read from Indeed. The employer's page is the source of truth. If it still accepts applications, the job is open, whatever a tag on the board says.
-2. **Wait for a later run if the job has only just closed.** The scraper runs about every 30 minutes, and a posting that its source no longer returns leaves the board the next time that source is read successfully. For some Workday employers that can take up to 72 hours. [Expired and closed jobs](../expired-jobs/) explains why a closed job can linger.
+2. **Wait for a later run if the job has only just closed.** The scraper runs several times a day, and a posting that its source no longer returns leaves the board the next time that source is read successfully. For some Workday employers that can take up to 72 hours. [Expired and closed jobs](../expired-jobs/) explains why a closed job can linger.
 3. **Check whether it is a known limit.** A senior-sounding role under an "associate" title, a role in a country you did not expect, or a repeat with a slightly different title may be the rules working as written. [Coverage and limits](../coverage-and-limits/) lists these cases.
 4. **Search the [existing issues](https://github.com/ambicuity/New-Grad-Jobs/issues)** so you do not file the same report twice.
 

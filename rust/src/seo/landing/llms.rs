@@ -6,7 +6,7 @@ fn template(site: &str, snapshot: &str, policies: &str, guides: &str, browse: &s
     format!(
         r###"# NGJ · New Grad Jobs
 
-> NGJ is a free, fully automated board of new grad and entry-level jobs in every field (software, data, engineering, finance, marketing, sales, healthcare and more) worldwide. It pulls postings straight from employers' own careers systems (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday) and from Indeed, filters them by published rules, and republishes them as static pages and JSON about every 30 minutes.{snapshot}
+> NGJ is a free, fully automated board of new grad and entry-level jobs in every field (software, data, engineering, finance, marketing, sales, healthcare and more) worldwide. It pulls postings straight from employers' own careers systems (Greenhouse, Lever, Ashby, SmartRecruiters, Oracle HCM, Rippling, UKG, ADP, Workable, Paylocity, SuccessFactors, iCIMS, Workday) and from Indeed, filters them by published rules, and republishes them as static pages and JSON several times a day.{snapshot}
 
 NGJ is a discovery service, not an employer or recruiter. It has no accounts and no server: everything is a static file on GitHub Pages, regenerated on every run. Listings can change or close between runs, so check `meta.generated_at` in jobs.json and send people to the employer's own posting (the `url` field) to confirm details and apply.
 
