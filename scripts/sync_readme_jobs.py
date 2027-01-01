@@ -239,7 +239,7 @@ def render_category_listings(data: dict[str, Any], now: datetime | None = None) 
         # #software-engineering).
         parts.append(f"## {name}")
         parts.append("")
-        parts.append("[Back to top](#2026-new-grad-positions)")
+        parts.append("[Back to top](#2027-new-grad-positions)")
         parts.append("")
         if rows:
             parts.append(_render_table(rows, now))

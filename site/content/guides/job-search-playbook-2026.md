@@ -1,7 +1,7 @@
 ---
-title: The new-grad job search playbook — 2026
+title: The new-grad job search playbook — 2027
 description: A practical sequence from defining your target to starting your job. Read top-to-bottom on your first read; later, jump to the step you are on.
-updated: 2026-09-30
+updated: 2027-01-01
 published: 2026-09-30
 section: Getting started
 order: 1

@@ -61,7 +61,7 @@ export function SiteFooter() {
           <span>
             <span title="Continuously deployed from main">rolling · main</span>
             {' · '}Made with <span aria-hidden="true">♥️</span>
-            {' · '}© 2026{' '}
+            {' · '}© 2026–2027{' '}
             <a href="https://github.com/ambicuity" target="_blank" rel="noopener noreferrer" style={linkStyle}>
               ambicuity
             </a>

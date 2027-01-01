@@ -1,7 +1,7 @@
 ---
 title: Reading a new grad job posting
 description: What "Engineer I", "L3", "associate", "early career" and "5+ years" actually mean, and the signals worth trusting.
-updated: 2026-09-30
+updated: 2027-01-01
 published: 2026-09-25
 section: Understanding jobs
 order: 1
@@ -21,7 +21,7 @@ Titles are the first filter both you and this board apply, so it pays to know th
 
 ## Cohort phrases
 
-"New Grad", "University Grad", "Campus", "Early Career" and a cohort year ("2027 Start") are the strongest signals. Large employers open next-year cohorts well ahead of the start date, so a 2027 posting in the autumn of 2026 is normal, not a typo.
+"New Grad", "University Grad", "Campus", "Early Career" and a cohort year ("2027 Start") are the strongest signals. Large employers open next-year cohorts well ahead of the start date, so a 2028 posting in the autumn of 2027 is normal, not a typo.
 
 ## Phrases that look junior but are not
 

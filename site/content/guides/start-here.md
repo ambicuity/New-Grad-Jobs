@@ -1,7 +1,7 @@
 ---
 title: Start here — pick the path that fits your job search
 description: A short career-path wizard: where are you in your job search right now, and the sequence of guides that fits that moment.
-updated: 2026-10-15
+updated: 2027-01-01
 published: 2026-09-30
 section: Getting started
 order: 0
@@ -12,7 +12,7 @@ you_get: You get situation-based paths, each an ordered list of the guides to re
 
 A new-grad job search isn't one path — it's at least nine, depending on where you start. The same advice ("just apply to more roles") helps one person and hurts another. This page is a router: pick the row that matches where you are right now and follow its sequence. Each path links to the specific guides that matter most for that stage. Choose the next read that fits your situation.
 
-If nothing below fits, jump straight to the [full 2026 playbook](../job-search-playbook-2026/) — it covers every stage end to end.
+If nothing below fits, jump straight to the [full 2027 playbook](../job-search-playbook-2026/) — it covers every stage end to end.
 
 ## Pick your situation
 
@@ -145,6 +145,6 @@ Congratulations. The job is not done — the offer is the start of a different, 
 
 ## If nothing above fits
 
-Most weeks you will not need every guide. Pick the row that fits your situation, do the work it lists, and come back when that path ends. The full [2026 playbook](../job-search-playbook-2026/) is the long-form version of the same logic — start there if you want a single document end to end.
+Most weeks you will not need every guide. Pick the row that fits your situation, do the work it lists, and come back when that path ends. The full [2027 playbook](../job-search-playbook-2026/) is the long-form version of the same logic — start there if you want a single document end to end.
 
 If you are worried about scams, read [How to detect a fake job or recruiter](../how-to-detect-a-fake-job-or-recruiter/) before you send money, your SSN, or your equipment to anyone. The checklist there is five minutes well spent.
