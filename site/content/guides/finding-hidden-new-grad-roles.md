@@ -1,7 +1,7 @@
 ---
 title: Finding hidden new grad roles
 description: Using WIDEN SCOPE and the EXPLORE tab to see the postings the strict rules leave out, with your own signals.
-updated: 2026-12-19
+updated: 2027-01-01
 published: 2026-09-25
 section: Understanding jobs
 order: 4
@@ -16,7 +16,7 @@ The board's title-based rules can miss an unlevelled role without a configured s
 
 Under the filters is a group of toggles for postings that passed the hard rules but failed one or more soft rules:
 
-- **internships & co-ops**: internships, co-ops, student placements and summer programs
+- **internships & co-ops**: internships, co-ops, student placements, summer programs and apprenticeships
 - **level III+**: titles at level III or higher
 - **posted 60–120 days ago**: roles older than the 60-day window but not yet 120 days
 
