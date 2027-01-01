@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2027-01-01T20:36:35.188809+00:00",
+    "last_updated": "2027-01-01T20:55:34.181381+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-10-03",
@@ -7229,43 +7229,43 @@
     },
     {
       "date": "2027-01-01",
-      "total_jobs": 10739,
+      "total_jobs": 10844,
       "categories": {
-        "accounting_finance": 590,
-        "customer_support": 255,
-        "human_resources": 175,
+        "accounting_finance": 597,
+        "customer_support": 260,
+        "human_resources": 174,
         "legal": 101,
-        "engineering": 1521,
+        "engineering": 1582,
         "other": 802,
-        "sales": 770,
-        "marketing": 133,
+        "sales": 771,
+        "marketing": 138,
         "backend": 90,
-        "software_engineering": 2108,
-        "business_analyst": 443,
-        "data_ml": 355,
+        "software_engineering": 2119,
+        "business_analyst": 447,
+        "data_ml": 353,
         "security": 335,
-        "infrastructure_sre": 597,
-        "supply_chain": 277,
-        "management": 180,
+        "infrastructure_sre": 598,
+        "supply_chain": 281,
+        "management": 182,
         "data_engineering": 252,
         "mobile": 70,
-        "healthcare": 777,
+        "healthcare": 778,
         "data_analyst": 37,
         "quant_finance": 58,
         "product_management": 30,
         "frontend": 41,
         "public_sector": 19,
-        "hardware": 259,
-        "education": 28,
-        "consulting": 257,
+        "hardware": 262,
+        "education": 31,
+        "consulting": 258,
         "project_management": 102,
-        "design": 75,
+        "design": 74,
         "arts_entertainment": 2
       },
       "tiers": {
-        "unicorn": 756,
-        "other": 8731,
-        "faang_plus": 1252
+        "unicorn": 754,
+        "other": 8836,
+        "faang_plus": 1254
       },
       "top_companies": [
         {
@@ -7278,7 +7278,7 @@
         },
         {
           "company": "SpaceX",
-          "jobs": 192
+          "jobs": 190
         },
         {
           "company": "Goldman Sachs",
@@ -7309,9 +7309,9 @@
           "jobs": 113
         }
       ],
-      "unique_companies": 1176,
-      "avg_jobs_per_company": 9.13,
-      "timestamp": "2027-01-01T20:36:35.188809+00:00"
+      "unique_companies": 1181,
+      "avg_jobs_per_company": 9.18,
+      "timestamp": "2027-01-01T20:55:34.181381+00:00"
     }
   ]
 }
