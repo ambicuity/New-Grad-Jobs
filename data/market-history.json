@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2027-01-01T11:10:46.792018+00:00",
+    "last_updated": "2027-01-01T12:46:22.059074+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-10-03",
@@ -7229,43 +7229,43 @@
     },
     {
       "date": "2027-01-01",
-      "total_jobs": 10974,
+      "total_jobs": 10836,
       "categories": {
-        "accounting_finance": 617,
-        "customer_support": 251,
-        "human_resources": 180,
+        "accounting_finance": 607,
+        "customer_support": 249,
+        "human_resources": 178,
         "legal": 100,
-        "engineering": 1547,
-        "other": 991,
+        "engineering": 1505,
+        "other": 954,
         "sales": 750,
-        "marketing": 141,
+        "marketing": 133,
         "backend": 92,
-        "software_engineering": 2127,
-        "business_analyst": 441,
+        "software_engineering": 2113,
+        "business_analyst": 439,
         "data_ml": 356,
         "security": 335,
-        "infrastructure_sre": 584,
-        "supply_chain": 280,
-        "management": 189,
-        "data_engineering": 254,
+        "infrastructure_sre": 609,
+        "supply_chain": 272,
+        "management": 184,
+        "data_engineering": 253,
         "mobile": 69,
-        "healthcare": 759,
+        "healthcare": 738,
         "data_analyst": 36,
-        "quant_finance": 61,
-        "product_management": 30,
+        "quant_finance": 62,
+        "product_management": 29,
         "frontend": 42,
         "public_sector": 19,
-        "hardware": 260,
-        "education": 29,
+        "hardware": 254,
+        "education": 28,
         "consulting": 251,
-        "project_management": 102,
-        "design": 79,
+        "project_management": 101,
+        "design": 76,
         "arts_entertainment": 2
       },
       "tiers": {
         "unicorn": 762,
-        "other": 8962,
-        "faang_plus": 1250
+        "other": 8826,
+        "faang_plus": 1248
       },
       "top_companies": [
         {
@@ -7309,9 +7309,9 @@
           "jobs": 116
         }
       ],
-      "unique_companies": 1185,
+      "unique_companies": 1170,
       "avg_jobs_per_company": 9.26,
-      "timestamp": "2027-01-01T11:10:46.792018+00:00"
+      "timestamp": "2027-01-01T12:46:22.059074+00:00"
     }
   ]
 }
