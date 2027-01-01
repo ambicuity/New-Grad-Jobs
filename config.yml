@@ -292,8 +292,8 @@ filtering:
     - "summer energy associate"
     - "summer nurse extern"
     - "summer job"
-    - "2027 summer"  # "2027 Summer Capital Markets"; a "Summer 2027" start date stays
-    - "2028 summer"
+    - "summer capital markets"  # not "2027 summer", which can be a start date
+    - "summer leadership program"
     - "4-16 months"
     - "sophomore"
     - "spring insight"
@@ -304,7 +304,9 @@ filtering:
     # The same in French, German, Dutch, Spanish, Portuguese and Italian. "stage"
     # alone is an English word, so only the forms employers use are listed.
     - "stagiaire"
-    - "stage -"
+    - "stage - business analyst"
+    - "stage - data engineer"
+    - "stage - ingénieur"
     - "stage d'été"
     - "stage d’été"
     - "stage de fin"

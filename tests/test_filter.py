@@ -287,6 +287,9 @@ class TestExclusionSignalWordBoundaries:
     @pytest.mark.parametrize("title", [
         "Stagiaire - Génie mécanique - Été 2027",
         "Stage - Data Engineer - Services Publics - Nantes",
+        "Stage - Ingénieur/e Business Analyst - Energie & Telecom - Ile de France 2027",
+        "2027 Summer Capital Markets QTS, Software Developer (Montreal), 4 Months",
+        "2027 Summer Leadership Program",
         "Stage d’été 2027 pour nouveaux diplômés",
         "Praktikum Corporate Tax Zürich (Graduate)",
         "Programa Desenvolve 2026 - Estágio em Gestão de Projetos",
@@ -322,6 +325,9 @@ class TestExclusionSignalWordBoundaries:
         "Operations & Finance Leadership Program (Summer 2027 Start)",
         "Nurse Extern II - ICU - May 2027 Grads",
         "Junior Data Analyst - unbefristet",
+        "New Grad Process Engineer, Upper Stage - Propulsion",
+        "Junior Software Engineer, Early Stage - Platform",
+        "New Grad Software Engineer (2027 Summer Start)",
     ])
     def test_similar_full_time_titles_stay_on_the_board(self, title):
         assert len(filter_jobs([_make_job(title=title)], _shipped())) == 1
