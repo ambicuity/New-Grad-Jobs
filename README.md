@@ -7,7 +7,7 @@
 [![Sources](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fjobs.riteshrana.engineer%2Fhealth.json&query=%24.enabled_sources&label=sources&color=0a7f6f)](https://jobs.riteshrana.engineer/health.json)
 [![codecov](https://codecov.io/github/ambicuity/New-Grad-Jobs/graph/badge.svg?token=1D0TO5UL1T)](https://codecov.io/github/ambicuity/New-Grad-Jobs)
 
-**Fully automated** list of entry-level positions for 2025–2027 new graduates: software, data, engineering, finance, marketing, sales, healthcare and every other field, pulled straight from company career sites.
+**Fully automated** list of entry-level positions for 2025–2028 new graduates: software, data, engineering, finance, marketing, sales, healthcare and every other field, pulled straight from company career sites.
 
 Unlike manually curated lists, this repository pulls directly from configured company APIs and refreshes **about every 30 minutes**, 24/7.
 
