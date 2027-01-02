@@ -1,6 +1,6 @@
 {
   "meta": {
-    "last_updated": "2027-01-02T01:42:35.370564+00:00",
+    "last_updated": "2027-01-02T06:48:29.499476+00:00",
     "total_snapshots": 85,
     "date_range": {
       "start": "2026-10-04",
@@ -7231,40 +7231,40 @@
       "date": "2027-01-02",
       "total_jobs": 10735,
       "categories": {
-        "accounting_finance": 589,
-        "customer_support": 259,
-        "human_resources": 178,
-        "legal": 100,
-        "engineering": 1583,
-        "other": 816,
-        "sales": 771,
-        "marketing": 137,
+        "accounting_finance": 595,
+        "customer_support": 262,
+        "human_resources": 172,
+        "legal": 98,
+        "engineering": 1576,
+        "other": 809,
+        "sales": 775,
+        "marketing": 130,
         "backend": 90,
-        "software_engineering": 2091,
-        "business_analyst": 442,
-        "data_ml": 349,
-        "security": 332,
-        "infrastructure_sre": 577,
-        "supply_chain": 281,
-        "management": 161,
+        "software_engineering": 2089,
+        "business_analyst": 441,
+        "data_ml": 354,
+        "security": 331,
+        "infrastructure_sre": 589,
+        "supply_chain": 280,
+        "management": 165,
         "data_engineering": 249,
         "mobile": 68,
-        "healthcare": 782,
-        "data_analyst": 37,
-        "quant_finance": 54,
-        "product_management": 30,
+        "healthcare": 780,
+        "data_analyst": 36,
+        "quant_finance": 58,
+        "product_management": 31,
         "frontend": 40,
-        "public_sector": 19,
-        "hardware": 245,
-        "education": 31,
-        "consulting": 255,
+        "public_sector": 18,
+        "hardware": 249,
+        "education": 30,
+        "consulting": 253,
         "project_management": 94,
-        "design": 75
+        "design": 73
       },
       "tiers": {
-        "unicorn": 739,
-        "other": 8745,
-        "faang_plus": 1251
+        "unicorn": 745,
+        "other": 8740,
+        "faang_plus": 1250
       },
       "top_companies": [
         {
@@ -7273,7 +7273,7 @@
         },
         {
           "company": "Verizon",
-          "jobs": 210
+          "jobs": 209
         },
         {
           "company": "SpaceX",
@@ -7308,9 +7308,9 @@
           "jobs": 113
         }
       ],
-      "unique_companies": 1186,
-      "avg_jobs_per_company": 9.05,
-      "timestamp": "2027-01-02T01:42:35.370564+00:00"
+      "unique_companies": 1181,
+      "avg_jobs_per_company": 9.09,
+      "timestamp": "2027-01-02T06:48:29.499476+00:00"
     }
   ]
 }
